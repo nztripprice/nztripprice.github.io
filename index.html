@@ -110,7 +110,7 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
 .top{padding:12px 14px 12px}
 .top h1{font-size:21px}
 #sub{font-size:11.5px;line-height:1.35;margin-top:4px}
-.login{margin-top:8px}.login span{display:none}.lg{min-height:34px;padding:0 12px;font-size:13.5px;border-radius:8px}
+.login{margin-top:8px}.login span{font-size:11.5px;opacity:.85;flex-basis:100%}.lg{min-height:34px;padding:0 12px;font-size:13.5px;border-radius:8px}
 .figs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
 .figs>div{background:rgba(255,255,255,.12);border-radius:8px;padding:6px 6px 5px;min-width:0}
 .figs b{font-size:16px}
@@ -231,7 +231,9 @@ function render(){
   $('#fxs').textContent=`汇率 1 NZD = ¥${FX}（点开修改）`;
   save();
 }
-const tk=r=>'https://www.treep.cn/distributor/tours/detail/'+r.id;
+const MOB=/Mobi|Android|iPhone|iPad|MicroMessenger/i.test(navigator.userAgent);
+const tk=r=>MOB?'https://www.treep.cn/distributorWap/#/pages/product/details/index?productId='+r.id:'https://www.treep.cn/distributor/tours/detail/'+r.id;
+if(MOB){const l=document.querySelector('.lg');l.href='https://www.treep.cn/distributorWap/#/pages/login/wapLogin';document.querySelector('.login span').textContent='手机上请先点这里登录一次（勾选 Remember me），登录后回到本页，再点活动名就能直接打开订票页'}
 function px(a,c,u){return (a?'成人 '+money(a)+' <small>'+rmb(a)+'</small>':'')+(c?(a?'<br>':'')+'儿童 '+money(c)+' <small>'+rmb(c)+'</small>':'')+(!a&&!c&&u?'单价 '+money(u)+' <small>'+rmb(u)+'</small>':'')}
 function opts(r){const any=r.o.some(o=>o[4]);
   return (any?'<tr class="oh"><td>选项</td><td class="n">Treep</td><td class="n">官网</td></tr>':'')+r.o.map((o,i)=>{const f=o[4],en=(r.oe||[])[i];let d='';
