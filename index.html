@@ -104,6 +104,44 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
 .t .note,.t details{grid-column:1/-1}
 .t:hover{background:var(--ice)}
 }
+.plt{display:none}
+@media(max-width:640px){
+.top{padding:12px 14px 12px}
+.top h1{font-size:21px}
+#sub{font-size:11.5px;line-height:1.35;margin-top:4px}
+.login{margin-top:8px}.login span{display:none}.lg{min-height:34px;padding:0 12px;font-size:13.5px;border-radius:8px}
+.figs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.figs>div{background:rgba(255,255,255,.12);border-radius:8px;padding:6px 6px 5px;min-width:0}
+.figs b{font-size:16px}
+.figs span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;line-height:1.3;margin-top:2px}
+.vw,.pl{margin-top:10px;align-items:flex-start}.vl{margin-top:5px}.plh{margin-top:4px}
+.views{flex-wrap:wrap;overflow:visible;gap:6px}.views button{min-height:32px;padding:0 10px;font-size:13px}
+.sgrp{margin-top:8px}.srow{align-items:flex-start}.srow+.srow{margin-top:8px}.slab{margin-top:4px}
+.stops,.srow .stops{flex-wrap:wrap;overflow:visible;gap:6px;margin:8px 0 0;padding:0}
+.srow .stops{margin:0}
+.stop{padding:4px 9px;min-height:32px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;display:inline-flex;align-items:baseline;gap:4px}
+.stop::before,.stop::after{display:none}
+.stop b{font-size:13px}.stop small{font-size:11px}
+.stop[aria-pressed=true]{background:#fff;color:var(--lake)}.stop[aria-pressed=true] b{text-decoration:none}
+.pl{align-items:center}.vl{margin-top:0}.plh{margin-top:0;flex:1;min-width:0}
+.plt{display:inline-flex;align-items:center;margin-left:auto;min-height:32px;padding:0 12px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;background:none;color:#fff;font:600 13px inherit;font-family:inherit;cursor:pointer;flex:none}
+.top:not(.po) #stops{display:none}
+}
+@media(max-width:640px){
+main{padding:4px 10px 30px}
+.t{margin:8px 0;border-radius:10px}
+.t .m{padding:9px 11px 6px}
+.t h3{font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tkb{display:none}
+.t .meta{font-size:11.5px;margin-top:3px;gap:3px 8px}
+.pr>div{padding:6px 10px}
+.big{font-size:17px}.sm{font-size:12px}
+.lb{font-size:10.5px}
+.cny{font-size:11px}
+.sv{min-width:4.8em}
+details>.note{padding:8px 14px 0;font-size:12.5px}
+summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
+}
 @media(prefers-reduced-motion:no-preference){.t{animation:in .25s ease-out both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
 </head>
@@ -115,7 +153,7 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
   <p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">登录 Treep 票务 ↗</a><span>先登录一次，之后点活动名或「Treep ↗」直接进订票页（同一个浏览器里有效）</span></p>
   <div class="figs" id="figs"></div>
   <div class="vw"><span class="vl">范围</span><nav class="views" id="views" aria-label="选择范围"></nav></div>
-  <div class="pl"><span class="vl">地点</span><span class="plh" id="plh">点一下只看该地，再点取消</span></div>
+  <div class="pl"><span class="vl">地点</span><span class="plh" id="plh">点一下只看该地，再点取消</span><button type="button" class="plt" id="plt" aria-expanded="false" aria-controls="stops">展开 ▾</button></div>
   <nav class="stops" id="stops" aria-label="地点"></nav>
 </header>
 <div class="bar"><div class="r">
@@ -174,14 +212,13 @@ function card(r){
   const pct=g!=null&&o.a?Math.round(g/o.a*100):null;
   const multi=r.o.length>1;
   return `<article class="t" data-id="${esc(r.id)}">
-  <div class="m"><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">Treep 订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${!multi?'':`<span>${r.o.length} 个选项${o?'':'，显示最低价'}</span>`}${r.age?`<span>${esc(r.age)}</span>`:''}</div></div>
+  <div class="m"><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">Treep 订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${!multi||o?'':`<span>显示最低价</span>`}</div></div>
   <div class="pr">
     <div><span class="lb">Treep ${unit?'单价':'成人 / 儿童'}</span><span class="big num">${money(a)}</span> <span class="sm num">${!unit&&c?'/ '+money(c):''}</span>${cny(a,!unit&&c)}</div>
     <div><span class="lb">官网 成人 / 儿童</span>${o?`<span class="big num">${money(o.a)}</span> <span class="sm num">${o.c?'/ '+money(o.c):''}</span>${cny(o.a,o.c)}`:`<span class="sm">未核对</span>`}</div>
     <div class="sv ${g==null?'no':''}"><span class="lb">差价</span>${g==null?'<span class="sm">—</span>':`<span class="big num">${g>0?'+':''}${money(g)}</span><span class="lb num">${pct}% · ${rmb(Math.abs(g))}</span>`}</div>
   </div>
-  ${o&&(o.note||multi)?`<div class="note">${o.opt&&multi?'对比选项：'+esc(o.opt)+'。':''}${esc(o.note)}</div>`:''}
-  <details><summary>全部选项价格<a href="${tk(r)}" target="_blank" rel="noopener">Treep ↗</a>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">官网 ↗</a>`:''}</summary><table class="ol"></table></details>
+  <details><summary>${multi?'全部 '+r.o.length+' 个选项':'详情'}<a href="${tk(r)}" target="_blank" rel="noopener">Treep ↗</a>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">官网 ↗</a>`:''}</summary>${o&&(o.note||multi)?`<div class="note">${o.opt&&multi?'对比选项：'+esc(o.opt)+'。':''}${esc(o.note)}</div>`:''}${r.age?`<div class="note">${esc(r.age)}</div>`:''}<table class="ol"></table></details>
 </article>`;
 }
 function render(){
@@ -238,8 +275,11 @@ $('#vo').addEventListener('change',e=>{S.vo=e.target.checked;shown=60;render()})
 $('#more').addEventListener('click',()=>{shown+=60;render()});
 $('#fx').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>1&&v<20){FX=v;S.fx=v===META.rate?0:v}else{FX=META.rate;S.fx=0;e.target.value=FX}render()});
 $('#rtref').addEventListener('click',e=>{if(e.target.id!=='usemkt')return;$('#fx').value=META.mkt.rate;$('#fx').dispatchEvent(new Event('change'))});
-$('#views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rg='';setView(b.dataset.v)});
-$('#stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;S.rg=S.rg===b.dataset.s?'':b.dataset.s;shown=60;render()});
+$('#views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rg='';setView(b.dataset.v);plhSet()});
+$('#stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;S.rg=S.rg===b.dataset.s?'':b.dataset.s;shown=60;render();plhSet();if(matchMedia('(max-width:640px)').matches&&S.rg){document.querySelector('.top').classList.remove('po');$('#plt').setAttribute('aria-expanded','false');$('#plt').textContent='展开 ▾'}});
+function plhSet(){const m=matchMedia('(max-width:640px)').matches;$('#plh').textContent=S.rg?('已选：'+S.rg+(m?'':'（再点取消）')):(m?'全部地点':'点一下只看该地，再点取消')}
+$('#plt').addEventListener('click',()=>{const o=document.querySelector('.top').classList.toggle('po');$('#plt').setAttribute('aria-expanded',String(o));$('#plt').textContent=o?'收起 ▴':'展开 ▾'});
+plhSet();
 $('#list').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open)return;const t=d.querySelector('table');if(t.rows.length)return;const r=D.find(x=>String(x.id)===d.closest('.t').dataset.id);t.innerHTML=opts(r);t.classList.toggle('x',r.o.some(o=>o[4]))},true);
 $('#foot').innerHTML='所有价格以新西兰元 NZD 为准，人民币按「汇率」换算，仅供参考（汇率可改，改后会记住）。差价 = 官网成人价 − Treep 成人价（单人）。官网价标“from”的为起价，以官网下单页为准；未核对的活动请点“官网 ↗”现场查。每天早上自动更新一次。';
 function start(j){D=j.items;META=j.meta;FX=S.fx||META.rate||4.15;$('#fx').value=FX;head()}
