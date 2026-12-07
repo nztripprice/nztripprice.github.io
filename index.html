@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>新西兰活动预定</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -292,11 +293,11 @@ function gate(e){const g=$('#gate'),f=$('#gf'),err=$('#gerr');g.hidden=false;$('
     try{const raw=await derive($('#gpw').value,e);const j=await dec(e,raw);
       localStorage.setItem('nzprice-key-'+e.s,[...raw].map(x=>x.toString(16).padStart(2,'0')).join(''));g.hidden=true;start(j)}
     catch(_){err.textContent='密码不对，请再试一次';$('#gpw').select()}})}
-fetch('data.enc.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(async e=>{
+fetch('data.enc.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async e=>{
     const kh=localStorage.getItem('nzprice-key-'+e.s);
     if(kh){try{start(await dec(e,hx(kh)));return}catch(_){localStorage.removeItem('nzprice-key-'+e.s)}}
     gate(e)},
-  ()=>fetch('data.json').then(r=>r.json()).then(start))
+  ()=>fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(start))
   .catch(()=>{$('#list').innerHTML='<div class="empty">数据加载失败，请刷新重试</div>'});
 }
 </script>
