@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新西兰活动价格对比</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool used on the road, on a phone, in a hurry
+   IDEA a ticket stub: our Treep cost on the left, the official door price on the right, the margin torn off as a red tab
+   PICTURE route mode: the line of nine stops as a big tappable strip; all mode: island switch + region chips
+   COLOUR white ground, Lake Tekapo turquoise band, ink #10222b, vermilion for money saved; night on #0b1a1f
+   TYPE Inter Tight for figures, Noto Sans SC for text
+   LAYOUT phone: header band, sticky search, ticket cards; desktop: same tickets as aligned table rows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a1f);--ink:light-dark(#10222b,#e8f1f2);--mut:light-dark(#5b6e76,#93a8ae);--lake:light-dark(#127f8c,#1b9aa8);--ice:light-dark(#e7f4f5,#122a31);--line:light-dark(#d5e3e6,#21414a);--red:light-dark(#d93a20,#ff6a4d);--card:light-dark(#ffffff,#10232a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+.rtref{font-size:12px;opacity:.8;display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.rtref a,.rtref button{color:inherit;font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top{background:var(--lake);color:#fff;padding:18px max(4vw,16px) 16px}
+.top h1{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.top p{margin:6px 0 0;font-size:14px;opacity:.9}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px 18px;margin-top:14px;max-width:760px}
+.figs b{display:block;font:800 clamp(24px,4.5vw,34px)/1 "Inter Tight",sans-serif}
+.figs span{font-size:13px;opacity:.9}
+.stops{display:flex;gap:0;overflow-x:auto;margin:16px calc(-1*max(4vw,16px)) 0;padding:0 max(4vw,16px) 4px;scroll-snap-type:x proximity}
+.stop{flex:none;scroll-snap-align:start;position:relative;border:0;background:none;color:#fff;font:inherit;padding:22px 12px 4px;cursor:pointer;min-height:44px;text-align:center}
+.stop::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:rgba(255,255,255,.45)}
+.sgrp{margin-top:14px}.srow{display:flex;align-items:flex-start}.srow+.srow{margin-top:2px}
+.slab{flex:none;font-size:12px;font-weight:700;background:#fff;color:var(--lake);border-radius:6px;padding:2px 7px;margin:1px 6px 0 0;position:relative;z-index:1}
+.srow .stops{flex:1;min-width:0;margin:0 calc(-1*max(4vw,16px)) 0 0;padding-left:0}
+.stop:first-child::before{left:50%}.stop:last-child::before{right:50%}
+.stop::after{content:"";position:absolute;left:50%;top:3px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--lake);border:3px solid #fff}
+.stop[aria-pressed=true]::after{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.stop b{display:block;font-size:15px;white-space:nowrap}.stop small{font-size:12px;opacity:.85}
+.stop[aria-pressed=true] b{text-decoration:underline;text-underline-offset:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.bar .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1240px;margin:0 auto}
+#q{flex:1 1 220px;font:16px inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+#q:focus,select:focus,button:focus-visible{outline:2px solid var(--lake);outline-offset:1px}
+select{font:15px inherit;font-family:inherit;padding:9px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--ink);font:15px inherit;font-family:inherit;padding:0 12px;min-height:41px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lake);color:#fff}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;min-height:44px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--lake)}
+.rt{display:flex;align-items:center;gap:4px;font-size:14px;white-space:nowrap}
+.rt input{width:5.2em;font:16px "Inter Tight",sans-serif;padding:9px 6px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.cny{display:block;font:500 13px "Inter Tight",sans-serif;color:var(--mut);white-space:nowrap}
+.sv .cny{color:#fff;opacity:.9}
+main{max-width:1240px;margin:0 auto;padding:6px max(4vw,16px) 40px}
+.cnt{font-size:13px;color:var(--mut);margin:8px 0}
+.hd{display:none}
+.t{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0;overflow:hidden}
+.t .m{padding:12px 14px 10px}
+.t h3{margin:0;font-size:16px;line-height:1.35;font-weight:700}
+.t .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);margin-top:4px}
+.tag{background:var(--ice);color:var(--ink);border-radius:6px;padding:0 6px}
+.pr{display:grid;grid-template-columns:1fr 1fr auto;border-top:1.5px dashed var(--line)}
+.pr>div{padding:9px 14px}
+.pr>div+div{border-left:1.5px dashed var(--line)}
+.lb{font-size:12px;color:var(--mut);display:block}
+.big{font:800 22px/1.15 "Inter Tight",sans-serif}
+.sm{font:500 14px "Inter Tight",sans-serif;color:var(--mut)}
+.sv{background:var(--red);color:#fff;text-align:center;min-width:5.6em}
+.sv .lb{color:#fff;opacity:.9}
+.sv.no{background:var(--ice);color:var(--mut)}.sv.no .lb{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);padding:0 14px 8px}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 14px;font-size:14px;color:var(--lake);min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary a{color:var(--lake)}summary a:first-of-type{margin-left:auto}
+.login{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 0}.login span{font-size:12.5px;opacity:.85}
+.lg{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#fff;color:var(--lake);font-weight:700;text-decoration:none;font-size:15px}
+#gate{position:fixed;inset:0;z-index:50;background:var(--lake);display:grid;place-items:center;padding:24px}#gf{background:var(--card);color:var(--ink);border-radius:16px;padding:24px;width:min(360px,100%);display:grid;gap:10px}#gf b{font-size:20px}#gf input{font:18px inherit;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}#gf button{min-height:48px;border:0;border-radius:10px;background:var(--lake);color:#fff;font:700 17px inherit;font-family:inherit;cursor:pointer}#gerr{margin:0;min-height:1.2em;font-size:14px;color:var(--red)}
+.vw,.pl{display:flex;align-items:center;gap:8px;margin-top:16px}.vl{flex:none;font-size:12px;font-weight:700;background:#fff;color:var(--lake);border-radius:6px;padding:2px 7px}.plh{font-size:12px;opacity:.8}
+.views{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;min-width:0}.views button{flex:none;font:600 14px inherit;font-family:inherit;color:#fff;background:none;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:0 13px;min-height:38px;cursor:pointer}.views button[aria-pressed=true]{background:#fff;color:var(--lake);border-color:#fff}
+.fxd{font-size:14px}.fxd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--lake);list-style:none}.fxd summary::-webkit-details-marker{display:none}.fxb{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding-bottom:6px}
+.pages{display:flex;gap:8px;overflow-x:auto;margin:14px 0 0;padding-bottom:2px;align-items:center}.pages span{font-size:13px;opacity:.85;flex:none}.pages a{flex:none;color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}.pages a[aria-current=page]{background:#fff;color:var(--lake);border-color:#fff}
+.tk{color:inherit;text-decoration:none}.tk:hover{text-decoration:underline}.tkb{display:inline-block;vertical-align:middle;margin-left:8px;font-size:12px;font-weight:600;color:var(--lake);border:1.5px solid var(--lake);border-radius:6px;padding:1px 6px;white-space:nowrap;font-family:inherit}
+.ol{width:100%;border-collapse:collapse;font-size:14px}
+.ol td{padding:6px 14px;border-top:1px solid var(--line);vertical-align:top}
+.ol td.n{text-align:right;white-space:nowrap;font-family:"Inter Tight",sans-serif}
+.ol tr.oh td{font-size:12px;font-weight:700;opacity:.7;border-top:0;padding-bottom:2px}.ol td+td{padding-left:4px}
+@media (max-width:640px){.ol.x tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}.ol.x td{border-top:0}.ol.x td:first-child{grid-column:1/-1;padding-bottom:0}.ol.x td.n{text-align:left;padding-left:14px}.ol.x tr.oh td:first-child{display:none}}
+.ol small.en{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;font-family:"Inter Tight",sans-serif}
+.ol small.on{display:block;font-size:12px;opacity:.65;margin-top:2px}
+.og{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px;margin-top:3px}.og.up{background:var(--red);color:#fff}.og.dn{background:var(--line);color:var(--ink)}
+.more{display:block;margin:16px auto;padding:12px 26px;border:1.5px solid var(--lake);background:none;color:var(--lake);border-radius:10px;font:16px inherit;font-family:inherit;cursor:pointer;min-height:44px}
+.empty{padding:40px 0;text-align:center;color:var(--mut)}
+footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 30px}
+@media(min-width:900px){
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 170px 170px 110px;font-size:13px;color:var(--mut);padding:4px 0;border-bottom:1px solid var(--line)}
+.hd span{padding:0 14px}
+.t{display:grid;grid-template-columns:minmax(0,1fr) 450px;border-radius:0;border-width:0 0 1px;margin:0}
+.t .m{padding:12px 14px}
+.pr{grid-template-columns:170px 170px 110px;border-top:0}
+.pr>div:first-child{border-left:1.5px dashed var(--line)}
+.pr .lb{display:none}
+.t .note,.t details{grid-column:1/-1}
+.t:hover{background:var(--ice)}
+}
+@media(prefers-reduced-motion:no-preference){.t{animation:in .25s ease-out both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body data-mode="all">
+<div id="gate" hidden><form id="gf"><b>新西兰活动价格对比</b><label for="gpw">请输入密码</label><input id="gpw" type="password" autocomplete="current-password" required><button>进入</button><p id="gerr" role="alert"></p></form></div>
+<header class="top">
+  <h1 id="ttl">新西兰活动价格对比</h1>
+  <p id="sub">Treep 分销价 vs 景点官网价 · NZD · 加载中…</p>
+  <p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">登录 Treep 票务 ↗</a><span>先登录一次，之后点活动名或「Treep ↗」直接进订票页（同一个浏览器里有效）</span></p>
+  <div class="figs" id="figs"></div>
+  <div class="vw"><span class="vl">范围</span><nav class="views" id="views" aria-label="选择范围"></nav></div>
+  <div class="pl"><span class="vl">地点</span><span class="plh" id="plh">点一下只看该地，再点取消</span></div>
+  <nav class="stops" id="stops" aria-label="地点"></nav>
+</header>
+<div class="bar"><div class="r">
+  <input id="q" type="search" placeholder="搜活动、景点、编号（如 YY098、缆车、Skyline）" autocomplete="off">
+  <select id="so" aria-label="排序">
+    <option value="d">默认排序</option><option value="s">差价从大到小</option><option value="lo">成人价从低到高</option><option value="hi">成人价从高到低</option>
+  </select>
+  <label class="chk"><input type="checkbox" id="vo">只看有官网价</label>
+  <details class="fxd" id="fxd"><summary id="fxs">汇率</summary><div class="fxb"><label class="rt">1 NZD = ¥<input id="fx" type="number" step="0.0001" min="1" inputmode="decimal" placeholder="填汇率" aria-label="手动填写汇率"></label><span class="rtref" id="rtref"></span></div></details>
+</div></div>
+<main>
+  <div class="cnt" id="cnt"></div>
+  <div class="hd"><span>活动</span><span>Treep 成人 / 儿童（NZD · ¥）</span><span>官网 成人 / 儿童（NZD · ¥）</span><span>差价</span></div>
+  <div id="list"><div class="empty">正在加载价格数据…</div></div>
+  <button class="more" id="more" hidden>显示更多</button>
+</main>
+<footer id="foot"></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>v?(Math.round(v*100)/100).toFixed(v%1?2:0):'—';
+let FX=4.15;
+const rmb=v=>v?'¥'+Math.round(v*FX).toLocaleString('zh-CN'):'';
+const cny=(a,c)=>a?`<span class="cny">${rmb(a)}${c?' / '+rmb(c):''}</span>`:'';
+const MODE=document.body.dataset.mode;let ROUTE=false;
+const VIEWS=[['all','全部'],['北岛','北岛'],['南岛','南岛'],['route','南岛常用线路'],['tek','特卡波→米尔福德'],['cook','库克山→米尔福德']];
+const KEY='nzprice-'+document.title;
+let S={q:'',v:MODE,rg:'',so:'d',vo:false,fx:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!VIEWS.some(v=>v[0]===S.v))S.v=MODE;
+let D=[],META={},shown=60;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function adult(r){if(r.off)return r.off.ta;const a=r.o.filter(o=>o[1]).map(o=>o[1]);return a.length?Math.min(...a):(r.o.find(o=>o[3])||[])[3]||0}
+function child(r){if(r.off)return r.off.tc;const o=r.o.find(o=>o[1]&&o[1]===adult(r));return o?o[2]:0}
+function gap(r){return r.off&&r.off.a&&r.off.ta?r.off.a-r.off.ta:null}
+function stopsOf(v){const s=META.stops||[];return v==='tek'?s.slice(s.indexOf('特卡波')):v==='cook'?s.slice(s.indexOf('库克山')):s}
+function base(){const v=S.v;ROUTE=['route','tek','cook'].includes(v);
+  if(v==='all')return D; if(v==='北岛'||v==='南岛')return D.filter(r=>r.is===v);
+  const ss=stopsOf(v);return D.filter(r=>r.st&&ss.includes(r.st))}
+const place=r=>ROUTE?r.st:r.rg;
+function filt(){
+  const q=S.q.trim().toLowerCase();
+  let L=base().filter(r=>(!S.rg||place(r)===S.rg)&&(!S.vo||r.off)&&
+    (!q||(r.code+' '+r.nm+' '+r.rg+' '+(r.st||'')+' '+r.o.map(o=>o[0]).join(' ')).toLowerCase().includes(q)));
+  if(S.so==='s')L.sort((a,b)=>(gap(b)??-1e9)-(gap(a)??-1e9));
+  else if(S.so==='lo')L.sort((a,b)=>(adult(a)||1e9)-(adult(b)||1e9));
+  else if(S.so==='hi')L.sort((a,b)=>adult(b)-adult(a));
+  else if(ROUTE){const ix=Object.fromEntries(stopsOf(S.v).map((s,i)=>[s,i]));L.sort((a,b)=>ix[a.st]-ix[b.st]||(b.off?1:0)-(a.off?1:0))}
+  else L.sort((a,b)=>(b.off?1:0)-(a.off?1:0));
+  return L;
+}
+function card(r){
+  const a=adult(r),c=child(r),g=gap(r),o=r.off;
+  const unit=!r.off&&!r.o.some(x=>x[1]);
+  const pct=g!=null&&o.a?Math.round(g/o.a*100):null;
+  const multi=r.o.length>1;
+  return `<article class="t" data-id="${esc(r.id)}">
+  <div class="m"><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">Treep 订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${!multi?'':`<span>${r.o.length} 个选项${o?'':'，显示最低价'}</span>`}${r.age?`<span>${esc(r.age)}</span>`:''}</div></div>
+  <div class="pr">
+    <div><span class="lb">Treep ${unit?'单价':'成人 / 儿童'}</span><span class="big num">${money(a)}</span> <span class="sm num">${!unit&&c?'/ '+money(c):''}</span>${cny(a,!unit&&c)}</div>
+    <div><span class="lb">官网 成人 / 儿童</span>${o?`<span class="big num">${money(o.a)}</span> <span class="sm num">${o.c?'/ '+money(o.c):''}</span>${cny(o.a,o.c)}`:`<span class="sm">未核对</span>`}</div>
+    <div class="sv ${g==null?'no':''}"><span class="lb">差价</span>${g==null?'<span class="sm">—</span>':`<span class="big num">${g>0?'+':''}${money(g)}</span><span class="lb num">${pct}% · ${rmb(Math.abs(g))}</span>`}</div>
+  </div>
+  ${o&&(o.note||multi)?`<div class="note">${o.opt&&multi?'对比选项：'+esc(o.opt)+'。':''}${esc(o.note)}</div>`:''}
+  <details><summary>全部选项价格<a href="${tk(r)}" target="_blank" rel="noopener">Treep ↗</a>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">官网 ↗</a>`:''}</summary><table class="ol"></table></details>
+</article>`;
+}
+function render(){
+  const L=filt();
+  $('#cnt').textContent=`共 ${L.length} 个活动`+(S.vo?'':`，其中 ${L.filter(r=>r.off).length} 个已核对官网价`);
+  $('#list').innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<div class="empty">没有匹配的活动，换个关键词试试</div>';
+  $('#more').hidden=L.length<=shown;$('#more').textContent=`显示更多（还有 ${L.length-shown} 个）`;
+  document.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===S.rg)));
+  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.v)));
+  $('#fxs').textContent=`汇率 1 NZD = ¥${FX}（点开修改）`;
+  save();
+}
+const tk=r=>'https://www.treep.cn/distributor/tours/detail/'+r.id;
+function px(a,c,u){return (a?'成人 '+money(a)+' <small>'+rmb(a)+'</small>':'')+(c?(a?'<br>':'')+'儿童 '+money(c)+' <small>'+rmb(c)+'</small>':'')+(!a&&!c&&u?'单价 '+money(u)+' <small>'+rmb(u)+'</small>':'')}
+function opts(r){const any=r.o.some(o=>o[4]);
+  return (any?'<tr class="oh"><td>选项</td><td class="n">Treep</td><td class="n">官网</td></tr>':'')+r.o.map((o,i)=>{const f=o[4],en=(r.oe||[])[i];let d='';
+    if(f){const g=f[0]&&o[1]?f[0]-o[1]:(f[2]&&(o[3]||o[1])?f[2]-(o[3]||o[1]):null);if(g!=null)d=`<br><span class="og ${g>0?'up':'dn'}">${g>0?'+':''}${money(g)}</span>`}
+    return `<tr><td>${esc(o[0])}${en?`<small class="en">${esc(en)}</small>`:''}${f&&f[3]?`<small class="on">${esc(f[3])}</small>`:''}</td><td class="n">${px(o[1],o[2],o[3])}</td>${any?`<td class="n">${f?px(f[0],f[1],f[2])+d:'<small>—</small>'}</td>`:''}</tr>`}).join('')}
+function figs(){const B=base();
+  const off=B.filter(r=>r.off&&gap(r)!=null);
+  const pcts=off.map(r=>gap(r)/r.off.a*100).sort((a,b)=>a-b);
+  const med=pcts.length?Math.round(pcts[Math.floor(pcts.length/2)]):0;
+  const best=off.slice().sort((a,b)=>gap(b)-gap(a))[0];
+  $('#figs').innerHTML=[[B.length,'个活动'],[off.length,'个已核对官网价'],[med+'%','官网价比 Treep 高（中位数）'],best?['+'+money(gap(best)),'单人差价最大：'+best.nm.slice(0,12)]:null].filter(Boolean).map(f=>`<div><b class="num">${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}
+function head(){
+  $('#sub').textContent=`Treep 分销价 vs 景点官网价 · 新西兰元 NZD，下面小字是人民币 ¥ · Treep 价格 ${META.updated} 更新，官网价 ${META.checked} 核对`;
+  $('#views').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" aria-pressed="false">${v[1]}</button>`).join('');
+  const m=META.mkt;
+  $('#rtref').innerHTML=(m?`<button type="button" id="usemkt" title="点一下用这个汇率">市场参考 ${m.rate}（${esc(m.source)} ${esc(m.date)}）</button>`:'')+
+    '<a href="https://www.boc.cn/sourcedb/whpj/" target="_blank" rel="noopener">中国银行牌价 ↗</a><a href="https://www.google.com/finance/quote/NZD-CNY" target="_blank" rel="noopener">Google 实时 ↗</a>';
+  setView(S.v,true);
+}
+const GEO=['岛屿湾','奥克兰','科罗曼德','汉密尔顿','玛塔玛塔/怀托摩','陶朗加/怀卡托','罗托鲁瓦/陶波','陶波','惠灵顿','北岛综合',
+  '马尔堡','但尼丁/尼尔森','凯库拉','汉默温泉','基督城','阿卡罗阿','西海岸冰川','特卡波','库克山/特卡波','特威泽尔','奥马鲁','瓦纳卡','皇后镇','格林诺奇','蒂阿瑙/峡湾','米尔福德','因弗卡吉尔/斯图尔特岛','南岛综合'];
+function geo(a,b){const i=GEO.indexOf(a),j=GEO.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b,'zh')}
+function strip(){
+  const btn=(s,n)=>`<button class="stop" data-s="${esc(s)}" aria-pressed="false"><b>${esc(s)}</b><small>${n} 个</small></button>`;
+  const B=base();
+  if(ROUTE){const ss=stopsOf(S.v);$('#stops').className='stops';
+    $('#stops').innerHTML=ss.map(s=>btn(s,B.filter(r=>r.st===s).length)).join('');return ss}
+  $('#stops').className='sgrp';const all=[];
+  $('#stops').innerHTML=['北岛','南岛'].map(i=>{
+    const c={};B.filter(r=>r.is===i).forEach(r=>c[r.rg]=(c[r.rg]||0)+1);
+    const k=Object.keys(c).sort(geo);all.push(...k);if(!k.length)return '';
+    return `<div class="srow">${S.v==='all'?`<span class="slab">${i}</span>`:''}<div class="stops">${k.map(s=>btn(s,c[s])).join('')}</div></div>`}).join('');
+  return all;
+}
+function setView(v,init){S.v=v;ROUTE=['route','tek','cook'].includes(v);const src=strip();
+  if(S.rg&&!src.includes(S.rg))S.rg='';if(!init)shown=60;figs();render()}
+$('#q').value=S.q;$('#so').value=S.so;$('#vo').checked=S.vo;
+$('#q').addEventListener('input',e=>{S.q=e.target.value;shown=60;render()});
+$('#so').addEventListener('change',e=>{S.so=e.target.value;render()});
+$('#vo').addEventListener('change',e=>{S.vo=e.target.checked;shown=60;render()});
+$('#more').addEventListener('click',()=>{shown+=60;render()});
+$('#fx').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>1&&v<20){FX=v;S.fx=v===META.rate?0:v}else{FX=META.rate;S.fx=0;e.target.value=FX}render()});
+$('#rtref').addEventListener('click',e=>{if(e.target.id!=='usemkt')return;$('#fx').value=META.mkt.rate;$('#fx').dispatchEvent(new Event('change'))});
+$('#views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rg='';setView(b.dataset.v)});
+$('#stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;S.rg=S.rg===b.dataset.s?'':b.dataset.s;shown=60;render()});
+$('#list').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open)return;const t=d.querySelector('table');if(t.rows.length)return;const r=D.find(x=>String(x.id)===d.closest('.t').dataset.id);t.innerHTML=opts(r);t.classList.toggle('x',r.o.some(o=>o[4]))},true);
+$('#foot').innerHTML='所有价格以新西兰元 NZD 为准，人民币按「汇率」换算，仅供参考（汇率可改，改后会记住）。差价 = 官网成人价 − Treep 成人价（单人）。官网价标“from”的为起价，以官网下单页为准；未核对的活动请点“官网 ↗”现场查。每天早上自动更新一次。';
+function start(j){D=j.items;META=j.meta;FX=S.fx||META.rate||4.15;$('#fx').value=FX;head()}
+const hx=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+async function dec(e,raw){const k=await crypto.subtle.importKey('raw',raw,'AES-CBC',false,['decrypt']);
+  const b=Uint8Array.from(atob(e.c),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:hx(e.i)},k,b)))}
+async function derive(pw,e){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:hx(e.s),iterations:e.n,hash:'SHA-256'},m,256))}
+function gate(e){const g=$('#gate'),f=$('#gf'),err=$('#gerr');g.hidden=false;$('#gpw').focus();
+  f.addEventListener('submit',async ev=>{ev.preventDefault();err.textContent='解锁中…';
+    try{const raw=await derive($('#gpw').value,e);const j=await dec(e,raw);
+      localStorage.setItem('nzprice-key-'+e.s,[...raw].map(x=>x.toString(16).padStart(2,'0')).join(''));g.hidden=true;start(j)}
+    catch(_){err.textContent='密码不对，请再试一次';$('#gpw').select()}})}
+fetch('data.enc.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(async e=>{
+    const kh=localStorage.getItem('nzprice-key-'+e.s);
+    if(kh){try{start(await dec(e,hx(kh)));return}catch(_){localStorage.removeItem('nzprice-key-'+e.s)}}
+    gate(e)},
+  ()=>fetch('data.json').then(r=>r.json()).then(start))
+  .catch(()=>{$('#list').innerHTML='<div class="empty">数据加载失败，请刷新重试</div>'});
+}
+</script>
+</body>
+</html>
