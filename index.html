@@ -293,11 +293,11 @@ function gate(e){const g=$('#gate'),f=$('#gf'),err=$('#gerr');g.hidden=false;$('
     try{const raw=await derive($('#gpw').value,e);const j=await dec(e,raw);
       localStorage.setItem('nzprice-key-'+e.s,[...raw].map(x=>x.toString(16).padStart(2,'0')).join(''));g.hidden=true;start(j)}
     catch(_){err.textContent='密码不对，请再试一次';$('#gpw').select()}})}
-fetch('data.enc.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async e=>{
+fetch('data.enc.json'+(/github\.io$/.test(location.hostname)?'?t='+Date.now():''),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async e=>{
     const kh=localStorage.getItem('nzprice-key-'+e.s);
     if(kh){try{start(await dec(e,hx(kh)));return}catch(_){localStorage.removeItem('nzprice-key-'+e.s)}}
     gate(e)},
-  ()=>fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(start))
+  ()=>fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(start))
   .catch(()=>{$('#list').innerHTML='<div class="empty">数据加载失败，请刷新重试</div>'});
 }
 </script>
