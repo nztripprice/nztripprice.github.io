@@ -129,6 +129,19 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
 .top:not(.po) #stops{display:none}.srow.shut{display:none}.top.po .slab{display:none}.plt.on{background:#fff;color:var(--lake);border-color:#fff}
 }
 @media(max-width:640px){
+.top{position:relative;padding:9px 12px 10px}
+.top h1{font-size:18px;padding-right:96px}
+#sub{font-size:10.5px;padding-right:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;opacity:.8}
+.login{position:absolute;top:9px;right:12px;margin:0}.login span{display:none}
+.lg{min-height:28px;padding:0 10px;font-size:12px;border-radius:7px}
+.figs{gap:5px;margin-top:8px}.figs>div{padding:4px 6px}
+.figs b{font-size:14px}.figs span{font-size:9.5px;line-height:1.25;-webkit-line-clamp:1}
+.vw,.pl{margin-top:7px}
+.views{gap:5px}.views button{min-height:28px;padding:0 9px;font-size:12.5px}
+.plt{min-height:28px;padding:0 10px;font-size:12px}
+.vl{font-size:11px;padding:1px 6px}.plh{font-size:11.5px}
+}
+@media(max-width:640px){
 main{padding:4px 10px 30px}
 .t{margin:8px 0;border-radius:10px}
 .t .m{padding:9px 11px 6px}
@@ -233,7 +246,7 @@ function render(){
 }
 const MOB=/Mobi|Android|iPhone|iPad|MicroMessenger/i.test(navigator.userAgent);
 const tk=r=>MOB?'https://www.treep.cn/distributorWap/#/pages/product/details/index?productId='+r.id:'https://www.treep.cn/distributor/tours/detail/'+r.id;
-if(MOB){const l=document.querySelector('.lg');l.href='https://www.treep.cn/distributorWap/#/pages/login/wapLogin';document.querySelector('.login span').textContent='手机上请先点这里登录一次（勾选 Remember me），登录后回到本页，再点活动名就能直接打开订票页'}
+if(MOB){const l=document.querySelector('.lg');l.href='https://www.treep.cn/distributorWap/#/pages/login/wapLogin';l.textContent='登录 Treep ↗'}
 function px(a,c,u){return (a?'成人 '+money(a)+' <small>'+rmb(a)+'</small>':'')+(c?(a?'<br>':'')+'儿童 '+money(c)+' <small>'+rmb(c)+'</small>':'')+(!a&&!c&&u?'单价 '+money(u)+' <small>'+rmb(u)+'</small>':'')}
 function opts(r){const any=r.o.some(o=>o[4]);
   return (any?'<tr class="oh"><td>选项</td><td class="n">Treep</td><td class="n">官网</td></tr>':'')+r.o.map((o,i)=>{const f=o[4],en=(r.oe||[])[i];let d='';
