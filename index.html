@@ -385,10 +385,15 @@ function cImg(inn){const L=cLines();const W=750,P=36,SC=2,FF='-apple-system,"Pin
     txt(`回扣合计 NZD ${fmt(tot-cost)}（${cost?Math.round((tot-cost)/cost*100):0}%） ≈ ¥${Math.round((tot-cost)*FX).toLocaleString('zh-CN')}`,W-P-6,y,F(21,800),'#b42318','right');y+=30}
   y+=40;wrap(inn?`票务价为 Treep 分销价（${META.updated} 更新）。本单仅供内部核算，请勿发给客人。`:'以上价格为新西兰元（NZD），人民币仅供参考。价格及余位以最终预订确认为准。',W-2*P,F(15)).forEach(l=>{txt(l,P,y,F(15),'#93a8ae');y+=22});
   y+=20;const out=document.createElement('canvas');out.width=W*SC;out.height=y*SC;out.getContext('2d').drawImage(cv,0,0);
-  const url=out.toDataURL('image/png');const nm=(co&&!inn?co.replace(/(活动)?报价单$/,''):'')+(inn?'内部核算':'活动报价单')+'-'+(S.cname||ds)+'.png';
-  dlg(`<h4>${inn?'内部核算（含回扣，勿发客人）':'客人报价单'}</h4><p class="hint">手机：长按图片 → 保存或发送给朋友。电脑：点「下载图片」。</p><img class="qimg" src="${url}" alt="报价单图片">
-    <div class="dbtn"><button type="button" id="iBack">返回报价单</button><a class="pri" href="${url}" download="${esc(nm)}">下载图片</a></div>`);
-  $('#iBack').onclick=cList}
+  const url=out.toDataURL('image/png');let blob=null;out.toBlob(b=>blob=b,'image/png');const nm=(co&&!inn?co.replace(/(活动)?报价单$/,''):'')+(inn?'内部核算':'活动报价单')+'-'+(S.cname||ds)+'.png';
+  dlg(`<h4>${inn?'内部核算（含回扣，勿发客人）':'客人报价单'}</h4><p class="hint">点「保存到相册 / 发送」→ 选「存储图像」就进相册，也可直接发微信。微信里打开的页面：长按图片 →「保存图片」。</p><img class="qimg" src="${url}" alt="报价单图片">
+    <div class="dbtn"><button type="button" id="iBack">返回报价单</button><button type="button" class="pri" id="iSave">保存到相册 / 发送</button></div>`);
+  $('#iBack').onclick=cList;
+  $('#iSave').onclick=async()=>{
+    const f=blob&&new File([blob],nm,{type:'image/png'});
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+    const a=document.createElement('a');a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();
+    toast(/MicroMessenger/i.test(navigator.userAgent)?'微信里请长按图片 →「保存图片」':'已下载；如没反应请长按图片保存')}}
 
 function lead(x){if(!x||x[0]==null)return '';return (x[0]?'提前'+x[0]+'天':'当天')+(x[1]?' '+x[1]+'前':(x[0]?'订':'可订'))}
 function stk(x){const v=x&&x[2];if(v==null)return null;if(v==='x')return ['ask','需确认位置'];
