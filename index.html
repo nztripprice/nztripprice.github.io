@@ -106,6 +106,7 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
 .t:hover{background:var(--ice)}
 }
 .plts{display:none}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.hrow .login{margin:0}
 @media(max-width:640px){
 .top{padding:12px 14px 12px}
 .top h1{font-size:21px}
@@ -130,10 +131,10 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
 }
 @media(max-width:640px){
 .top{position:relative;padding:9px 12px 10px}
-.top h1{font-size:18px;padding-right:96px}
-#sub{font-size:10.5px;padding-right:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;opacity:.8}
-.login{position:absolute;top:9px;right:12px;margin:0}.login span{display:none}
-.lg{min-height:28px;padding:0 10px;font-size:12px;border-radius:7px}
+.top h1{font-size:18px}.hrow{gap:8px;flex-wrap:nowrap}
+#sub{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;opacity:.8}
+.login{margin:0;flex:none}.login span{display:none}
+.lg{min-height:24px;padding:0 8px;font-size:11px;border-radius:6px}
 .figs{gap:5px;margin-top:8px}.figs>div{padding:4px 6px}
 .figs b{font-size:14px}.figs span{font-size:9.5px;line-height:1.25;-webkit-line-clamp:1}
 .vw,.pl{margin-top:7px}
@@ -161,9 +162,8 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 <body data-mode="all">
 <div id="gate" hidden><form id="gf"><b>新西兰活动预定</b><label for="gpw">请输入密码</label><input id="gpw" type="password" autocomplete="current-password" required><button>进入</button><p id="gerr" role="alert"></p></form></div>
 <header class="top">
-  <h1 id="ttl">新西兰活动预定</h1>
+  <div class="hrow"><h1 id="ttl">新西兰活动预定</h1><p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">登录 Treep 票务 ↗</a><span>先登录一次，之后点活动名或「Treep ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
   <p id="sub">Treep 分销价 vs 景点官网价 · NZD · 加载中…</p>
-  <p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">登录 Treep 票务 ↗</a><span>先登录一次，之后点活动名或「Treep ↗」直接进订票页（同一个浏览器里有效）</span></p>
   <div class="figs" id="figs"></div>
   <div class="vw"><span class="vl">范围</span><nav class="views" id="views" aria-label="选择范围"></nav></div>
   <div class="pl"><span class="vl">地点</span><span class="plh" id="plh">点一下只看该地，再点取消</span><span class="plts" id="plts"></span></div>
