@@ -419,7 +419,7 @@ const qAll=()=>{try{return JSON.parse(localStorage.getItem(QKEY)||'[]')}catch(_)
 const qPut=a=>{a.sort((x,y)=>y.t-x.t);a=a.slice(0,QMAX);for(;;){try{localStorage.setItem(QKEY,JSON.stringify(a));return true}catch(_){if(a.length<=1)return false;a.pop()}}};
 const qEmpty=()=>!(S.cart||[]).length&&!(S.extra||[]).length;
 const qWhen=t=>{const d=new Date(t),n=new Date();return (d.getFullYear()!==n.getFullYear()?d.getFullYear()+'年':'')+(d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-function qArchive(o){o=o||{};if(qEmpty())return null;const a=qAll(),L=D&&D.length?cLines():[];if(L.length)snapCart(L);
+function qArchive(o){o=o||{};if(qEmpty()&&!S.qid&&!o.force)return null;const a=qAll(),L=D&&D.length?cLines():[];if(L.length)snapCart(L);
   const id=S.qid||('q'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),old=a.find(e=>e.id===id)||{};
   const e=Object.assign({},old,{id,t:Date.now(),c:old.c||Date.now(),src:S.qsrc||old.src||'',done:o.done||old.done||false,
     n:L.length||(S.cart.length+(S.extra||[]).length),sum:L.reduce((x,y)=>x+y.sum,0),cname:S.cname||'',d:xfPack(),cs:S.cs});
@@ -430,19 +430,25 @@ function qLoad(e,copy){const P=e.d||{};S.cart=JSON.parse(JSON.stringify(P.cart||
   S.qid=copy?null:e.id;S.qsrc=copy?'复制自「'+(e.cname||'未填客人')+'」':(e.src||'');S.cs=e.cs||null;save();
   if(typeof qbSync==='function')qbSync();render();const cd=cartDiff();cBar();if(!cd)cList();
   toast(copy?'已复制一份，改好客人称呼就能用':'已打开「'+(e.cname||'未填客人')+'」')}
-function qNew(){qArchive();S.cart=[];S.extra=[];S.cname='';S.qid=null;S.qsrc='';S.cs=null;save();cBar();dlgClose();toast('已新建空白报价单，去加活动吧；原来那单已存进「我的报价单」')}
+function qNew(){const had=!qEmpty();dlg(`<h4>＋ 新建报价单</h4>${had?'<p class="hint">手上这单（'+esc(S.cname||'未填客人')+'）会先自动保存进「我的报价单」。</p>':''}
+    <label class="dl">客人称呼（可不填，之后在报价单里也能改）</label><input id="qNm" type="text" placeholder="如：王先生一家 / 团号">
+    <div class="dbtn"><button type="button" id="qNb">返回</button><button type="button" class="pri" id="qNo">新建</button></div>`);
+  $('#qNb').onclick=qList;
+  $('#qNo').onclick=()=>{const nm=$('#qNm').value.trim();qArchive();S.cart=[];S.extra=[];S.cname=nm;S.qid=null;S.qsrc='';S.cs=null;qArchive({force:1});cBar();qList();
+    toast('已新建「'+(nm||'未填客人')+'」，点「去加活动」开始'+(had?'；原来那单已保存':''))}}
+function qSaveNow(){if(qEmpty()&&!S.cname&&!S.qid){toast('报价单是空的，先加活动再保存');return false}qArchive({force:1});toast('已保存「'+(S.cname||'未填客人')+'」到「我的报价单」');return true}
 let qQ='';
-function qList(){const a=qAll(),cur=!qEmpty(),sk=(c,src,cart)=>esc([c||'未填客人',src||''].concat((cart||[]).map(it=>it.n||'')).join(' ').toLowerCase());
+function qList(){const a=qAll(),cur=!qEmpty()||!!S.qid,sk=(c,src,cart)=>esc([c||'未填客人',src||''].concat((cart||[]).map(it=>it.n||'')).join(' ').toLowerCase());
   const L=cur&&D&&D.length?cLines():[],curSum=L.reduce((x,y)=>x+y.sum,0);
-  const rows=a.filter(e=>e.id!==S.qid||qEmpty());
+  const rows=a.filter(e=>!cur||e.id!==S.qid);const me=a.find(e=>e.id===S.qid);
   const tag=e=>`<span class="qst ${e.done?'ok':''}">${e.done?'已出报价':'进行中'}</span>${e.src?`<span class="qsr">${esc(e.src)}</span>`:''}`;
   const d=dlg(`<h4>📁 我的报价单</h4><p class="hint">切换、新建、导入别人发来的、出图时都会自动存档，最多留最近 ${QMAX} 单。只存在这台设备的这个浏览器里；换设备请用「扫码 / 发链接」。</p>
     <div class="qtop"><input id="qS" type="search" placeholder="搜客人称呼、来源或活动名" value="${esc(qQ)}"><button type="button" class="pri" id="qN">＋ 新建报价单</button></div>
-    ${cur?`<div class="qi qcur" data-s="${sk(S.cname,S.qsrc,S.cart)}"><div class="qh"><b>${esc(S.cname||'未填客人')}</b><span class="qst now">正在做</span>${S.qsrc?`<span class="qsr">${esc(S.qsrc)}</span>`:''}</div><small class="cy">${L.length} 项 · NZD ${fmt(curSum)} ≈${ry(curSum)}</small><div class="qb"><button type="button" id="qCur">打开</button></div></div>`:''}
+    ${cur?`<div class="qi qcur" data-s="${sk(S.cname,S.qsrc,S.cart)}"><div class="qh"><b>${esc(S.cname||'未填客人')}</b><span class="qst now">正在做</span>${S.qsrc?`<span class="qsr">${esc(S.qsrc)}</span>`:''}</div><small class="cy">${L.length} 项 · NZD ${fmt(curSum)} ≈${ry(curSum)}${me?' · 已保存 '+qWhen(me.t):' · 还没保存'}</small><div class="qb"><button type="button" id="qSv">💾 保存</button><button type="button" id="qCur">${L.length?'打开':'去加活动'}</button></div></div>`:''}
     ${rows.length?rows.map(e=>`<div class="qi" data-s="${sk(e.cname,e.src,e.d&&e.d.cart)}"><div class="qh"><b>${esc(e.cname||'未填客人')}</b>${tag(e)}</div><small class="cy">${e.n||0} 项 · NZD ${fmt(e.sum||0)} ≈${ry(e.sum||0)} · ${qWhen(e.t)}</small>
       <div class="qb" data-id="${e.id}"><button type="button" class="qo">打开</button><button type="button" class="qc">复制一份</button><button type="button" class="qd">删除</button></div></div>`).join('')+'<p class="hint" id="qE" style="text-align:center" hidden>没有找到符合的报价单</p>':`<p class="hint" style="text-align:center">还没有存档的报价单</p>`}
     <div class="dbtn"><button type="button" id="qX">关闭</button></div>`);
-  $('#qX').onclick=dlgClose;$('#qN').onclick=qNew;if(cur)$('#qCur').onclick=cList;
+  $('#qX').onclick=dlgClose;$('#qN').onclick=qNew;if(cur){$('#qCur').onclick=()=>{if(cLines().length)cList();else{dlgClose();toast('在列表里点「＋报价单」加活动')}};$('#qSv').onclick=()=>{qSaveNow();qList()}}
   const sI=$('#qS');let ime=false;const flt=()=>{qQ=sI.value;const q=qQ.trim().toLowerCase();let n=0;d.querySelectorAll('.qi[data-s]').forEach(el=>{const ok=!q||el.dataset.s.includes(q);el.hidden=!ok;if(ok)n++});const E=$('#qE');if(E)E.hidden=!!n||!q};
   sI.addEventListener('compositionstart',()=>ime=true);sI.addEventListener('compositionend',()=>{ime=false;flt()});sI.addEventListener('input',e=>{if(!ime&&!e.isComposing)flt()});flt();
   d.querySelectorAll('.qb[data-id]').forEach(b=>{const e=a.find(x=>x.id===b.dataset.id);if(!e)return;
@@ -565,7 +571,7 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
     <label class="dl">客人称呼（显示在报价单上，可不填）</label><input id="cName" type="text" value="${esc(S.cname||'')}" placeholder="如：王先生一家 / 团号">
     <div class="dbtn col"><button type="button" class="pri" id="cImg1">生成「客人报价单」图片</button><button type="button" class="pri2" id="cImg2">生成「内部核算」图片（含回扣）</button>
     <button type="button" id="cXf">📤 扫码 / 发链接给其他设备继续做</button>
-    <div class="row"><button type="button" id="cMy">📁 我的报价单</button><button type="button" id="cNw">＋ 新建</button></div>
+    <div class="row"><button type="button" id="cSv">💾 保存</button><button type="button" id="cMy">📁 我的报价单</button><button type="button" id="cNw">＋ 新建</button></div>
     <div class="row"><button type="button" id="cClr">清空报价单</button><button type="button" id="cNo">关闭</button></div></div>`);
   const L0=L;stpWire(d);
   d.querySelectorAll('.cq input,.cq button').forEach(el=>{const h=()=>{L0.forEach((x,k)=>{if(x.ex)return;const a=d.querySelector('#q_ad'+k),c2=d.querySelector('#q_ch'+k);x.it.ad=a?+a.value||0:0;x.it.ch=c2?+c2.value||0:0});
@@ -589,7 +595,7 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   $('#cXf').onclick=()=>{keepIn();xfOut()};
   $('#cClr').onclick=()=>{if(confirm('清空当前报价单（含额外费用）？已存进「我的报价单」的存档不受影响。')){S.cart=[];S.extra=[];S.qid=null;S.qsrc='';save();cBar();dlgClose()}};
   $('#cDep').onchange=e=>{const v=e.target.value.trim();if(v===''){S.dep={p:20}}else if(/%\s*$/.test(v)){const n=parseFloat(v);if(!(n>=0&&n<=100)){alert('百分比请填 0%–100%');e.target.value=depStr();return}S.dep={p:n}}else{const n=parseFloat(v);if(!(n>=0)){alert('请填金额或百分比');e.target.value=depStr();return}S.dep={a:n}}keepIn();save();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
-  $('#cNo').onclick=dlgClose;$('#cMy').onclick=()=>{keepIn();qList()};$('#cNw').onclick=()=>{keepIn();qNew()};
+  $('#cNo').onclick=dlgClose;$('#cMy').onclick=()=>{keepIn();qList()};$('#cSv').onclick=()=>{keepIn();qSaveNow()};$('#cNw').onclick=()=>{keepIn();qNew()};
   $('#cOff').onchange=e=>{S.sOff=e.target.checked;keepIn();save();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
   $('#cImg1').onclick=()=>{keepIn();qArchive({done:1});cImg(false)};
   $('#cImg2').onclick=()=>{keepIn();qArchive({done:1});cImg(true)}}
