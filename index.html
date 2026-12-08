@@ -524,10 +524,18 @@ async function xfOut(pk,back){pk=pk?Object.assign({},pk,{t:Date.now()}):xfPack()
   const nm=(pk.cname?pk.cname+' 的':'')+'报价单';
   const d=dlg(`<h4>📤 ${back?'转发「'+esc(pk.cname||'未填客人')+'」':'发到其他设备继续做'}</h4><div id="xfQ" class="xfq"></div><p class="hint" style="text-align:center">另一台手机用<b>相机或微信「扫一扫」</b>扫上面的二维码，打开网页输入密码后就能导入，接着做。</p><p class="hint">要在电脑上接着做，或者不在身边：复制下面的链接发过去（微信「文件传输助手」、AirDrop、邮件都行）。链接和二维码里只有报价单内容，不含网页密码；只发给自己或同事。</p>
     <textarea id="xfT" readonly rows="2" style="width:100%;font-size:12px;border-radius:8px;padding:8px">${esc(url)}</textarea>
-    <div class="dbtn"><button type="button" id="xfC">复制链接</button>${navigator.share?'<button type="button" class="pri" id="xfS">发送…</button>':''}</div>
+    <div class="dbtn"><button type="button" id="xfC">复制链接</button><button type="button" id="xfD">⬇ 下载二维码</button>${navigator.share?'<button type="button" class="pri" id="xfS">发送…</button>':''}</div>
     <div class="dbtn"><button type="button" id="xfB">${back?'← 返回我的报价单':'返回报价单'}</button></div>`);
-  try{const c=QRG.canvas(url,560);c.style.cssText='width:100%;max-width:260px;height:auto;image-rendering:pixelated;display:block;margin:0 auto';$('#xfQ').appendChild(c)}catch(_){$('#xfQ').textContent='报价单太大，二维码放不下，请用下面的链接'}
+  let qc=null;try{const c=QRG.canvas(url,560);qc=c;c.title='点击下载二维码图片';c.style.cssText='width:100%;max-width:260px;height:auto;image-rendering:pixelated;display:block;margin:0 auto;cursor:pointer';$('#xfQ').appendChild(c)}catch(_){$('#xfQ').textContent='报价单太大，二维码放不下，请用下面的链接'}
   $('#xfB').onclick=back?qList:cList;
+  const qDl=async()=>{if(!qc){toast('报价单太大，没有二维码，请用链接');return}const W=qc.width,o=document.createElement('canvas');o.width=W;o.height=W+96;const g=o.getContext('2d');
+    g.fillStyle='#fff';g.fillRect(0,0,W,o.height);g.drawImage(qc,0,0);g.textAlign='center';g.fillStyle='#10222b';g.font='bold 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText(nm,W/2,W+30);
+    g.fillStyle='#5b6e76';g.font='19px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText('扫码打开网页，输入密码后导入，接着做',W/2,W+68);
+    const fn=(pk.cname||'报价单')+'-二维码.png',du=o.toDataURL('image/png'),bl=await new Promise(r=>o.toBlob(r,'image/png')),f=bl&&new File([bl],fn,{type:'image/png'});
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+    const a=document.createElement('a');a.href=du;a.download=fn;document.body.appendChild(a);a.click();a.remove();
+    toast(/MicroMessenger/i.test(navigator.userAgent)?'微信里请长按二维码 →「保存图片」':'二维码图片已下载：'+fn)};
+  $('#xfD').onclick=qDl;if(qc)qc.onclick=qDl;
   $('#xfC').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('链接已复制，去微信/邮件粘贴发给自己')}catch(_){const t=$('#xfT');t.focus();t.select();document.execCommand&&document.execCommand('copy');toast('已选中链接，长按复制')}};
   if(navigator.share)$('#xfS').onclick=async()=>{try{await navigator.share({title:nm,text:nm+'（新西兰活动预定）',url})}catch(_){}};}
 async function xfIn(){const m=location.hash.match(/^#q=([jz][\w-]+)/);if(!m)return false;
