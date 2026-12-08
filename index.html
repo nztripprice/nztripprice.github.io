@@ -217,6 +217,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 .qbs{display:grid;gap:6px;width:100%}.qbl{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-weight:600}.qbl input[type=number]{width:62px}.qbh{color:var(--mut,#5b6e76);font-size:12px}.crl input[type=radio]{margin:0 4px 0 0}
 #cXf{background:none;border:1.5px dashed var(--lake);color:var(--lake)}
 .cdf{margin:4px 0 12px;padding-left:18px;font-size:13px;line-height:1.6}.cdf.gone li{color:#dc2626}
+.xfq{background:#fff;padding:8px;border-radius:12px;margin:6px auto 4px;max-width:276px}
 </style>
 </head>
 <body data-mode="all">
@@ -417,13 +418,65 @@ async function unzip(t){const u=b64u.dec(t.slice(1));if(t[0]==='j')return new Te
   return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}
 function xfPack(){const ks=new Set((S.cart||[]).map(cKey)),qm={};Object.entries(S.qm||{}).forEach(([k,v])=>{if(ks.has(k))qm[k]=v});
   return {v:1,t:Date.now(),cart:S.cart||[],extra:S.extra||[],cname:S.cname||'',co:S.co,dep:S.dep,qm,qb:S.qb,qo:S.qo,qp:S.qp,sOff:S.sOff}}
+// 二维码生成（字节模式，纠错 M/L，版本 1–40）。按 QR 标准（ISO/IEC 18004）实现，参考 Nayuki 的算法结构。
+const QRG=(()=>{
+const ECC={L:[-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+M:[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28]};
+const BLK={L:[-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],
+M:[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49]};
+const FB={L:1,M:0};
+const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+const dataCw=(v,e)=>Math.floor(raw(v)/8)-ECC[e][v]*BLK[e][v];
+const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z&255};
+function rsDiv(d){const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r}
+function rsRem(data,div){const r=new Array(div.length).fill(0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=mul(c,f))}return r}
+function alignPos(v){if(v===1)return[];const n=Math.floor(v/7)+2,step=Math.floor((v*8+n*3+5)/(n*4-4))*2,r=[6];for(let p=v*4+17-7;r.length<n;p-=step)r.splice(1,0,p);return r}
+function encode(text){
+  const bytes=Array.from(new TextEncoder().encode(text));let v,e;
+  outer:for(const ee of ['M','L'])for(let vv=1;vv<=40;vv++){const cap=dataCw(vv,ee)*8,need=4+(vv<10?8:16)+bytes.length*8;if(need<=cap){v=vv;e=ee;break outer}}
+  if(!v)throw new Error('too long');
+  const bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+  put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(b=>put(b,8));
+  const cap=dataCw(v,e)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+  for(let p=0xEC;bits.length<cap;p^=0xEC^0x11)put(p,8);
+  const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+  const nb=BLK[e][v],el=ECC[e][v],rc=Math.floor(raw(v)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),div=rsDiv(el),blocks=[];
+  for(let i=0,k=0;i<nb;i++){const dat=data.slice(k,k+sl-el+(i<ns?0:1));k+=dat.length;const ec=rsRem(dat,div);if(i<ns)dat.push(0);blocks.push(dat.concat(ec))}
+  const cw=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)cw.push(b[i])});
+  const size=v*4+17,M=[],F=[];for(let y=0;y<size;y++){M.push(new Array(size).fill(false));F.push(new Array(size).fill(false))}
+  const sf=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+  for(let i=0;i<size;i++){sf(6,i,i%2===0);sf(i,6,i%2===0)}
+  for(const [cx,cy] of [[3,3],[size-4,3],[3,size-4]])for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<size&&y>=0&&y<size)sf(x,y,d!==2&&d!==4)}
+  const ap=alignPos(v),na=ap.length;
+  for(let i=0;i<na;i++)for(let j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)sf(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+  const fmt=mask=>{const d=FB[e]<<3|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412,g=i=>((b>>>i)&1)===1;
+    for(let i=0;i<=5;i++)sf(8,i,g(i));sf(8,7,g(6));sf(8,8,g(7));sf(7,8,g(8));for(let i=9;i<15;i++)sf(14-i,8,g(i));
+    for(let i=0;i<8;i++)sf(size-1-i,8,g(i));for(let i=8;i<15;i++)sf(8,size-15+i,g(i));sf(8,size-8,true)};
+  fmt(0);
+  if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=v<<12|r;for(let i=0;i<18;i++){const bt=((b>>>i)&1)===1,a=size-11+i%3,c=Math.floor(i/3);sf(a,c,bt);sf(c,a,bt)}}
+  let i=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;
+    if(!F[y][x]&&i<cw.length*8){M[y][x]=((cw[i>>>3]>>>(7-(i&7)))&1)===1;i++}}}
+  const MK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+  const apply=m=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&MK[m](x,y))M[y][x]=!M[y][x]};
+  const score=()=>{let p=0,dark=0;for(let y=0;y<size;y++){let rx=1,ry=1;for(let x=0;x<size;x++){if(M[y][x])dark++;
+      if(x>0){if(M[y][x]===M[y][x-1]){rx++;if(rx===5)p+=3;else if(rx>5)p++}else rx=1;if(M[x][y]===M[x-1][y]){ry++;if(ry===5)p+=3;else if(ry>5)p++}else ry=1}
+      if(x>0&&y>0&&M[y][x]===M[y][x-1]&&M[y][x]===M[y-1][x]&&M[y][x]===M[y-1][x-1])p+=3}}
+    return p+Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10};
+  let best=0,bs=1e9;for(let m=0;m<8;m++){apply(m);fmt(m);const s=score();if(s<bs){bs=s;best=m}apply(m)}
+  apply(best);fmt(best);return {size,M,v,e};
+}
+function canvas(text,px){const q=encode(text),n=q.size+8,s=Math.max(2,Math.floor((px||300)/n)),c=document.createElement('canvas');c.width=c.height=n*s;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';for(let y=0;y<q.size;y++)for(let x=0;x<q.size;x++)if(q.M[y][x])g.fillRect((x+4)*s,(y+4)*s,s,s);return c}
+return {encode,canvas};
+})();
 async function xfOut(){if(!(S.cart||[]).length&&!(S.extra||[]).length){toast('报价单是空的');return}
   const url=location.origin+location.pathname+'#q='+await zip(JSON.stringify(xfPack()));
   const nm=(S.cname?S.cname+' 的':'')+'报价单';
-  const d=dlg(`<h4>📤 发到其他设备继续做</h4><p class="hint">把下面这个链接发给自己（微信「文件传输助手」、AirDrop、邮件都行），在电脑或另一台手机上打开，输入网页密码后就会问你要不要导入这个报价单。链接里只有报价单内容，不含网页密码；只发给自己或同事。</p>
-    <textarea id="xfT" readonly rows="4" style="width:100%;font-size:12px;border-radius:8px;padding:8px">${esc(url)}</textarea>
+  const d=dlg(`<h4>📤 发到其他设备继续做</h4><div id="xfQ" class="xfq"></div><p class="hint" style="text-align:center">另一台手机用<b>相机或微信「扫一扫」</b>扫上面的二维码，打开网页输入密码后就能导入，接着做。</p><p class="hint">要在电脑上接着做，或者不在身边：复制下面的链接发过去（微信「文件传输助手」、AirDrop、邮件都行）。链接和二维码里只有报价单内容，不含网页密码；只发给自己或同事。</p>
+    <textarea id="xfT" readonly rows="2" style="width:100%;font-size:12px;border-radius:8px;padding:8px">${esc(url)}</textarea>
     <div class="dbtn"><button type="button" id="xfC">复制链接</button>${navigator.share?'<button type="button" class="pri" id="xfS">发送…</button>':''}</div>
     <div class="dbtn"><button type="button" id="xfB">返回报价单</button></div>`);
+  try{const c=QRG.canvas(url,560);c.style.cssText='width:100%;max-width:260px;height:auto;image-rendering:pixelated;display:block;margin:0 auto';$('#xfQ').appendChild(c)}catch(_){$('#xfQ').textContent='报价单太大，二维码放不下，请用下面的链接'}
   $('#xfB').onclick=cList;
   $('#xfC').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('链接已复制，去微信/邮件粘贴发给自己')}catch(_){const t=$('#xfT');t.focus();t.select();document.execCommand&&document.execCommand('copy');toast('已选中链接，长按复制')}};
   if(navigator.share)$('#xfS').onclick=async()=>{try{await navigator.share({title:nm,text:nm+'（新西兰活动预定）',url})}catch(_){}};}
@@ -469,7 +522,7 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
     <label class="dl">公司名称（显示在报价单最上面，存在本机，下次不用再填）</label><input id="cCo" type="text" value="${esc(S.co!=null?S.co:(META.co||''))}" placeholder="如：悠游旅行（自动加「活动报价单」）">
     <label class="dl">客人称呼（显示在报价单上，可不填）</label><input id="cName" type="text" value="${esc(S.cname||'')}" placeholder="如：王先生一家 / 团号">
     <div class="dbtn col"><button type="button" class="pri" id="cImg1">生成「客人报价单」图片</button><button type="button" class="pri2" id="cImg2">生成「内部核算」图片（含回扣）</button>
-    <button type="button" id="cXf">📤 发到电脑 / 其他手机继续做</button>
+    <button type="button" id="cXf">📤 扫码 / 发链接给其他设备继续做</button>
     <div class="row"><button type="button" id="cClr">清空报价单</button><button type="button" id="cNo">关闭</button></div></div>`);
   const L0=L;stpWire(d);
   d.querySelectorAll('.cq input,.cq button').forEach(el=>{const h=()=>{L0.forEach((x,k)=>{if(x.ex)return;const a=d.querySelector('#q_ad'+k),c2=d.querySelector('#q_ch'+k);x.it.ad=a?+a.value||0:0;x.it.ch=c2?+c2.value||0:0});
