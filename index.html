@@ -290,7 +290,7 @@ if(MOB){const l=document.querySelector('.lg');l.href='https://www.treep.cn/distr
 const QP=()=>S.qp!=null?S.qp:(META.qpct!=null?META.qpct:10);
 const qv=v=>v?Math.ceil(v*(1+QP()/100)):0;
 function quote(r,i){const o=r.o[i];if(!o)return {};const k=r.id+'|'+o[0],m=(S.qm||{})[k]||(META.qm||{})[k];
-  if(m)return {a:o[1]?m.a:0,c:o[1]?m.c:0,u:o[1]?0:m.a,man:1};
+  if(m)return {a:o[1]?Math.max(m.a,o[1]):0,c:o[1]&&m.c?Math.max(m.c,o[2]||0):0,u:o[1]?0:Math.max(m.a,o[3]||0),man:1};
   return {a:qv(o[1]),c:qv(o[2]),u:o[1]?0:qv(o[3])}}
 function mainIdx(r){let i=r.off&&r.off.opt?r.o.findIndex(o=>o[0]===r.off.opt):-1;if(i>=0)return i;
   const a=r.o.map((o,j)=>[o[1],j]).filter(x=>x[0]);if(a.length)return a.sort((x,y)=>x[0]-y[0])[0][1];return r.o.findIndex(o=>o[3])}
@@ -300,11 +300,13 @@ function qCell(r){const i=mainIdx(r);const q=i>=0?quote(r,i):{};const qa=q.a||q.
   let sv=pm!=null?`<span class="pfb"><i>比票务</i><b class="num">${pm>=0?'+':''}${money(Math.round(pm*100)/100)}</b><i class="num">${Math.round(pm/ta*100)}% · ${rmb(Math.abs(pm))}</i></span>`:'';if(o&&o.a){const d=o.a-qa;sv+=`<span class="qs ${d>=0?'ok':'bad'}">${d>=0?'比官网省 '+money(d):'高于官网 '+money(-d)} (${Math.round(Math.abs(d)/o.a*100)}%)${o.ah>o.a&&d>=0?'起':''}</span>`}
   return `<div class="qt"><span class="lb">我们报价 <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button>${q.man?' <span class="man">手填</span>':''}</span><span class="big num">${money(qa)}</span> <span class="sm num">${q.c?'/ '+money(q.c):''}</span>${cny(qa,q.c)}${sv}</div>`}
 function qEdit(r,i){const o=r.o[i],k=r.id+'|'+o[0],cur=quote(r,i),unit=!o[1];
-  const a=prompt(`我们报价（${unit?'单价':'成人'}，NZD）\n${o[0]}\nTreep ${money(o[1]||o[3])}，按 ${QP()}% 自动是 ${money(qv(o[1]||o[3]))}\n留空 = 恢复自动`,cur.man?(cur.a||cur.u):'');
+  const a=prompt(`我们报价（${unit?'单价':'成人'}，NZD）\n${o[0]}\nTreep ${money(o[1]||o[3])}，按 ${QP()}% 自动是 ${money(qv(o[1]||o[3]))}\n不能低于 Treep ${money(o[1]||o[3])}；留空 = 恢复自动`,cur.man?(cur.a||cur.u):'');
   if(a===null)return;S.qm=S.qm||{};
   if(a.trim()===''){delete S.qm[k];render();reopen(r.id);return}
   const av=parseFloat(a);if(!(av>0)){alert('请填数字');return}
-  let cv=0;if(!unit&&o[2]){const c=prompt(`儿童报价（NZD）\nTreep 儿童 ${money(o[2])}，按 ${QP()}% 自动是 ${money(qv(o[2]))}`,cur.man?cur.c||'':String(qv(o[2])));if(c===null)return;cv=parseFloat(c)||0}
+  const tb=o[1]||o[3];if(av<tb){alert(`报价 ${money(av)} 低于 Treep 票务价 ${money(tb)}，不能这样填。请填 ${money(tb)} 或以上。`);return}
+  let cv=0;if(!unit&&o[2]){const c=prompt(`儿童报价（NZD）\nTreep 儿童 ${money(o[2])}，按 ${QP()}% 自动是 ${money(qv(o[2]))}\n不能低于 Treep ${money(o[2])}`,cur.man?cur.c||'':String(qv(o[2])));if(c===null)return;cv=parseFloat(c)||0;
+    if(cv&&cv<o[2]){alert(`儿童报价 ${money(cv)} 低于 Treep 儿童价 ${money(o[2])}，不能这样填。`);return}}
   S.qm[k]={a:av,c:cv};render();reopen(r.id)}
 function reopen(id){const a=document.querySelector(`#list article[data-id="${id}"]`);if(!a)return;}
 // ===== 报价单（加入、清单、生成图片） =====
