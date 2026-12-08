@@ -229,7 +229,7 @@ const rmb=v=>v?'¥'+Math.round(v*FX).toLocaleString('zh-CN'):'';
 const mr=(lo,hi)=>hi&&hi>lo?money(lo)+'–'+money(hi):money(lo);
 const cny=(a,c)=>a?`<span class="cny">${rmb(a)}${c?' / '+rmb(c):''}</span>`:'';
 const MODE=document.body.dataset.mode;let ROUTE=false;
-const VIEWS=[['all','全部'],['北岛','北岛'],['南岛','南岛'],['route','南岛常用线路'],['tek','特卡波→米尔福德'],['cook','库克山→米尔福德']];
+const VIEWS=[['all','全部'],['北岛','北岛'],['南岛','南岛'],['route','南岛常用线路'],['tek','特卡波→米尔福德']];
 const KEY='nzprice-'+document.title;
 let S={q:'',v:MODE,rg:'',so:'d',vo:false,vn:false,fx:0,qp:null,qm:{},cart:[],cname:'',co:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
