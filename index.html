@@ -384,6 +384,16 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   $('#cImg2').onclick=()=>{keepIn();cImg(true)}}
 function depOf(t){const d=S.dep||{p:20};if(d.a!=null)return {v:Math.min(d.a,t),lab:'订金'};const v=Math.round(t*d.p)/100;return {v,lab:'订金 '+d.p+'%'}}
 const depStr=()=>{const d=S.dep||{p:20};return d.a!=null?String(d.a):d.p+'%'};
+function jpgPdf(cv){const b64=cv.toDataURL('image/jpeg',0.92).split(',')[1],bin=atob(b64),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
+  const W=595.28,H=Math.round(W*cv.height/cv.width*100)/100,enc=new TextEncoder(),parts=[],offs=[];let len=0;const add=x=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length};
+  const obj=(n,body)=>{offs[n]=len;add(n+' 0 obj\n');body();add('\nendobj\n')};const cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));obj(2,()=>add('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+  obj(3,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+  obj(4,()=>{add(`<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);add(jpg);add('\nendstream')});
+  obj(5,()=>add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+  const x=len;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(n=>String(offs[n]).padStart(10,'0')+' 00000 n \n').join(''));add(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'})}
 function cImg(inn){const L=cLines();const W=750,P=36,SC=2,FF='-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
   const cv=document.createElement('canvas');cv.width=W*SC;cv.height=8000*SC;const g=cv.getContext('2d');g.scale(SC,SC);
   const F=(s,w)=>`${w||400} ${s}px ${FF}`;
@@ -417,8 +427,11 @@ function cImg(inn){const L=cLines();const W=750,P=36,SC=2,FF='-apple-system,"Pin
   y+=20;const out=document.createElement('canvas');out.width=W*SC;out.height=y*SC;out.getContext('2d').drawImage(cv,0,0);
   const url=out.toDataURL('image/png');let blob=null;out.toBlob(b=>blob=b,'image/png');const nm=(co&&!inn?co.replace(/(活动)?报价单$/,''):'')+(inn?'内部核算':'活动报价单')+'-'+(S.cname||ds)+'.png';
   dlg(`<h4>${inn?'内部核算（含回扣，勿发客人）':'客人报价单'}</h4><p class="hint">点「保存到相册 / 发送」→ 选「存储图像」就进相册，也可直接发微信。微信里打开的页面：长按图片 →「保存图片」。</p><img class="qimg" src="${url}" alt="报价单图片">
-    <div class="dbtn"><button type="button" id="iBack">返回报价单</button><button type="button" class="pri" id="iSave">保存到相册 / 发送</button></div>`);
+    <div class="dbtn"><button type="button" id="iBack">返回报价单</button><button type="button" id="iPdf">下载 PDF</button><button type="button" class="pri" id="iSave">保存到相册 / 发送</button></div>`);
   $('#iBack').onclick=cList;
+  $('#iPdf').onclick=async()=>{const pb=jpgPdf(out),pn=nm.replace(/\.png$/,'.pdf'),f=new File([pb],pn,{type:'application/pdf'});
+    if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+    const u=URL.createObjectURL(pb),a=document.createElement('a');a.href=u;a.download=pn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('PDF 已下载')};
   $('#iSave').onclick=async()=>{
     const f=blob&&new File([blob],nm,{type:'image/png'});
     if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
