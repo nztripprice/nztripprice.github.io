@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<title>报价系统</title>
+<title>新西兰活动报价系统</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -230,9 +230,9 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 </style>
 </head>
 <body data-mode="all">
-<div id="gate" hidden><form id="gf"><b>报价系统</b><label for="gpw">请输入密码</label><input id="gpw" type="password" autocomplete="current-password" required><button>进入</button><p id="gerr" role="alert"></p></form></div>
+<div id="gate" hidden><form id="gf"><b>新西兰活动报价系统</b><label for="gpw">请输入密码</label><input id="gpw" type="password" autocomplete="current-password" required><button>进入</button><p id="gerr" role="alert"></p></form></div>
 <header class="top">
-  <div class="hrow"><h1 id="ttl">报价系统</h1><p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">登录 Treep 票务 ↗</a><span>先登录一次，之后点活动名或「Treep ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
+  <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">登录 Treep 票务 ↗</a><span>先登录一次，之后点活动名或「Treep ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
   <p id="sub">Treep 分销价 vs 景点官网价 · NZD · 加载中…</p>
   <button type="button" class="alb" id="alb">⚠ 价格预警</button>
   <button type="button" class="upb" id="upb" hidden>🔄 有新数据，点这里刷新</button>
@@ -270,7 +270,7 @@ const mr=(lo,hi)=>hi&&hi>lo?money(lo)+'–'+money(hi):money(lo);
 const cny=(a,c)=>a?`<span class="cny">${rmb(a)}${c?' / '+rmb(c):''}</span>`:'';
 const MODE=document.body.dataset.mode;let ROUTE=false;
 const VIEWS=[['all','全部'],['北岛','北岛'],['南岛','南岛'],['route','南岛常用线路','常用线路'],['tek','特卡波→米尔福德','特卡波→米佛'],['west','西海岸']];
-const KEY='nzprice-'+(document.title==='报价系统'?'新西兰活动预定':document.title);// 改名后仍用原来的存储名，已存的报价单和设置不丢
+const KEY='nzprice-'+(/^(新西兰)?(活动)?报价系统$/.test(document.title)?'新西兰活动预定':document.title);// 改名后仍用原来的存储名，已存的报价单和设置不丢
 let S={q:'',v:MODE,rg:'',so:'d',vo:false,vn:false,fx:0,qp:null,qm:{},cart:[],extra:[],cname:'',co:null,dep:{p:20}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!VIEWS.some(v=>v[0]===S.v))S.v=MODE;
@@ -540,7 +540,7 @@ async function xfOut(pk,back){pk=pk?Object.assign({},pk,{t:Date.now()}):xfPack()
     toast(/MicroMessenger/i.test(navigator.userAgent)?'微信里请长按二维码 →「保存图片」':'二维码图片已下载：'+fn)};
   $('#xfD').onclick=qDl;if(qc)qc.onclick=qDl;
   $('#xfC').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('链接已复制，去微信/邮件粘贴发给自己')}catch(_){const t=$('#xfT');t.focus();t.select();document.execCommand&&document.execCommand('copy');toast('已选中链接，长按复制')}};
-  if(navigator.share)$('#xfS').onclick=async()=>{try{await navigator.share({title:nm,text:nm+'（报价系统）',url})}catch(_){}};}
+  if(navigator.share)$('#xfS').onclick=async()=>{try{await navigator.share({title:nm,text:nm+'（新西兰活动报价系统）',url})}catch(_){}};}
 async function xfIn(){const m=location.hash.match(/^#q=([jz][\w-]+)/);if(!m)return false;
   history.replaceState(null,'',location.pathname+location.search);
   let P;try{P=JSON.parse(await unzip(m[1]))}catch(_){toast('这个报价单链接打不开（可能复制不完整）');return false}
