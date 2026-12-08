@@ -32,6 +32,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans SC","PingFan
 .stop{flex:none;scroll-snap-align:start;position:relative;border:0;background:none;color:#fff;font:inherit;padding:22px 12px 4px;cursor:pointer;min-height:44px;text-align:center}
 .stop::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:rgba(255,255,255,.45)}
 .sgrp{margin-top:14px}.srow{display:flex;align-items:flex-start}.srow+.srow{margin-top:2px}
+.tcn{font-size:max(12.5px,.45em);font-weight:600;opacity:.85;margin-left:8px;letter-spacing:.02em;white-space:nowrap}
 .slab{flex:none;font-size:12px;font-weight:700;background:#fff;color:var(--lake);border-radius:6px;padding:2px 7px;margin:1px 6px 0 0;position:relative;z-index:1}
 .srow .stops{flex:1;min-width:0;margin:0 calc(-1*max(4vw,16px)) 0 0;padding-left:0}
 .stop:first-child::before{left:50%}.stop:last-child::before{right:50%}
@@ -195,7 +196,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 <body data-mode="all">
 <div id="gate" hidden><form id="gf"><b>新西兰活动预定</b><label for="gpw">请输入密码</label><input id="gpw" type="password" autocomplete="current-password" required><button>进入</button><p id="gerr" role="alert"></p></form></div>
 <header class="top">
-  <div class="hrow"><h1 id="ttl">NZ Activity Booking</h1><p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">Treep Login ↗</a><span>Log in once, then tap an activity name or “Treep ↗” to open its booking page (same browser)</span></p></div>
+  <div class="hrow"><h1 id="ttl">NZ Activity Booking<small class="tcn">新西兰活动预定</small></h1><p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">Treep Login ↗</a><span>Log in once, then tap an activity name or “Treep ↗” to open its booking page (same browser)</span></p></div>
   <p id="sub">Treep agent price vs official price · NZD · Loading…</p>
   <div class="figs" id="figs"></div>
   <div class="vw"><span class="vl">Area</span><nav class="views" id="views" aria-label="Area"></nav></div>
