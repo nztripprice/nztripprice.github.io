@@ -70,6 +70,7 @@ body.hascart footer{padding-bottom:90px}
 .dlgb h4{margin:0 0 10px;font-size:17px;line-height:1.35}.dlgb select,.dlgb input[type=text]{width:100%;font-size:15px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .dl{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
 .stp{display:flex;align-items:center;gap:8px;margin:10px 0}.stp span{min-width:3em;font-weight:700}.stp button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--ice);color:var(--ink);font-size:20px}.stp input{width:64px;text-align:center;font-size:17px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.cof{display:block;color:#127f8c;font-size:12px;margin-top:2px}.cofk{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0 4px;font-weight:700;font-size:14px}.cofk input{width:18px;height:18px;margin:0}
 .dbtn{display:flex;gap:10px;margin-top:16px}.dbtn button,.dbtn a{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .dbtn .pri{background:var(--lake);color:#fff;border-color:var(--lake)}.dbtn .pri2{background:#b42318;color:#fff;border-color:#b42318}.dbtn.col{flex-direction:column}.dbtn .row{display:flex;gap:10px}
 .dep{text-align:right;font-size:15px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.dep b{font-size:18px;color:var(--lake)}
@@ -326,9 +327,11 @@ S.cart=S.cart||[];
 const ry=v=>'¥'+Math.round(v*FX).toLocaleString('zh-CN');
 const fmt=v=>{v=Math.round(v*100)/100;return v.toLocaleString('en-NZ',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})};
 function cFind(it){const r=D.find(x=>String(x.id)===String(it.id));if(!r)return null;const i=r.o.findIndex(o=>o[0]===it.n);return i<0?null:{r,i,o:r.o[i]}}
-function cLines(){return S.cart.map(it=>{const f=cFind(it);if(!f)return null;const {r,i,o}=f,q=quote(r,i),rows=[];
-  if(o[1]){if(it.ad)rows.push(['成人',it.ad,q.a,o[1]]);if(it.ch&&o[2])rows.push(['儿童',it.ch,q.c||qv(o[2]),o[2]])}
-  else if(o[3])rows.push([o[1]?'':'数量',it.ad||1,q.u||qv(o[3]),o[3]]);
+function offD(p,of){if(!(of>p)||!p)return '';const d=Math.round((1-p/of)*100);const z=Math.round(p/of*100)/10;return {d,z:(z%1?z.toFixed(1):String(z))}}
+function offSave(L){let o=0,u=0;L.forEach(x=>x.ex||x.rows.forEach(rw=>{if(rw[4]>rw[2]){o+=rw[4]*rw[1];u+=rw[2]*rw[1]}}));return o>u?{o,u,d:Math.round((1-u/o)*100)}:null}
+function cLines(){return S.cart.map(it=>{const f=cFind(it);if(!f)return null;const {r,i,o}=f,q=quote(r,i),rows=[],ff=offOf(r,i);
+  if(o[1]){if(it.ad)rows.push(['成人',it.ad,q.a,o[1],ff[0]||0]);if(it.ch&&o[2])rows.push(['儿童',it.ch,q.c||qv(o[2]),o[2],ff[1]||0])}
+  else if(o[3])rows.push([o[1]?'':'数量',it.ad||1,q.u||qv(o[3]),o[3],ff[2]||ff[0]||0]);
   const sum=rows.reduce((a,x)=>a+x[1]*x[2],0),cost=rows.reduce((a,x)=>a+x[1]*x[3],0);return {it,r,o,rows,sum,cost}}).filter(Boolean)
   .concat((S.extra||[]).map(e=>{const n=e.q||1,c=e.c!=null?e.c:e.a;return {ex:e,r:{nm:e.n},o:['额外费用'],rows:[['',n,e.a,c]],sum:n*e.a,cost:n*c}}))}
 function dlg(html){let d=$('#dlg');if(!d){d=document.createElement('div');d.id='dlg';d.className='dlg';document.body.appendChild(d);
@@ -356,12 +359,14 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   const t=L.reduce((a,x)=>a+x.sum,0),c=L.reduce((a,x)=>a+x.cost,0);
   const d=dlg(`<h4>报价单（${L.length} 项）</h4><div class="cl">${L.map((x,k)=>x.ex?'':`<div class="ci"><div class="cn"><b>${esc(x.r.nm)}</b><small>${esc(x.o[0])}</small></div>
     <div class="cq">${x.o[1]?stp('ad'+k,'成人',x.it.ad)+(x.o[2]?stp('ch'+k,'儿童',x.it.ch):''):stp('ad'+k,'数量',x.it.ad)}</div>
+    ${S.sOff?x.rows.map(rw=>{const k2=offD(rw[2],rw[4]);return k2?`<small class="cof">${rw[0]?rw[0]+' ':''}官网 NZD ${fmt(rw[4])} → 我们 ${fmt(rw[2])}，优惠 ${k2.d}%（${k2.z} 折）</small>`:''}).join(''):''}
     <div class="cs"><span>NZD ${fmt(x.sum)} <small class="cy">≈${ry(x.sum)}</small></span> <button type="button" class="cx" data-k="${k}" aria-label="删除">删除</button></div></div>`).join('')}</div>
     <div class="exs"><b>额外费用</b>${L.filter(x=>x.ex).map(x=>{const e=x.ex,j=S.extra.indexOf(e);return `<div class="exr"><span>${esc(e.n)} <small class="cy">NZD ${fmt(e.a)} × ${e.q||1}${e.c!=null&&e.c!==e.a?' · 成本 '+fmt(e.c):''}</small></span><span class="num">NZD ${fmt(x.sum)} <button type="button" class="exd" data-j="${j}">删除</button></span></div>`}).join('')}
     <div class="exf"><input id="exN" type="text" placeholder="名称，如：机场接送 / 导游费"><input id="exA" type="number" inputmode="decimal" placeholder="单价 NZD"><input id="exQ" type="number" inputmode="numeric" placeholder="数量" value="1"><input id="exC" type="number" inputmode="decimal" placeholder="成本单价（可不填）"><button type="button" id="exAdd">＋添加</button></div>
     <small class="cy">成本不填 = 和单价一样（没有回扣）；内部核算图会显示成本和回扣。</small></div>
     <div class="ct">合计 NZD <b>${fmt(t)}</b> <small>约 ¥${Math.round(t*FX).toLocaleString('zh-CN')}</small><br><small>${L.some(x=>x.ex)?'成本':'票务成本'} ${fmt(c)}（${ry(c)}）· 回扣 <b class="rb">${fmt(t-c)}</b>（${ry(t-c)}）</small></div>
     <div class="dep">${(()=>{const dp=depOf(t);return `预付${dp.lab}：<b>NZD ${fmt(dp.v)}</b> <small class="cy">≈${ry(dp.v)}</small><br><small class="cy">尾款 NZD ${fmt(t-dp.v)} ≈${ry(t-dp.v)}</small>`})()}</div>
+    <label class="cofk"><input type="checkbox" id="cOff"${S.sOff?' checked':''}> 报价单上显示「官网价和优惠折扣」<small class="cy">（只显示比官网便宜的项目）</small></label>
     <label class="dl">预付订金（填百分比如 20%，或直接填金额如 500）</label><input id="cDep" type="text" inputmode="decimal" value="${esc(depStr())}" placeholder="20%">
     <label class="dl">公司名称（显示在报价单最上面，存在本机，下次不用再填）</label><input id="cCo" type="text" value="${esc(S.co!=null?S.co:(META.co||''))}" placeholder="如：悠游旅行（自动加「活动报价单」）">
     <label class="dl">客人称呼（显示在报价单上，可不填）</label><input id="cName" type="text" value="${esc(S.cname||'')}" placeholder="如：王先生一家 / 团号">
@@ -380,6 +385,7 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   $('#cClr').onclick=()=>{if(confirm('清空整个报价单（含额外费用）？')){S.cart=[];S.extra=[];save();cBar();dlgClose()}};
   $('#cDep').onchange=e=>{const v=e.target.value.trim();if(v===''){S.dep={p:20}}else if(/%\s*$/.test(v)){const n=parseFloat(v);if(!(n>=0&&n<=100)){alert('百分比请填 0%–100%');e.target.value=depStr();return}S.dep={p:n}}else{const n=parseFloat(v);if(!(n>=0)){alert('请填金额或百分比');e.target.value=depStr();return}S.dep={a:n}}keepIn();save();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
   $('#cNo').onclick=dlgClose;
+  $('#cOff').onchange=e=>{S.sOff=e.target.checked;keepIn();save();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
   $('#cImg1').onclick=()=>{keepIn();cImg(false)};
   $('#cImg2').onclick=()=>{keepIn();cImg(true)}}
 function depOf(t){const d=S.dep||{p:20};if(d.a!=null)return {v:Math.min(d.a,t),lab:'订金'};const v=Math.round(t*d.p)/100;return {v,lab:'订金 '+d.p+'%'}}
@@ -409,12 +415,14 @@ function cImg(inn){const L=cLines();const W=750,P=36,SC=2,FF='-apple-system,"Pin
   L.forEach((x,k)=>{
     wrap((k+1)+'. '+x.r.nm,W-2*P,F(22,700)).forEach(l=>{txt(l,P,y,F(22,700),'#10222b');y+=31});
     wrap(x.o[0],W-2*P,F(17)).forEach(l=>{txt(l,P,y,F(17),'#5b6e76');y+=25});y+=6;
-    x.rows.forEach(rw=>{const [lb,n,p,tp]=rw;
+    x.rows.forEach(rw=>{const [lb,n,p,tp,of]=rw;
       txt(`${lb?lb+' ':''}NZD ${fmt(p)}（${ry(p)}）× ${n}`,P+8,y,F(19),'#10222b');txt('NZD '+fmt(p*n)+'  ≈'+ry(p*n),W-P,y,F(19,700),'#10222b','right');y+=29;
+      const k2=S.sOff&&offD(p,of);if(k2){txt(`官网价 NZD ${fmt(of)}（${ry(of)}）`,P+8,y,F(16),'#93a8ae');g.font=F(16);const tw=g.measureText(`官网价 NZD ${fmt(of)}（${ry(of)}）`).width;g.strokeStyle='#93a8ae';g.lineWidth=1;g.beginPath();g.moveTo(P+8+g.measureText('官网价 ').width,y-6);g.lineTo(P+8+tw,y-6);g.stroke();txt(`优惠 ${k2.d}%（${k2.z} 折）`,W-P,y,F(16,800),'#127f8c','right');y+=26}
       if(inn){const m=(p-tp)*n;txt(`${x.ex?'成本':'票务'} ${fmt(tp)} × ${n} = ${fmt(tp*n)}`,P+8,y,F(16),'#5b6e76');txt(`回扣 ${m>=0?'+':''}${fmt(m)} ≈${ry(m)}`,W-P,y,F(16,700),'#b42318','right');y+=26}});
     tot+=x.sum;cost+=x.cost;
     txt(`小计 NZD ${fmt(x.sum)} ≈${ry(x.sum)}`+(inn?`  ·  回扣 ${fmt(x.sum-x.cost)}`:''),W-P,y,F(17,700),inn?'#b42318':'#127f8c','right');y+=18;
     g.strokeStyle='#d5e3e6';g.lineWidth=1;g.setLineDash([5,4]);g.beginPath();g.moveTo(P,y);g.lineTo(W-P,y);g.stroke();g.setLineDash([]);y+=36});
+  const sv=S.sOff&&offSave(L);if(sv){txt(`比官网价共优惠 NZD ${fmt(sv.o-sv.u)}（${sv.d}%）≈${ry(sv.o-sv.u)}`,W-P,y-6,F(18,800),'#127f8c','right');y+=34}
   const dp=depOf(tot);const bh=inn?290:215;g.fillStyle=inn?'#fef3f2':'#e7f4f5';g.fillRect(P-12,y-10,W-2*P+24,bh);
   y+=30;txt('合计',P+6,y+4,F(24,800),'#10222b');txt('NZD '+fmt(tot),W-P-6,y+8,F(36,800),inn?'#b42318':'#127f8c','right');y+=46;
   txt(`≈ 人民币 ${ry(tot)}`,W-P-6,y+4,F(24,800),inn?'#b42318':'#127f8c','right');y+=30;txt(`汇率 1 NZD = ¥${FX}`,W-P-6,y,F(15),'#5b6e76','right');y+=34;
