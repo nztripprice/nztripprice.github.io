@@ -61,6 +61,7 @@ main{max-width:1240px;margin:0 auto;padding:6px max(4vw,16px) 40px}
 .t h3{margin:0;font-size:16px;line-height:1.35;font-weight:700}
 .t .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);margin-top:4px}
 .qt{background:rgba(37,99,235,.07)}
+.big.rng{font-size:16px;white-space:normal;word-break:keep-all}
 .qe{border:0;background:none;color:var(--lake);font-size:13px;padding:0 2px;cursor:pointer;line-height:1}
 .man{font-size:10.5px;font-weight:700;color:#7c3aed;background:#ede9fe;border-radius:4px;padding:0 4px}
 .qs{display:block;font-size:11.5px;font-weight:700;margin-top:2px}.qs.ok{color:#15803d}.qs.bad{color:#dc2626}
@@ -108,11 +109,11 @@ summary a{color:var(--lake)}summary a:first-of-type{margin-left:auto}
 .empty{padding:40px 0;text-align:center;color:var(--mut)}
 footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 30px}
 @media(min-width:900px){
-.hd{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px 150px 100px;font-size:13px;color:var(--mut);padding:4px 0;border-bottom:1px solid var(--line)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 145px 145px 150px 130px;font-size:13px;color:var(--mut);padding:4px 0;border-bottom:1px solid var(--line)}
 .hd span{padding:0 14px}
-.t{display:grid;grid-template-columns:minmax(0,1fr) 550px;border-radius:0;border-width:0 0 1px;margin:0}
+.t{display:grid;grid-template-columns:minmax(0,1fr) 570px;border-radius:0;border-width:0 0 1px;margin:0}
 .t .m{padding:12px 14px}
-.pr{grid-template-columns:150px 150px 150px 100px;border-top:0}
+.pr{grid-template-columns:145px 145px 150px 130px;border-top:0}
 .pr>div:first-child{border-left:1.5px dashed var(--line)}
 .pr .lb{display:none}
 .t .note,.t details{grid-column:1/-1}
@@ -246,7 +247,7 @@ function card(r){
     <div><span class="lb">Treep ${unit?'单价':'成人 / 儿童'}</span><span class="big num">${money(a)}</span> <span class="sm num">${!unit&&c?'/ '+money(c):''}</span>${cny(a,!unit&&c)}</div>
     ${qCell(r)}
     <div><span class="lb">官网 成人 / 儿童${o&&(o.ah>o.a||o.ch>o.c)?' <b class="vary">随日期变</b>':''}</span>${o?`<span class="big num">${mr(o.a,o.ah)}</span> <span class="sm num">${o.c?'/ '+mr(o.c,o.ch):''}</span>${o.ah>o.a||o.ch>o.c?`<span class="cny">${rmb(o.a)}起${o.c?' / '+rmb(o.c)+'起':''}</span>`:cny(o.a,o.c)}`:`<span class="sm">未核对</span>`}</div>
-    <div class="sv ${g==null?'no':''}"><span class="lb">差价</span>${g==null?'<span class="sm">—</span>':`<span class="big num">${g>0?'+':''}${money(g)}${o.ah>o.a?'~'+(o.ah-o.ta>0?'+':'')+money(o.ah-o.ta):''}</span><span class="lb num">${pct}% · ${rmb(Math.abs(g))}</span>`}</div>
+    <div class="sv ${g==null?'no':''}"><span class="lb">差价</span>${g==null?'<span class="sm">—</span>':`<span class="big num${o.ah>o.a?' rng':''}">${g>0?'+':''}${money(g)}${o.ah>o.a?'<wbr>~'+(o.ah-o.ta>0?'+':'')+money(o.ah-o.ta):''}</span><span class="lb num">${pct}% · ${rmb(Math.abs(g))}</span>`}</div>
   </div>
   <details><summary>${multi?'全部 '+r.o.length+' 个选项':'详情'}<a href="${tk(r)}" target="_blank" rel="noopener">Treep ↗</a>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">官网 ↗</a>`:''}</summary>${o&&(o.note||multi)?`<div class="note">${o.opt&&multi?'对比选项：'+esc(o.opt)+'。':''}${esc(o.note)}</div>`:''}${r.age?`<div class="note">${esc(r.age)}</div>`:''}<table class="ol"></table></details>
 </article>`;
