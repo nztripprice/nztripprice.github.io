@@ -65,6 +65,7 @@ main{max-width:1240px;margin:0 auto;padding:6px max(4vw,16px) 40px}
 .qe{border:0;background:none;color:var(--lake);font-size:13px;padding:0 2px;cursor:pointer;line-height:1}
 .man{font-size:10.5px;font-weight:700;color:#7c3aed;background:#ede9fe;border-radius:4px;padding:0 4px}
 .qs{display:block;font-size:11.5px;font-weight:700;margin-top:2px}.qs.ok{color:#15803d}.qs.bad{color:#dc2626}
+.qs.pf{color:#2563eb}.og.pf{background:#dbeafe;color:#1e40af}
 .og.sv2{background:#dcfce7;color:#166534}
 .qclr{border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;padding:4px 10px;font-size:13px;min-height:32px}
 .ol tr.on1 td{border-top:1px solid var(--line);padding-bottom:0}.ol tr.pp td{border-top:0;padding-top:4px;width:33%}.ol tr.oh td{text-align:right}
@@ -277,7 +278,8 @@ function mainIdx(r){let i=r.off&&r.off.opt?r.o.findIndex(o=>o[0]===r.off.opt):-1
   const a=r.o.map((o,j)=>[o[1],j]).filter(x=>x[0]);if(a.length)return a.sort((x,y)=>x[0]-y[0])[0][1];return r.o.findIndex(o=>o[3])}
 function qCell(r){const i=mainIdx(r);const q=i>=0?quote(r,i):{};const qa=q.a||q.u,o=r.off;
   if(!qa)return '<div class="qt"><span class="lb">我们报价</span><span class="sm">—</span></div>';
-  let sv='';if(o&&o.a){const d=o.a-qa;sv=`<span class="qs ${d>=0?'ok':'bad'}">${d>=0?'比官网省 '+money(d):'高于官网 '+money(-d)}${o.ah>o.a&&d>=0?'起':''}</span>`}
+  const ta=i>=0?(r.o[i][1]||r.o[i][3]):0,pm=ta?qa-ta:null;
+  let sv=pm!=null?`<span class="qs pf">比票务 ${pm>=0?'+':''}${money(Math.round(pm*100)/100)}${ta?' ('+Math.round(pm/ta*100)+'%)':''}</span>`:'';if(o&&o.a){const d=o.a-qa;sv+=`<span class="qs ${d>=0?'ok':'bad'}">${d>=0?'比官网省 '+money(d):'高于官网 '+money(-d)}${o.ah>o.a&&d>=0?'起':''}</span>`}
   return `<div class="qt"><span class="lb">我们报价 <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button>${q.man?' <span class="man">手填</span>':''}</span><span class="big num">${money(qa)}</span> <span class="sm num">${q.c?'/ '+money(q.c):''}</span>${cny(qa,q.c)}${sv}</div>`}
 function qEdit(r,i){const o=r.o[i],k=r.id+'|'+o[0],cur=quote(r,i),unit=!o[1];
   const a=prompt(`我们报价（${unit?'单价':'成人'}，NZD）\n${o[0]}\nTreep ${money(o[1]||o[3])}，按 ${QP()}% 自动是 ${money(qv(o[1]||o[3]))}\n留空 = 恢复自动`,cur.man?(cur.a||cur.u):'');
@@ -305,8 +307,8 @@ function opts(r){const any=r.o.some(o=>o[4]);
   return '<tr class="oh"><td class="n">Treep</td><td class="n">我们报价</td><td class="n">官网</td></tr>'+r.o.map((o,i)=>{const f=o[4],en=(r.oe||[])[i];let d='';
     if(f){const g=f[0]&&o[1]?f[0]-o[1]:(f[2]&&(o[3]||o[1])?f[2]-(o[3]||o[1]):null);if(g!=null)d=`<br><span class="og ${g>0?'up':'dn'}">${g>0?'+':''}${money(g)}${f[0]&&f[5]>f[0]&&o[1]?'~'+(f[5]-o[1]>0?'+':'')+money(f[5]-o[1]):''}</span>`}
     const ob=((r.ob||{})[i]||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}${b[2]?' <s>'+money(b[2])+'</s>':''}</span>`).join('');
-    const q=quote(r,i),qa=q.a||q.u;let qs='';
-    if(f&&qa){const oa=f[0]||f[2];if(oa){const sv=oa-qa;qs=`<br><span class="og ${sv>=0?'sv2':'up'}">${sv>=0?'省 '+money(sv):'高 '+money(-sv)}</span>`}}
+    const q=quote(r,i),qa=q.a||q.u,tb=o[1]||o[3];let qs=qa&&tb?`<br><span class="og pf">比票务 ${qa-tb>=0?'+':''}${money(Math.round((qa-tb)*100)/100)}</span>`:'';
+    if(f&&qa){const oa=f[0]||f[2];if(oa){const sv=oa-qa;qs+=`<br><span class="og ${sv>=0?'sv2':'up'}">${sv>=0?'省 '+money(sv):'高 '+money(-sv)}</span>`}}
     return `<tr class="on1"><td colspan="3">${ob?ob+' ':''}${esc(o[0])}${en?`<small class="en">${esc(en)}</small>`:''}${rowInfo(r,i)}${f&&f[3]?`<small class="on">${esc(f[3])}</small>`:''}</td></tr><tr class="pp"><td class="n">${px(o[1],o[2],o[3])}</td><td class="n qtd">${qa?px(q.a,q.c,q.u):'<small>—</small>'}${qa?` <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button>`:''}${q.man?'<br><span class="man">手填</span>':''}${qs}</td><td class="n">${f?px(f[0],f[1],f[2],f[5],f[6],f[7])+d:'<small>—</small>'}</td></tr>`}).join('')}
 function figs(){const B=base();
   const off=B.filter(r=>r.off&&gap(r)!=null);
@@ -363,7 +365,7 @@ function pltApply(){document.querySelector('.top').classList.toggle('po',!!OPEN)
 $('#plts').addEventListener('click',e=>{const b=e.target.closest('.plt');if(!b)return;OPEN=OPEN===b.dataset.g?'':b.dataset.g;pltApply()});
 plhSet();pltRender();
 $('#list').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open)return;const t=d.querySelector('table');if(t.rows.length)return;const r=D.find(x=>String(x.id)===d.closest('.t').dataset.id);t.innerHTML=opts(r);t.classList.toggle('x',r.o.some(o=>o[4]))},true);
-const footSet=()=>$('#foot').innerHTML='所有价格以新西兰元 NZD 为准，人民币按「汇率」换算，仅供参考（汇率可改，改后会记住）。差价 = 官网成人价 − Treep 成人价（单人）。「我们报价」= Treep 价 + 加价%（顶部可改，向上取整到 1 纽币），点「✎」可手填单个价格（只存在本机），下面写比官网省多少，高于官网会标红。「提前X天 HH:MM前」是 Treep 要求的最晚下单时间；库存（有位日期、30天内有位天数、余位）是 '+esc(META.stockAt||'')+' 从 Treep 抓的，之后可能变，下单前点「Treep ↗」看实时库存；「需确认位置」表示该选项 Treep 不管库存，要等供应商确认。官网价标“from”的为起价；RealNZ、TSS 蒸汽船等官网价随日期和场次浮动，显示为「最低–最高」并标「随日期变」，差价也按最低~最高显示，以官网下单当天价格为准；未核对的活动请点“官网 ↗”现场查。每天早上自动更新一次。';
+const footSet=()=>$('#foot').innerHTML='所有价格以新西兰元 NZD 为准，人民币按「汇率」换算，仅供参考（汇率可改，改后会记住）。差价 = 官网成人价 − Treep 成人价（单人）。「我们报价」= Treep 价 + 加价%（顶部可改，向上取整到 1 纽币），点「✎」可手填单个价格（只存在本机），下面写比票务（Treep）多多少和比官网省多少，高于官网会标红。「提前X天 HH:MM前」是 Treep 要求的最晚下单时间；库存（有位日期、30天内有位天数、余位）是 '+esc(META.stockAt||'')+' 从 Treep 抓的，之后可能变，下单前点「Treep ↗」看实时库存；「需确认位置」表示该选项 Treep 不管库存，要等供应商确认。官网价标“from”的为起价；RealNZ、TSS 蒸汽船等官网价随日期和场次浮动，显示为「最低–最高」并标「随日期变」，差价也按最低~最高显示，以官网下单当天价格为准；未核对的活动请点“官网 ↗”现场查。每天早上自动更新一次。';
 function start(j){D=j.items;META=j.meta;FX=S.fx||META.rate||4.15;$('#fx').value=FX;$('#qp').value=QP();footSet();head()}
 const hx=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function dec(e,raw){const k=await crypto.subtle.importKey('raw',raw,'AES-CBC',false,['decrypt']);
