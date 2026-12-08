@@ -83,7 +83,7 @@ body.hascart footer{padding-bottom:90px}
 .qe{border:0;background:none;color:var(--lake);font-size:13px;padding:0 2px;cursor:pointer;line-height:1}
 .man{font-size:10.5px;font-weight:700;color:#7c3aed;background:#ede9fe;border-radius:4px;padding:0 4px}
 .qs{display:block;font-size:11.5px;font-weight:700;margin-top:2px}.qs.ok{color:#15803d}.qs.bad{color:#dc2626}
-.pfb{display:block;background:var(--red);color:#fff;text-align:center;border-radius:8px;padding:4px 4px 5px;margin-top:5px}.pfb i{display:block;font-style:normal;font-size:11px;opacity:.9}.pfb b{display:block;font:800 17px/1.15 "Inter Tight",sans-serif}.og.pf{background:var(--red);color:#fff}
+.pfb{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:1px 6px;margin-top:4px;font-size:11px;line-height:1.5;white-space:nowrap}.pfb i{font-style:normal;opacity:.9}.pfb b{font-weight:800;margin:0 2px}@media(max-width:640px){.pfb{display:block;white-space:normal;max-width:100%;font-size:10.5px;line-height:1.35;padding:1px 5px}.pfb i:first-child{display:block;white-space:nowrap;letter-spacing:-.02em}.pfb b{margin:0 2px 0 0}}.og.pf{background:var(--red);color:#fff}
 .og.sv2{background:#dcfce7;color:#166534}
 .qclr{border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;padding:4px 10px;font-size:13px;min-height:32px}
 .ol tr.on1 td{border-top:1px solid var(--line);padding-bottom:0}.ol tr.pp td{border-top:0;padding-top:4px;width:33%}.ol tr.oh td{text-align:right}
@@ -297,7 +297,7 @@ function mainIdx(r){let i=r.off&&r.off.opt?r.o.findIndex(o=>o[0]===r.off.opt):-1
 function qCell(r){const i=mainIdx(r);const q=i>=0?quote(r,i):{};const qa=q.a||q.u,o=r.off;
   if(!qa)return '<div class="qt"><span class="lb">我们报价</span><span class="sm">—</span></div>';
   const ta=i>=0?(r.o[i][1]||r.o[i][3]):0,pm=ta?qa-ta:null;
-  let sv=pm!=null?`<span class="pfb"><i>比票务</i><b class="num">${pm>=0?'+':''}${money(Math.round(pm*100)/100)}</b><i class="num">${Math.round(pm/ta*100)}% · ${rmb(Math.abs(pm))}</i></span>`:'';if(o&&o.a){const d=o.a-qa;sv+=`<span class="qs ${d>=0?'ok':'bad'}">${d>=0?'比官网省 '+money(d):'高于官网 '+money(-d)} (${Math.round(Math.abs(d)/o.a*100)}%)${o.ah>o.a&&d>=0?'起':''}</span>`}
+  let sv=pm!=null?`<span class="pfb"><i>比票务 ${Math.round(pm/ta*100)}%</i><b class="num">${pm>=0?'+':''}${money(Math.round(pm*100)/100)}</b></span>`:'';if(o&&o.a){const d=o.a-qa;sv+=`<span class="qs ${d>=0?'ok':'bad'}">${d>=0?'比官网省 '+money(d):'高于官网 '+money(-d)} (${Math.round(Math.abs(d)/o.a*100)}%)${o.ah>o.a&&d>=0?'起':''}</span>`}
   return `<div class="qt"><span class="lb">我们报价 <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button>${q.man?' <span class="man">手填</span>':''}</span><span class="big num">${money(qa)}</span> <span class="sm num">${q.c?'/ '+money(q.c):''}</span>${cny(qa,q.c)}${sv}</div>`}
 function qEdit(r,i){const o=r.o[i],k=r.id+'|'+o[0],cur=quote(r,i),unit=!o[1];
   const a=prompt(`我们报价（${unit?'单价':'成人'}，NZD）\n${o[0]}\nTreep ${money(o[1]||o[3])}，按 ${QP()}% 自动是 ${money(qv(o[1]||o[3]))}\n不能低于 Treep ${money(o[1]||o[3])}；留空 = 恢复自动`,cur.man?(cur.a||cur.u):'');
