@@ -426,8 +426,8 @@ function cImg(inn){const L=cLines();const W=750,P=36,SC=2,FF='-apple-system,"Pin
   y+=40;wrap(inn?`票务价为 Treep 分销价（${META.updated} 更新）。本单仅供内部核算，请勿发给客人。`:'以上价格为新西兰元（NZD），人民币仅供参考。价格及余位以最终预订确认为准。',W-2*P,F(15)).forEach(l=>{txt(l,P,y,F(15),'#93a8ae');y+=22});
   y+=20;const out=document.createElement('canvas');out.width=W*SC;out.height=y*SC;out.getContext('2d').drawImage(cv,0,0);
   const url=out.toDataURL('image/png');let blob=null;out.toBlob(b=>blob=b,'image/png');const nm=(co&&!inn?co.replace(/(活动)?报价单$/,''):'')+(inn?'内部核算':'活动报价单')+'-'+(S.cname||ds)+'.png';
-  dlg(`<h4>${inn?'内部核算（含回扣，勿发客人）':'客人报价单'}</h4><p class="hint">点「保存到相册 / 发送」→ 选「存储图像」就进相册，也可直接发微信。微信里打开的页面：长按图片 →「保存图片」。</p><img class="qimg" src="${url}" alt="报价单图片">
-    <div class="dbtn"><button type="button" id="iBack">返回报价单</button><button type="button" id="iPdf">下载 PDF</button><button type="button" class="pri" id="iSave">保存到相册 / 发送</button></div>`);
+  dlg(`<h4>${inn?'内部核算（含回扣，勿发客人）':'客人报价单'}</h4><p class="hint">点「保存图片」→ 选「存储图像」就进相册，也可直接发微信。微信里打开的页面：长按图片 →「保存图片」。</p><img class="qimg" src="${url}" alt="报价单图片">
+    <div class="dbtn"><button type="button" id="iBack">返回报价单</button><button type="button" id="iPdf">下载 PDF</button><button type="button" class="pri" id="iSave">保存图片</button></div>`);
   $('#iBack').onclick=cList;
   $('#iPdf').onclick=async()=>{const pb=jpgPdf(out),pn=nm.replace(/\.png$/,'.pdf'),f=new File([pb],pn,{type:'application/pdf'});
     if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
