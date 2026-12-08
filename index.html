@@ -212,6 +212,8 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 .pfb small{display:inline-block;margin-left:2px}
 .bar .fxd{flex:1 1 40%;min-width:0}.bar .fxd[open]{flex-basis:100%}.fxd summary{min-height:36px;font-size:13px;line-height:1.3;border:1px solid var(--line);border-radius:8px;padding:2px 8px}.fxd .pk{display:none}
 }
+.upb{display:block;width:100%;margin:8px 0 0;border:0;border-radius:10px;background:#fbbf24;color:#422006;font-weight:800;font-size:14px;padding:9px 12px;cursor:pointer}.upb[hidden]{display:none}
+#foot{padding-bottom:12px!important}.acct{display:flex;gap:10px;justify-content:center;padding:4px 16px 110px}.acct button{border:1px solid var(--line);background:none;color:var(--lake);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}.acct #lob{color:var(--mut,#5b6e76)}
 </style>
 </head>
 <body data-mode="all">
@@ -220,6 +222,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
   <div class="hrow"><h1 id="ttl">新西兰活动预定</h1><p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">登录 Treep 票务 ↗</a><span>先登录一次，之后点活动名或「Treep ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
   <p id="sub">Treep 分销价 vs 景点官网价 · NZD · 加载中…</p>
   <button type="button" class="alb" id="alb">⚠ 价格预警</button>
+  <button type="button" class="upb" id="upb" hidden>🔄 有新数据，点这里刷新</button>
   <div class="figs" id="figs"></div>
   <div class="vw"><span class="vl">范围</span><nav class="views" id="views" aria-label="选择范围"></nav></div>
   <div class="pl"><span class="vl">地点</span><span class="plh" id="plh">点一下只看该地，再点取消</span><span class="plts" id="plts"></span></div>
@@ -242,6 +245,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
   <button class="more" id="more" hidden>显示更多</button>
 </main>
 <footer id="foot"></footer>
+<div class="acct"><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -579,7 +583,14 @@ function gate(e){const g=$('#gate'),f=$('#gf'),err=$('#gerr');g.hidden=false;$('
     try{const raw=await derive($('#gpw').value,e);const j=await dec(e,raw);
       localStorage.setItem('nzprice-key-'+e.s,[...raw].map(x=>x.toString(16).padStart(2,'0')).join(''));g.hidden=true;start(j)}
     catch(_){err.textContent='密码不对，请再试一次';$('#gpw').select()}})}
-fetch('data.enc.json'+(/github\.io$/.test(location.hostname)?'?t='+Date.now():''),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async e=>{
+const DURL=()=>'data.enc.json'+(/github\.io$/.test(location.hostname)?'?t='+Date.now():'');let CUR_IV=null,CUR_S=null;
+// 检查后台有没有新数据：回到这个页面时、每 10 分钟查一次；有就在顶部显示「有新数据，点这里刷新」
+async function upChk(){if(!CUR_IV||document.hidden)return;try{const e=await (await fetch(DURL(),{cache:'no-store'})).json();if(e.i&&e.i!==CUR_IV)$('#upb').hidden=false}catch(_){}}
+document.addEventListener('visibilitychange',upChk);setInterval(upChk,600000);
+function hardReload(){location.replace(location.pathname+'?v='+Date.now()+location.hash)}
+document.addEventListener('click',e=>{if(e.target.closest('#upb,#rfb'))hardReload();
+  if(e.target.closest('#lob')&&confirm('退出后这台手机要重新输入密码才能打开，确定退出吗？')){Object.keys(localStorage).filter(k=>k.startsWith('nzprice-key-')).forEach(k=>localStorage.removeItem(k));hardReload()}});
+fetch(DURL(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async e=>{CUR_IV=e.i;CUR_S=e.s;
     const kh=localStorage.getItem('nzprice-key-'+e.s);
     if(kh){try{start(await dec(e,hx(kh)));return}catch(_){localStorage.removeItem('nzprice-key-'+e.s)}}
     gate(e)},
