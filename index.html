@@ -218,6 +218,10 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 #cXf{background:none;border:1.5px dashed var(--lake);color:var(--lake)}
 .cdf{margin:4px 0 12px;padding-left:18px;font-size:13px;line-height:1.6}.cdf.gone li{color:#dc2626}
 .xfq{background:#fff;padding:8px;border-radius:12px;margin:6px auto 4px;max-width:276px}
+.qtop{display:flex;gap:8px;margin:6px 0 10px}.qtop input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:14px}.qtop button{white-space:nowrap}
+.qi{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:0 0 8px}.qi.qcur{border-color:var(--lake);border-width:1.5px}.qh{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.qh b{font-size:15px}
+.qst,.qsr{font-size:11px;border-radius:6px;padding:1px 6px;font-weight:700;border:1px solid var(--line)}.qst{color:#b26b00;border-color:#e8c27a}.qst.ok{color:#127f8c;border-color:#8fcfd5}.qst.now{color:#fff;background:var(--lake);border-color:var(--lake)}.qsr{color:var(--mut,#5b6e76)}
+.qb{display:flex;gap:6px;margin-top:7px}.qb button{flex:1;padding:6px 4px;font-size:13px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--lake);font-weight:700;cursor:pointer}.qb .qd{color:#b42318;flex:0 0 auto;padding:6px 12px}
 </style>
 </head>
 <body data-mode="all">
@@ -249,7 +253,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
   <button class="more" id="more" hidden>显示更多</button>
 </main>
 <footer id="foot"></footer>
-<div class="acct"><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
+<div class="acct"><button type="button" id="qlb">📁 我的报价单</button><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -409,6 +413,42 @@ function cartDiff(){const cs=S.cs;if(!cs||!cs.m||!S.cart||!S.cart.length||cs.v==
     ${gone.length?`<b>已下架或改名，已从报价单移除（${gone.length}）</b><ul class="cdf gone">${gone.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
     <div class="dbtn"><button type="button" id="cdfL">打开报价单</button><button type="button" class="pri" id="cdfOk">知道了</button></div>`);
   $('#cdfOk').onclick=()=>{dlgClose();setTimeout(alShow,200)};$('#cdfL').onclick=()=>{cList()};return true}
+// ===== 我的报价单：本机存多个报价单（切换、新建、导入、出图时自动存档），只存在这台设备的这个浏览器 =====
+const QKEY=KEY+'-saved',QMAX=100;
+const qAll=()=>{try{return JSON.parse(localStorage.getItem(QKEY)||'[]')}catch(_){return []}};
+const qPut=a=>{a.sort((x,y)=>y.t-x.t);a=a.slice(0,QMAX);for(;;){try{localStorage.setItem(QKEY,JSON.stringify(a));return true}catch(_){if(a.length<=1)return false;a.pop()}}};
+const qEmpty=()=>!(S.cart||[]).length&&!(S.extra||[]).length;
+const qWhen=t=>{const d=new Date(t),n=new Date();return (d.getFullYear()!==n.getFullYear()?d.getFullYear()+'年':'')+(d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function qArchive(o){o=o||{};if(qEmpty())return null;const a=qAll(),L=D&&D.length?cLines():[];if(L.length)snapCart(L);
+  const id=S.qid||('q'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),old=a.find(e=>e.id===id)||{};
+  const e=Object.assign({},old,{id,t:Date.now(),c:old.c||Date.now(),src:S.qsrc||old.src||'',done:o.done||old.done||false,
+    n:L.length||(S.cart.length+(S.extra||[]).length),sum:L.reduce((x,y)=>x+y.sum,0),cname:S.cname||'',d:xfPack(),cs:S.cs});
+  qPut(a.filter(x=>x.id!==id).concat([e]));S.qid=id;save();return id}
+function qLoad(e,copy){const P=e.d||{};S.cart=JSON.parse(JSON.stringify(P.cart||[]));S.extra=JSON.parse(JSON.stringify(P.extra||[]));
+  S.cname=copy?'':(P.cname||'');if(P.co!=null)S.co=P.co;if(P.dep)S.dep=P.dep;S.qm=Object.assign(S.qm||{},P.qm||{});
+  ['qb','qo','qp','sOff'].forEach(k=>{if(P[k]!==undefined&&P[k]!==null)S[k]=P[k]});
+  S.qid=copy?null:e.id;S.qsrc=copy?'复制自「'+(e.cname||'未填客人')+'」':(e.src||'');S.cs=e.cs||null;save();
+  if(typeof qbSync==='function')qbSync();render();const cd=cartDiff();cBar();if(!cd)cList();
+  toast(copy?'已复制一份，改好客人称呼就能用':'已打开「'+(e.cname||'未填客人')+'」')}
+function qNew(){qArchive();S.cart=[];S.extra=[];S.cname='';S.qid=null;S.qsrc='';S.cs=null;save();cBar();dlgClose();toast('已新建空白报价单，去加活动吧；原来那单已存进「我的报价单」')}
+let qQ='';
+function qList(){const a=qAll(),q=qQ.trim().toLowerCase(),cur=!qEmpty()&&(!q||(S.cname||'').toLowerCase().includes(q)||(S.qsrc||'').toLowerCase().includes(q)||(S.cart||[]).some(it=>(it.n||'').toLowerCase().includes(q)));
+  const L=cur&&D&&D.length?cLines():[],curSum=L.reduce((x,y)=>x+y.sum,0);
+  const rows=a.filter(e=>e.id!==S.qid||qEmpty()).filter(e=>!q||(e.cname||'').toLowerCase().includes(q)||(e.src||'').toLowerCase().includes(q)||((e.d&&e.d.cart)||[]).some(it=>(it.n||'').toLowerCase().includes(q)));
+  const tag=e=>`<span class="qst ${e.done?'ok':''}">${e.done?'已出报价':'进行中'}</span>${e.src?`<span class="qsr">${esc(e.src)}</span>`:''}`;
+  const d=dlg(`<h4>📁 我的报价单</h4><p class="hint">切换、新建、导入别人发来的、出图时都会自动存档，最多留最近 ${QMAX} 单。只存在这台设备的这个浏览器里；换设备请用「扫码 / 发链接」。</p>
+    <div class="qtop"><input id="qS" type="search" placeholder="搜客人称呼、来源或活动名" value="${esc(qQ)}"><button type="button" class="pri" id="qN">＋ 新建报价单</button></div>
+    ${cur?`<div class="qi qcur"><div class="qh"><b>${esc(S.cname||'未填客人')}</b><span class="qst now">正在做</span>${S.qsrc?`<span class="qsr">${esc(S.qsrc)}</span>`:''}</div><small class="cy">${L.length} 项 · NZD ${fmt(curSum)} ≈${ry(curSum)}</small><div class="qb"><button type="button" id="qCur">打开</button></div></div>`:''}
+    ${rows.length?rows.map(e=>`<div class="qi"><div class="qh"><b>${esc(e.cname||'未填客人')}</b>${tag(e)}</div><small class="cy">${e.n||0} 项 · NZD ${fmt(e.sum||0)} ≈${ry(e.sum||0)} · ${qWhen(e.t)}</small>
+      <div class="qb" data-id="${e.id}"><button type="button" class="qo">打开</button><button type="button" class="qc">复制一份</button><button type="button" class="qd">删除</button></div></div>`).join(''):`<p class="hint" style="text-align:center">${q?'没有找到符合的报价单':'还没有存档的报价单'}</p>`}
+    <div class="dbtn"><button type="button" id="qX">关闭</button></div>`);
+  $('#qX').onclick=dlgClose;$('#qN').onclick=qNew;if(cur)$('#qCur').onclick=cList;
+  const sI=$('#qS');sI.oninput=()=>{qQ=sI.value;const pos=sI.selectionStart;qList();const n=$('#qS');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}};
+  d.querySelectorAll('.qb[data-id]').forEach(b=>{const e=a.find(x=>x.id===b.dataset.id);if(!e)return;
+    b.querySelector('.qo').onclick=()=>{qArchive();qLoad(e,false)};
+    b.querySelector('.qc').onclick=()=>{qArchive();qLoad(e,true)};
+    b.querySelector('.qd').onclick=()=>{if(!confirm('删除「'+(e.cname||'未填客人')+'」这个存档？删除后找不回来。'))return;qPut(qAll().filter(x=>x.id!==e.id));if(S.qid===e.id){S.qid=null;save()}qList()}})}
+document.addEventListener('click',e=>{if(e.target.closest('#qlb'))qList()});
 // ===== 跨设备接着做：把报价单打包进链接（#q=…，只在链接里，不经过服务器），在另一台设备打开就能导入 =====
 const b64u={enc:u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
   dec:t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))};
@@ -487,12 +527,13 @@ async function xfIn(){const m=location.hash.match(/^#q=([jz][\w-]+)/);if(!m)retu
   const n=P.cart.length+(P.extra||[]).length,has=(S.cart||[]).length+(S.extra||[]).length,when=new Date(P.t||Date.now());
   const d=dlg(`<h4>📥 收到一个报价单</h4><p class="hint">${P.cname?'客人：<b>'+esc(P.cname)+'</b> · ':''}${n} 项 · ${when.getMonth()+1}月${when.getDate()}日 ${String(when.getHours()).padStart(2,'0')}:${String(when.getMinutes()).padStart(2,'0')} 发出</p>
     ${has?`<p class="hint">这台设备上已经有一个报价单（${has} 项）。</p>`:''}
-    <div class="dbtn col"><button type="button" class="pri" id="xiR">${has?'替换成收到的报价单':'导入'}</button>${has?'<button type="button" id="xiM">合并（两边的项目都保留）</button>':''}<button type="button" id="xiN">不导入</button></div>`);
+    <div class="dbtn col">${has?'<button type="button" class="pri" id="xiS">另存为新报价单（我手上的先存起来）</button>':''}<button type="button" class="${has?'':'pri'}" id="xiR">${has?'替换掉我手上的（不存档）':'导入'}</button>${has?'<button type="button" id="xiM">合并（两边的项目都保留）</button>':''}<button type="button" id="xiN">不导入</button></div>`);
+  const from=P.co?'「'+P.co+'」发来':'别人发来';
   const apply=merge=>{if(merge){const ks=new Set(S.cart.map(cKey));P.cart.forEach(it=>{if(!ks.has(cKey(it)))S.cart.push(it)});S.extra=(S.extra||[]).concat(P.extra||[])}
-    else{S.cart=P.cart;S.extra=P.extra||[];S.cname=P.cname||'';if(P.dep)S.dep=P.dep}
+    else{S.cart=P.cart;S.extra=P.extra||[];S.cname=P.cname||'';if(P.dep)S.dep=P.dep;S.qid=null;S.qsrc=from;S.cs=null}
     if(P.co!=null)S.co=P.co;S.qm=Object.assign(S.qm||{},P.qm||{});['qb','qo','qp','sOff'].forEach(k=>{if(P[k]!==undefined&&P[k]!==null)S[k]=P[k]});
     save();if(typeof qbSync==='function')qbSync();render();cBar();cList();toast('报价单已导入')};
-  $('#xiR').onclick=()=>apply(false);if(has)$('#xiM').onclick=()=>apply(true);$('#xiN').onclick=dlgClose;return true}
+  $('#xiR').onclick=()=>apply(false);if(has){$('#xiM').onclick=()=>apply(true);$('#xiS').onclick=()=>{qArchive();apply(false);toast('已导入；你原来那单在「📁 我的报价单」里')}}$('#xiN').onclick=dlgClose;return true}
 let cRuleOpen=false;const cEd=new Set();const cKey=it=>it.id+'|'+it.n;
 function cPr(x,k,full){const f=cFind(x.it);if(!f)return '';const {r,i,o}=f,q=quote(r,i);
   const pr=o[1]?(fmt(q.a)+(o[2]&&x.it.ch?' / '+fmt(q.c||qv(o[2])):'')):fmt(q.u||qv(o[3]));
@@ -523,6 +564,7 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
     <label class="dl">客人称呼（显示在报价单上，可不填）</label><input id="cName" type="text" value="${esc(S.cname||'')}" placeholder="如：王先生一家 / 团号">
     <div class="dbtn col"><button type="button" class="pri" id="cImg1">生成「客人报价单」图片</button><button type="button" class="pri2" id="cImg2">生成「内部核算」图片（含回扣）</button>
     <button type="button" id="cXf">📤 扫码 / 发链接给其他设备继续做</button>
+    <div class="row"><button type="button" id="cMy">📁 我的报价单</button><button type="button" id="cNw">＋ 新建</button></div>
     <div class="row"><button type="button" id="cClr">清空报价单</button><button type="button" id="cNo">关闭</button></div></div>`);
   const L0=L;stpWire(d);
   d.querySelectorAll('.cq input,.cq button').forEach(el=>{const h=()=>{L0.forEach((x,k)=>{if(x.ex)return;const a=d.querySelector('#q_ad'+k),c2=d.querySelector('#q_ch'+k);x.it.ad=a?+a.value||0:0;x.it.ch=c2?+c2.value||0:0});
@@ -544,12 +586,12 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
     if(!n){alert('请填费用名称');return}if(!(a>0)){alert('请填单价');return}const c=cs===''?null:parseFloat(cs);if(c!=null&&!(c>=0)){alert('成本请填数字');return}
     keepIn();S.extra=S.extra||[];S.extra.push({n,a,q,c});save();cBar();cList();const b=$('#dlg .dlgb');b.scrollTop=b.scrollHeight;};
   $('#cXf').onclick=()=>{keepIn();xfOut()};
-  $('#cClr').onclick=()=>{if(confirm('清空整个报价单（含额外费用）？')){S.cart=[];S.extra=[];save();cBar();dlgClose()}};
+  $('#cClr').onclick=()=>{if(confirm('清空当前报价单（含额外费用）？已存进「我的报价单」的存档不受影响。')){S.cart=[];S.extra=[];S.qid=null;S.qsrc='';save();cBar();dlgClose()}};
   $('#cDep').onchange=e=>{const v=e.target.value.trim();if(v===''){S.dep={p:20}}else if(/%\s*$/.test(v)){const n=parseFloat(v);if(!(n>=0&&n<=100)){alert('百分比请填 0%–100%');e.target.value=depStr();return}S.dep={p:n}}else{const n=parseFloat(v);if(!(n>=0)){alert('请填金额或百分比');e.target.value=depStr();return}S.dep={a:n}}keepIn();save();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
-  $('#cNo').onclick=dlgClose;
+  $('#cNo').onclick=dlgClose;$('#cMy').onclick=()=>{keepIn();qList()};$('#cNw').onclick=()=>{keepIn();qNew()};
   $('#cOff').onchange=e=>{S.sOff=e.target.checked;keepIn();save();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
-  $('#cImg1').onclick=()=>{keepIn();cImg(false)};
-  $('#cImg2').onclick=()=>{keepIn();cImg(true)}}
+  $('#cImg1').onclick=()=>{keepIn();qArchive({done:1});cImg(false)};
+  $('#cImg2').onclick=()=>{keepIn();qArchive({done:1});cImg(true)}}
 function depOf(t){const d=S.dep||{p:20};if(d.a!=null)return {v:Math.min(d.a,t),lab:'订金'};const v=Math.round(t*d.p)/100;return {v,lab:'订金 '+d.p+'%'}}
 const depStr=()=>{const d=S.dep||{p:20};return d.a!=null?String(d.a):d.p+'%'};
 function jpgPdf(cv){const b64=cv.toDataURL('image/jpeg',0.92).split(',')[1],bin=atob(b64),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
