@@ -138,7 +138,7 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
 .t .m{padding:12px 14px}
 .pr{grid-template-columns:140px 185px 150px 130px;border-top:0}
 .pr>div:first-child{border-left:1.5px dashed var(--line)}
-.pr .lb{display:none}.pr .qt .lb{display:flex;min-height:0}.pr .qt .lb .lbt{display:none}
+.pr .lb{display:none}.pr .sv .lb.num{display:block}.pr .lb:has(.vary){display:block;font-size:0;line-height:0;margin-bottom:4px}.pr .lb .vary{font-size:11px;line-height:1.5}.pr .qt .lb{display:flex;min-height:0}.pr .qt .lb .lbt{display:none}
 .top,.bar{padding-left:max(4vw,16px,calc((100vw - 1240px)/2 + max(4vw,16px)));padding-right:max(4vw,16px,calc((100vw - 1240px)/2 + max(4vw,16px)))}
 .t .note,.t details{grid-column:1/-1}
 .t:hover{background:var(--ice)}
@@ -300,7 +300,7 @@ function quote(r,i){const o=r.o[i];if(!o)return {};const k=r.id+'|'+o[0],m=(S.qm
   if(m&&m.p!=null){const f=v=>v?Math.ceil(v*(1+m.p/100)):0;return {a:f(o[1]),c:f(o[2]),u:o[1]?0:f(o[3]),man:1,pct:m.p}}
   if(m)return {a:o[1]?Math.max(m.a,o[1]):0,c:o[1]&&m.c?Math.max(m.c,o[2]||0):0,u:o[1]?0:Math.max(m.a,o[3]||0),man:1};
   return {a:qv(o[1]),c:qv(o[2]),u:o[1]?0:qv(o[3])}}
-function offOf(r,i){const f=r.o[i]&&r.o[i][4];if(f&&(f[0]||f[2]))return f;if(r.off&&r.off.a&&i===mainIdx(r))return [r.off.a,r.off.c||0,0,'','',r.off.ah||0,r.off.ch||0,0];return f||[]}
+function offOf(r,i){const f=r.o[i]&&r.o[i][4];if(f&&(f[0]||f[2]))return f;if(r.off&&r.off.a&&i===mainIdx(r))return [r.off.a,r.off.c||0,0,r.off.note||'',r.off.url||'',r.off.ah||0,r.off.ch||0,0];return f||[]}
 function mainIdx(r){let i=r.off&&r.off.opt?r.o.findIndex(o=>o[0]===r.off.opt):-1;if(i>=0)return i;
   const a=r.o.map((o,j)=>[o[1],j]).filter(x=>x[0]);if(a.length)return a.sort((x,y)=>x[0]-y[0])[0][1];return r.o.findIndex(o=>o[3])}
 function qCell(r){const i=mainIdx(r);const q=i>=0?quote(r,i):{};const qa=q.a||q.u,o=r.off;
@@ -440,7 +440,7 @@ function cardInfo(r){if(!r.ok)return '';const xs=r.ok;
   return (ldTxt?`<span class="ld">${esc(ldTxt)}</span>`:'')+(s?`<span class="sk ${s[0]}">${esc(s[1])}</span>`:'')}
 function px(a,c,u,ah,ch,uh){return (a?'成人 '+mr(a,ah)+' <small>'+rmb(a)+(ah>a?'起':'')+'</small>':'')+(c?(a?'<br>':'')+'儿童 '+mr(c,ch)+' <small>'+rmb(c)+(ch>c?'起':'')+'</small>':'')+(!a&&!c&&u?'单价 '+mr(u,uh)+' <small>'+rmb(u)+(uh>u?'起':'')+'</small>':'')}
 function opts(r){const any=r.o.some(o=>o[4]);
-  return '<tr class="oh"><td class="n">Treep</td><td class="n">我们报价</td><td class="n">官网</td></tr>'+r.o.map((o,i)=>{const f=o[4],en=(r.oe||[])[i];let d='';
+  return '<tr class="oh"><td class="n">Treep</td><td class="n">我们报价</td><td class="n">官网</td></tr>'+r.o.map((o,i)=>{const f0=offOf(r,i),f=(f0[0]||f0[2])?f0:null,en=(r.oe||[])[i];let d='';
     if(f){const g=f[0]&&o[1]?f[0]-o[1]:(f[2]&&(o[3]||o[1])?f[2]-(o[3]||o[1]):null);if(g!=null)d=`<br><span class="og ${g>0?'up':'dn'}">${g>0?'+':''}${money(g)}${f[0]&&f[5]>f[0]&&o[1]?'~'+(f[5]-o[1]>0?'+':'')+money(f[5]-o[1]):''}</span>`}
     const ob=((r.ob||{})[i]||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}${b[2]?' <s>'+money(b[2])+'</s>':''}</span>`).join('');
     const q=quote(r,i),qa=q.a||q.u,tb=o[1]||o[3];let qs=qa&&tb&&qa===tb?'<br><span class="og pf">= 票务价</span>':qa&&tb?`<br><span class="og pf">票务 ${qa-tb>=0?'+':'-'}${Math.round(Math.abs(qa-tb)/tb*100)}% $${money(Math.round(Math.abs(qa-tb)*100)/100)} <small>${rmb(Math.abs(qa-tb))}</small></span>`:'';
