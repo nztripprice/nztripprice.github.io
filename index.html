@@ -198,6 +198,20 @@ main{padding:4px 10px 30px}
 details>.note{padding:8px 14px 0;font-size:12.5px}
 summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 }
+
+.vs{display:none}
+@media(max-width:640px){
+.views{flex-wrap:nowrap!important;overflow-x:auto!important;gap:5px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);padding-right:14px}
+.views::-webkit-scrollbar{display:none}
+.views button{padding:0 8px!important;font-size:12px!important;white-space:nowrap}
+.vf{display:none}.vs{display:inline}
+.pfb{display:block;background:none;color:#dc2626;padding:0;border-radius:0;margin-top:2px;font-size:11.5px;font-weight:700;line-height:1.35;white-space:normal}
+.pfb i:first-child{display:inline;white-space:nowrap;letter-spacing:0}
+.pfb i{opacity:1}
+.pfb b{font-weight:700;margin:0;display:inline-block}.pfb i:first-child{margin-right:4px}
+.pfb small{display:inline-block;margin-left:2px}
+.bar .fxd{flex:1 1 40%;min-width:0}.bar .fxd[open]{flex-basis:100%}.fxd summary{min-height:36px;font-size:13px;line-height:1.3;border:1px solid var(--line);border-radius:8px;padding:2px 8px}.fxd .pk{display:none}
+}
 </style>
 </head>
 <body data-mode="all">
@@ -238,7 +252,7 @@ const rmb=v=>v?'¥'+Math.round(v*FX).toLocaleString('zh-CN'):'';
 const mr=(lo,hi)=>hi&&hi>lo?money(lo)+'–'+money(hi):money(lo);
 const cny=(a,c)=>a?`<span class="cny">${rmb(a)}${c?' / '+rmb(c):''}</span>`:'';
 const MODE=document.body.dataset.mode;let ROUTE=false;
-const VIEWS=[['all','全部'],['北岛','北岛'],['南岛','南岛'],['route','南岛常用线路'],['tek','特卡波→米尔福德'],['west','西海岸']];
+const VIEWS=[['all','全部'],['北岛','北岛'],['南岛','南岛'],['route','南岛常用线路','常用线路'],['tek','特卡波→米尔福德','特卡波→米佛'],['west','西海岸']];
 const KEY='nzprice-'+document.title;
 let S={q:'',v:MODE,rg:'',so:'d',vo:false,vn:false,fx:0,qp:null,qm:{},cart:[],extra:[],cname:'',co:null,dep:{p:20}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -288,8 +302,8 @@ function render(){if(typeof cBar==='function'&&D&&D.length)setTimeout(cBar,0);
   $('#more').hidden=L.length<=shown;$('#more').textContent=`显示更多（还有 ${L.length-shown} 个）`;
   document.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===S.rg)));
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.v)));
-  $('#fxs').textContent=`汇率 1 NZD = ¥${FX}（点开修改）`;
-  $('#qsum').textContent=`我们报价 = Treep + ${QP()}%（点开修改）`+(Object.keys(S.qm||{}).length?` · 手填 ${Object.keys(S.qm).length} 个`:'');
+  $('#fxs').innerHTML=`汇率 1 NZD = ¥${FX}<span class="pk">（点开修改）</span>`;
+  $('#qsum').innerHTML=`我们报价 = Treep + ${QP()}%<span class="pk">（点开修改）</span>`+(Object.keys(S.qm||{}).length?` · 手填 ${Object.keys(S.qm).length} 个`:'');
   save();
 }
 const TODAY1=(()=>{const d=new Date(Date.now()+864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
@@ -498,7 +512,7 @@ function figs(){const B=base();
   $('#figs').innerHTML=[[B.length,'个活动'],[off.length,'个已核对官网价'],[med+'%','官网价比 Treep 高（中位数）'],best?['+'+money(gap(best)),'单人差价最大：'+best.nm.slice(0,12)]:null].filter(Boolean).map(f=>`<div><b class="num">${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}
 function head(){
   $('#sub').textContent=`Treep 分销价 vs 景点官网价 · 新西兰元 NZD，下面小字是人民币 ¥ · Treep 价格 ${META.updated} 更新，官网价 ${META.checked} 核对`;
-  $('#views').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" aria-pressed="false">${v[1]}</button>`).join('');
+  $('#views').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" aria-pressed="false">${v[2]?`<span class="vf">${v[1]}</span><span class="vs">${v[2]}</span>`:v[1]}</button>`).join('');
   const m=META.mkt;
   $('#rtref').innerHTML=(m?`<button type="button" id="usemkt" title="点一下用这个汇率">市场参考 ${m.rate}（${esc(m.source)} ${esc(m.date)}）</button>`:'')+
     '<a href="https://www.boc.cn/sourcedb/whpj/" target="_blank" rel="noopener">中国银行牌价 ↗</a><a href="https://www.google.com/finance/quote/NZD-CNY" target="_blank" rel="noopener">Google 实时 ↗</a>';
