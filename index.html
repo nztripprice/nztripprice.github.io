@@ -60,6 +60,8 @@ main{max-width:1240px;margin:0 auto;padding:6px max(4vw,16px) 40px}
 .t .m{padding:12px 14px 10px}
 .t h3{margin:0;font-size:16px;line-height:1.35;font-weight:700}
 .t .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);margin-top:4px}
+.bd{border-radius:6px;padding:0 6px;font-weight:700;font-size:.95em;white-space:nowrap}.bd.new{background:#2563eb;color:#fff}.bd.dn{background:#16a34a;color:#fff}.bd.up{background:#fde68a;color:#78350f}.bd.promo{background:#db2777;color:#fff}.bd s{opacity:.7;font-weight:400}
+#vnc{margin-left:4px;color:var(--red)}
 .tag{background:var(--ice);color:var(--ink);border-radius:6px;padding:0 6px}
 .pr{display:grid;grid-template-columns:1fr 1fr auto;border-top:1.5px dashed var(--line)}
 .pr>div{padding:9px 14px}
@@ -176,6 +178,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
     <option value="d">默认排序</option><option value="s">差价从大到小</option><option value="lo">成人价从低到高</option><option value="hi">成人价从高到低</option>
   </select>
   <label class="chk"><input type="checkbox" id="vo">只看有官网价</label>
+  <label class="chk"><input type="checkbox" id="vn">只看新上架·变价·优惠<b id="vnc"></b></label>
   <details class="fxd" id="fxd"><summary id="fxs">汇率</summary><div class="fxb"><label class="rt">1 NZD = ¥<input id="fx" type="number" step="0.0001" min="1" inputmode="decimal" placeholder="填汇率" aria-label="手动填写汇率"></label><span class="rtref" id="rtref"></span></div></details>
 </div></div>
 <main>
@@ -197,7 +200,7 @@ const cny=(a,c)=>a?`<span class="cny">${rmb(a)}${c?' / '+rmb(c):''}</span>`:'';
 const MODE=document.body.dataset.mode;let ROUTE=false;
 const VIEWS=[['all','全部'],['北岛','北岛'],['南岛','南岛'],['route','南岛常用线路'],['tek','特卡波→米尔福德'],['cook','库克山→米尔福德']];
 const KEY='nzprice-'+document.title;
-let S={q:'',v:MODE,rg:'',so:'d',vo:false,fx:0};
+let S={q:'',v:MODE,rg:'',so:'d',vo:false,vn:false,fx:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!VIEWS.some(v=>v[0]===S.v))S.v=MODE;
 let D=[],META={},shown=60;
@@ -212,7 +215,7 @@ function base(){const v=S.v;ROUTE=['route','tek','cook'].includes(v);
 const place=r=>ROUTE?r.st:r.rg;
 function filt(){
   const q=S.q.trim().toLowerCase();
-  let L=base().filter(r=>(!S.rg||place(r)===S.rg)&&(!S.vo||r.off)&&
+  let L=base().filter(r=>(!S.rg||place(r)===S.rg)&&(!S.vo||r.off)&&(!S.vn||r.bd)&&
     (!q||(r.code+' '+r.nm+' '+r.rg+' '+(r.st||'')+' '+r.o.map(o=>o[0]).join(' ')).toLowerCase().includes(q)));
   if(S.so==='s')L.sort((a,b)=>(gap(b)??-1e9)-(gap(a)??-1e9));
   else if(S.so==='lo')L.sort((a,b)=>(adult(a)||1e9)-(adult(b)||1e9));
@@ -227,7 +230,7 @@ function card(r){
   const pct=g!=null&&o.a?Math.round(g/o.a*100):null;
   const multi=r.o.length>1;
   return `<article class="t" data-id="${esc(r.id)}">
-  <div class="m"><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">Treep 订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${!multi||o?'':`<span>显示最低价</span>`}</div></div>
+  <div class="m"><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">Treep 订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${(r.bd||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}</span>`).join('')}${!multi||o?'':`<span>显示最低价</span>`}</div></div>
   <div class="pr">
     <div><span class="lb">Treep ${unit?'单价':'成人 / 儿童'}</span><span class="big num">${money(a)}</span> <span class="sm num">${!unit&&c?'/ '+money(c):''}</span>${cny(a,!unit&&c)}</div>
     <div><span class="lb">官网 成人 / 儿童${o&&(o.ah>o.a||o.ch>o.c)?' <b class="vary">随日期变</b>':''}</span>${o?`<span class="big num">${mr(o.a,o.ah)}</span> <span class="sm num">${o.c?'/ '+mr(o.c,o.ch):''}</span>${o.ah>o.a||o.ch>o.c?`<span class="cny">${rmb(o.a)}起${o.c?' / '+rmb(o.c)+'起':''}</span>`:cny(o.a,o.c)}`:`<span class="sm">未核对</span>`}</div>
@@ -238,6 +241,7 @@ function card(r){
 }
 function render(){
   const L=filt();
+  {const n=base().filter(r=>r.bd).length;$('#vnc').textContent=n?n:''}
   $('#cnt').textContent=`共 ${L.length} 个活动`+(S.vo?'':`，其中 ${L.filter(r=>r.off).length} 个已核对官网价`);
   $('#list').innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<div class="empty">没有匹配的活动，换个关键词试试</div>';
   $('#more').hidden=L.length<=shown;$('#more').textContent=`显示更多（还有 ${L.length-shown} 个）`;
@@ -253,7 +257,8 @@ function px(a,c,u,ah,ch,uh){return (a?'成人 '+mr(a,ah)+' <small>'+rmb(a)+(ah>a
 function opts(r){const any=r.o.some(o=>o[4]);
   return (any?'<tr class="oh"><td>选项</td><td class="n">Treep</td><td class="n">官网</td></tr>':'')+r.o.map((o,i)=>{const f=o[4],en=(r.oe||[])[i];let d='';
     if(f){const g=f[0]&&o[1]?f[0]-o[1]:(f[2]&&(o[3]||o[1])?f[2]-(o[3]||o[1]):null);if(g!=null)d=`<br><span class="og ${g>0?'up':'dn'}">${g>0?'+':''}${money(g)}${f[0]&&f[5]>f[0]&&o[1]?'~'+(f[5]-o[1]>0?'+':'')+money(f[5]-o[1]):''}</span>`}
-    return `<tr><td>${esc(o[0])}${en?`<small class="en">${esc(en)}</small>`:''}${f&&f[3]?`<small class="on">${esc(f[3])}</small>`:''}</td><td class="n">${px(o[1],o[2],o[3])}</td>${any?`<td class="n">${f?px(f[0],f[1],f[2],f[5],f[6],f[7])+d:'<small>—</small>'}</td>`:''}</tr>`}).join('')}
+    const ob=((r.ob||{})[i]||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}${b[2]?' <s>'+money(b[2])+'</s>':''}</span>`).join('');
+    return `<tr><td>${ob?ob+' ':''}${esc(o[0])}${en?`<small class="en">${esc(en)}</small>`:''}${f&&f[3]?`<small class="on">${esc(f[3])}</small>`:''}</td><td class="n">${px(o[1],o[2],o[3])}</td>${any?`<td class="n">${f?px(f[0],f[1],f[2],f[5],f[6],f[7])+d:'<small>—</small>'}</td>`:''}</tr>`}).join('')}
 function figs(){const B=base();
   const off=B.filter(r=>r.off&&gap(r)!=null);
   const pcts=off.map(r=>gap(r)/r.off.a*100).sort((a,b)=>a-b);
@@ -285,10 +290,11 @@ function strip(){
 }
 function setView(v,init){S.v=v;ROUTE=['route','tek','cook'].includes(v);const src=strip();
   if(S.rg&&!src.includes(S.rg))S.rg='';if(!init)shown=60;figs();render()}
-$('#q').value=S.q;$('#so').value=S.so;$('#vo').checked=S.vo;
+$('#q').value=S.q;$('#so').value=S.so;$('#vo').checked=S.vo;$('#vn').checked=S.vn;
 $('#q').addEventListener('input',e=>{S.q=e.target.value;shown=60;render()});
 $('#so').addEventListener('change',e=>{S.so=e.target.value;render()});
 $('#vo').addEventListener('change',e=>{S.vo=e.target.checked;shown=60;render()});
+$('#vn').addEventListener('change',e=>{S.vn=e.target.checked;shown=60;render()});
 $('#more').addEventListener('click',()=>{shown+=60;render()});
 $('#fx').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>1&&v<20){FX=v;S.fx=v===META.rate?0:v}else{FX=META.rate;S.fx=0;e.target.value=FX}render()});
 $('#rtref').addEventListener('click',e=>{if(e.target.id!=='usemkt')return;$('#fx').value=META.mkt.rate;$('#fx').dispatchEvent(new Event('change'))});
