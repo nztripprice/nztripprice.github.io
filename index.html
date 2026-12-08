@@ -224,6 +224,9 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 .qb{display:flex;gap:6px;margin-top:7px}.qb button{flex:1;padding:6px 4px;font-size:13px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--lake);font-weight:700;cursor:pointer}.qb .qd{color:#b42318;flex:0 0 auto;padding:6px 12px}
 .qrow button{white-space:nowrap;font-size:13px!important;padding-left:4px!important;padding-right:4px!important;min-width:0}
 .qb button{white-space:nowrap;min-width:0}.qb .qf{color:var(--lake)}
+.cdt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 2px}.cdt label{display:flex;align-items:center;gap:3px;font-size:13px}
+.cdt input{font-size:14px;padding:4px 6px;border-radius:7px;border:1px solid var(--line);background:var(--card,transparent);color:inherit;min-height:30px}.cdt .cdD{width:150px}.cdt .cdT{width:104px}
+.cdw{display:block;color:#b42318;font-weight:700;margin:2px 0}.csd{display:block;margin:2px 0 8px;border:1px solid var(--lake);color:var(--lake);background:none;border-radius:8px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body data-mode="all">
@@ -447,7 +450,7 @@ function qList(){const a=qAll(),cur=!qEmpty()||!!S.qid,sk=(c,src,cart)=>esc([c||
   const d=dlg(`<h4>📁 我的报价单</h4><p class="hint">切换、新建、导入别人发来的、出图时都会自动存档，最多留最近 ${QMAX} 单。只存在这台设备的这个浏览器里；换设备请用「扫码 / 发链接」。</p>
     <div class="qtop"><input id="qS" type="search" placeholder="搜客人称呼、来源或活动名" value="${esc(qQ)}"><button type="button" class="pri" id="qN">＋ 新建报价单</button></div>
     ${cur?`<div class="qi qcur" data-s="${sk(S.cname,S.qsrc,S.cart)}"><div class="qh"><b>${esc(S.cname||'未填客人')}</b><span class="qst now">正在做</span>${S.qsrc?`<span class="qsr">${esc(S.qsrc)}</span>`:''}</div><small class="cy">${L.length} 项 · NZD ${fmt(curSum)} ≈${ry(curSum)}${me?' · 已保存 '+qWhen(me.t):' · 还没保存'}</small><div class="qb"><button type="button" id="qSv">💾 保存</button><button type="button" id="qFw">转发</button><button type="button" id="qCur">${L.length?'打开':'去加活动'}</button></div></div>`:''}
-    ${rows.length?rows.map(e=>`<div class="qi" data-s="${sk(e.cname,e.src,e.d&&e.d.cart)}"><div class="qh"><b>${esc(e.cname||'未填客人')}</b>${tag(e)}</div><small class="cy">${e.n||0} 项 · NZD ${fmt(e.sum||0)} ≈${ry(e.sum||0)} · ${qWhen(e.t)}</small>
+    ${rows.length?rows.map(e=>`<div class="qi" data-s="${sk(e.cname,e.src,e.d&&e.d.cart)}"><div class="qh"><b>${esc(e.cname||'未填客人')}</b>${tag(e)}</div><small class="cy">${e.n||0} 项 · NZD ${fmt(e.sum||0)} ≈${ry(e.sum||0)}${dRange(e.d&&e.d.cart)?' · 出行 '+dRange(e.d&&e.d.cart):''} · ${qWhen(e.t)}</small>
       <div class="qb" data-id="${e.id}"><button type="button" class="qo">打开</button><button type="button" class="qc">复制一份</button><button type="button" class="qf">转发</button><button type="button" class="qd">删除</button></div></div>`).join('')+'<p class="hint" id="qE" style="text-align:center" hidden>没有找到符合的报价单</p>':`<p class="hint" style="text-align:center">还没有存档的报价单</p>`}
     <div class="dbtn"><button type="button" id="qX">关闭</button></div>`);
   $('#qX').onclick=dlgClose;$('#qN').onclick=qNew;if(cur){$('#qCur').onclick=()=>{if(cLines().length){cFromQ=true;cList()}else{dlgClose();toast('在列表里点「＋报价单」加活动')}};$('#qSv').onclick=()=>{qSaveNow();qList()};$('#qFw').onclick=()=>xfOut(null,1)}
@@ -562,11 +565,20 @@ function cPr(x,k,full){const f=cFind(x.it);if(!f)return '';const {r,i,o}=f,q=quo
   const tbS=o[1]?pp(o[1],x.it.ch&&o[2]?o[2]:0):pp(o[3]),ofA=o[1]?ff[0]:(ff[2]||ff[0]),ofS=ofA?pp(ofA,o[1]&&x.it.ch&&ff[1]?ff[1]:0)+((ff[5]||0)>(ff[0]||0)||(ff[7]||0)>(ff[2]||0)?' 起':''):'<span class="cy">暂无官网价</span>';
   const ref=`<div class="cref"><div><span class="crt tb">票务</span>${tbS}</div><div><span class="crt of">官网</span>${ofS}</div>${o[1]&&x.it.ch?'<small class="cy">（成人 / 儿童）</small>':''}</div>`;
   return `<div class="cri"><div class="cpr" data-k="${k}">${ln}</div>${ref}<div class="cpb" data-k="${k}"><button type="button" class="qe cqe">✎ 填价格或 %</button>${qsrcB(r,i,q)}</div><small class="cy">「填价格或 %」不能低于票务价；票务/官网再点一次 = 恢复自动（${qRule()}）</small></div>`}
+// ===== 活动日期和时间：每项可填出行日期/时间，按日期排序，提前量提醒，印在报价图上 =====
+const dWk=d=>'周'+'日一二三四五六'[new Date(d+'T00:00').getDay()];
+const dCn=d=>{const p=d.split('-');return (+p[1])+'月'+(+p[2])+'日'};
+const dTxt=it=>it&&it.d?dCn(it.d)+' '+dWk(it.d)+(it.tm?' '+it.tm:''):(it&&it.tm?it.tm:'');
+const dKey=it=>(it.d||'9999-99-99')+' '+(it.tm||'99:99');
+function dWarn(x){const it=x.it;if(!it||!it.d)return '';const t0=new Date();t0.setHours(0,0,0,0);const n=Math.round((new Date(it.d+'T00:00')-t0)/864e5);
+  if(n<0)return '这个日期已经过了';const f=cFind(it),k=f&&(f.r.ok||[])[f.i];if(k&&k[0]!=null&&n<k[0])return 'Treep 要提前 '+k[0]+' 天订，这个日期可能来不及';return ''}
+function dRange(cart){const ds=(cart||[]).map(it=>it.d).filter(Boolean).sort();if(!ds.length)return '';return ds[0]===ds[ds.length-1]?dCn(ds[0]):dCn(ds[0])+'–'+dCn(ds[ds.length-1])}
+const cDt=(x,k)=>{const w=dWarn(x);return `<div class="cdt"><label>📅<input type="date" class="cdD" data-k="${k}" value="${esc(x.it.d||'')}" aria-label="活动日期"></label><label>🕘<input type="time" class="cdT" data-k="${k}" value="${esc(x.it.tm||'')}" aria-label="活动时间"></label>${x.it.d?`<small class="cy">${dWk(x.it.d)}</small>`:'<small class="cy">日期和时间可不填</small>'}</div>${w?`<small class="cdw">⚠ ${esc(w)}</small>`:''}`};
 function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   const t=L.reduce((a,x)=>a+x.sum,0),c=L.reduce((a,x)=>a+x.cost,0);
-  const d=dlg(`<h4>报价单（${L.length} 项）</h4><details class="crule" id="cRule"${cRuleOpen?' open':''}><summary>改价规则 <small class="cy">${qRule()}${(()=>{const n=L.filter(x=>!x.ex&&(()=>{const f=cFind(x.it);return f&&quote(f.r,f.i).man})()).length;return n?' · 单独改了 '+n+' 项':''})()}</small></summary>
+  const d=dlg(`<h4>报价单（${L.length} 项）${dRange(S.cart)?`<small class="cy" style="font-weight:600"> · 出行 ${dRange(S.cart)}</small>`:''}</h4>${S.cart.filter(it=>it.d).length>=2?'<button type="button" id="cSortD" class="csd">📅 按日期排序</button>':''}<details class="crule" id="cRule"${cRuleOpen?' open':''}><summary>改价规则 <small class="cy">${qRule()}${(()=>{const n=L.filter(x=>!x.ex&&(()=>{const f=cFind(x.it);return f&&quote(f.r,f.i).man})()).length;return n?' · 单独改了 '+n+' 项':''})()}</small></summary>
     <label class="crl"><input type="radio" name="cqb" value="tb"${QB()==='tb'?' checked':''}> 以票务为基础：Treep 价 + <input id="cQp" type="number" step="1" min="0" max="300" inputmode="decimal" value="${QP()}"> %</label><label class="crl"><input type="radio" name="cqb" value="off"${QB()==='off'?' checked':''}> 以官网为基础：官网价 <input id="cQo" type="number" step="1" min="-90" max="100" inputmode="decimal" value="${QO()}"> %</label><small class="cy">没单独改价的项目一起变（和主页同步）。官网填 -5 = 比官网便宜 5%，不会低于票务价，没有官网价的按 Treep + 加价%。单个项目点该项的「修改」。</small>
-    </details><div class="cl">${L.map((x,k)=>x.ex?'':`<div class="ci"><div class="cn"><b>${k+1}. ${esc(x.r.nm)}</b><small>${esc(x.o[0])}</small></div>${cPr(x,k)}
+    </details><div class="cl">${L.map((x,k)=>x.ex?'':`<div class="ci"><div class="cn"><b>${k+1}. ${esc(x.r.nm)}</b><small>${esc(x.o[0])}</small></div>${cDt(x,k)}${cPr(x,k)}
     <div class="cq">${x.o[1]?stp('ad'+k,'成人',x.it.ad)+(x.o[2]?stp('ch'+k,'儿童',x.it.ch):''):stp('ad'+k,'数量',x.it.ad)}</div>
     ${S.sOff?x.rows.map(rw=>{const k2=offD(rw[2],rw[4]);return k2?`<small class="cof">${rw[0]?rw[0]+' ':''}官网 NZD ${fmt(rw[4])} → 我们 ${fmt(rw[2])}，优惠 ${k2.d}%（${k2.z} 折）</small>`:''}).join(''):''}
     ${cEd.has(cKey(x.it))?cPr(x,k,1):''}
@@ -586,6 +598,9 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
     ${cFromQ?'<button type="button" id="cBk">← 返回我的报价单</button>':''}
     <div class="row"><button type="button" id="cClr">清空报价单</button><button type="button" id="cNo">关闭</button></div></div>`);
   const L0=L;stpWire(d);
+  const reD=()=>{save();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
+  d.querySelectorAll('.cdD,.cdT').forEach(el=>el.onchange=()=>{const x=L0[+el.dataset.k];if(!x||!x.it)return;if(el.classList.contains('cdD'))x.it.d=el.value||undefined;else x.it.tm=el.value||undefined;reD()});
+  if($('#cSortD'))$('#cSortD').onclick=()=>{S.cart.sort((a,b)=>dKey(a)<dKey(b)?-1:dKey(a)>dKey(b)?1:0);reD();toast('已按日期排好（没填日期的排在最后）')};
   d.querySelectorAll('.cq input,.cq button').forEach(el=>{const h=()=>{L0.forEach((x,k)=>{if(x.ex)return;const a=d.querySelector('#q_ad'+k),c2=d.querySelector('#q_ch'+k);x.it.ad=a?+a.value||0:0;x.it.ch=c2?+c2.value||0:0});
     S.cart=S.cart.filter(it=>it.ad||it.ch);save();cBar();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
     if(el.tagName==='INPUT')el.onchange=h;else el.addEventListener('click',()=>setTimeout(h,0))});
@@ -633,11 +648,11 @@ function cImg(inn){const L=cLines();const W=750,P=36,SC=2,FF='-apple-system,"Pin
   const now=new Date(),ds=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
   const co=(S.co!=null?S.co:(META.co||'')).trim(),ttl=inn?(co?co+' · ':'')+'内部核算单（勿发客人）':(co?co.replace(/(活动)?报价单$/,'')+'活动报价单':'新西兰活动报价单');
   let tf=32;g.font=F(tf,800);while(g.measureText(ttl).width>W-2*P&&tf>20){tf--;g.font=F(tf,800)}txt(ttl,P,58,F(tf,800),'#fff');
-  txt((S.cname?S.cname+' · ':'')+'报价日期 '+ds+(inn?' · 报价规则 '+qRule():''),P,98,F(19),'rgba(255,255,255,.92)');
+  txt((S.cname?S.cname+' · ':'')+(dRange(S.cart)?'出行 '+dRange(S.cart)+' · ':'')+'报价日期 '+ds+(inn?' · 报价规则 '+qRule():''),P,98,F(19),'rgba(255,255,255,.92)');
   let y=160,tot=0,cost=0;
   L.forEach((x,k)=>{
     wrap((k+1)+'. '+x.r.nm,W-2*P,F(22,700)).forEach(l=>{txt(l,P,y,F(22,700),'#10222b');y+=31});
-    wrap(x.o[0],W-2*P,F(17)).forEach(l=>{txt(l,P,y,F(17),'#5b6e76');y+=25});y+=6;
+    wrap(x.o[0],W-2*P,F(17)).forEach(l=>{txt(l,P,y,F(17),'#5b6e76');y+=25});if(x.it&&(x.it.d||x.it.tm)){txt('📅 '+dTxt(x.it),P,y,F(18,700),hc);y+=27}y+=6;
     x.rows.forEach(rw=>{const [lb,n,p,tp,of]=rw;
       txt(`${lb?lb+' ':''}NZD ${fmt(p)}（${ry(p)}）× ${n}`,P+8,y,F(19),'#10222b');txt('NZD '+fmt(p*n)+'  ≈'+ry(p*n),W-P,y,F(19,700),'#10222b','right');y+=29;
       const k2=S.sOff&&offD(p,of);if(k2){txt(`官网价 NZD ${fmt(of)}（${ry(of)}）`,P+8,y,F(16),'#93a8ae');g.font=F(16);const tw=g.measureText(`官网价 NZD ${fmt(of)}（${ry(of)}）`).width;g.strokeStyle='#93a8ae';g.lineWidth=1;g.beginPath();g.moveTo(P+8+g.measureText('官网价 ').width,y-6);g.lineTo(P+8+tw,y-6);g.stroke();txt(`优惠 ${k2.d}%（${k2.z} 折）`,W-P,y,F(16,800),'#127f8c','right');y+=26}
