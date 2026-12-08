@@ -215,6 +215,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 .upb{display:block;width:100%;margin:8px 0 0;border:0;border-radius:10px;background:#fbbf24;color:#422006;font-weight:800;font-size:14px;padding:9px 12px;cursor:pointer}.upb[hidden]{display:none}
 #foot{padding-bottom:12px!important}.acct{display:flex;gap:10px;justify-content:center;padding:4px 16px 110px}.acct button{border:1px solid var(--line);background:none;color:var(--lake);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}.acct #lob{color:var(--mut,#5b6e76)}
 .qbs{display:grid;gap:6px;width:100%}.qbl{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-weight:600}.qbl input[type=number]{width:62px}.qbh{color:var(--mut,#5b6e76);font-size:12px}.crl input[type=radio]{margin:0 4px 0 0}
+.cdf{margin:4px 0 12px;padding-left:18px;font-size:13px;line-height:1.6}.cdf.gone li{color:#dc2626}
 </style>
 </head>
 <body data-mode="all">
@@ -390,7 +391,22 @@ function addDlg(r,i){
 function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
 function cBar(){let b=$('#cbar');if(!b){b=document.createElement('button');b.id='cbar';b.type='button';b.className='cbar';document.body.appendChild(b);b.onclick=cList}
   const L=cLines();b.hidden=!L.length;if(L.length){const t=L.reduce((a,x)=>a+x.sum,0);b.innerHTML=`报价单 <b>${L.length}</b> 项 · 合计 NZD <b>${fmt(t)}</b> ≈${ry(t)} <span>出图 ›</span>`}
-  document.body.classList.toggle('hascart',!!L.length)}
+  document.body.classList.toggle('hascart',!!L.length);if(D&&D.length)snapCart(L)}
+// ===== 刷新后报价单变化提醒：记下报价单里每项当时的价格和数据版本，数据更新后对比 =====
+const dVer=()=>(typeof CUR_IV!=='undefined'&&CUR_IV)||META.updated||'';
+function snapCart(L){L=L||cLines();const m={};L.forEach(x=>{if(x.ex)return;m[cKey(x.it)]={nm:x.r.nm,o:x.o[0],p:x.rows.map(r=>[r[0],r[2]])}});
+  const ns={v:dVer(),m};if(JSON.stringify(ns)!==JSON.stringify(S.cs)){S.cs=ns;save()}}
+function cartDiff(){const cs=S.cs;if(!cs||!cs.m||!S.cart||!S.cart.length||cs.v===dVer())return false;
+  const gone=[],chg=[];
+  S.cart=S.cart.filter(it=>{const old=cs.m[cKey(it)];if(cFind(it))return true;gone.push(old?old.nm+(old.o?' · '+old.o.slice(0,30):''):it.n);return false});
+  cLines().forEach(x=>{if(x.ex)return;const old=cs.m[cKey(x.it)];if(!old)return;
+    x.rows.forEach(r=>{const o=old.p.find(y=>y[0]===r[0]);if(o&&Math.abs(o[1]-r[2])>=0.01)chg.push(`${x.r.nm.slice(0,28)}${r[0]?' · '+r[0]:''}：${fmt(o[1])} → ${fmt(r[2])}（${r[2]>o[1]?'涨':'降'} ${fmt(Math.abs(r[2]-o[1]))}）`)})});
+  save();if(!gone.length&&!chg.length)return false;
+  const d=dlg(`<h4>🔄 数据已更新，报价单有变化</h4><p class="hint">后台价格更新了。已经发给客人的报价，以发出去的图片为准；要重新出图请先核对下面这些。</p>
+    ${chg.length?`<b>价格变了（${chg.length}）</b><ul class="cdf">${chg.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+    ${gone.length?`<b>已下架或改名，已从报价单移除（${gone.length}）</b><ul class="cdf gone">${gone.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+    <div class="dbtn"><button type="button" id="cdfL">打开报价单</button><button type="button" class="pri" id="cdfOk">知道了</button></div>`);
+  $('#cdfOk').onclick=()=>{dlgClose();setTimeout(alShow,200)};$('#cdfL').onclick=()=>{cList()};return true}
 let cRuleOpen=false;const cEd=new Set();const cKey=it=>it.id+'|'+it.n;
 function cPr(x,k,full){const f=cFind(x.it);if(!f)return '';const {r,i,o}=f,q=quote(r,i);
   const pr=o[1]?(fmt(q.a)+(o[2]&&x.it.ch?' / '+fmt(q.c||qv(o[2])):'')):fmt(q.u||qv(o[3]));
@@ -591,7 +607,7 @@ function alShow(force){const A=META.alerts||[];const b=$('#alb');b.classList.tog
   const d=dlg(`<h4>⚠ 价格预警（订票前请先看）</h4><p class="hint">官网正在做活动、或官网价低于 Treep 票务价。订票前先去官网确认，避免报价比官网还贵。</p><ul class="alw">${A.map((a,k)=>`<li><span class="aln">${esc(a.nm)}</span>${a.code?` <small style="display:inline">${esc(a.code)}</small>`:''}<button type="button" class="alv" data-k="${k}">查看</button>${a.l.map(t=>`<small>${esc(t)}</small>`).join('')}</li>`).join('')}</ul><div class="dbtn"><button type="button" class="pri" id="alOk">知道了</button></div>`);
   $('#alOk').onclick=()=>{S.alSeen=h;save();dlgClose()};
   d.querySelectorAll('.alv').forEach(x=>x.onclick=()=>{S.alSeen=h;const a=A[+x.dataset.k];S.q=a.code||a.nm;$('#q').value=S.q;S.v='all';S.rg=null;save();dlgClose();setView('all');render()})}
-function start(j){D=j.items;META=j.meta;FX=S.fx||META.rate||4.15;$('#fx').value=FX;$('#qp').value=QP();qbSync();footSet();head();cBar();setTimeout(alShow,300)}
+function start(j){D=j.items;META=j.meta;FX=S.fx||META.rate||4.15;$('#fx').value=FX;$('#qp').value=QP();qbSync();footSet();head();const cd=cartDiff();cBar();if(!cd)setTimeout(alShow,300)}
 document.addEventListener('click',e=>{if(e.target.id==='alb')alShow(true)});
 const hx=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function dec(e,raw){const k=await crypto.subtle.importKey('raw',raw,'AES-CBC',false,['decrypt']);
