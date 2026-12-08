@@ -97,7 +97,7 @@ body.hascart footer{padding-bottom:90px}
 .ol td.qtd{background:rgba(37,99,235,.07)}
 .ld{color:var(--mut)}.sk{border-radius:6px;padding:0 6px;font-weight:600;white-space:nowrap}.sk.ok{background:#dcfce7;color:#166534}.sk.low{background:#ffedd5;color:#9a3412}.sk.full{background:#fee2e2;color:#991b1b}.sk.ask{background:var(--line);color:var(--ink)}
 .ol small.bk{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:12px;margin-top:2px}
-.bd{border-radius:6px;padding:0 6px;font-weight:700;font-size:.95em;white-space:nowrap}.bd.new{background:#2563eb;color:#fff}.bd.dn{background:#16a34a;color:#fff}.bd.up{background:#fde68a;color:#78350f}.bd.promo{background:#db2777;color:#fff}.bd s{opacity:.7;font-weight:400}
+.bd{border-radius:6px;padding:0 6px;font-weight:700;font-size:.95em;white-space:nowrap}.bd.new{background:#2563eb;color:#fff}.bd.dn{background:#16a34a;color:#fff}.bd.up{background:#fde68a;color:#78350f}.bd.promo{background:#db2777;color:#fff}.bd.al{background:#dc2626;color:#fff}.alb{display:none;margin:8px 0 0;border:0;background:#dc2626;color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:6px 14px;cursor:pointer;box-shadow:0 2px 8px rgba(220,38,38,.35)}.alb.on{display:inline-block}.alw li{margin:8px 0;line-height:1.5}.alw .aln{font-weight:800;color:#dc2626}.alw small{display:block;color:var(--mut,#5b6e76)}.alw .alv{border:1px solid var(--lake);background:none;color:var(--lake);border-radius:7px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px;cursor:pointer}.cal{margin:6px 0;padding:6px 10px;border-radius:8px;background:#fee2e2;color:#991b1b;font-size:13px;font-weight:600;line-height:1.5}.bd s{opacity:.7;font-weight:400}
 #vnc{margin-left:4px;color:var(--red)}
 .tag{background:var(--ice);color:var(--ink);border-radius:6px;padding:0 6px}
 .pr{display:grid;grid-template-columns:1fr 1fr 1fr auto;border-top:1.5px dashed var(--line)}
@@ -205,6 +205,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 <header class="top">
   <div class="hrow"><h1 id="ttl">新西兰活动预定</h1><p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">登录 Treep 票务 ↗</a><span>先登录一次，之后点活动名或「Treep ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
   <p id="sub">Treep 分销价 vs 景点官网价 · NZD · 加载中…</p>
+  <button type="button" class="alb" id="alb">⚠ 价格预警</button>
   <div class="figs" id="figs"></div>
   <div class="vw"><span class="vl">范围</span><nav class="views" id="views" aria-label="选择范围"></nav></div>
   <div class="pl"><span class="vl">地点</span><span class="plh" id="plh">点一下只看该地，再点取消</span><span class="plts" id="plts"></span></div>
@@ -269,7 +270,7 @@ function card(r){
   const pct=g!=null&&o.a?Math.round(g/o.a*100):null;
   const multi=r.o.length>1;
   return `<article class="t" data-id="${esc(r.id)}">
-  <div class="m"><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">Treep 订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${(r.bd||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}</span>`).join('')}${cardInfo(r)}${!multi||o?'':`<span>显示最低价</span>`}</div></div>
+  <div class="m"><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">Treep 订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${(r.bd||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}</span>`).join('')}${cardInfo(r)}${!multi||o?'':`<span>显示最低价</span>`}</div></div>${r.al?`<div class="cal">⚠ ${r.al.map(esc).join('<br>⚠ ')}</div>`:''}
   <div class="pr">
     <div><span class="lb">Treep ${unit?'单价':'成人 / 儿童'}</span><span class="big num">${money(a)}</span> <span class="sm num">${!unit&&c?'/ '+money(c):''}</span>${cny(a,!unit&&c)}</div>
     ${qCell(r)}
@@ -547,7 +548,13 @@ $('#plts').addEventListener('click',e=>{const b=e.target.closest('.plt');if(!b)r
 plhSet();pltRender();
 $('#list').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open)return;const t=d.querySelector('table');if(t.rows.length)return;const r=D.find(x=>String(x.id)===d.closest('.t').dataset.id);t.innerHTML=opts(r);t.classList.toggle('x',r.o.some(o=>o[4]))},true);
 const footSet=()=>$('#foot').innerHTML='所有价格以新西兰元 NZD 为准，人民币按「汇率」换算，仅供参考（汇率可改，改后会记住）。差价 = 官网成人价 − Treep 成人价（单人）。「我们报价」= Treep 价 + 加价%（顶部可改，向上取整到 1 纽币），点「✎」可手填单个价格（只存在本机），下面写比票务（Treep）多多少和比官网省多少，高于官网会标红。「提前X天 HH:MM前」是 Treep 要求的最晚下单时间；库存（有位日期、30天内有位天数、余位）是 '+esc(META.stockAt||'')+' 从 Treep 抓的，之后可能变，下单前点「Treep ↗」看实时库存；「需确认位置」表示该选项 Treep 不管库存，要等供应商确认。官网价标“from”的为起价；RealNZ、TSS 蒸汽船等官网价随日期和场次浮动，显示为「最低–最高」并标「随日期变」，差价也按最低~最高显示，以官网下单当天价格为准；未核对的活动请点“官网 ↗”现场查。每天早上自动更新一次。';
-function start(j){D=j.items;META=j.meta;FX=S.fx||META.rate||4.15;$('#fx').value=FX;$('#qp').value=QP();footSet();head();cBar()}
+function alShow(force){const A=META.alerts||[];const b=$('#alb');b.classList.toggle('on',!!A.length);b.textContent='⚠ 价格预警 '+A.length;if(!A.length)return;
+  const h=JSON.stringify(A).length+'|'+A.map(a=>a.l.join()).join().slice(0,400);if(!force&&S.alSeen===h)return;
+  const d=dlg(`<h4>⚠ 价格预警（订票前请先看）</h4><p class="hint">官网正在做活动、或官网价低于 Treep 票务价。订票前先去官网确认，避免报价比官网还贵。</p><ul class="alw">${A.map((a,k)=>`<li><span class="aln">${esc(a.nm)}</span>${a.code?` <small style="display:inline">${esc(a.code)}</small>`:''}<button type="button" class="alv" data-k="${k}">查看</button>${a.l.map(t=>`<small>${esc(t)}</small>`).join('')}</li>`).join('')}</ul><div class="dbtn"><button type="button" class="pri" id="alOk">知道了</button></div>`);
+  $('#alOk').onclick=()=>{S.alSeen=h;save();dlgClose()};
+  d.querySelectorAll('.alv').forEach(x=>x.onclick=()=>{S.alSeen=h;const a=A[+x.dataset.k];S.q=a.code||a.nm;$('#q').value=S.q;S.v='all';S.rg=null;save();dlgClose();setView('all');render()})}
+function start(j){D=j.items;META=j.meta;FX=S.fx||META.rate||4.15;$('#fx').value=FX;$('#qp').value=QP();footSet();head();cBar();setTimeout(alShow,300)}
+document.addEventListener('click',e=>{if(e.target.id==='alb')alShow(true)});
 const hx=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function dec(e,raw){const k=await crypto.subtle.importKey('raw',raw,'AES-CBC',false,['decrypt']);
   const b=Uint8Array.from(atob(e.c),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:hx(e.i)},k,b)))}
