@@ -131,13 +131,14 @@ summary a{color:var(--lake)}summary a:first-of-type{margin-left:auto}
 .empty{padding:40px 0;text-align:center;color:var(--mut)}
 footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 30px}
 @media(min-width:900px){
-.hd{display:grid;grid-template-columns:minmax(0,1fr) 145px 145px 150px 130px;font-size:13px;color:var(--mut);padding:4px 0;border-bottom:1px solid var(--line)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 140px 185px 150px 130px;font-size:13px;color:var(--mut);padding:4px 0;border-bottom:1px solid var(--line)}
 .hd span{padding:0 14px}
-.t{display:grid;grid-template-columns:minmax(0,1fr) 570px;border-radius:0;border-width:0 0 1px;margin:0}
+.t{display:grid;grid-template-columns:minmax(0,1fr) 605px;border-radius:0;border-width:0 0 1px;margin:0}
 .t .m{padding:12px 14px}
-.pr{grid-template-columns:145px 145px 150px 130px;border-top:0}
+.pr{grid-template-columns:140px 185px 150px 130px;border-top:0}
 .pr>div:first-child{border-left:1.5px dashed var(--line)}
-.pr .lb{display:none}
+.pr .lb{display:none}.pr .qt .lb{display:flex;min-height:0}.pr .qt .lb .lbt{display:none}
+.top,.bar{padding-left:max(4vw,16px,calc((100vw - 1240px)/2 + max(4vw,16px)));padding-right:max(4vw,16px,calc((100vw - 1240px)/2 + max(4vw,16px)))}
 .t .note,.t details{grid-column:1/-1}
 .t:hover{background:var(--ice)}
 }
@@ -304,7 +305,7 @@ function qCell(r){const i=mainIdx(r);const q=i>=0?quote(r,i):{};const qa=q.a||q.
   if(!qa)return '<div class="qt"><span class="lb">我们报价</span><span class="sm">—</span></div>';
   const ta=i>=0?(r.o[i][1]||r.o[i][3]):0,pm=ta?qa-ta:null;
   let sv=pm===0?'<span class="pfb"><i>= 票务价</i></span>':pm!=null?`<span class="pfb"><i>票务 ${pm>=0?'+':'-'}${Math.round(Math.abs(pm)/ta*100)}%</i><b class="num">$${money(Math.round(Math.abs(pm)*100)/100)}</b><small class="num">${rmb(Math.abs(pm))}</small></span>`:'';if(o&&o.a&&o.a===qa){sv+=`<span class="qs ok">= 官网价${o.ah>o.a?'（最低）':''}</span>`}else if(o&&o.a){const d=o.a-qa;sv+=`<span class="qs ${d>=0?'ok':'bad'}">官网 ${d>=0?'-':'+'}${Math.round(Math.abs(d)/o.a*100)}% $${money(Math.abs(d))}${o.ah>o.a&&d>=0?'起':''} <small>${rmb(Math.abs(d))}</small></span>`}
-  return `<div class="qt"><span class="lb">我们报价 <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button>${q.man?` <span class="man">${q.src?(q.src==='tb'?'=票务价':'=官网价'):q.pct!=null?'+'+q.pct+'%':'手填'}</span>`:''}${qsrcB(r,i,q)}</span><span class="big num">${money(qa)}</span> <span class="sm num">${q.c?'/ '+money(q.c):''}</span>${cny(qa,q.c)}${sv}</div>`}
+  return `<div class="qt"><span class="lb"><span class="lbt">我们报价</span> <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button>${q.man?` <span class="man">${q.src?(q.src==='tb'?'=票务价':'=官网价'):q.pct!=null?'+'+q.pct+'%':'手填'}</span>`:''}${qsrcB(r,i,q)}</span><span class="big num">${money(qa)}</span> <span class="sm num">${q.c?'/ '+money(q.c):''}</span>${cny(qa,q.c)}${sv}</div>`}
 function qsrcB(r,i,q){const f=r.o[i][4]||[],ho=!!(f[0]||f[2]);return `<span class="qsrc"><button type="button" class="qsb${q.src==='tb'?' on':''}" data-i="${i}" data-s="tb" title="报价=票务价（不加价）">票务<span class="qx">价</span></button><button type="button" class="qsb${q.src==='off'?' on':''}${ho?'':' na'}" data-i="${i}" data-s="off"${ho?'':' data-na="1"'} title="${ho?'报价=官网价（浮动价取最低）':'没有官网价'}">官网<span class="qx">价</span></button></span>`}
 function qSrc(r,i,src){const k=r.id+'|'+r.o[i][0];S.qm=S.qm||{};if(S.qm[k]&&S.qm[k].src===src)delete S.qm[k];else S.qm[k]={src};render();reopen(r.id)}
 function qEdit(r,i){const o=r.o[i],k=r.id+'|'+o[0],cur=quote(r,i),unit=!o[1];
