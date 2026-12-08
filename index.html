@@ -71,6 +71,7 @@ body.hascart footer{padding-bottom:90px}
 .dl{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
 .stp{display:flex;align-items:center;gap:8px;margin:10px 0}.stp span{min-width:3em;font-weight:700}.stp button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--ice);color:var(--ink);font-size:20px}.stp input{width:64px;text-align:center;font-size:17px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .cof{display:block;color:#127f8c;font-size:12px;margin-top:2px}.cofk{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0 4px;font-weight:700;font-size:14px}.cofk input{width:18px;height:18px;margin:0}
+.crule{border:1px solid var(--lake);border-radius:10px;padding:8px 10px;margin:4px 0 8px}.crule label{font-weight:700;font-size:14px}.crule input{width:64px;font-size:16px;padding:3px 6px;margin:0 2px}.crule small{display:block;margin-top:3px}.cpr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 4px;font-size:13px}.cpr .cqe{border:1px solid var(--lake);border-radius:7px;padding:3px 8px;min-height:28px;font-size:12px;font-weight:700}.ctg{font-size:11px;color:var(--lake);border:1px solid var(--line);border-radius:5px;padding:0 4px}.ctg.on{background:var(--lake);color:#fff;border-color:var(--lake)}.cpr .qsrc{margin-left:0}
 .dbtn{display:flex;gap:10px;margin-top:16px}.dbtn button,.dbtn a{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .dbtn .pri{background:var(--lake);color:#fff;border-color:var(--lake)}.dbtn .pri2{background:#b42318;color:#fff;border-color:#b42318}.dbtn.col{flex-direction:column}.dbtn .row{display:flex;gap:10px}
 .dep{text-align:right;font-size:15px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.dep b{font-size:18px;color:var(--lake)}
@@ -355,9 +356,13 @@ function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id=
 function cBar(){let b=$('#cbar');if(!b){b=document.createElement('button');b.id='cbar';b.type='button';b.className='cbar';document.body.appendChild(b);b.onclick=cList}
   const L=cLines();b.hidden=!L.length;if(L.length){const t=L.reduce((a,x)=>a+x.sum,0);b.innerHTML=`报价单 <b>${L.length}</b> 项 · 合计 NZD <b>${fmt(t)}</b> ≈${ry(t)} <span>出图 ›</span>`}
   document.body.classList.toggle('hascart',!!L.length)}
+function cPr(x,k){const f=cFind(x.it);if(!f)return '';const {r,i,o}=f,q=quote(r,i);
+  const pr=o[1]?(fmt(q.a)+(o[2]&&x.it.ch?' / '+fmt(q.c||qv(o[2])):'')):fmt(q.u||qv(o[3]));
+  const tg=q.src==='tb'?'=票务价':q.src==='off'?'=官网价':q.pct!=null?'+'+q.pct+'%':q.man?'手填':'自动 +'+QP()+'%';
+  return `<div class="cpr" data-k="${k}"><span>我们报价 <b>${pr}</b> <span class="ctg${q.man?' on':''}">${tg}</span></span><button type="button" class="qe cqe">✎ 改价</button>${qsrcB(r,i,q)}</div>`}
 function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   const t=L.reduce((a,x)=>a+x.sum,0),c=L.reduce((a,x)=>a+x.cost,0);
-  const d=dlg(`<h4>报价单（${L.length} 项）</h4><div class="cl">${L.map((x,k)=>x.ex?'':`<div class="ci"><div class="cn"><b>${esc(x.r.nm)}</b><small>${esc(x.o[0])}</small></div>
+  const d=dlg(`<h4>报价单（${L.length} 项）</h4><div class="crule"><label>加价规则：Treep 价 + <input id="cQp" type="number" step="1" min="0" max="300" inputmode="decimal" value="${QP()}"> %</label><small class="cy">没单独改价的项目一起变；单项点「✎ 改价」可填价格或百分比，或一键按票务价/官网价</small></div><div class="cl">${L.map((x,k)=>x.ex?'':`<div class="ci"><div class="cn"><b>${esc(x.r.nm)}</b><small>${esc(x.o[0])}</small></div>${cPr(x,k)}
     <div class="cq">${x.o[1]?stp('ad'+k,'成人',x.it.ad)+(x.o[2]?stp('ch'+k,'儿童',x.it.ch):''):stp('ad'+k,'数量',x.it.ad)}</div>
     ${S.sOff?x.rows.map(rw=>{const k2=offD(rw[2],rw[4]);return k2?`<small class="cof">${rw[0]?rw[0]+' ':''}官网 NZD ${fmt(rw[4])} → 我们 ${fmt(rw[2])}，优惠 ${k2.d}%（${k2.z} 折）</small>`:''}).join(''):''}
     <div class="cs"><span>NZD ${fmt(x.sum)} <small class="cy">≈${ry(x.sum)}</small></span> <button type="button" class="cx" data-k="${k}" aria-label="删除">删除</button></div></div>`).join('')}</div>
@@ -376,6 +381,11 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   d.querySelectorAll('.cq input,.cq button').forEach(el=>{const h=()=>{L0.forEach((x,k)=>{if(x.ex)return;const a=d.querySelector('#q_ad'+k),c2=d.querySelector('#q_ch'+k);x.it.ad=a?+a.value||0:0;x.it.ch=c2?+c2.value||0:0});
     S.cart=S.cart.filter(it=>it.ad||it.ch);save();cBar();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
     if(el.tagName==='INPUT')el.onchange=h;else el.addEventListener('click',()=>setTimeout(h,0))});
+  const reL=()=>{const keep=d.querySelector('.dlgb').scrollTop;cBar();cList();$('#dlg .dlgb').scrollTop=keep};
+  d.querySelectorAll('.cpr').forEach(el=>{const f=cFind(L0[+el.dataset.k].it);if(!f)return;
+    el.querySelector('.cqe').onclick=()=>{keepIn();qEdit(f.r,f.i);reL()};
+    el.querySelectorAll('.qsb').forEach(b=>b.onclick=()=>{if(b.dataset.na){toast('这个选项还没有官网价，不能按官网价报');return}keepIn();qSrc(f.r,f.i,b.dataset.s);reL()})});
+  $('#cQp').onchange=e=>{const v=parseFloat(e.target.value);if(!(v>=0&&v<=300)){alert('百分比请填 0–300');e.target.value=QP();return}S.qp=v!==META.qpct?v:null;save();$('#qp').value=QP();keepIn();render();reL()};
   d.querySelectorAll('.cx').forEach(b=>b.onclick=()=>{S.cart.splice(S.cart.indexOf(L0[+b.dataset.k].it),1);save();cBar();cList()});
   $('#cName').onchange=e=>{S.cname=e.target.value.trim();save()};$('#cCo').onchange=e=>{S.co=e.target.value.trim();save()};const keepIn=()=>{S.cname=$('#cName').value.trim();S.co=$('#cCo').value.trim();save()};
   d.querySelectorAll('.exd').forEach(b=>b.onclick=()=>{S.extra.splice(+b.dataset.j,1);save();cBar();cList()});
