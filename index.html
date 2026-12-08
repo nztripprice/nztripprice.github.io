@@ -215,6 +215,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 .upb{display:block;width:100%;margin:8px 0 0;border:0;border-radius:10px;background:#fbbf24;color:#422006;font-weight:800;font-size:14px;padding:9px 12px;cursor:pointer}.upb[hidden]{display:none}
 #foot{padding-bottom:12px!important}.acct{display:flex;gap:10px;justify-content:center;padding:4px 16px 110px}.acct button{border:1px solid var(--line);background:none;color:var(--lake);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}.acct #lob{color:var(--mut,#5b6e76)}
 .qbs{display:grid;gap:6px;width:100%}.qbl{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-weight:600}.qbl input[type=number]{width:62px}.qbh{color:var(--mut,#5b6e76);font-size:12px}.crl input[type=radio]{margin:0 4px 0 0}
+#cXf{background:none;border:1.5px dashed var(--lake);color:var(--lake)}
 .cdf{margin:4px 0 12px;padding-left:18px;font-size:13px;line-height:1.6}.cdf.gone li{color:#dc2626}
 </style>
 </head>
@@ -407,6 +408,38 @@ function cartDiff(){const cs=S.cs;if(!cs||!cs.m||!S.cart||!S.cart.length||cs.v==
     ${gone.length?`<b>已下架或改名，已从报价单移除（${gone.length}）</b><ul class="cdf gone">${gone.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
     <div class="dbtn"><button type="button" id="cdfL">打开报价单</button><button type="button" class="pri" id="cdfOk">知道了</button></div>`);
   $('#cdfOk').onclick=()=>{dlgClose();setTimeout(alShow,200)};$('#cdfL').onclick=()=>{cList()};return true}
+// ===== 跨设备接着做：把报价单打包进链接（#q=…，只在链接里，不经过服务器），在另一台设备打开就能导入 =====
+const b64u={enc:u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+  dec:t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))};
+async function zip(str){const u=new TextEncoder().encode(str);if(typeof CompressionStream==='undefined')return 'j'+b64u.enc(u);
+  const b=await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();return 'z'+b64u.enc(new Uint8Array(b))}
+async function unzip(t){const u=b64u.dec(t.slice(1));if(t[0]==='j')return new TextDecoder().decode(u);
+  return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}
+function xfPack(){const ks=new Set((S.cart||[]).map(cKey)),qm={};Object.entries(S.qm||{}).forEach(([k,v])=>{if(ks.has(k))qm[k]=v});
+  return {v:1,t:Date.now(),cart:S.cart||[],extra:S.extra||[],cname:S.cname||'',co:S.co,dep:S.dep,qm,qb:S.qb,qo:S.qo,qp:S.qp,sOff:S.sOff}}
+async function xfOut(){if(!(S.cart||[]).length&&!(S.extra||[]).length){toast('报价单是空的');return}
+  const url=location.origin+location.pathname+'#q='+await zip(JSON.stringify(xfPack()));
+  const nm=(S.cname?S.cname+' 的':'')+'报价单';
+  const d=dlg(`<h4>📤 发到其他设备继续做</h4><p class="hint">把下面这个链接发给自己（微信「文件传输助手」、AirDrop、邮件都行），在电脑或另一台手机上打开，输入网页密码后就会问你要不要导入这个报价单。链接里只有报价单内容，不含网页密码；只发给自己或同事。</p>
+    <textarea id="xfT" readonly rows="4" style="width:100%;font-size:12px;border-radius:8px;padding:8px">${esc(url)}</textarea>
+    <div class="dbtn"><button type="button" id="xfC">复制链接</button>${navigator.share?'<button type="button" class="pri" id="xfS">发送…</button>':''}</div>
+    <div class="dbtn"><button type="button" id="xfB">返回报价单</button></div>`);
+  $('#xfB').onclick=cList;
+  $('#xfC').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('链接已复制，去微信/邮件粘贴发给自己')}catch(_){const t=$('#xfT');t.focus();t.select();document.execCommand&&document.execCommand('copy');toast('已选中链接，长按复制')}};
+  if(navigator.share)$('#xfS').onclick=async()=>{try{await navigator.share({title:nm,text:nm+'（新西兰活动预定）',url})}catch(_){}};}
+async function xfIn(){const m=location.hash.match(/^#q=([jz][\w-]+)/);if(!m)return false;
+  history.replaceState(null,'',location.pathname+location.search);
+  let P;try{P=JSON.parse(await unzip(m[1]))}catch(_){toast('这个报价单链接打不开（可能复制不完整）');return false}
+  if(!P||!Array.isArray(P.cart)){toast('这个报价单链接打不开');return false}
+  const n=P.cart.length+(P.extra||[]).length,has=(S.cart||[]).length+(S.extra||[]).length,when=new Date(P.t||Date.now());
+  const d=dlg(`<h4>📥 收到一个报价单</h4><p class="hint">${P.cname?'客人：<b>'+esc(P.cname)+'</b> · ':''}${n} 项 · ${when.getMonth()+1}月${when.getDate()}日 ${String(when.getHours()).padStart(2,'0')}:${String(when.getMinutes()).padStart(2,'0')} 发出</p>
+    ${has?`<p class="hint">这台设备上已经有一个报价单（${has} 项）。</p>`:''}
+    <div class="dbtn col"><button type="button" class="pri" id="xiR">${has?'替换成收到的报价单':'导入'}</button>${has?'<button type="button" id="xiM">合并（两边的项目都保留）</button>':''}<button type="button" id="xiN">不导入</button></div>`);
+  const apply=merge=>{if(merge){const ks=new Set(S.cart.map(cKey));P.cart.forEach(it=>{if(!ks.has(cKey(it)))S.cart.push(it)});S.extra=(S.extra||[]).concat(P.extra||[])}
+    else{S.cart=P.cart;S.extra=P.extra||[];S.cname=P.cname||'';if(P.dep)S.dep=P.dep}
+    if(P.co!=null)S.co=P.co;S.qm=Object.assign(S.qm||{},P.qm||{});['qb','qo','qp','sOff'].forEach(k=>{if(P[k]!==undefined&&P[k]!==null)S[k]=P[k]});
+    save();if(typeof qbSync==='function')qbSync();render();cBar();cList();toast('报价单已导入')};
+  $('#xiR').onclick=()=>apply(false);if(has)$('#xiM').onclick=()=>apply(true);$('#xiN').onclick=dlgClose;return true}
 let cRuleOpen=false;const cEd=new Set();const cKey=it=>it.id+'|'+it.n;
 function cPr(x,k,full){const f=cFind(x.it);if(!f)return '';const {r,i,o}=f,q=quote(r,i);
   const pr=o[1]?(fmt(q.a)+(o[2]&&x.it.ch?' / '+fmt(q.c||qv(o[2])):'')):fmt(q.u||qv(o[3]));
@@ -436,6 +469,7 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
     <label class="dl">公司名称（显示在报价单最上面，存在本机，下次不用再填）</label><input id="cCo" type="text" value="${esc(S.co!=null?S.co:(META.co||''))}" placeholder="如：悠游旅行（自动加「活动报价单」）">
     <label class="dl">客人称呼（显示在报价单上，可不填）</label><input id="cName" type="text" value="${esc(S.cname||'')}" placeholder="如：王先生一家 / 团号">
     <div class="dbtn col"><button type="button" class="pri" id="cImg1">生成「客人报价单」图片</button><button type="button" class="pri2" id="cImg2">生成「内部核算」图片（含回扣）</button>
+    <button type="button" id="cXf">📤 发到电脑 / 其他手机继续做</button>
     <div class="row"><button type="button" id="cClr">清空报价单</button><button type="button" id="cNo">关闭</button></div></div>`);
   const L0=L;stpWire(d);
   d.querySelectorAll('.cq input,.cq button').forEach(el=>{const h=()=>{L0.forEach((x,k)=>{if(x.ex)return;const a=d.querySelector('#q_ad'+k),c2=d.querySelector('#q_ch'+k);x.it.ad=a?+a.value||0:0;x.it.ch=c2?+c2.value||0:0});
@@ -456,6 +490,7 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   $('#exAdd').onclick=()=>{const n=$('#exN').value.trim(),a=parseFloat($('#exA').value),q=parseInt($('#exQ').value)||1,cs=$('#exC').value.trim();
     if(!n){alert('请填费用名称');return}if(!(a>0)){alert('请填单价');return}const c=cs===''?null:parseFloat(cs);if(c!=null&&!(c>=0)){alert('成本请填数字');return}
     keepIn();S.extra=S.extra||[];S.extra.push({n,a,q,c});save();cBar();cList();const b=$('#dlg .dlgb');b.scrollTop=b.scrollHeight;};
+  $('#cXf').onclick=()=>{keepIn();xfOut()};
   $('#cClr').onclick=()=>{if(confirm('清空整个报价单（含额外费用）？')){S.cart=[];S.extra=[];save();cBar();dlgClose()}};
   $('#cDep').onchange=e=>{const v=e.target.value.trim();if(v===''){S.dep={p:20}}else if(/%\s*$/.test(v)){const n=parseFloat(v);if(!(n>=0&&n<=100)){alert('百分比请填 0%–100%');e.target.value=depStr();return}S.dep={p:n}}else{const n=parseFloat(v);if(!(n>=0)){alert('请填金额或百分比');e.target.value=depStr();return}S.dep={a:n}}keepIn();save();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
   $('#cNo').onclick=dlgClose;
@@ -607,7 +642,7 @@ function alShow(force){const A=META.alerts||[];const b=$('#alb');b.classList.tog
   const d=dlg(`<h4>⚠ 价格预警（订票前请先看）</h4><p class="hint">官网正在做活动、或官网价低于 Treep 票务价。订票前先去官网确认，避免报价比官网还贵。</p><ul class="alw">${A.map((a,k)=>`<li><span class="aln">${esc(a.nm)}</span>${a.code?` <small style="display:inline">${esc(a.code)}</small>`:''}<button type="button" class="alv" data-k="${k}">查看</button>${a.l.map(t=>`<small>${esc(t)}</small>`).join('')}</li>`).join('')}</ul><div class="dbtn"><button type="button" class="pri" id="alOk">知道了</button></div>`);
   $('#alOk').onclick=()=>{S.alSeen=h;save();dlgClose()};
   d.querySelectorAll('.alv').forEach(x=>x.onclick=()=>{S.alSeen=h;const a=A[+x.dataset.k];S.q=a.code||a.nm;$('#q').value=S.q;S.v='all';S.rg=null;save();dlgClose();setView('all');render()})}
-function start(j){D=j.items;META=j.meta;FX=S.fx||META.rate||4.15;$('#fx').value=FX;$('#qp').value=QP();qbSync();footSet();head();const cd=cartDiff();cBar();if(!cd)setTimeout(alShow,300)}
+function start(j){D=j.items;META=j.meta;FX=S.fx||META.rate||4.15;$('#fx').value=FX;$('#qp').value=QP();qbSync();footSet();head();const cd=cartDiff();cBar();setTimeout(async()=>{if(await xfIn())return;if(!cd)alShow()},300)}
 document.addEventListener('click',e=>{if(e.target.id==='alb')alShow(true)});
 const hx=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function dec(e,raw){const k=await crypto.subtle.importKey('raw',raw,'AES-CBC',false,['decrypt']);
