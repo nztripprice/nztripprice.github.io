@@ -343,7 +343,7 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
     <div class="cq">${x.o[1]?stp('ad'+k,'成人',x.it.ad)+(x.o[2]?stp('ch'+k,'儿童',x.it.ch):''):stp('ad'+k,'数量',x.it.ad)}</div>
     <div class="cs"><span>NZD ${fmt(x.sum)} <small class="cy">≈${ry(x.sum)}</small></span> <button type="button" class="cx" data-k="${k}" aria-label="删除">删除</button></div></div>`).join('')}</div>
     <div class="ct">合计 NZD <b>${fmt(t)}</b> <small>约 ¥${Math.round(t*FX).toLocaleString('zh-CN')}</small><br><small>票务成本 ${fmt(c)}（${ry(c)}）· 回扣 <b class="rb">${fmt(t-c)}</b>（${ry(t-c)}）</small></div>
-    <label class="dl">公司名称（显示在报价单最上面，存在本机，下次不用再填）</label><input id="cCo" type="text" value="${esc(S.co!=null?S.co:(META.co||''))}" placeholder="如：悠游旅行">
+    <label class="dl">公司名称（显示在报价单最上面，存在本机，下次不用再填）</label><input id="cCo" type="text" value="${esc(S.co!=null?S.co:(META.co||''))}" placeholder="如：悠游旅行（自动加「活动报价单」）">
     <label class="dl">客人称呼（显示在报价单上，可不填）</label><input id="cName" type="text" value="${esc(S.cname||'')}" placeholder="如：王先生一家 / 团号">
     <div class="dbtn col"><button type="button" class="pri" id="cImg1">生成「客人报价单」图片</button><button type="button" class="pri2" id="cImg2">生成「内部核算」图片（含回扣）</button>
     <div class="row"><button type="button" id="cClr">清空报价单</button><button type="button" id="cNo">关闭</button></div></div>`);
@@ -365,9 +365,9 @@ function cImg(inn){const L=cLines();const W=750,P=36,SC=2,FF='-apple-system,"Pin
   g.fillStyle='#fff';g.fillRect(0,0,W,8000);
   const hc=inn?'#b42318':'#127f8c';g.fillStyle=hc;g.fillRect(0,0,W,128);
   const now=new Date(),ds=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
-  const co=(S.co!=null?S.co:(META.co||'')).trim(),ttl=inn?(co?co+' · ':'')+'内部核算单（勿发客人）':(co?co.replace(/报价单$/,'')+'报价单':'新西兰活动报价单');
+  const co=(S.co!=null?S.co:(META.co||'')).trim(),ttl=inn?(co?co+' · ':'')+'内部核算单（勿发客人）':(co?co.replace(/(活动)?报价单$/,'')+'活动报价单':'新西兰活动报价单');
   let tf=32;g.font=F(tf,800);while(g.measureText(ttl).width>W-2*P&&tf>20){tf--;g.font=F(tf,800)}txt(ttl,P,58,F(tf,800),'#fff');
-  txt((co&&!inn?'新西兰活动 · ':'')+(S.cname?S.cname+' · ':'')+'报价日期 '+ds+(inn?' · 加价 '+QP()+'%':''),P,98,F(19),'rgba(255,255,255,.92)');
+  txt((S.cname?S.cname+' · ':'')+'报价日期 '+ds+(inn?' · 加价 '+QP()+'%':''),P,98,F(19),'rgba(255,255,255,.92)');
   let y=160,tot=0,cost=0;
   L.forEach((x,k)=>{
     wrap((k+1)+'. '+x.r.nm,W-2*P,F(22,700)).forEach(l=>{txt(l,P,y,F(22,700),'#10222b');y+=31});
@@ -385,7 +385,7 @@ function cImg(inn){const L=cLines();const W=750,P=36,SC=2,FF='-apple-system,"Pin
     txt(`回扣合计 NZD ${fmt(tot-cost)}（${cost?Math.round((tot-cost)/cost*100):0}%） ≈ ¥${Math.round((tot-cost)*FX).toLocaleString('zh-CN')}`,W-P-6,y,F(21,800),'#b42318','right');y+=30}
   y+=40;wrap(inn?`票务价为 Treep 分销价（${META.updated} 更新）。本单仅供内部核算，请勿发给客人。`:'以上价格为新西兰元（NZD），人民币仅供参考。价格及余位以最终预订确认为准。',W-2*P,F(15)).forEach(l=>{txt(l,P,y,F(15),'#93a8ae');y+=22});
   y+=20;const out=document.createElement('canvas');out.width=W*SC;out.height=y*SC;out.getContext('2d').drawImage(cv,0,0);
-  const url=out.toDataURL('image/png');const nm=(co&&!inn?co:'')+(inn?'内部核算':'报价单')+'-'+(S.cname||ds)+'.png';
+  const url=out.toDataURL('image/png');const nm=(co&&!inn?co.replace(/(活动)?报价单$/,''):'')+(inn?'内部核算':'活动报价单')+'-'+(S.cname||ds)+'.png';
   dlg(`<h4>${inn?'内部核算（含回扣，勿发客人）':'客人报价单'}</h4><p class="hint">手机：长按图片 → 保存或发送给朋友。电脑：点「下载图片」。</p><img class="qimg" src="${url}" alt="报价单图片">
     <div class="dbtn"><button type="button" id="iBack">返回报价单</button><a class="pri" href="${url}" download="${esc(nm)}">下载图片</a></div>`);
   $('#iBack').onclick=cList}
