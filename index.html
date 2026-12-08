@@ -232,7 +232,7 @@ const rmb=v=>v?'¥'+Math.round(v*FX).toLocaleString('zh-CN'):'';
 const mr=(lo,hi)=>hi&&hi>lo?money(lo)+'–'+money(hi):money(lo);
 const cny=(a,c)=>a?`<span class="cny">${rmb(a)}${c?' / '+rmb(c):''}</span>`:'';
 const MODE=document.body.dataset.mode;let ROUTE=false;
-const VIEWS=[['all','全部'],['北岛','北岛'],['南岛','南岛'],['route','南岛常用线路'],['tek','特卡波→米尔福德']];
+const VIEWS=[['all','全部'],['北岛','北岛'],['南岛','南岛'],['route','南岛常用线路'],['tek','特卡波→米尔福德'],['west','西海岸']];
 const KEY='nzprice-'+document.title;
 let S={q:'',v:MODE,rg:'',so:'d',vo:false,vn:false,fx:0,qp:null,qm:{},cart:[],extra:[],cname:'',co:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -244,7 +244,7 @@ function child(r){if(r.off)return r.off.tc;const o=r.o.find(o=>o[1]&&o[1]===adul
 function gap(r){return r.off&&r.off.a&&r.off.ta?r.off.a-r.off.ta:null}
 function stopsOf(v){const s=META.stops||[];return v==='tek'?s.slice(s.indexOf('特卡波')):v==='cook'?s.slice(s.indexOf('库克山')):s}
 function base(){const v=S.v;ROUTE=['route','tek','cook'].includes(v);
-  if(v==='all')return D; if(v==='北岛'||v==='南岛')return D.filter(r=>r.is===v);
+  if(v==='all')return D; if(v==='北岛'||v==='南岛')return D.filter(r=>r.is===v);if(v==='west')return D.filter(r=>r.rg==='西海岸冰川');
   const ss=stopsOf(v);return D.filter(r=>r.st&&ss.includes(r.st))}
 const place=r=>ROUTE?r.st:r.rg;
 function filt(){
