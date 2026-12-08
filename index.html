@@ -79,6 +79,8 @@ body.hascart footer{padding-bottom:90px}
 .ct{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;text-align:right;font-size:16px}.ct b{font-size:20px}.ct small{color:var(--mut)}.ct .rb{color:var(--red);font-size:15px}
 .hint{font-size:13px;color:var(--mut);margin:0 0 10px}.qimg{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
 .toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:10px;font-size:15px;z-index:1100;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
+.qt .lb{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.qsrc{display:inline-flex;gap:3px;margin-left:auto}.qsb{border:1px solid var(--lake);background:none;color:var(--lake);border-radius:6px;font-size:11px;padding:0 5px;line-height:18px;cursor:pointer;font-weight:600}.qsb{white-space:nowrap}.qsb.on{background:var(--lake);color:#fff}.qsb:disabled{opacity:.35;cursor:default}.qtd .qsrc{float:none;margin:3px 0 0}
+@media(max-width:640px){.qt .qsrc{display:flex;margin:2px 0 0;flex-basis:100%}.qsb{font-size:10.5px;padding:0 4px}.qsb .qx{display:none}}
 .qt{background:rgba(37,99,235,.07)}
 .big.rng{font-size:16px;white-space:normal;word-break:keep-all}
 .qe{border:0;background:none;color:var(--lake);font-size:13px;padding:0 2px;cursor:pointer;line-height:1}
@@ -291,6 +293,8 @@ if(MOB){const l=document.querySelector('.lg');l.href='https://www.treep.cn/distr
 const QP=()=>S.qp!=null?S.qp:(META.qpct!=null?META.qpct:10);
 const qv=v=>v?Math.ceil(v*(1+QP()/100)):0;
 function quote(r,i){const o=r.o[i];if(!o)return {};const k=r.id+'|'+o[0],m=(S.qm||{})[k]||(META.qm||{})[k];
+  if(m&&m.src){const f=o[4]||[];if(m.src==='tb')return {a:o[1]||0,c:o[1]?o[2]||0:0,u:o[1]?0:o[3]||0,man:1,src:'tb'};
+    if(f[0]||f[2])return {a:o[1]?Math.max(f[0]||0,o[1]):0,c:o[1]&&o[2]?Math.max(f[1]||qv(o[2]),o[2]):0,u:o[1]?0:Math.max(f[2]||f[0]||0,o[3]||0),man:1,src:'off'}}
   if(m&&m.p!=null){const f=v=>v?Math.ceil(v*(1+m.p/100)):0;return {a:f(o[1]),c:f(o[2]),u:o[1]?0:f(o[3]),man:1,pct:m.p}}
   if(m)return {a:o[1]?Math.max(m.a,o[1]):0,c:o[1]&&m.c?Math.max(m.c,o[2]||0):0,u:o[1]?0:Math.max(m.a,o[3]||0),man:1};
   return {a:qv(o[1]),c:qv(o[2]),u:o[1]?0:qv(o[3])}}
@@ -299,8 +303,10 @@ function mainIdx(r){let i=r.off&&r.off.opt?r.o.findIndex(o=>o[0]===r.off.opt):-1
 function qCell(r){const i=mainIdx(r);const q=i>=0?quote(r,i):{};const qa=q.a||q.u,o=r.off;
   if(!qa)return '<div class="qt"><span class="lb">我们报价</span><span class="sm">—</span></div>';
   const ta=i>=0?(r.o[i][1]||r.o[i][3]):0,pm=ta?qa-ta:null;
-  let sv=pm!=null?`<span class="pfb"><i>票务 ${pm>=0?'+':'-'}${Math.round(Math.abs(pm)/ta*100)}%</i><b class="num">$${money(Math.round(Math.abs(pm)*100)/100)}</b><small class="num">${rmb(Math.abs(pm))}</small></span>`:'';if(o&&o.a){const d=o.a-qa;sv+=`<span class="qs ${d>=0?'ok':'bad'}">官网 ${d>=0?'-':'+'}${Math.round(Math.abs(d)/o.a*100)}% $${money(Math.abs(d))}${o.ah>o.a&&d>=0?'起':''} <small>${rmb(Math.abs(d))}</small></span>`}
-  return `<div class="qt"><span class="lb">我们报价 <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button>${q.man?` <span class="man">${q.pct!=null?'+'+q.pct+'%':'手填'}</span>`:''}</span><span class="big num">${money(qa)}</span> <span class="sm num">${q.c?'/ '+money(q.c):''}</span>${cny(qa,q.c)}${sv}</div>`}
+  let sv=pm===0?'<span class="pfb"><i>= 票务价</i></span>':pm!=null?`<span class="pfb"><i>票务 ${pm>=0?'+':'-'}${Math.round(Math.abs(pm)/ta*100)}%</i><b class="num">$${money(Math.round(Math.abs(pm)*100)/100)}</b><small class="num">${rmb(Math.abs(pm))}</small></span>`:'';if(o&&o.a&&o.a===qa){sv+=`<span class="qs ok">= 官网价${o.ah>o.a?'（最低）':''}</span>`}else if(o&&o.a){const d=o.a-qa;sv+=`<span class="qs ${d>=0?'ok':'bad'}">官网 ${d>=0?'-':'+'}${Math.round(Math.abs(d)/o.a*100)}% $${money(Math.abs(d))}${o.ah>o.a&&d>=0?'起':''} <small>${rmb(Math.abs(d))}</small></span>`}
+  return `<div class="qt"><span class="lb">我们报价 <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button>${q.man?` <span class="man">${q.src?(q.src==='tb'?'=票务价':'=官网价'):q.pct!=null?'+'+q.pct+'%':'手填'}</span>`:''}${qsrcB(r,i,q)}</span><span class="big num">${money(qa)}</span> <span class="sm num">${q.c?'/ '+money(q.c):''}</span>${cny(qa,q.c)}${sv}</div>`}
+function qsrcB(r,i,q){const f=r.o[i][4]||[],ho=!!(f[0]||f[2]);return `<span class="qsrc"><button type="button" class="qsb${q.src==='tb'?' on':''}" data-i="${i}" data-s="tb" title="报价=票务价（不加价）">票务<span class="qx">价</span></button><button type="button" class="qsb${q.src==='off'?' on':''}" data-i="${i}" data-s="off"${ho?'':' disabled'} title="${ho?'报价=官网价（浮动价取最低）':'没有官网价'}">官网<span class="qx">价</span></button></span>`}
+function qSrc(r,i,src){const k=r.id+'|'+r.o[i][0];S.qm=S.qm||{};if(S.qm[k]&&S.qm[k].src===src)delete S.qm[k];else S.qm[k]={src};render();reopen(r.id)}
 function qEdit(r,i){const o=r.o[i],k=r.id+'|'+o[0],cur=quote(r,i),unit=!o[1];
   const a=prompt(`我们报价（${unit?'单价':'成人'}，NZD）\n${o[0]}\nTreep ${money(o[1]||o[3])}，按 ${QP()}% 自动是 ${money(qv(o[1]||o[3]))}\n可填价格（如 120），或单独加价百分比（如 15%）\n不能低于 Treep ${money(o[1]||o[3])}；留空 = 恢复自动`,cur.man?(cur.pct!=null?cur.pct+'%':(cur.a||cur.u)):'');
   if(a===null)return;S.qm=S.qm||{};
@@ -426,9 +432,9 @@ function opts(r){const any=r.o.some(o=>o[4]);
   return '<tr class="oh"><td class="n">Treep</td><td class="n">我们报价</td><td class="n">官网</td></tr>'+r.o.map((o,i)=>{const f=o[4],en=(r.oe||[])[i];let d='';
     if(f){const g=f[0]&&o[1]?f[0]-o[1]:(f[2]&&(o[3]||o[1])?f[2]-(o[3]||o[1]):null);if(g!=null)d=`<br><span class="og ${g>0?'up':'dn'}">${g>0?'+':''}${money(g)}${f[0]&&f[5]>f[0]&&o[1]?'~'+(f[5]-o[1]>0?'+':'')+money(f[5]-o[1]):''}</span>`}
     const ob=((r.ob||{})[i]||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}${b[2]?' <s>'+money(b[2])+'</s>':''}</span>`).join('');
-    const q=quote(r,i),qa=q.a||q.u,tb=o[1]||o[3];let qs=qa&&tb?`<br><span class="og pf">票务 ${qa-tb>=0?'+':'-'}${Math.round(Math.abs(qa-tb)/tb*100)}% $${money(Math.round(Math.abs(qa-tb)*100)/100)} <small>${rmb(Math.abs(qa-tb))}</small></span>`:'';
-    if(f&&qa){const oa=f[0]||f[2];if(oa){const sv=oa-qa;qs+=`<br><span class="og ${sv>=0?'sv2':'up'}">官网 ${sv>=0?'-':'+'}${Math.round(Math.abs(sv)/oa*100)}% $${money(Math.abs(sv))} <small>${rmb(Math.abs(sv))}</small></span>`}}
-    return `<tr class="on1"><td colspan="3">${ob?ob+' ':''}${esc(o[0])}${en?`<small class="en">${esc(en)}</small>`:''}${rowInfo(r,i)}${f&&f[3]?`<small class="on">${esc(f[3])}</small>`:''}</td></tr><tr class="pp"><td class="n">${px(o[1],o[2],o[3])}</td><td class="n qtd">${qa?px(q.a,q.c,q.u):'<small>—</small>'}${qa?` <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button><br><button type="button" class="add sm1" data-i="${i}">＋报价单</button>`:''}${q.man?`<br><span class="man">${q.pct!=null?'+'+q.pct+'%':'手填'}</span>`:''}${qs}</td><td class="n">${f?px(f[0],f[1],f[2],f[5],f[6],f[7])+d:'<small>—</small>'}</td></tr>`}).join('')}
+    const q=quote(r,i),qa=q.a||q.u,tb=o[1]||o[3];let qs=qa&&tb&&qa===tb?'<br><span class="og pf">= 票务价</span>':qa&&tb?`<br><span class="og pf">票务 ${qa-tb>=0?'+':'-'}${Math.round(Math.abs(qa-tb)/tb*100)}% $${money(Math.round(Math.abs(qa-tb)*100)/100)} <small>${rmb(Math.abs(qa-tb))}</small></span>`:'';
+    if(f&&qa){const oa=f[0]||f[2];if(oa&&oa===qa)qs+='<br><span class="og sv2">= 官网价</span>';else if(oa){const sv=oa-qa;qs+=`<br><span class="og ${sv>=0?'sv2':'up'}">官网 ${sv>=0?'-':'+'}${Math.round(Math.abs(sv)/oa*100)}% $${money(Math.abs(sv))} <small>${rmb(Math.abs(sv))}</small></span>`}}
+    return `<tr class="on1"><td colspan="3">${ob?ob+' ':''}${esc(o[0])}${en?`<small class="en">${esc(en)}</small>`:''}${rowInfo(r,i)}${f&&f[3]?`<small class="on">${esc(f[3])}</small>`:''}</td></tr><tr class="pp"><td class="n">${px(o[1],o[2],o[3])}</td><td class="n qtd">${qa?px(q.a,q.c,q.u):'<small>—</small>'}${qa?` <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button><br><button type="button" class="add sm1" data-i="${i}">＋报价单</button>`:''}${q.man?`<br><span class="man">${q.src?(q.src==='tb'?'=票务价':'=官网价'):q.pct!=null?'+'+q.pct+'%':'手填'}</span>`:''}${qa?'<br>'+qsrcB(r,i,q):''}${qs}</td><td class="n">${f?px(f[0],f[1],f[2],f[5],f[6],f[7])+d:'<small>—</small>'}</td></tr>`}).join('')}
 function figs(){const B=base();
   const off=B.filter(r=>r.off&&gap(r)!=null);
   const pcts=off.map(r=>gap(r)/r.off.a*100).sort((a,b)=>a-b);
@@ -466,6 +472,7 @@ $('#so').addEventListener('change',e=>{S.so=e.target.value;render()});
 $('#vo').addEventListener('change',e=>{S.vo=e.target.checked;shown=60;render()});
 $('#vn').addEventListener('change',e=>{S.vn=e.target.checked;shown=60;render()});
 $('#more').addEventListener('click',()=>{shown+=60;render()});
+$('#list').addEventListener('click',e=>{const sb=e.target.closest('.qsb');if(sb){e.preventDefault();e.stopPropagation();if(sb.disabled)return;const r=D.find(x=>String(x.id)===sb.closest('.t').dataset.id);qSrc(r,+sb.dataset.i,sb.dataset.s);return}});
 $('#list').addEventListener('click',e=>{const ad=e.target.closest('.add');if(ad){e.preventDefault();e.stopPropagation();const r=D.find(x=>String(x.id)===ad.closest('.t').dataset.id);addDlg(r,+ad.dataset.i);return}});
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.qe');if(!b)return;e.preventDefault();e.stopPropagation();const art=b.closest('.t');const r=D.find(x=>String(x.id)===art.dataset.id);const wasOpen=art.querySelector('details')?.open;qEdit(r,+b.dataset.i);if(wasOpen){const a2=document.querySelector(`#list article[data-id="${r.id}"] details`);if(a2){a2.open=true;a2.dispatchEvent(new Event('toggle'))}}});
 $('#qp').addEventListener('change',e=>{const v=parseFloat(e.target.value);S.qp=(v>=0&&v<=300&&v!==META.qpct)?v:null;e.target.value=QP();render()});
