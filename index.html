@@ -72,6 +72,7 @@ body.hascart footer{padding-bottom:90px}
 .stp{display:flex;align-items:center;gap:8px;margin:10px 0}.stp span{min-width:3em;font-weight:700}.stp button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--ice);color:var(--ink);font-size:20px}.stp input{width:64px;text-align:center;font-size:17px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .dbtn{display:flex;gap:10px;margin-top:16px}.dbtn button,.dbtn a{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .dbtn .pri{background:var(--lake);color:#fff;border-color:var(--lake)}.dbtn .pri2{background:#b42318;color:#fff;border-color:#b42318}.dbtn.col{flex-direction:column}.dbtn .row{display:flex;gap:10px}
+.exs{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}.exs>b{display:block;font-size:14.5px;margin-bottom:6px}.exr{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;font-size:14px}.exr .num{font-weight:800;white-space:nowrap}.exd{border:0;background:none;color:var(--red);font-size:12.5px;margin-left:4px}.exf{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 4px}.exf input{font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}.exf #exN{grid-column:1/-1}.exf button{grid-column:1/-1;min-height:40px;border-radius:8px;border:1px dashed var(--lake);background:none;color:var(--lake);font-weight:700;font-size:14.5px}
 .cl .ci{border-top:1px solid var(--line);padding:10px 0}.cn b{display:block;font-size:14.5px}.cn small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 .cq .stp{margin:6px 0}.cq .stp button{width:32px;height:32px;font-size:17px}.cq .stp input{width:52px;font-size:15px;padding:5px}
 .cy{font-weight:400;color:var(--mut)}.cs{display:flex;justify-content:space-between;align-items:center;font-weight:800}.cx{border:0;background:none;color:var(--red);font-size:13px}
@@ -231,7 +232,7 @@ const cny=(a,c)=>a?`<span class="cny">${rmb(a)}${c?' / '+rmb(c):''}</span>`:'';
 const MODE=document.body.dataset.mode;let ROUTE=false;
 const VIEWS=[['all','全部'],['北岛','北岛'],['南岛','南岛'],['route','南岛常用线路'],['tek','特卡波→米尔福德']];
 const KEY='nzprice-'+document.title;
-let S={q:'',v:MODE,rg:'',so:'d',vo:false,vn:false,fx:0,qp:null,qm:{},cart:[],cname:'',co:null};
+let S={q:'',v:MODE,rg:'',so:'d',vo:false,vn:false,fx:0,qp:null,qm:{},cart:[],extra:[],cname:'',co:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!VIEWS.some(v=>v[0]===S.v))S.v=MODE;
 let D=[],META={},shown=60;
@@ -319,7 +320,8 @@ function cFind(it){const r=D.find(x=>String(x.id)===String(it.id));if(!r)return 
 function cLines(){return S.cart.map(it=>{const f=cFind(it);if(!f)return null;const {r,i,o}=f,q=quote(r,i),rows=[];
   if(o[1]){if(it.ad)rows.push(['成人',it.ad,q.a,o[1]]);if(it.ch&&o[2])rows.push(['儿童',it.ch,q.c||qv(o[2]),o[2]])}
   else if(o[3])rows.push([o[1]?'':'数量',it.ad||1,q.u||qv(o[3]),o[3]]);
-  const sum=rows.reduce((a,x)=>a+x[1]*x[2],0),cost=rows.reduce((a,x)=>a+x[1]*x[3],0);return {it,r,o,rows,sum,cost}}).filter(Boolean)}
+  const sum=rows.reduce((a,x)=>a+x[1]*x[2],0),cost=rows.reduce((a,x)=>a+x[1]*x[3],0);return {it,r,o,rows,sum,cost}}).filter(Boolean)
+  .concat((S.extra||[]).map(e=>{const n=e.q||1,c=e.c!=null?e.c:e.a;return {ex:e,r:{nm:e.n},o:['额外费用'],rows:[['',n,e.a,c]],sum:n*e.a,cost:n*c}}))}
 function dlg(html){let d=$('#dlg');if(!d){d=document.createElement('div');d.id='dlg';d.className='dlg';document.body.appendChild(d);
   d.addEventListener('click',e=>{if(e.target===d)dlgClose()})}d.innerHTML=`<div class="dlgb">${html}</div>`;d.hidden=false;document.body.style.overflow='hidden';return d}
 function dlgClose(){const d=$('#dlg');if(d)d.hidden=true;document.body.style.overflow=''}
@@ -343,21 +345,28 @@ function cBar(){let b=$('#cbar');if(!b){b=document.createElement('button');b.id=
   document.body.classList.toggle('hascart',!!L.length)}
 function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   const t=L.reduce((a,x)=>a+x.sum,0),c=L.reduce((a,x)=>a+x.cost,0);
-  const d=dlg(`<h4>报价单（${L.length} 项）</h4><div class="cl">${L.map((x,k)=>`<div class="ci"><div class="cn"><b>${esc(x.r.nm)}</b><small>${esc(x.o[0])}</small></div>
+  const d=dlg(`<h4>报价单（${L.length} 项）</h4><div class="cl">${L.map((x,k)=>x.ex?'':`<div class="ci"><div class="cn"><b>${esc(x.r.nm)}</b><small>${esc(x.o[0])}</small></div>
     <div class="cq">${x.o[1]?stp('ad'+k,'成人',x.it.ad)+(x.o[2]?stp('ch'+k,'儿童',x.it.ch):''):stp('ad'+k,'数量',x.it.ad)}</div>
     <div class="cs"><span>NZD ${fmt(x.sum)} <small class="cy">≈${ry(x.sum)}</small></span> <button type="button" class="cx" data-k="${k}" aria-label="删除">删除</button></div></div>`).join('')}</div>
-    <div class="ct">合计 NZD <b>${fmt(t)}</b> <small>约 ¥${Math.round(t*FX).toLocaleString('zh-CN')}</small><br><small>票务成本 ${fmt(c)}（${ry(c)}）· 回扣 <b class="rb">${fmt(t-c)}</b>（${ry(t-c)}）</small></div>
+    <div class="exs"><b>额外费用</b>${L.filter(x=>x.ex).map(x=>{const e=x.ex,j=S.extra.indexOf(e);return `<div class="exr"><span>${esc(e.n)} <small class="cy">NZD ${fmt(e.a)} × ${e.q||1}${e.c!=null&&e.c!==e.a?' · 成本 '+fmt(e.c):''}</small></span><span class="num">NZD ${fmt(x.sum)} <button type="button" class="exd" data-j="${j}">删除</button></span></div>`}).join('')}
+    <div class="exf"><input id="exN" type="text" placeholder="名称，如：机场接送 / 导游费"><input id="exA" type="number" inputmode="decimal" placeholder="单价 NZD"><input id="exQ" type="number" inputmode="numeric" placeholder="数量" value="1"><input id="exC" type="number" inputmode="decimal" placeholder="成本单价（可不填）"><button type="button" id="exAdd">＋添加</button></div>
+    <small class="cy">成本不填 = 和单价一样（没有回扣）；内部核算图会显示成本和回扣。</small></div>
+    <div class="ct">合计 NZD <b>${fmt(t)}</b> <small>约 ¥${Math.round(t*FX).toLocaleString('zh-CN')}</small><br><small>${L.some(x=>x.ex)?'成本':'票务成本'} ${fmt(c)}（${ry(c)}）· 回扣 <b class="rb">${fmt(t-c)}</b>（${ry(t-c)}）</small></div>
     <label class="dl">公司名称（显示在报价单最上面，存在本机，下次不用再填）</label><input id="cCo" type="text" value="${esc(S.co!=null?S.co:(META.co||''))}" placeholder="如：悠游旅行（自动加「活动报价单」）">
     <label class="dl">客人称呼（显示在报价单上，可不填）</label><input id="cName" type="text" value="${esc(S.cname||'')}" placeholder="如：王先生一家 / 团号">
     <div class="dbtn col"><button type="button" class="pri" id="cImg1">生成「客人报价单」图片</button><button type="button" class="pri2" id="cImg2">生成「内部核算」图片（含回扣）</button>
     <div class="row"><button type="button" id="cClr">清空报价单</button><button type="button" id="cNo">关闭</button></div></div>`);
   const L0=L;stpWire(d);
-  d.querySelectorAll('.cq input,.cq button').forEach(el=>{const h=()=>{L0.forEach((x,k)=>{const a=d.querySelector('#q_ad'+k),c2=d.querySelector('#q_ch'+k);x.it.ad=a?+a.value||0:0;x.it.ch=c2?+c2.value||0:0});
+  d.querySelectorAll('.cq input,.cq button').forEach(el=>{const h=()=>{L0.forEach((x,k)=>{if(x.ex)return;const a=d.querySelector('#q_ad'+k),c2=d.querySelector('#q_ch'+k);x.it.ad=a?+a.value||0:0;x.it.ch=c2?+c2.value||0:0});
     S.cart=S.cart.filter(it=>it.ad||it.ch);save();cBar();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
     if(el.tagName==='INPUT')el.onchange=h;else el.addEventListener('click',()=>setTimeout(h,0))});
   d.querySelectorAll('.cx').forEach(b=>b.onclick=()=>{S.cart.splice(S.cart.indexOf(L0[+b.dataset.k].it),1);save();cBar();cList()});
   $('#cName').onchange=e=>{S.cname=e.target.value.trim();save()};$('#cCo').onchange=e=>{S.co=e.target.value.trim();save()};const keepIn=()=>{S.cname=$('#cName').value.trim();S.co=$('#cCo').value.trim();save()};
-  $('#cClr').onclick=()=>{if(confirm('清空整个报价单？')){S.cart=[];save();cBar();dlgClose()}};
+  d.querySelectorAll('.exd').forEach(b=>b.onclick=()=>{S.extra.splice(+b.dataset.j,1);save();cBar();cList()});
+  $('#exAdd').onclick=()=>{const n=$('#exN').value.trim(),a=parseFloat($('#exA').value),q=parseInt($('#exQ').value)||1,cs=$('#exC').value.trim();
+    if(!n){alert('请填费用名称');return}if(!(a>0)){alert('请填单价');return}const c=cs===''?null:parseFloat(cs);if(c!=null&&!(c>=0)){alert('成本请填数字');return}
+    keepIn();S.extra=S.extra||[];S.extra.push({n,a,q,c});save();cBar();cList();const b=$('#dlg .dlgb');b.scrollTop=b.scrollHeight;};
+  $('#cClr').onclick=()=>{if(confirm('清空整个报价单（含额外费用）？')){S.cart=[];S.extra=[];save();cBar();dlgClose()}};
   $('#cNo').onclick=dlgClose;
   $('#cImg1').onclick=()=>{keepIn();cImg(false)};
   $('#cImg2').onclick=()=>{keepIn();cImg(true)}}
@@ -378,14 +387,14 @@ function cImg(inn){const L=cLines();const W=750,P=36,SC=2,FF='-apple-system,"Pin
     wrap(x.o[0],W-2*P,F(17)).forEach(l=>{txt(l,P,y,F(17),'#5b6e76');y+=25});y+=6;
     x.rows.forEach(rw=>{const [lb,n,p,tp]=rw;
       txt(`${lb?lb+' ':''}NZD ${fmt(p)}（${ry(p)}）× ${n}`,P+8,y,F(19),'#10222b');txt('NZD '+fmt(p*n)+'  ≈'+ry(p*n),W-P,y,F(19,700),'#10222b','right');y+=29;
-      if(inn){const m=(p-tp)*n;txt(`票务 ${fmt(tp)} × ${n} = ${fmt(tp*n)}`,P+8,y,F(16),'#5b6e76');txt(`回扣 ${m>=0?'+':''}${fmt(m)} ≈${ry(m)}`,W-P,y,F(16,700),'#b42318','right');y+=26}});
+      if(inn){const m=(p-tp)*n;txt(`${x.ex?'成本':'票务'} ${fmt(tp)} × ${n} = ${fmt(tp*n)}`,P+8,y,F(16),'#5b6e76');txt(`回扣 ${m>=0?'+':''}${fmt(m)} ≈${ry(m)}`,W-P,y,F(16,700),'#b42318','right');y+=26}});
     tot+=x.sum;cost+=x.cost;
     txt(`小计 NZD ${fmt(x.sum)} ≈${ry(x.sum)}`+(inn?`  ·  回扣 ${fmt(x.sum-x.cost)}`:''),W-P,y,F(17,700),inn?'#b42318':'#127f8c','right');y+=18;
     g.strokeStyle='#d5e3e6';g.lineWidth=1;g.setLineDash([5,4]);g.beginPath();g.moveTo(P,y);g.lineTo(W-P,y);g.stroke();g.setLineDash([]);y+=36});
   const bh=inn?225:150;g.fillStyle=inn?'#fef3f2':'#e7f4f5';g.fillRect(P-12,y-10,W-2*P+24,bh);
   y+=30;txt('合计',P+6,y+4,F(24,800),'#10222b');txt('NZD '+fmt(tot),W-P-6,y+8,F(36,800),inn?'#b42318':'#127f8c','right');y+=46;
   txt(`≈ 人民币 ${ry(tot)}`,W-P-6,y+4,F(24,800),inn?'#b42318':'#127f8c','right');y+=30;txt(`汇率 1 NZD = ¥${FX}`,W-P-6,y,F(15),'#5b6e76','right');y+=30;
-  if(inn){txt(`票务成本合计 NZD ${fmt(cost)} ≈${ry(cost)}`,W-P-6,y,F(19),'#10222b','right');y+=32;
+  if(inn){txt(`${L.some(x=>x.ex)?'成本合计（票务+额外）':'票务成本合计'} NZD ${fmt(cost)} ≈${ry(cost)}`,W-P-6,y,F(19),'#10222b','right');y+=32;
     txt(`回扣合计 NZD ${fmt(tot-cost)}（${cost?Math.round((tot-cost)/cost*100):0}%） ≈ ¥${Math.round((tot-cost)*FX).toLocaleString('zh-CN')}`,W-P-6,y,F(21,800),'#b42318','right');y+=30}
   y+=40;wrap(inn?`票务价为 Treep 分销价（${META.updated} 更新）。本单仅供内部核算，请勿发给客人。`:'以上价格为新西兰元（NZD），人民币仅供参考。价格及余位以最终预订确认为准。',W-2*P,F(15)).forEach(l=>{txt(l,P,y,F(15),'#93a8ae');y+=22});
   y+=20;const out=document.createElement('canvas');out.width=W*SC;out.height=y*SC;out.getContext('2d').drawImage(cv,0,0);
