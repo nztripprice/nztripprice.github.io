@@ -432,18 +432,19 @@ function qLoad(e,copy){const P=e.d||{};S.cart=JSON.parse(JSON.stringify(P.cart||
   toast(copy?'已复制一份，改好客人称呼就能用':'已打开「'+(e.cname||'未填客人')+'」')}
 function qNew(){qArchive();S.cart=[];S.extra=[];S.cname='';S.qid=null;S.qsrc='';S.cs=null;save();cBar();dlgClose();toast('已新建空白报价单，去加活动吧；原来那单已存进「我的报价单」')}
 let qQ='';
-function qList(){const a=qAll(),q=qQ.trim().toLowerCase(),cur=!qEmpty()&&(!q||(S.cname||'').toLowerCase().includes(q)||(S.qsrc||'').toLowerCase().includes(q)||(S.cart||[]).some(it=>(it.n||'').toLowerCase().includes(q)));
+function qList(){const a=qAll(),cur=!qEmpty(),sk=(c,src,cart)=>esc([c||'未填客人',src||''].concat((cart||[]).map(it=>it.n||'')).join(' ').toLowerCase());
   const L=cur&&D&&D.length?cLines():[],curSum=L.reduce((x,y)=>x+y.sum,0);
-  const rows=a.filter(e=>e.id!==S.qid||qEmpty()).filter(e=>!q||(e.cname||'').toLowerCase().includes(q)||(e.src||'').toLowerCase().includes(q)||((e.d&&e.d.cart)||[]).some(it=>(it.n||'').toLowerCase().includes(q)));
+  const rows=a.filter(e=>e.id!==S.qid||qEmpty());
   const tag=e=>`<span class="qst ${e.done?'ok':''}">${e.done?'已出报价':'进行中'}</span>${e.src?`<span class="qsr">${esc(e.src)}</span>`:''}`;
   const d=dlg(`<h4>📁 我的报价单</h4><p class="hint">切换、新建、导入别人发来的、出图时都会自动存档，最多留最近 ${QMAX} 单。只存在这台设备的这个浏览器里；换设备请用「扫码 / 发链接」。</p>
     <div class="qtop"><input id="qS" type="search" placeholder="搜客人称呼、来源或活动名" value="${esc(qQ)}"><button type="button" class="pri" id="qN">＋ 新建报价单</button></div>
-    ${cur?`<div class="qi qcur"><div class="qh"><b>${esc(S.cname||'未填客人')}</b><span class="qst now">正在做</span>${S.qsrc?`<span class="qsr">${esc(S.qsrc)}</span>`:''}</div><small class="cy">${L.length} 项 · NZD ${fmt(curSum)} ≈${ry(curSum)}</small><div class="qb"><button type="button" id="qCur">打开</button></div></div>`:''}
-    ${rows.length?rows.map(e=>`<div class="qi"><div class="qh"><b>${esc(e.cname||'未填客人')}</b>${tag(e)}</div><small class="cy">${e.n||0} 项 · NZD ${fmt(e.sum||0)} ≈${ry(e.sum||0)} · ${qWhen(e.t)}</small>
-      <div class="qb" data-id="${e.id}"><button type="button" class="qo">打开</button><button type="button" class="qc">复制一份</button><button type="button" class="qd">删除</button></div></div>`).join(''):`<p class="hint" style="text-align:center">${q?'没有找到符合的报价单':'还没有存档的报价单'}</p>`}
+    ${cur?`<div class="qi qcur" data-s="${sk(S.cname,S.qsrc,S.cart)}"><div class="qh"><b>${esc(S.cname||'未填客人')}</b><span class="qst now">正在做</span>${S.qsrc?`<span class="qsr">${esc(S.qsrc)}</span>`:''}</div><small class="cy">${L.length} 项 · NZD ${fmt(curSum)} ≈${ry(curSum)}</small><div class="qb"><button type="button" id="qCur">打开</button></div></div>`:''}
+    ${rows.length?rows.map(e=>`<div class="qi" data-s="${sk(e.cname,e.src,e.d&&e.d.cart)}"><div class="qh"><b>${esc(e.cname||'未填客人')}</b>${tag(e)}</div><small class="cy">${e.n||0} 项 · NZD ${fmt(e.sum||0)} ≈${ry(e.sum||0)} · ${qWhen(e.t)}</small>
+      <div class="qb" data-id="${e.id}"><button type="button" class="qo">打开</button><button type="button" class="qc">复制一份</button><button type="button" class="qd">删除</button></div></div>`).join('')+'<p class="hint" id="qE" style="text-align:center" hidden>没有找到符合的报价单</p>':`<p class="hint" style="text-align:center">还没有存档的报价单</p>`}
     <div class="dbtn"><button type="button" id="qX">关闭</button></div>`);
   $('#qX').onclick=dlgClose;$('#qN').onclick=qNew;if(cur)$('#qCur').onclick=cList;
-  const sI=$('#qS');sI.oninput=()=>{qQ=sI.value;const pos=sI.selectionStart;qList();const n=$('#qS');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}};
+  const sI=$('#qS');let ime=false;const flt=()=>{qQ=sI.value;const q=qQ.trim().toLowerCase();let n=0;d.querySelectorAll('.qi[data-s]').forEach(el=>{const ok=!q||el.dataset.s.includes(q);el.hidden=!ok;if(ok)n++});const E=$('#qE');if(E)E.hidden=!!n||!q};
+  sI.addEventListener('compositionstart',()=>ime=true);sI.addEventListener('compositionend',()=>{ime=false;flt()});sI.addEventListener('input',e=>{if(!ime&&!e.isComposing)flt()});flt();
   d.querySelectorAll('.qb[data-id]').forEach(b=>{const e=a.find(x=>x.id===b.dataset.id);if(!e)return;
     b.querySelector('.qo').onclick=()=>{qArchive();qLoad(e,false)};
     b.querySelector('.qc').onclick=()=>{qArchive();qLoad(e,true)};
