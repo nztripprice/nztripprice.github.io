@@ -213,7 +213,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 .bar .fxd{flex:1 1 40%;min-width:0}.bar .fxd[open]{flex-basis:100%}.fxd summary{min-height:36px;font-size:13px;line-height:1.3;border:1px solid var(--line);border-radius:8px;padding:2px 8px}.fxd .pk{display:none}
 }
 .upb{display:block;width:100%;margin:8px 0 0;border:0;border-radius:10px;background:#fbbf24;color:#422006;font-weight:800;font-size:14px;padding:9px 12px;cursor:pointer}.upb[hidden]{display:none}
-#foot{padding-bottom:12px!important}.acct{display:flex;gap:10px;justify-content:center;padding:4px 16px 110px}.acct button{border:1px solid var(--line);background:none;color:var(--lake);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}.acct #lob{color:var(--mut,#5b6e76)}
+#foot{padding-bottom:12px!important}.acct{display:flex;gap:6px;margin-left:auto}.acct button{border:1px solid var(--line);background:none;color:var(--lake);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}main{padding-bottom:110px}@media(max-width:640px){.bar .acct{flex:1 1 100%;margin:0}.bar .acct button{flex:1 1 0;padding:6px 2px;font-size:12px}}.acct #lob{color:var(--mut,#5b6e76)}
 .qbs{display:grid;gap:6px;width:100%}.qbl{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-weight:600}.qbl input[type=number]{width:62px}.qbh{color:var(--mut,#5b6e76);font-size:12px}.crl input[type=radio]{margin:0 4px 0 0}
 #cXf{background:none;border:1.5px dashed var(--lake);color:var(--lake)}
 .cdf{margin:4px 0 12px;padding-left:18px;font-size:13px;line-height:1.6}.cdf.gone li{color:#dc2626}
@@ -245,6 +245,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
   <label class="chk"><input type="checkbox" id="vn">只看新上架·变价·优惠<b id="vnc"></b></label>
   <details class="fxd" id="fxd"><summary id="fxs">汇率</summary><div class="fxb"><label class="rt">1 NZD = ¥<input id="fx" type="number" step="0.0001" min="1" inputmode="decimal" placeholder="填汇率" aria-label="手动填写汇率"></label><span class="rtref" id="rtref"></span></div></details>
   <details class="fxd" id="qd"><summary id="qsum">我们报价</summary><div class="fxb"><div class="qbs"><label class="qbl"><input type="radio" name="qb" value="tb"> 以票务为基础：Treep 价 + <input id="qp" type="number" step="1" min="0" max="300" inputmode="decimal" aria-label="报价加价百分比">%</label><label class="qbl"><input type="radio" name="qb" value="off"> 以官网为基础：官网价 <input id="qo" type="number" step="1" min="-90" max="100" inputmode="decimal" aria-label="官网价百分比">%</label><small class="qbh">官网填 -5 = 比官网便宜 5%；不会低于票务价；没有官网价的项目按 Treep + 加价%。</small></div><span class="rtref">向上取整到 1 纽币。单个价格点「✎」可手填（只存在这台手机/电脑）。</span><button type="button" id="qclr" class="qclr">清除我手填的报价</button></div></details>
+  <div class="acct"><button type="button" id="qlb">📁 我的报价单</button><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
 </div></div>
 <main>
   <div class="cnt" id="cnt"></div>
@@ -253,7 +254,6 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
   <button class="more" id="more" hidden>显示更多</button>
 </main>
 <footer id="foot"></footer>
-<div class="acct"><button type="button" id="qlb">📁 我的报价单</button><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
 <script>
 {
 const $=s=>document.querySelector(s);
