@@ -146,6 +146,10 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
 .t .note,.t details{grid-column:1/-1}
 .t:hover{background:var(--ice)}
 }
+.cntw{display:flex;align-items:center;gap:10px}.cntw .cnt{flex:1;min-width:0}.xa{border:1px solid var(--line);background:none;color:var(--lake);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.t{cursor:pointer}.t .m{position:relative;padding-right:40px}.xp{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:var(--mut);cursor:pointer;padding:0}.xp::before{content:'';display:block;width:8px;height:8px;margin:9px auto 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-135deg);transition:transform .15s}.t.cl .xp::before{transform:rotate(45deg);margin-top:6px}
+.t.cl .meta,.t.cl .cal,.t.cl details,.t.cl .note,.t.cl .cny,.t.cl .pr .qt,.t.cl .pr .sv{display:none}.t.cl .pr{grid-template-columns:1fr 1fr}.t.cl .m{padding-bottom:6px}
+@media(min-width:900px){.t.cl .pr{grid-template-columns:140px 185px 150px 130px}.t.cl .pr .qt,.t.cl .pr .sv{display:block;visibility:hidden}.t.cl .m,.t.cl .pr>div{padding-top:8px;padding-bottom:8px}}
 .plts{display:none}
 .hrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.hrow .login{margin:0}
 @media(max-width:640px){
@@ -254,7 +258,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
   <div class="acct"><button type="button" id="rcb">📥 接收报价单</button><button type="button" id="qlb">📁 我的报价单</button><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
 </div></div>
 <main>
-  <div class="cnt" id="cnt"></div>
+  <div class="cntw"><div class="cnt" id="cnt"></div><button type="button" id="xa" class="xa">▾ 全部展开</button></div>
   <div class="hd"><span>活动</span><span>Treep 成人 / 儿童</span><span>我们报价</span><span>官网 成人 / 儿童</span><span>差价</span></div>
   <div id="list"><div class="empty">正在加载价格数据…</div></div>
   <button class="more" id="more" hidden>显示更多</button>
@@ -296,13 +300,15 @@ function filt(){
   else L.sort((a,b)=>(b.off?1:0)-(a.off?1:0));
   return L;
 }
+const EXP=new Set();const isX=r=>!!S.xa!==EXP.has(String(r.id));
+function xaSync(){const b=$('#xa');if(b)b.textContent=S.xa?'▴ 全部收起':'▾ 全部展开'}
 function card(r){
   const a=adult(r),c=child(r),g=gap(r),o=r.off;
   const unit=!r.off&&!r.o.some(x=>x[1]);
   const pct=g!=null&&o.a?Math.round(g/o.a*100):null;
   const multi=r.o.length>1;
-  return `<article class="t" data-id="${esc(r.id)}">
-  <div class="m"><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">Treep 订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${(r.bd||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}</span>`).join('')}${cardInfo(r)}${!multi||o?'':`<span>显示最低价</span>`}</div></div>${r.al?`<div class="cal">⚠ ${r.al.map(esc).join('<br>⚠ ')}</div>`:''}
+  return `<article class="t${isX(r)?'':' cl'}" data-id="${esc(r.id)}">
+  <div class="m"><button type="button" class="xp" aria-label="展开或收起详情"></button><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">Treep 订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${(r.bd||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}</span>`).join('')}${cardInfo(r)}${!multi||o?'':`<span>显示最低价</span>`}</div></div>${r.al?`<div class="cal">⚠ ${r.al.map(esc).join('<br>⚠ ')}</div>`:''}
   <div class="pr">
     <div><span class="lb">Treep ${unit?'单价':'成人 / 儿童'}</span><span class="big num">${money(a)}</span> <span class="sm num">${!unit&&c?'/ '+money(c):''}</span>${cny(a,!unit&&c)}</div>
     ${qCell(r)}
@@ -316,7 +322,7 @@ function render(){if(typeof cBar==='function'&&D&&D.length)setTimeout(cBar,0);
   const L=filt();
   {const n=base().filter(r=>r.bd).length;$('#vnc').textContent=n?n:''}
   $('#cnt').textContent=`共 ${L.length} 个活动`+(S.vo?'':`，其中 ${L.filter(r=>r.off).length} 个已核对官网价`);
-  $('#list').innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<div class="empty">没有匹配的活动，换个关键词试试</div>';
+  xaSync();$('#list').innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<div class="empty">没有匹配的活动，换个关键词试试</div>';
   $('#more').hidden=L.length<=shown;$('#more').textContent=`显示更多（还有 ${L.length-shown} 个）`;
   document.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===S.rg)));
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.v)));
@@ -935,6 +941,11 @@ function pltApply(){document.querySelector('.top').classList.toggle('po',!!OPEN)
   document.querySelectorAll('#plts .plt').forEach(b=>{const o=b.dataset.g===OPEN;b.setAttribute('aria-expanded',String(o));b.textContent=(b.dataset.g==='地点'?(o?'收起':'展开'):b.dataset.g)+(o?' ▴':' ▾');b.classList.toggle('on',o)})}
 $('#plts').addEventListener('click',e=>{const b=e.target.closest('.plt');if(!b)return;OPEN=OPEN===b.dataset.g?'':b.dataset.g;pltApply()});
 plhSet();pltRender();
+$('#list').addEventListener('click',e=>{const art=e.target.closest('.t');if(!art)return;
+  const xp=e.target.closest('.xp');if(!xp){if(e.target.closest('a,button,input,select,textarea,label,summary,details,.qsb,.qe'))return;
+    if(!art.classList.contains('cl')&&!e.target.closest('.m'))return;if(String(getSelection&&getSelection())!=='')return}
+  const id=art.dataset.id,open=art.classList.contains('cl');if(EXP.has(id))EXP.delete(id);else EXP.add(id);art.classList.toggle('cl',!open)});
+$('#xa').onclick=()=>{S.xa=!S.xa;EXP.clear();save();render()};
 $('#list').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open)return;const t=d.querySelector('table');if(t.rows.length)return;const r=D.find(x=>String(x.id)===d.closest('.t').dataset.id);t.innerHTML=opts(r);t.classList.toggle('x',r.o.some(o=>o[4]))},true);
 const footSet=()=>$('#foot').innerHTML='所有价格以新西兰元 NZD 为准，人民币按「汇率」换算，仅供参考（汇率可改，改后会记住）。差价 = 官网成人价 − Treep 成人价（单人）。「我们报价」= Treep 价 + 加价%（顶部可改，向上取整到 1 纽币），点「✎」可手填单个价格（只存在本机），下面写比票务（Treep）多多少和比官网省多少，高于官网会标红。「提前X天 HH:MM前」是 Treep 要求的最晚下单时间；库存（有位日期、30天内有位天数、余位）是 '+esc(META.stockAt||'')+' 从 Treep 抓的，之后可能变，下单前点「Treep ↗」看实时库存；「需确认位置」表示该选项 Treep 不管库存，要等供应商确认。官网价标“from”的为起价；RealNZ、TSS 蒸汽船等官网价随日期和场次浮动，显示为「最低–最高」并标「随日期变」，差价也按最低~最高显示，以官网下单当天价格为准；未核对的活动请点“官网 ↗”现场查。每天早上自动更新一次。';
 function alShow(force){const A=META.alerts||[];const b=$('#alb');b.classList.toggle('on',!!A.length);b.textContent='⚠ 价格预警 '+A.length;if(!A.length)return;
