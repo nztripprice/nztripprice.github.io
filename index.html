@@ -147,7 +147,7 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
 .t:hover{background:var(--ice)}
 }
 .cntw{display:flex;align-items:center;gap:10px}.cntw .cnt{flex:1;min-width:0}.xa{border:1px solid var(--line);background:none;color:var(--lake);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
-.t{cursor:pointer}.t .m{position:relative;padding-right:40px}.xp{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:var(--mut);cursor:pointer;padding:0}.xp::before{content:'';display:block;width:8px;height:8px;margin:9px auto 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-135deg);transition:transform .15s}.t.cl .xp::before{transform:rotate(45deg);margin-top:6px}
+.t{cursor:pointer}.t .m{position:relative;padding-right:76px!important}.fv{position:absolute;top:4px;right:38px;width:34px;height:34px;border:0;background:none;cursor:pointer;padding:0;font-size:21px;line-height:34px;color:var(--mut)}.fv::before{content:'☆'}.fv.on{color:#f5b301}.fv.on::before{content:'★'}#vfc{margin-left:4px;color:#d39b00}.xp{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:var(--mut);cursor:pointer;padding:0}.xp::before{content:'';display:block;width:8px;height:8px;margin:9px auto 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-135deg);transition:transform .15s}.t.cl .xp::before{transform:rotate(45deg);margin-top:6px}
 .t.cl .meta,.t.cl .cal,.t.cl details,.t.cl .note,.t.cl .cny,.t.cl .pr .qt,.t.cl .pr .sv{display:none}.t.cl .pr{grid-template-columns:1fr 1fr}.t.cl .m{padding-bottom:6px}
 @media(min-width:900px){.t.cl .pr{grid-template-columns:140px 185px 150px 130px}.t.cl .pr .qt,.t.cl .pr .sv{display:block;visibility:hidden}.t.cl .m,.t.cl .pr>div{padding-top:8px;padding-bottom:8px}}
 .plts{display:none}
@@ -253,6 +253,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
   </select>
   <label class="chk"><input type="checkbox" id="vo">只看有官网价</label>
   <label class="chk"><input type="checkbox" id="vn">只看新上架·变价·优惠<b id="vnc"></b></label>
+  <label class="chk"><input type="checkbox" id="vf">⭐ 只看我的常用<b id="vfc"></b></label>
   <details class="fxd" id="fxd"><summary id="fxs">汇率</summary><div class="fxb"><label class="rt">1 NZD = ¥<input id="fx" type="number" step="0.0001" min="1" inputmode="decimal" placeholder="填汇率" aria-label="手动填写汇率"></label><span class="rtref" id="rtref"></span></div></details>
   <details class="fxd" id="qd"><summary id="qsum">我们报价</summary><div class="fxb"><div class="qbs"><label class="qbl"><input type="radio" name="qb" value="tb"> 以票务为基础：Treep 价 + <input id="qp" type="number" step="1" min="0" max="300" inputmode="decimal" aria-label="报价加价百分比">%</label><label class="qbl"><input type="radio" name="qb" value="off"> 以官网为基础：官网价 <input id="qo" type="number" step="1" min="-90" max="100" inputmode="decimal" aria-label="官网价百分比">%</label><small class="qbh">官网填 -5 = 比官网便宜 5%；不会低于票务价；没有官网价的项目按 Treep + 加价%。</small></div><span class="rtref">向上取整到 1 纽币。单个价格点「✎」可手填（只存在这台手机/电脑）。</span><button type="button" id="qclr" class="qclr">清除我手填的报价</button></div></details>
   <div class="acct"><button type="button" id="rcb">📥 接收报价单</button><button type="button" id="qlb">📁 我的报价单</button><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
@@ -291,7 +292,7 @@ function base(){const v=S.v;ROUTE=['route','tek','cook'].includes(v);
 const place=r=>ROUTE?r.st:r.rg;
 function filt(){
   const q=S.q.trim().toLowerCase();
-  let L=base().filter(r=>(!S.rg||place(r)===S.rg)&&(!S.vo||r.off)&&(!S.vn||r.bd)&&
+  let L=base().filter(r=>(!S.rg||place(r)===S.rg)&&(!S.vo||r.off)&&(!S.vn||r.bd)&&(!S.vf||isF(r.id))&&
     (!q||(r.code+' '+r.nm+' '+r.rg+' '+(r.st||'')+' '+r.o.map(o=>o[0]).join(' ')).toLowerCase().includes(q)));
   if(S.so==='s')L.sort((a,b)=>(gap(b)??-1e9)-(gap(a)??-1e9));
   else if(S.so==='lo')L.sort((a,b)=>(adult(a)||1e9)-(adult(b)||1e9));
@@ -300,6 +301,7 @@ function filt(){
   else L.sort((a,b)=>(b.off?1:0)-(a.off?1:0));
   return L;
 }
+const isF=id=>(S.fav||[]).includes(String(id));
 const EXP=new Set();const isX=r=>!!S.xa!==EXP.has(String(r.id));
 function xaSync(){const b=$('#xa');if(b)b.textContent=S.xa?'▴ 全部收起':'▾ 全部展开'}
 function card(r){
@@ -308,7 +310,7 @@ function card(r){
   const pct=g!=null&&o.a?Math.round(g/o.a*100):null;
   const multi=r.o.length>1;
   return `<article class="t${isX(r)?'':' cl'}" data-id="${esc(r.id)}">
-  <div class="m"><button type="button" class="xp" aria-label="展开或收起详情"></button><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">Treep 订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${(r.bd||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}</span>`).join('')}${cardInfo(r)}${!multi||o?'':`<span>显示最低价</span>`}</div></div>${r.al?`<div class="cal">⚠ ${r.al.map(esc).join('<br>⚠ ')}</div>`:''}
+  <div class="m"><button type="button" class="fv${isF(r.id)?' on':''}" aria-pressed="${isF(r.id)}" aria-label="加入或移出我的常用" title="加入 / 移出我的常用"></button><button type="button" class="xp" aria-label="展开或收起详情"></button><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">Treep 订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${(r.bd||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}</span>`).join('')}${cardInfo(r)}${!multi||o?'':`<span>显示最低价</span>`}</div></div>${r.al?`<div class="cal">⚠ ${r.al.map(esc).join('<br>⚠ ')}</div>`:''}
   <div class="pr">
     <div><span class="lb">Treep ${unit?'单价':'成人 / 儿童'}</span><span class="big num">${money(a)}</span> <span class="sm num">${!unit&&c?'/ '+money(c):''}</span>${cny(a,!unit&&c)}</div>
     ${qCell(r)}
@@ -320,9 +322,9 @@ function card(r){
 }
 function render(){if(typeof cBar==='function'&&D&&D.length)setTimeout(cBar,0);
   const L=filt();
-  {const n=base().filter(r=>r.bd).length;$('#vnc').textContent=n?n:''}
+  {const n=base().filter(r=>r.bd).length;$('#vnc').textContent=n?n:'';$('#vfc').textContent=(S.fav||[]).length||''}
   $('#cnt').textContent=`共 ${L.length} 个活动`+(S.vo?'':`，其中 ${L.filter(r=>r.off).length} 个已核对官网价`);
-  xaSync();$('#list').innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<div class="empty">没有匹配的活动，换个关键词试试</div>';
+  xaSync();$('#list').innerHTML=L.length?L.slice(0,shown).map(card).join(''):(S.vf&&!(S.fav||[]).length?'<div class="empty">还没有常用活动：在活动右上角点 ☆ 就能加入，以后勾「⭐ 只看我的常用」一下就找到</div>':'<div class="empty">没有匹配的活动，换个关键词试试</div>');
   $('#more').hidden=L.length<=shown;$('#more').textContent=`显示更多（还有 ${L.length-shown} 个）`;
   document.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===S.rg)));
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.v)));
@@ -913,11 +915,15 @@ function strip(){
 }
 function setView(v,init){S.v=v;ROUTE=['route','tek','cook'].includes(v);const src=strip();
   if(S.rg&&!src.includes(S.rg))S.rg='';if(!init)shown=60;figs();render()}
-$('#q').value=S.q;$('#so').value=S.so;$('#vo').checked=S.vo;$('#vn').checked=S.vn;
+$('#q').value=S.q;$('#so').value=S.so;$('#vo').checked=S.vo;$('#vn').checked=S.vn;$('#vf').checked=!!S.vf;
 $('#q').addEventListener('input',e=>{S.q=e.target.value;shown=60;render()});
 $('#so').addEventListener('change',e=>{S.so=e.target.value;render()});
 $('#vo').addEventListener('change',e=>{S.vo=e.target.checked;shown=60;render()});
 $('#vn').addEventListener('change',e=>{S.vn=e.target.checked;shown=60;render()});
+$('#vf').addEventListener('change',e=>{S.vf=e.target.checked;shown=60;render();if(S.vf)window.scrollTo({top:$('#list').getBoundingClientRect().top+scrollY-140,behavior:'smooth'})});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.fv');if(!b)return;e.preventDefault();e.stopPropagation();const id=String(b.closest('.t').dataset.id);
+  const f=(S.fav||[]).filter(x=>x!==id),on=f.length===(S.fav||[]).length;if(on)f.unshift(id);S.fav=f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('#vfc').textContent=f.length||'';save();
+  toast(on?'已加入「我的常用」（勾「⭐ 只看我的常用」快速找到）':'已从「我的常用」移出');if(!on&&S.vf)render()},true);
 $('#more').addEventListener('click',()=>{shown+=60;render()});
 $('#list').addEventListener('click',e=>{const sb=e.target.closest('.qsb');if(sb){e.preventDefault();e.stopPropagation();if(sb.dataset.na){toast('这个选项还没有官网价，不能按官网价报');return}const r=D.find(x=>String(x.id)===sb.closest('.t').dataset.id);qSrc(r,+sb.dataset.i,sb.dataset.s);return}});
 $('#list').addEventListener('click',e=>{const ad=e.target.closest('.add');if(ad){e.preventDefault();e.stopPropagation();const r=D.find(x=>String(x.id)===ad.closest('.t').dataset.id);addDlg(r,+ad.dataset.i);return}});
