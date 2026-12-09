@@ -77,7 +77,15 @@ body.hascart footer{padding-bottom:90px}
 .dbtn .pri{background:var(--lake);color:#fff;border-color:var(--lake)}.dbtn .pri2{background:#b42318;color:#fff;border-color:#b42318}.dbtn.col{flex-direction:column}.dbtn .row{display:flex;gap:10px}
 .dep{text-align:right;font-size:15px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.dep b{font-size:18px;color:var(--lake)}
 .exs{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}.exs>b{display:block;font-size:14.5px;margin-bottom:6px}.exr{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;font-size:14px}.exr .num{font-weight:800;white-space:nowrap}.exd{border:0;background:none;color:var(--red);font-size:12.5px;margin-left:4px}.exf{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 4px}.exf input{font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}.exf #exN{grid-column:1/-1}.exf button{grid-column:1/-1;min-height:40px;border-radius:8px;border:1px dashed var(--lake);background:none;color:var(--lake);font-weight:700;font-size:14.5px}
-.cl .ci{border-top:1px solid var(--line);padding:10px 0}.cn b{display:block;font-size:14.5px}.cn small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.cl .ci{border-top:1px solid var(--line);padding:10px 0}
+.cbk{margin:6px 0 4px;padding:7px 9px;border:1px dashed var(--line);border-radius:9px}.cbk.on{border-style:solid;border-color:#9bd3ad;background:light-dark(#effaf2,#11291c)}
+.cbk1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cbkL{font-weight:700;color:var(--lake);text-decoration:none;border:1px solid var(--lake);border-radius:8px;padding:3px 9px;font-size:13px;white-space:nowrap}
+.cbkC{font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap}.cbkC input{width:18px;height:18px}
+.cbkN{flex:1;min-width:110px;font-size:13px;padding:4px 7px;border-radius:7px;border:1px solid var(--line);background:transparent;color:inherit;min-height:30px}
+.cbkI{display:block;color:var(--mut);font-size:12px;margin-top:5px}
+.cbkbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 2px;padding:7px 10px;border-radius:9px;background:var(--ice);font-size:13px;font-weight:700}.cbkbar.ok{background:light-dark(#effaf2,#11291c);color:#15803d}
+.cbkbar button{border:1px solid var(--line);background:var(--card);color:var(--lake);border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:700;cursor:pointer}
+.qbk{color:#6d28d9;border-color:#c4b5fd}.qbk.ok{color:#15803d;border-color:#9bd3ad}.cn b{display:block;font-size:14.5px}.cn small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 .cq{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0}.cq .stp{margin:0;gap:4px}.cq .stp span{min-width:0;font-size:13px;font-weight:600;margin-right:2px}.cq .stp button{width:26px!important;height:26px!important;font-size:15px!important;border-radius:6px;padding:0;line-height:1}.cq .stp input{width:36px!important;font-size:14px!important;padding:2px!important;border-radius:6px}.cq .stp button{width:32px;height:32px;font-size:17px}.cq .stp input{width:52px;font-size:15px;padding:5px}
 .cy{font-weight:400;color:var(--mut)}.cs{display:flex;justify-content:space-between;align-items:center;font-weight:800}.cx{border:0;background:none;color:var(--red);font-size:13px}
 .ct{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;text-align:right;font-size:16px}.ct b{font-size:20px}.ct small{color:var(--mut)}.ct .rb{color:var(--red);font-size:15px}
@@ -448,7 +456,7 @@ function qArchive(o){o=o||{};if(qEmpty()&&!S.qid&&!o.force)return null;const a=q
   const e=Object.assign({},old,{id,t:Date.now(),c:old.c||Date.now(),src:S.qsrc||old.src||'',done:('done' in o)?!!o.done:!!old.done,
     n:L.length||(S.cart.length+(S.extra||[]).length),sum:L.reduce((x,y)=>x+y.sum,0),cname:S.cname||'',d:xfPack(),cs:S.cs});
   qPut(a.filter(x=>x.id!==id).concat([e]));S.qid=id;save();return id}
-function qLoad(e,copy){const P=e.d||{};S.cart=JSON.parse(JSON.stringify(P.cart||[]));S.extra=JSON.parse(JSON.stringify(P.extra||[]));
+function qLoad(e,copy){const P=e.d||{};S.cart=JSON.parse(JSON.stringify(P.cart||[]));if(copy)S.cart.forEach(i=>{delete i.bk;delete i.bn});S.extra=JSON.parse(JSON.stringify(P.extra||[]));
   S.cname=copy?'':(P.cname||'');if(P.co!=null)S.co=P.co;if(P.dep)S.dep=P.dep;S.qm=Object.assign(S.qm||{},P.qm||{});
   ['qb','qo','qp','sOff'].forEach(k=>{if(P[k]!==undefined&&P[k]!==null)S[k]=P[k]});
   S.qid=copy?null:e.id;S.qsrc=copy?'复制自「'+(e.cname||'未填客人')+'」':(e.src||'');S.cs=e.cs||null;save();
@@ -470,16 +478,18 @@ function qDoneNow(){if(qEmpty()){toast('报价单是空的，先加活动');retu
 let qQ='',cFromQ=false;
 function shMark(id,st){const a=qAll(),e=a.find(x=>x.id===id);if(!e)return;e.sh=st?{st,t:Date.now()}:null;if(st)e.done=st==='done';qPut(a)}
 const shTag=e=>e.sh?`<button type="button" class="qsh" data-id="${e.id}" title="点一下取消「已分享」标记">📤 已分享 ${new Date(e.sh.t).getMonth()+1}/${new Date(e.sh.t).getDate()}</button>`:'';
+const bkOf=e=>{const c=(e&&e.d&&e.d.cart)||[];return [c.filter(i=>i.bk).length,c.length]};
+const bkTag=e=>{const [b,n]=bkOf(e);return n&&b?`<span class="qst qbk ${b>=n?'ok':''}">🎫 ${b>=n?'已订票':'已订 '+b+'/'+n}</span>`:''};
 const stTag=e=>`<button type="button" class="qst qstb ${e.done?'ok':''}" data-id="${e.id}" title="点一下切换：未完成 ↔ 已完成">${e.done?'✅ 已完成':'⏳ 未完成'}</button>`;
-const shKey=e=>e?(' '+(e.done?'#已完成':'#未完成')+(e.sh?' #已分享':'')):'';
+const shKey=e=>{if(!e)return '';const [b,n]=bkOf(e);return ' '+(e.done?'#已完成':'#未完成')+(e.sh?' #已分享':'')+(n&&b>=n?' #已订票':(e.done?' #待订票':''))};
 function qList(){const a=qAll(),cur=!qEmpty()||!!S.qid,sk=(c,src,cart)=>esc([c||'未填客人',src||''].concat((cart||[]).map(it=>it.n||'')).join(' ').toLowerCase());
   const L=cur&&D&&D.length?cLines():[],curSum=L.reduce((x,y)=>x+y.sum,0);
   const rows=a.filter(e=>!cur||e.id!==S.qid);const me=a.find(e=>e.id===S.qid);
-  const tag=e=>`${stTag(e)}${shTag(e)}${e.src?`<span class="qsr">${esc(e.src)}</span>`:''}`;
+  const tag=e=>`${stTag(e)}${bkTag(e)}${shTag(e)}${e.src?`<span class="qsr">${esc(e.src)}</span>`:''}`;
   const d=dlg(`<h4>📁 我的报价单</h4><p class="hint">每单有两种状态：⏳ 未完成 / ✅ 已完成（点标签就能切换）；发给同事后会多一个「📤 已分享」。切换、新建、导入时会自动暂存，最多留最近 ${QMAX} 单。只存在这台设备的这个浏览器里；换设备请用「扫码 / 发链接」。</p>
     <div class="qtop"><input id="qS" type="search" placeholder="搜客人称呼、来源或活动名" value="${esc(qQ)}"><button type="button" class="pri" id="qN">＋ 新建</button><button type="button" id="qRc">📥 接收</button></div>
-    ${a.length?`<div class="qch"><button type="button" data-q="" class="on">全部 ${a.length}</button><button type="button" data-q="#未完成">⏳ 未完成 ${a.filter(e=>!e.done).length}</button><button type="button" data-q="#已完成">✅ 已完成 ${a.filter(e=>e.done).length}</button>${a.some(e=>e.sh)?`<button type="button" data-q="#已分享">📤 已分享 ${a.filter(e=>e.sh).length}</button>`:''}</div>`:''}
-    ${cur?`<div class="qi qcur" data-s="${sk(S.cname,S.qsrc,S.cart)+shKey(me)}"><div class="qh"><b>${esc(S.cname||'未填客人')}</b>${me?stTag(me)+shTag(me):'<span class="qst">未完成·还没保存</span>'}${S.qsrc?`<span class="qsr">${esc(S.qsrc)}</span>`:''}</div><small class="cy">${L.length} 项 · NZD ${fmt(curSum)} ≈${ry(curSum)}${me?' · 已保存 '+qWhen(me.t):' · 还没保存'}</small><div class="qb"><button type="button" id="qSv">💾 保存</button><button type="button" id="qFw">转发</button><button type="button" id="qCur">${L.length?'打开':'去加活动'}</button></div></div>`:''}
+    ${a.length?`<div class="qch"><button type="button" data-q="" class="on">全部 ${a.length}</button><button type="button" data-q="#未完成">⏳ 未完成 ${a.filter(e=>!e.done).length}</button><button type="button" data-q="#已完成">✅ 已完成 ${a.filter(e=>e.done).length}</button>${(()=>{const w=a.filter(e=>{const [b,n]=bkOf(e);return e.done&&!(n&&b>=n)}).length,ok=a.filter(e=>{const [b,n]=bkOf(e);return n&&b>=n}).length;return (w?`<button type="button" data-q="#待订票">🎫 待订票 ${w}</button>`:'')+(ok?`<button type="button" data-q="#已订票">🎫 已订票 ${ok}</button>`:'')})()}${a.some(e=>e.sh)?`<button type="button" data-q="#已分享">📤 已分享 ${a.filter(e=>e.sh).length}</button>`:''}</div>`:''}
+    ${cur?`<div class="qi qcur" data-s="${sk(S.cname,S.qsrc,S.cart)+shKey(me)}"><div class="qh"><b>${esc(S.cname||'未填客人')}</b>${me?stTag(me)+bkTag(me)+shTag(me):'<span class="qst">未完成·还没保存</span>'}${S.qsrc?`<span class="qsr">${esc(S.qsrc)}</span>`:''}</div><small class="cy">${L.length} 项 · NZD ${fmt(curSum)} ≈${ry(curSum)}${me?' · 已保存 '+qWhen(me.t):' · 还没保存'}</small><div class="qb"><button type="button" id="qSv">💾 保存</button><button type="button" id="qFw">转发</button><button type="button" id="qCur">${L.length?'打开':'去加活动'}</button></div></div>`:''}
     ${rows.length?rows.map(e=>`<div class="qi" data-s="${sk(e.cname,e.src,e.d&&e.d.cart)+shKey(e)}"><div class="qh"><b>${esc(e.cname||'未填客人')}</b>${tag(e)}</div><small class="cy">${e.n||0} 项 · NZD ${fmt(e.sum||0)} ≈${ry(e.sum||0)}${dRange(e.d&&e.d.cart)?' · 出行 '+dRange(e.d&&e.d.cart):''} · ${qWhen(e.t)}</small>
       <div class="qb" data-id="${e.id}"><button type="button" class="qo">打开</button><button type="button" class="qc">复制一份</button><button type="button" class="qf">转发</button><button type="button" class="qd">删除</button></div></div>`).join('')+'<p class="hint" id="qE" style="text-align:center" hidden>没有找到符合的报价单</p>':`<p class="hint" style="text-align:center">还没有存档的报价单</p>`}
     <div class="dbtn"><button type="button" id="qX">关闭</button></div>`);
@@ -847,11 +857,17 @@ function dWarn(x){const it=x.it;if(!it||!it.d)return '';const t0=new Date();t0.s
   if(n<0)return '这个日期已经过了';const f=cFind(it),k=f&&(f.r.ok||[])[f.i];if(k&&k[0]!=null&&n<k[0])return '票务要提前 '+k[0]+' 天订，这个日期可能来不及';return ''}
 function dRange(cart){const ds=(cart||[]).map(it=>it.d).filter(Boolean).sort();if(!ds.length)return '';return ds[0]===ds[ds.length-1]?dCn(ds[0]):dCn(ds[0])+'–'+dCn(ds[ds.length-1])}
 const cDt=(x,k)=>{const w=dWarn(x);return `<div class="cdt"><label>📅<input type="date" class="cdD" data-k="${k}" value="${esc(x.it.d||'')}" aria-label="活动日期"></label><label>🕘<input type="time" class="cdT" data-k="${k}" value="${esc(x.it.tm||'')}" aria-label="活动时间"></label>${x.it.d?`<small class="cy">${dWk(x.it.d)}</small>`:'<small class="cy">日期和时间可不填</small>'}</div>${w?`<small class="cdw">⚠ ${esc(w)}</small>`:''}`};
+// ===== 订票清单：每项「去订票 ↗」+ 照着选的套餐/日期/人数 + 已订勾选 + 订单号 =====
+const bkInfo=x=>{const it=x.it;return {opt:x.o[0],day:it.d?dCn(it.d)+' '+dWk(it.d)+(it.tm?' '+it.tm:''):'日期未填',ppl:x.o[1]?'成人 '+(it.ad||0)+(it.ch?' · 儿童 '+it.ch:''):'数量 '+(it.ad||1)}};
+const cBk=(x,k)=>{const it=x.it,u=tk(x.r),f=bkInfo(x);
+  return `<div class="cbk${it.bk?' on':''}"><div class="cbk1"><a class="cbkL" href="${esc(u)}" target="_blank" rel="noopener">🎫 去订票 ↗</a><label class="cbkC"><input type="checkbox" class="cbkX" data-k="${k}"${it.bk?' checked':''}> 已订</label><input class="cbkN" data-k="${k}" type="text" placeholder="订单号（可不填）" value="${esc(it.bn||'')}" aria-label="订单号"></div><small class="cbkI">照这个选：${esc(f.opt)} · ${esc(f.day)} · ${esc(f.ppl)}</small></div>`};
+function bkText(L){const its=L.filter(x=>!x.ex),b=its.filter(x=>x.it.bk).length;
+  return (S.cname?S.cname+' ':'')+'订票明细（已订 '+b+'/'+its.length+'）\n'+its.map((x,k)=>{const f=bkInfo(x);return `${k+1}. ${x.r.nm}\n   套餐：${f.opt}\n   日期：${f.day}\n   人数：${f.ppl}\n   状态：${x.it.bk?'✅ 已订'+(x.it.bn?'　订单号 '+x.it.bn:''):'⬜ 未订'}\n   订票：${tk(x.r)}`}).join('\n')}
 function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   const t=L.reduce((a,x)=>a+x.sum,0),c=L.reduce((a,x)=>a+x.cost,0);
   const d=dlg(`<h4>报价单（${L.length} 项）${dRange(S.cart)?`<small class="cy" style="font-weight:600"> · 出行 ${dRange(S.cart)}</small>`:''}</h4>${S.cart.filter(it=>it.d).length>=2?'<button type="button" id="cSortD" class="csd">📅 按日期排序</button>':''}<details class="crule" id="cRule"${cRuleOpen?' open':''}><summary>改价规则 <small class="cy">${qRule()}${(()=>{const n=L.filter(x=>!x.ex&&(()=>{const f=cFind(x.it);return f&&quote(f.r,f.i).man})()).length;return n?' · 单独改了 '+n+' 项':''})()}</small></summary>
     <label class="crl"><input type="radio" name="cqb" value="tb"${QB()==='tb'?' checked':''}> 以票务为基础：票务价 + <input id="cQp" type="number" step="1" min="0" max="300" inputmode="decimal" value="${QP()}"> %</label><label class="crl"><input type="radio" name="cqb" value="off"${QB()==='off'?' checked':''}> 以官网为基础：官网价 <input id="cQo" type="number" step="1" min="-90" max="100" inputmode="decimal" value="${QO()}"> %</label><small class="cy">没单独改价的项目一起变（和主页同步）。官网填 -5 = 比官网便宜 5%，不会低于票务价，没有官网价的按票务价 + 加价%。单个项目点该项的「修改」。</small>
-    </details><div class="cl">${L.map((x,k)=>x.ex?'':`<div class="ci"><div class="cn"><b>${k+1}. ${esc(x.r.nm)}</b><small>${esc(x.o[0])}</small></div>${cDt(x,k)}${cPr(x,k)}
+    </details>${(()=>{const its=L.filter(x=>!x.ex),b=its.filter(x=>x.it.bk).length;return its.length?`<div class="cbkbar${b&&b>=its.length?' ok':''}"><span>🎫 订票进度 ${b}/${its.length}${b&&b>=its.length?' · 全部订好了':''}</span><button type="button" id="cBkCp">📋 复制订票明细</button></div>`:''})()}<div class="cl">${L.map((x,k)=>x.ex?'':`<div class="ci"><div class="cn"><b>${k+1}. ${esc(x.r.nm)}</b><small>${esc(x.o[0])}</small></div>${cDt(x,k)}${cBk(x,k)}${cPr(x,k)}
     <div class="cq">${x.o[1]?stp('ad'+k,'成人',x.it.ad)+(x.o[2]?stp('ch'+k,'儿童',x.it.ch):''):stp('ad'+k,'数量',x.it.ad)}</div>
     ${S.sOff?x.rows.map(rw=>{const k2=offD(rw[2],rw[4]);return k2?`<small class="cof">${rw[0]?rw[0]+' ':''}官网 NZD ${fmt(rw[4])} → 我们 ${fmt(rw[2])}，优惠 ${k2.d}%（${k2.z} 折）</small>`:''}).join(''):''}
     ${cEd.has(cKey(x.it))?cPr(x,k,1):''}
@@ -875,6 +891,11 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   const L0=L;stpWire(d);
   const reD=()=>{save();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
   d.querySelectorAll('.cdD,.cdT').forEach(el=>el.onchange=()=>{const x=L0[+el.dataset.k];if(!x||!x.it)return;if(el.classList.contains('cdD'))x.it.d=el.value||undefined;else x.it.tm=el.value||undefined;reD()});
+  d.querySelectorAll('.cbkX').forEach(el=>el.onchange=()=>{const x=L0[+el.dataset.k];if(!x||!x.it)return;x.it.bk=el.checked||undefined;keepIn();
+    const all=L0.filter(z=>!z.ex).every(z=>z.it.bk);qArchive(all?{force:1,done:true}:{force:1});
+    toast(all?'🎫 全部订好了，这单已标为「已完成 · 已订票」':(el.checked?'已标为已订':'已取消「已订」'));reD()});
+  d.querySelectorAll('.cbkN').forEach(el=>el.onchange=()=>{const x=L0[+el.dataset.k];if(!x||!x.it)return;x.it.bn=el.value.trim()||undefined;keepIn();qArchive({force:1});toast('订单号已记下')});
+  if($('#cBkCp'))$('#cBkCp').onclick=async()=>{const s=bkText(L0);try{await navigator.clipboard.writeText(s);toast('订票明细已复制，可以粘贴到微信')}catch(_){dlg(`<h4>📋 订票明细</h4><p class="hint">长按全选复制。</p><textarea readonly rows="14" style="width:100%;font-size:13px;border-radius:8px;padding:8px">${esc(s)}</textarea><div class="dbtn"><button type="button" id="bkB">返回报价单</button></div>`);$('#bkB').onclick=cList}};
   if($('#cSortD'))$('#cSortD').onclick=()=>{S.cart.sort((a,b)=>dKey(a)<dKey(b)?-1:dKey(a)>dKey(b)?1:0);reD();toast('已按日期排好（没填日期的排在最后）')};
   d.querySelectorAll('.cq input,.cq button').forEach(el=>{const h=()=>{L0.forEach((x,k)=>{if(x.ex)return;const a=d.querySelector('#q_ad'+k),c2=d.querySelector('#q_ch'+k);x.it.ad=a?+a.value||0:0;x.it.ch=c2?+c2.value||0:0});
     S.cart=S.cart.filter(it=>it.ad||it.ch);save();cBar();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
