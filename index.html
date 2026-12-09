@@ -221,7 +221,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 .upb{display:block;width:100%;margin:8px 0 0;border:0;border-radius:10px;background:#fbbf24;color:#422006;font-weight:800;font-size:14px;padding:9px 12px;cursor:pointer}.upb[hidden]{display:none}
 #foot{padding-bottom:12px!important}.acct{display:flex;gap:6px;margin-left:auto}.acct button{border:1px solid var(--line);background:none;color:var(--lake);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}main{padding-bottom:110px}@media(max-width:640px){.bar .acct{flex:1 1 100%;margin:0;flex-wrap:wrap}.bar .acct button{flex:1 1 0;min-width:76px;padding:6px 2px;font-size:12px}.acct #lob{flex:0 0 auto;min-width:0;padding:6px 8px}}.acct #lob{color:var(--mut,#5b6e76)}
 .qbs{display:grid;gap:6px;width:100%}.qbl{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-weight:600}.qbl input[type=number]{width:62px}.qbh{color:var(--mut,#5b6e76);font-size:12px}.crl input[type=radio]{margin:0 4px 0 0}
-#cXf{background:none;border:1.5px dashed var(--lake);color:var(--lake)}
+.xrow button{background:none!important;border:1.5px dashed var(--lake)!important;color:var(--lake)!important;font-size:14px!important}.xcap{display:block;font-size:12px;color:var(--mut);margin:4px 0 -4px}
 .cdf{margin:4px 0 12px;padding-left:18px;font-size:13px;line-height:1.6}.cdf.gone li{color:#dc2626}
 .xfq{background:#fff;padding:8px;border-radius:12px;margin:6px auto 4px;max-width:276px}
 .rcv{margin-top:12px}.rcvw{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1;overflow:hidden;border-radius:14px;background:#000}.rcvw video{width:100%;height:100%;object-fit:cover;display:block}.rcvw i{position:absolute;inset:12%;border:3px solid rgba(255,255,255,.9);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
@@ -682,12 +682,12 @@ async function xfOut(pk0,back,qid,o){o=o||{};let pk=pk0?Object.assign({},pk0,{t:
   const st=o.st||(ent&&ent.sh&&ent.sh.st)||(ent&&ent.done?'done':'open');pk.st=st;
   const pin=o.pin||newPin(),url=location.origin+location.pathname+'#q='+await pinEncZ(JSON.stringify(pk),pin);
   const nm=(pk.cname?pk.cname+' 的':'')+'报价单';
-  const d=dlg(`<h4>📤 ${back?'转发「'+esc(pk.cname||'未填客人')+'」':'发到其他设备继续做'}</h4>${qid?`<div class="shs"><span>这单发给同事是：</span><div class="seg"><button type="button" data-st="open" class="${st==='open'?'on':''}">🔄 未完成·请接着做</button><button type="button" data-st="done" class="${st==='done'?'on':''}">✅ 已完成·给你参考</button></div><small>复制链接 / 发送 / 下载二维码后，「📁 我的报价单」里会标上「已分享·${st==='open'?'未完成':'已完成'}」；发给自己的设备也会标，不需要可以在列表里点标签取消。</small></div>`:''}<div class="fpin"><span>分享密码</span><b>${pin}</b><button type="button" id="xfPc">复制密码</button><button type="button" id="xfPn">换一个</button></div><p class="hint" style="text-align:center;margin-top:4px">对方导入时要输入这 4 位数字。发给同事时<b>密码单独告诉对方</b>；发给自己的其他设备，记住就行。</p><div id="xfQ" class="xfq"></div><p class="hint" style="text-align:center">另一台手机：在已经打开的网页里点<b>「📥 接收报价单」→ 扫二维码</b>，直接导入接着做；没打开网页的，用<b>相机或微信「扫一扫」</b>扫也行。</p><p class="hint">要在电脑上接着做，或者不在身边：复制下面的链接发过去（微信「文件传输助手」、AirDrop、邮件都行）。链接和二维码已经用分享密码加密，不含网页密码；只发给自己或同事。</p>
+  const d=dlg(`<h4>📤 ${back?'转发「'+esc(pk.cname||'未填客人')+'」':(st==='done'?'发给同事参考':'发给同事 / 其他设备接着做')}</h4>${qid&&o.fix?`<p class="shr ${st}">${st==='done'?'✅ 已完成·给你参考':'🔄 未完成·请接着做'}</p>`:''}${qid&&!o.fix?`<div class="shs"><span>这单发给同事是：</span><div class="seg"><button type="button" data-st="open" class="${st==='open'?'on':''}">🔄 未完成·请接着做</button><button type="button" data-st="done" class="${st==='done'?'on':''}">✅ 已完成·给你参考</button></div><small>复制链接 / 发送 / 下载二维码后，「📁 我的报价单」里会标上「已分享·${st==='open'?'未完成':'已完成'}」；发给自己的设备也会标，不需要可以在列表里点标签取消。</small></div>`:''}<div class="fpin"><span>分享密码</span><b>${pin}</b><button type="button" id="xfPc">复制密码</button><button type="button" id="xfPn">换一个</button></div><p class="hint" style="text-align:center;margin-top:4px">对方导入时要输入这 4 位数字。发给同事时<b>密码单独告诉对方</b>；发给自己的其他设备，记住就行。</p><div id="xfQ" class="xfq"></div><p class="hint" style="text-align:center">另一台手机：在已经打开的网页里点<b>「📥 接收报价单」→ 扫二维码</b>，直接导入接着做；没打开网页的，用<b>相机或微信「扫一扫」</b>扫也行。</p><p class="hint">要在电脑上接着做，或者不在身边：复制下面的链接发过去（微信「文件传输助手」、AirDrop、邮件都行）。链接和二维码已经用分享密码加密，不含网页密码；只发给自己或同事。</p>
     <textarea id="xfT" readonly rows="2" style="width:100%;font-size:12px;border-radius:8px;padding:8px">${esc(url)}</textarea>
     <div class="dbtn"><button type="button" id="xfC">复制链接</button><button type="button" id="xfD">⬇ 下载二维码</button>${navigator.share?'<button type="button" class="pri" id="xfS">发送…</button>':''}</div>
     <div class="dbtn"><button type="button" id="xfB">${back?'← 返回我的报价单':'返回报价单'}</button></div>`);
   let qc=null;try{const c=QRG.canvas(url,560);qc=c;c.title='点击下载二维码图片';c.style.cssText='width:100%;max-width:260px;height:auto;image-rendering:pixelated;display:block;margin:0 auto;cursor:pointer';$('#xfQ').appendChild(c)}catch(_){$('#xfQ').textContent='报价单太大，二维码放不下，请用下面的链接'}
-  $('#xfB').onclick=back?qList:cList;$('#xfPn').onclick=()=>xfOut(pk0,back,qid,{st});
+  $('#xfB').onclick=back?qList:cList;$('#xfPn').onclick=()=>xfOut(pk0,back,qid,{st,fix:o.fix});
   d.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>xfOut(pk0,back,qid,{st:b.dataset.st,pin}));
   const mark=()=>{if(qid)shMark(qid,st)};
   $('#xfPc').onclick=async()=>{try{await navigator.clipboard.writeText(pin);toast('密码 '+pin+' 已复制')}catch(_){toast('分享密码：'+pin)}};
@@ -836,7 +836,7 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
     <label class="dl">公司名称（显示在报价单最上面，存在本机，下次不用再填）</label><input id="cCo" type="text" value="${esc(S.co!=null?S.co:(META.co||''))}" placeholder="如：悠游旅行（自动加「活动报价单」）">
     <label class="dl">客人称呼（显示在报价单上，可不填）</label><input id="cName" type="text" value="${esc(S.cname||'')}" placeholder="如：王先生一家 / 团号">
     <div class="dbtn col"><button type="button" class="pri" id="cImg1">生成「客人报价单」图片</button><button type="button" class="pri2" id="cImg2">生成「内部核算」图片（含回扣）</button>
-    <button type="button" id="cXf">📤 扫码 / 发链接给其他设备继续做</button>
+    <small class="xcap">📤 扫码 / 发链接给同事或其他设备：</small><div class="row xrow"><button type="button" id="cXo">🔄 未完成·请接着做</button><button type="button" id="cXd">✅ 已完成·给你参考</button></div>
     <div class="row qrow"><button type="button" id="cSv">💾 保存</button><button type="button" id="cMy">📁 我的报价单</button><button type="button" id="cNw">＋ 新建</button></div>
     ${cFromQ?'<button type="button" id="cBk">← 返回我的报价单</button>':''}
     <div class="row"><button type="button" id="cClr">清空报价单</button><button type="button" id="cNo">关闭</button></div></div>`);
@@ -862,7 +862,7 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   $('#exAdd').onclick=()=>{const n=$('#exN').value.trim(),a=parseFloat($('#exA').value),q=parseInt($('#exQ').value)||1,cs=$('#exC').value.trim();
     if(!n){alert('请填费用名称');return}if(!(a>0)){alert('请填单价');return}const c=cs===''?null:parseFloat(cs);if(c!=null&&!(c>=0)){alert('成本请填数字');return}
     keepIn();S.extra=S.extra||[];S.extra.push({n,a,q,c});save();cBar();cList();const b=$('#dlg .dlgb');b.scrollTop=b.scrollHeight;};
-  $('#cXf').onclick=()=>{keepIn();xfOut()};
+  $('#cXo').onclick=()=>{keepIn();xfOut(null,0,null,{st:'open',fix:1})};$('#cXd').onclick=()=>{keepIn();xfOut(null,0,null,{st:'done',fix:1})};
   $('#cClr').onclick=()=>{if(confirm('清空当前报价单（含额外费用）？已存进「我的报价单」的存档不受影响。')){S.cart=[];S.extra=[];S.qid=null;S.qsrc='';save();cBar();dlgClose()}};
   $('#cDep').onchange=e=>{const v=e.target.value.trim();if(v===''){S.dep={p:20}}else if(/%\s*$/.test(v)){const n=parseFloat(v);if(!(n>=0&&n<=100)){alert('百分比请填 0%–100%');e.target.value=depStr();return}S.dep={p:n}}else{const n=parseFloat(v);if(!(n>=0)){alert('请填金额或百分比');e.target.value=depStr();return}S.dep={a:n}}keepIn();save();const keep=d.querySelector('.dlgb').scrollTop;cList();$('#dlg .dlgb').scrollTop=keep};
   $('#cNo').onclick=dlgClose;if($('#cBk'))$('#cBk').onclick=()=>{keepIn();qList()};$('#cMy').onclick=()=>{keepIn();qList()};$('#cSv').onclick=()=>{keepIn();qSaveNow()};$('#cNw').onclick=()=>{keepIn();qNew()};
