@@ -460,7 +460,7 @@ function qNew(){const had=!qEmpty();dlg(`<h4>＋ 新建报价单</h4>${had?'<p c
   $('#qNo').onclick=()=>{const nm=$('#qNm').value.trim();qArchive();S.cart=[];S.extra=[];S.cname=nm;S.qid=null;S.qsrc='';S.cs=null;qArchive({force:1});cBar();qList();
     toast('已新建「'+(nm||'未填客人')+'」，点「去加活动」开始'+(had?'；原来那单已保存':''))}}
 function qSaveNow(done){if(qEmpty()&&!S.cname&&!S.qid){toast('报价单是空的，先加活动再保存');return false}qArchive(done==null?{force:1}:{force:1,done});
-  toast(done===false?'已暂时保存「'+(S.cname||'未填客人')+'」（进行中），之后可在「📁 我的报价单」接着做':'已保存「'+(S.cname||'未填客人')+'」到「我的报价单」');return true}
+  toast(done===false?'已暂时保存「'+(S.cname||'未填客人')+'」（未完成），之后可在「📁 我的报价单」接着做':'已保存「'+(S.cname||'未填客人')+'」到「我的报价单」');return true}
 function qClear(){S.cart=[];S.extra=[];S.cname='';S.qid=null;S.qsrc='';S.cs=null;save();cBar();render()}
 function qDoneNow(){if(qEmpty()){toast('报价单是空的，先加活动');return}const nm=S.cname||'未填客人';qArchive({force:1,done:true});
   dlg(`<h4>✅ 「${esc(nm)}」已完成存档</h4><p class="hint">已经存进「📁 我的报价单」，标为「已完成」。以后要改，打开它改完再存就行；要给同事参考，在列表里点「转发」。</p>
@@ -469,23 +469,23 @@ function qDoneNow(){if(qEmpty()){toast('报价单是空的，先加活动');retu
 let qQ='',cFromQ=false;
 function shMark(id,st){const a=qAll(),e=a.find(x=>x.id===id);if(!e)return;e.sh=st?{st,t:Date.now()}:null;if(st)e.done=st==='done';qPut(a)}
 const shTag=e=>e.sh?`<button type="button" class="qsh" data-id="${e.id}" title="点一下取消「已分享」标记">📤 已分享 ${new Date(e.sh.t).getMonth()+1}/${new Date(e.sh.t).getDate()}</button>`:'';
-const stTag=e=>`<button type="button" class="qst qstb ${e.done?'ok':''}" data-id="${e.id}" title="点一下切换：进行中 ↔ 已完成">${e.done?'✅ 已完成':'⏳ 进行中'}</button>`;
-const shKey=e=>e?(' '+(e.done?'#已完成':'#进行中')+(e.sh?' #已分享':'')):'';
+const stTag=e=>`<button type="button" class="qst qstb ${e.done?'ok':''}" data-id="${e.id}" title="点一下切换：未完成 ↔ 已完成">${e.done?'✅ 已完成':'⏳ 未完成'}</button>`;
+const shKey=e=>e?(' '+(e.done?'#已完成':'#未完成')+(e.sh?' #已分享':'')):'';
 function qList(){const a=qAll(),cur=!qEmpty()||!!S.qid,sk=(c,src,cart)=>esc([c||'未填客人',src||''].concat((cart||[]).map(it=>it.n||'')).join(' ').toLowerCase());
   const L=cur&&D&&D.length?cLines():[],curSum=L.reduce((x,y)=>x+y.sum,0);
   const rows=a.filter(e=>!cur||e.id!==S.qid);const me=a.find(e=>e.id===S.qid);
   const tag=e=>`${stTag(e)}${shTag(e)}${e.src?`<span class="qsr">${esc(e.src)}</span>`:''}`;
-  const d=dlg(`<h4>📁 我的报价单</h4><p class="hint">每单有两种状态：⏳ 进行中 / ✅ 已完成（点标签就能切换）；发给同事后会多一个「📤 已分享」。切换、新建、导入时会自动暂存，最多留最近 ${QMAX} 单。只存在这台设备的这个浏览器里；换设备请用「扫码 / 发链接」。</p>
+  const d=dlg(`<h4>📁 我的报价单</h4><p class="hint">每单有两种状态：⏳ 未完成 / ✅ 已完成（点标签就能切换）；发给同事后会多一个「📤 已分享」。切换、新建、导入时会自动暂存，最多留最近 ${QMAX} 单。只存在这台设备的这个浏览器里；换设备请用「扫码 / 发链接」。</p>
     <div class="qtop"><input id="qS" type="search" placeholder="搜客人称呼、来源或活动名" value="${esc(qQ)}"><button type="button" class="pri" id="qN">＋ 新建</button><button type="button" id="qRc">📥 接收</button></div>
-    ${a.length?`<div class="qch"><button type="button" data-q="" class="on">全部 ${a.length}</button><button type="button" data-q="#进行中">⏳ 进行中 ${a.filter(e=>!e.done).length}</button><button type="button" data-q="#已完成">✅ 已完成 ${a.filter(e=>e.done).length}</button>${a.some(e=>e.sh)?`<button type="button" data-q="#已分享">📤 已分享 ${a.filter(e=>e.sh).length}</button>`:''}</div>`:''}
-    ${cur?`<div class="qi qcur" data-s="${sk(S.cname,S.qsrc,S.cart)+shKey(me)}"><div class="qh"><b>${esc(S.cname||'未填客人')}</b><span class="qst now">正在做</span>${me?stTag(me)+shTag(me):''}${S.qsrc?`<span class="qsr">${esc(S.qsrc)}</span>`:''}</div><small class="cy">${L.length} 项 · NZD ${fmt(curSum)} ≈${ry(curSum)}${me?' · 已保存 '+qWhen(me.t):' · 还没保存'}</small><div class="qb"><button type="button" id="qSv">💾 保存</button><button type="button" id="qFw">转发</button><button type="button" id="qCur">${L.length?'打开':'去加活动'}</button></div></div>`:''}
+    ${a.length?`<div class="qch"><button type="button" data-q="" class="on">全部 ${a.length}</button><button type="button" data-q="#未完成">⏳ 未完成 ${a.filter(e=>!e.done).length}</button><button type="button" data-q="#已完成">✅ 已完成 ${a.filter(e=>e.done).length}</button>${a.some(e=>e.sh)?`<button type="button" data-q="#已分享">📤 已分享 ${a.filter(e=>e.sh).length}</button>`:''}</div>`:''}
+    ${cur?`<div class="qi qcur" data-s="${sk(S.cname,S.qsrc,S.cart)+shKey(me)}"><div class="qh"><b>${esc(S.cname||'未填客人')}</b>${me?stTag(me)+shTag(me):'<span class="qst">未完成·还没保存</span>'}${S.qsrc?`<span class="qsr">${esc(S.qsrc)}</span>`:''}</div><small class="cy">${L.length} 项 · NZD ${fmt(curSum)} ≈${ry(curSum)}${me?' · 已保存 '+qWhen(me.t):' · 还没保存'}</small><div class="qb"><button type="button" id="qSv">💾 保存</button><button type="button" id="qFw">转发</button><button type="button" id="qCur">${L.length?'打开':'去加活动'}</button></div></div>`:''}
     ${rows.length?rows.map(e=>`<div class="qi" data-s="${sk(e.cname,e.src,e.d&&e.d.cart)+shKey(e)}"><div class="qh"><b>${esc(e.cname||'未填客人')}</b>${tag(e)}</div><small class="cy">${e.n||0} 项 · NZD ${fmt(e.sum||0)} ≈${ry(e.sum||0)}${dRange(e.d&&e.d.cart)?' · 出行 '+dRange(e.d&&e.d.cart):''} · ${qWhen(e.t)}</small>
       <div class="qb" data-id="${e.id}"><button type="button" class="qo">打开</button><button type="button" class="qc">复制一份</button><button type="button" class="qf">转发</button><button type="button" class="qd">删除</button></div></div>`).join('')+'<p class="hint" id="qE" style="text-align:center" hidden>没有找到符合的报价单</p>':`<p class="hint" style="text-align:center">还没有存档的报价单</p>`}
     <div class="dbtn"><button type="button" id="qX">关闭</button></div>`);
   $('#qX').onclick=dlgClose;$('#qN').onclick=qNew;$('#qRc').onclick=rcv;if(cur){$('#qCur').onclick=()=>{if(cLines().length){cFromQ=true;cList()}else{dlgClose();toast('在列表里点「＋报价单」加活动')}};$('#qSv').onclick=()=>{qSaveNow();qList()};$('#qFw').onclick=()=>xfOut(null,1)}
   d.querySelectorAll('.qch button').forEach(b=>b.onclick=()=>{sI.value=b.dataset.q;flt();d.querySelectorAll('.qch button').forEach(x=>x.classList.toggle('on',x===b))});
   d.querySelectorAll('.qsh').forEach(b=>b.onclick=ev=>{ev.stopPropagation();shMark(b.dataset.id,null);toast('已取消「已分享」标记');qList()});
-  d.querySelectorAll('.qstb').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const aa=qAll(),e=aa.find(x=>x.id===b.dataset.id);if(!e)return;e.done=!e.done;qPut(aa);toast('已改为「'+(e.done?'已完成':'进行中')+'」');qList()});
+  d.querySelectorAll('.qstb').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const aa=qAll(),e=aa.find(x=>x.id===b.dataset.id);if(!e)return;e.done=!e.done;qPut(aa);toast('已改为「'+(e.done?'已完成':'未完成')+'」');qList()});
   const sI=$('#qS');let ime=false;const flt=()=>{qQ=sI.value;const q=qQ.trim().toLowerCase();let n=0;d.querySelectorAll('.qi[data-s]').forEach(el=>{const ok=!q||el.dataset.s.includes(q);el.hidden=!ok;if(ok)n++});const E=$('#qE');if(E)E.hidden=!!n||!q};
   sI.addEventListener('compositionstart',()=>ime=true);sI.addEventListener('compositionend',()=>{ime=false;flt()});sI.addEventListener('input',e=>{if(!ime&&!e.isComposing)flt()});flt();
   d.querySelectorAll('.qb[data-id]').forEach(b=>{const e=a.find(x=>x.id===b.dataset.id);if(!e)return;
@@ -693,7 +693,7 @@ async function xfOut(pk0,back,qid,o){o=o||{};let pk=pk0?Object.assign({},pk0,{t:
   const st=o.st||(ent&&ent.done?'done':'open');pk.st=st;
   const pin=o.pin||newPin(),url=location.origin+location.pathname+'#q='+await pinEncZ(JSON.stringify(pk),pin);
   const nm=(pk.cname?pk.cname+' 的':'')+'报价单';
-  const d=dlg(`<h4>📤 ${back?'转发「'+esc(pk.cname||'未填客人')+'」':(st==='done'?'发给同事参考':'发给同事 / 其他设备接着做')}</h4>${qid&&o.fix?`<p class="shr ${st}">${st==='done'?'✅ 已完成·给你参考':'🔄 未完成·请接着做'}</p>`:''}${qid&&!o.fix?`<div class="shs"><span>这单发给同事是：</span><div class="seg"><button type="button" data-st="open" class="${st==='open'?'on':''}">🔄 未完成·请接着做</button><button type="button" data-st="done" class="${st==='done'?'on':''}">✅ 已完成·给你参考</button></div><small>复制链接 / 发送 / 下载二维码后，这单会改成「${st==='open'?'进行中':'已完成'}」并标上「📤 已分享」（不需要的话在列表里点「📤 已分享」取消）。</small></div>`:''}<div class="fpin"><span>分享密码</span><b>${pin}</b><button type="button" id="xfPc">复制密码</button><button type="button" id="xfPn">换一个</button></div><p class="hint" style="text-align:center;margin-top:4px">对方导入时要输入这 4 位数字。发给同事时<b>密码单独告诉对方</b>；发给自己的其他设备，记住就行。</p><div id="xfQ" class="xfq"></div><p class="hint" style="text-align:center">另一台手机：在已经打开的网页里点<b>「📥 接收报价单」→ 扫二维码</b>，直接导入接着做；没打开网页的，用<b>相机或微信「扫一扫」</b>扫也行。</p><p class="hint">要在电脑上接着做，或者不在身边：复制下面的链接发过去（微信「文件传输助手」、AirDrop、邮件都行）。链接和二维码已经用分享密码加密，不含网页密码；只发给自己或同事。</p>
+  const d=dlg(`<h4>📤 ${back?'转发「'+esc(pk.cname||'未填客人')+'」':(st==='done'?'发给同事参考':'发给同事 / 其他设备接着做')}</h4>${qid&&o.fix?`<p class="shr ${st}">${st==='done'?'✅ 已完成·给你参考':'🔄 未完成·请接着做'}</p>`:''}${qid&&!o.fix?`<div class="shs"><span>这单发给同事是：</span><div class="seg"><button type="button" data-st="open" class="${st==='open'?'on':''}">🔄 未完成·请接着做</button><button type="button" data-st="done" class="${st==='done'?'on':''}">✅ 已完成·给你参考</button></div><small>复制链接 / 发送 / 下载二维码后，这单会改成「${st==='open'?'未完成':'已完成'}」并标上「📤 已分享」（不需要的话在列表里点「📤 已分享」取消）。</small></div>`:''}<div class="fpin"><span>分享密码</span><b>${pin}</b><button type="button" id="xfPc">复制密码</button><button type="button" id="xfPn">换一个</button></div><p class="hint" style="text-align:center;margin-top:4px">对方导入时要输入这 4 位数字。发给同事时<b>密码单独告诉对方</b>；发给自己的其他设备，记住就行。</p><div id="xfQ" class="xfq"></div><p class="hint" style="text-align:center">另一台手机：在已经打开的网页里点<b>「📥 接收报价单」→ 扫二维码</b>，直接导入接着做；没打开网页的，用<b>相机或微信「扫一扫」</b>扫也行。</p><p class="hint">要在电脑上接着做，或者不在身边：复制下面的链接发过去（微信「文件传输助手」、AirDrop、邮件都行）。链接和二维码已经用分享密码加密，不含网页密码；只发给自己或同事。</p>
     <textarea id="xfT" readonly rows="2" style="width:100%;font-size:12px;border-radius:8px;padding:8px">${esc(url)}</textarea>
     <div class="dbtn"><button type="button" id="xfC">复制链接</button><button type="button" id="xfD">⬇ 下载二维码</button>${navigator.share?'<button type="button" class="pri" id="xfS">发送…</button>':''}</div>
     <div class="dbtn"><button type="button" id="xfB">${back?'← 返回我的报价单':'返回报价单'}</button></div>`);
@@ -847,7 +847,7 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
     <label class="dl">公司名称（显示在报价单最上面，存在本机，下次不用再填）</label><input id="cCo" type="text" value="${esc(S.co!=null?S.co:(META.co||''))}" placeholder="如：悠游旅行（自动加「活动报价单」）">
     <label class="dl">客人称呼（显示在报价单上，可不填）</label><input id="cName" type="text" value="${esc(S.cname||'')}" placeholder="如：王先生一家 / 团号">
     <div class="dbtn col"><button type="button" class="pri" id="cImg1">生成「客人报价单」图片</button><button type="button" class="pri2" id="cImg2">生成「内部核算」图片（含回扣）</button>
-    <div class="csec"><span>💾 保存到「我的报价单」</span>${(()=>{const me=S.qid&&qAll().find(e=>e.id===S.qid);return me?`<em class="qst ${me.done?'ok':''}">现在：${me.done?'已完成':'进行中'}</em>`:'<em class="qst">还没保存</em>'})()}</div>
+    <div class="csec"><span>💾 保存到「我的报价单」</span>${(()=>{const me=S.qid&&qAll().find(e=>e.id===S.qid);return me?`<em class="qst ${me.done?'ok':''}">现在：${me.done?'已完成':'未完成'}</em>`:'<em class="qst">还没保存</em>'})()}</div>
     <div class="row svrow"><button type="button" id="cSv">💾 暂时保存<small>还没做完，之后接着改</small></button><button type="button" id="cDone">✅ 完成存档<small>这单做完了</small></button></div>
     <div class="csec"><span>📤 发给同事 / 其他设备（扫码或链接）</span></div>
     <div class="row xrow"><button type="button" id="cXo">🔄 未完成·请接着做</button><button type="button" id="cXd">✅ 已完成·给你参考</button></div>
