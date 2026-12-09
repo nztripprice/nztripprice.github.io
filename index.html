@@ -82,6 +82,7 @@ body.hascart footer{padding-bottom:90px}
 .cy{font-weight:400;color:var(--mut)}.cs{display:flex;justify-content:space-between;align-items:center;font-weight:800}.cx{border:0;background:none;color:var(--red);font-size:13px}
 .ct{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;text-align:right;font-size:16px}.ct b{font-size:20px}.ct small{color:var(--mut)}.ct .rb{color:var(--red);font-size:15px}
 .hint{font-size:13px;color:var(--mut);margin:0 0 10px}.qimg{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+@media (min-width:760px){.qimg{width:auto;max-width:100%;max-height:calc(100vh - 230px);margin:0 auto}}
 .toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:10px;font-size:15px;z-index:1100;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
 .qt .lb{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.qsrc{display:inline-flex;gap:3px;margin-left:auto}.qsb{border:1px solid var(--lake);background:none;color:var(--lake);border-radius:6px;font-size:11px;padding:0 5px;line-height:18px;cursor:pointer;font-weight:600}.qsb{white-space:nowrap}.qsb.on{background:var(--lake);color:#fff}.qsb.na{opacity:.4;border-style:dashed}.qtd .qsrc{float:none;margin:3px 0 0}
 @media(max-width:640px){.qt .qsrc{display:flex;margin:2px 0 0;flex-basis:100%}.qsb{font-size:12px;padding:3px 8px;line-height:18px;min-height:28px;border-radius:7px}.qt .qsrc{gap:6px}.qsb .qx{display:none}}
@@ -894,40 +895,74 @@ function jpgPdf(cv){const b64=cv.toDataURL('image/jpeg',0.92).split(',')[1],bin=
   obj(5,()=>add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
   const x=len;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(n=>String(offs[n]).padStart(10,'0')+' 00000 n \n').join(''));add(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`);
   return new Blob(parts,{type:'application/pdf'})}
-function cImg(inn){const L0=cLines(),hasD=L0.some(x=>x.it&&x.it.d),L=hasD?L0.slice().sort((a,b)=>dKey(a.it||{}).localeCompare(dKey(b.it||{}))):L0;let lastD=null;const W=750,P=36,SC=2,FF='-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
-  const cv=document.createElement('canvas');cv.width=W*SC;cv.height=8000*SC;const g=cv.getContext('2d');g.scale(SC,SC);
-  const F=(s,w)=>`${w||400} ${s}px ${FF}`;
-  const wrap=(t,mw,f)=>{g.font=f;const out=[];let line='';for(const ch of String(t)){if(g.measureText(line+ch).width>mw&&line){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out};
-  const txt=(t,x,y,f,c,al)=>{g.font=f;g.fillStyle=c;g.textAlign=al||'left';g.fillText(t,x,y)};
-  g.fillStyle='#fff';g.fillRect(0,0,W,8000);
-  const hc=inn?'#b42318':'#127f8c';g.fillStyle=hc;g.fillRect(0,0,W,128);
+function cImg(inn){const L0=cLines(),hasD=L0.some(x=>x.it&&x.it.d),L=hasD?L0.slice().sort((a,b)=>dKey(a.it||{}).localeCompare(dKey(b.it||{}))):L0;
+  const W=750,P=24,SC=2,FF='"PingFang SC","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif',MAXH=14000;
+  const cv=document.createElement('canvas');cv.width=W*SC;cv.height=MAXH*SC;const g=cv.getContext('2d');g.scale(SC,SC);
+  const F=(s,w)=>`${w||400} ${s}px ${FF}`;let DRY=false;
+  const wrap=(t,mw,f,m1)=>{g.font=f;const out=[];let line='';for(const ch of String(t)){const lim=out.length?mw:(m1||mw);if(g.measureText(line+ch).width>lim&&line){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out};
+  const txt=(t,x,y,f,c,al)=>{if(DRY)return;g.font=f;g.fillStyle=c;g.textAlign=al||'left';g.fillText(t,x,y)};
+  const tw=(t,f)=>{g.font=f;return g.measureText(t).width};
+  const rr=(x,y,w,h,r,fill,stroke)=>{if(DRY)return;g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke()}};
+  const hl=(x1,x2,y,c)=>{if(DRY)return;g.strokeStyle=c;g.lineWidth=1;g.beginPath();g.moveTo(x1,y+.5);g.lineTo(x2,y+.5);g.stroke()};
+  const hc=inn?'#b42318':'#127f8c',ice=inn?'#fdeeec':'#e7f4f5',ln=inn?'#f1d3cf':'#d5e3e6',ink='#10222b',mut='#5b6e76',soft='#93a8ae';
+  g.fillStyle='#fff';g.fillRect(0,0,W,MAXH);
   const now=new Date(),ds=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
   const co=(S.co!=null?S.co:(META.co||'')).trim(),ttl=inn?(co?co+' · ':'')+'内部核算单（勿发客人）':(co?co.replace(/(活动)?报价单$/,'')+'活动报价单':'新西兰活动报价单');
-  let tf=32;g.font=F(tf,800);while(g.measureText(ttl).width>W-2*P&&tf>20){tf--;g.font=F(tf,800)}txt(ttl,P,58,F(tf,800),'#fff');
-  txt((S.cname?S.cname+' · ':'')+(dRange(S.cart)?'出行 '+dRange(S.cart)+' · ':'')+'报价日期 '+ds+(inn?' · 报价规则 '+qRule():''),P,98,F(19),'rgba(255,255,255,.92)');
-  let y=160,tot=0,cost=0;
-  L.forEach((x,k)=>{
-    if(hasD){const dd=(x.it&&x.it.d)||'';if(dd!==lastD){lastD=dd;if(k)y+=4;g.fillStyle=inn?'#fdecea':'#e3f2f3';g.fillRect(P-12,y-27,W-2*P+24,40);g.fillStyle=hc;g.fillRect(P-12,y-27,5,40);
-      txt(dd?'📅 '+dCn(dd)+' '+dWk(dd):'📅 日期未定',P+4,y,F(21,800),hc);if(dd){const n=L.filter(z=>z.it&&z.it.d===dd).length;txt(n+' 项',W-P,y,F(16,700),hc,'right')}y+=44}}
-    wrap((k+1)+'. '+x.r.nm,W-2*P,F(22,700)).forEach(l=>{txt(l,P,y,F(22,700),'#10222b');y+=31});
-    wrap(x.o[0],W-2*P,F(17)).forEach(l=>{txt(l,P,y,F(17),'#5b6e76');y+=25});if(hasD){if(x.it&&x.it.tm){txt('🕘 '+x.it.tm,P,y,F(18,700),hc);y+=27}}else if(x.it&&(x.it.d||x.it.tm)){txt('📅 '+dTxt(x.it),P,y,F(18,700),hc);y+=27}y+=6;
+  // 抬头：和网页一样的纯色湖蓝条 + 半透明小标签
+  const dsAll=L.map(x=>x.it&&x.it.d).filter(Boolean).sort(),d0=dsAll[0],nDay=d0?Math.round((new Date(dsAll[dsAll.length-1]+'T00:00')-new Date(d0+'T00:00'))/864e5)+1:0;
+  const chips=[S.cname||'',d0?'出行 '+dRange(S.cart)+(nDay>1?' · '+nDay+'天':''):'','报价日期 '+ds,inn?'规则 '+qRule():''].filter(Boolean);
+  const cf=F(14,600),pos=[];let cx=P,cy=62;chips.forEach(c=>{const w=tw(c,cf)+18;if(cx+w>W-P&&cx>P){cx=P;cy+=36}pos.push([c,cx,cy,w]);cx+=w+8});
+  const H=cy+28+16;g.fillStyle=hc;g.fillRect(0,0,W,H);
+  let tf=26;while(tw(ttl,F(tf,700))>W-2*P&&tf>18)tf--;txt(ttl,P,42,F(tf,700),'#fff');
+  pos.forEach(([c,x,y,w])=>{rr(x,y,w,28,6,'rgba(255,255,255,.16)');txt(c,x+9,y+19.5,cf,'#fff')});
+  // 行程
+  let y=H+14,tot=0,cost=0,lastD=-1;const cw=W-2*P;
+  const dayHead=dd=>{const n=L.filter(z=>((z.it&&z.it.d)||'')===dd).length,dh=CMP?30:36;rr(P,y,cw,dh,8,ice);
+    txt(dd?dCn(dd)+' '+dWk(dd):'日期未定',P+12,y+dh/2+6.5,F(CMP?15:17,700),hc);
+    txt(dd?'第'+(Math.round((new Date(dd+'T00:00')-new Date(d0+'T00:00'))/864e5)+1)+'天 · '+n+' 项':n+' 项 · 日期待确认',W-P-12,y+dh/2+5,F(13,600),hc,'right');y+=dh+(CMP?6:8)};
+  const item=(x,k)=>{const ix=P+14,iw=cw-28;let yy=y+12;
+    const tm=hasD?(x.it&&x.it.tm||''):(x.it&&(x.it.d||x.it.tm)?dTxt(x.it):'');const tgw=tm?tw(tm,F(13,700))+14:0;
+    if(tm){rr(ix,yy+1,tgw,23,6,ice);txt(tm,ix+7,yy+17,F(13,700),hc)}
+    wrap((k+1)+'. '+x.r.nm,iw,F(16,700),tm?iw-tgw-8:iw).forEach((l,i)=>{txt(l,ix+(i||!tm?0:tgw+8),yy+18,F(16,700),ink);yy+=23});
+    wrap(x.o[0],iw,F(13)).forEach(l=>{txt(l,ix,yy+15,F(13),mut);yy+=19});
+    yy+=6;hl(ix,ix+iw,yy,'#e9eff1');yy+=22;
     x.rows.forEach(rw=>{const [lb,n,p,tp,of]=rw;
-      txt(`${lb?lb+' ':''}NZD ${fmt(p)}（${ry(p)}）× ${n}`,P+8,y,F(19),'#10222b');txt('NZD '+fmt(p*n)+'  ≈'+ry(p*n),W-P,y,F(19,700),'#10222b','right');y+=29;
-      const k2=S.sOff&&offD(p,of);if(k2){txt(`官网价 NZD ${fmt(of)}（${ry(of)}）`,P+8,y,F(16),'#93a8ae');g.font=F(16);const tw=g.measureText(`官网价 NZD ${fmt(of)}（${ry(of)}）`).width;g.strokeStyle='#93a8ae';g.lineWidth=1;g.beginPath();g.moveTo(P+8+g.measureText('官网价 ').width,y-6);g.lineTo(P+8+tw,y-6);g.stroke();txt(`优惠 ${k2.d}%（${k2.z} 折）`,W-P,y,F(16,800),'#127f8c','right');y+=26}
-      if(inn){const m=(p-tp)*n;txt(`${x.ex?'成本':'票务'} ${fmt(tp)} × ${n} = ${fmt(tp*n)}`,P+8,y,F(16),'#5b6e76');txt(`回扣 ${m>=0?'+':''}${fmt(m)} ≈${ry(m)}`,W-P,y,F(16,700),'#b42318','right');y+=26}});
-    tot+=x.sum;cost+=x.cost;
-    txt(`小计 NZD ${fmt(x.sum)} ≈${ry(x.sum)}`+(inn?`  ·  回扣 ${fmt(x.sum-x.cost)}`:''),W-P,y,F(17,700),inn?'#b42318':'#127f8c','right');y+=18;
-    g.strokeStyle='#d5e3e6';g.lineWidth=1;g.setLineDash([5,4]);g.beginPath();g.moveTo(P,y);g.lineTo(W-P,y);g.stroke();g.setLineDash([]);y+=36});
-  const sv=S.sOff&&offSave(L);if(sv){txt(`比官网价共优惠 NZD ${fmt(sv.o-sv.u)}（${sv.d}%）≈${ry(sv.o-sv.u)}`,W-P,y-6,F(18,800),'#127f8c','right');y+=34}
-  const dp=depOf(tot);const bh=inn?290:215;g.fillStyle=inn?'#fef3f2':'#e7f4f5';g.fillRect(P-12,y-10,W-2*P+24,bh);
-  y+=30;txt('合计',P+6,y+4,F(24,800),'#10222b');txt('NZD '+fmt(tot),W-P-6,y+8,F(36,800),inn?'#b42318':'#127f8c','right');y+=46;
-  txt(`≈ 人民币 ${ry(tot)}`,W-P-6,y+4,F(24,800),inn?'#b42318':'#127f8c','right');y+=30;txt(`汇率 1 NZD = ¥${FX}`,W-P-6,y,F(15),'#5b6e76','right');y+=34;
-  g.strokeStyle=inn?'#f3c9c4':'#bfe0e3';g.lineWidth=1;g.beginPath();g.moveTo(P+6,y-18);g.lineTo(W-P-6,y-18);g.stroke();
-  txt(`预付${dp.lab}`,P+6,y+6,F(21,800),'#10222b');txt(`NZD ${fmt(dp.v)}  ≈${ry(dp.v)}`,W-P-6,y+6,F(23,800),inn?'#b42318':'#127f8c','right');y+=32;
-  txt(`尾款 NZD ${fmt(tot-dp.v)}  ≈${ry(tot-dp.v)}`,W-P-6,y,F(17),'#5b6e76','right');y+=34;
-  if(inn){txt(`${L.some(x=>x.ex)?'成本合计（票务+额外）':'票务成本合计'} NZD ${fmt(cost)} ≈${ry(cost)}`,W-P-6,y,F(19),'#10222b','right');y+=32;
-    txt(`回扣合计 NZD ${fmt(tot-cost)}（${cost?Math.round((tot-cost)/cost*100):0}%） ≈ ¥${Math.round((tot-cost)*FX).toLocaleString('zh-CN')}`,W-P-6,y,F(21,800),'#b42318','right');y+=30}
-  y+=40;wrap(inn?`票务价为 Treep 分销价（${META.updated} 更新）。本单仅供内部核算，请勿发给客人。`:'以上价格为新西兰元（NZD），人民币仅供参考。价格及余位以最终预订确认为准。',W-2*P,F(15)).forEach(l=>{txt(l,P,y,F(15),'#93a8ae');y+=22});
+      txt(`${lb?lb+' ':''}NZD ${fmt(p)}（${ry(p)}）× ${n}`,ix,yy,F(15),ink);txt('NZD '+fmt(p*n)+'  ≈'+ry(p*n),ix+iw,yy,F(15,700),ink,'right');yy+=22;
+      const k2=S.sOff&&offD(p,of);if(k2){const s=`官网价 NZD ${fmt(of)}（${ry(of)}）`;txt(s,ix,yy,F(13),soft);if(!DRY){g.font=F(13);g.strokeStyle=soft;g.lineWidth=1;g.beginPath();g.moveTo(ix+g.measureText('官网价 ').width,yy-4.5);g.lineTo(ix+g.measureText(s).width,yy-4.5);g.stroke()}
+        txt(`优惠 ${k2.d}%（${k2.z} 折）`,ix+iw,yy,F(13,700),hc,'right');yy+=20}
+      if(inn){const m=(p-tp)*n;txt(`${x.ex?'成本':'票务'} ${fmt(tp)} × ${n} = ${fmt(tp*n)}`,ix,yy,F(13),mut);txt(`回扣 ${m>=0?'+':''}${fmt(m)} ≈${ry(m)}`,ix+iw,yy,F(13,700),'#b42318','right');yy+=20}});
+    if(x.rows.length>1||inn){txt(`小计 NZD ${fmt(x.sum)}  ≈${ry(x.sum)}`+(inn?`  ·  回扣 ${fmt(x.sum-x.cost)}`:''),ix+iw,yy+1,F(14,700),hc,'right');yy+=20}
+    return yy-y-6};
+  // 太长时自动切换紧凑排版：每项两行，尽量一屏看完（手机约 750×1600）
+  const fit=(s,mw,f)=>{s=String(s);g.font=f;if(g.measureText(s).width<=mw)return s;while(s&&g.measureText(s+'…').width>mw)s=s.slice(0,-1);return s+'…'};
+  const itemC=(x,k)=>{const ix=P+12,iw=cw-24;let yy=y+9;
+    const tm=hasD?(x.it&&x.it.tm||''):(x.it&&(x.it.d||x.it.tm)?dTxt(x.it):'');const tgw=tm?tw(tm,F(12.5,700))+12:0;
+    const rt='NZD '+fmt(x.sum)+'  ≈'+ry(x.sum),rw=tw(rt,F(15,700));
+    if(tm){rr(ix,yy+1,tgw,21,5,ice);txt(tm,ix+6,yy+16,F(12.5,700),hc)}
+    txt(fit((k+1)+'. '+x.r.nm,iw-tgw-(tm?8:0)-rw-14,F(15,700)),ix+(tm?tgw+8:0),yy+17,F(15,700),ink);txt(rt,ix+iw,yy+17,F(15,700),ink,'right');yy+=24;
+    let r2=x.rows.map(([lb,n,p])=>`${lb?lb+' ':''}${fmt(p)}×${n}`).join(' · ');const k2=S.sOff&&x.rows.map(rw=>offD(rw[2],rw[4])).find(Boolean);if(k2)r2+=` · 官网优惠${k2.d}%`;
+    let rc=mut;if(inn){r2+=`  ·  ${x.ex?'成本':'票务'} ${fmt(x.cost)} · 回扣 ${fmt(x.sum-x.cost)}`;rc='#b42318'}
+    const r2w=Math.min(tw(r2,F(12.5,600)),iw*.62);txt(fit(r2,r2w+1,F(12.5,600)),ix+iw,yy+14,F(12.5,600),rc,'right');
+    txt(fit(x.o[0],iw-r2w-14,F(12.5)),ix,yy+14,F(12.5),mut);yy+=20;return yy-y+5};
+  let CMP=false;{DRY=true;const y0=y;let est=y,ld=-1;L.forEach((x,k)=>{if(hasD){const dd=(x.it&&x.it.d)||'';if(dd!==ld){est+=(ld!==-1?6:0)+44;ld=dd}}y=est;est+=item(x,k)+8});y=y0;DRY=false;
+    CMP=est+(inn?262:182)+70>1600}
+  L.forEach((x,k)=>{
+    if(hasD){const dd=(x.it&&x.it.d)||'';if(dd!==lastD){if(lastD!==-1)y+=CMP?4:6;lastD=dd;dayHead(dd)}}
+    const fn=CMP?itemC:item;DRY=true;const h=fn(x,k);DRY=false;rr(P,y,cw,h,CMP?8:10,'#fff',ln);fn(x,k);tot+=x.sum;cost+=x.cost;y+=h+(CMP?6:8)});
+  // 合计（和网页的浅冰蓝卡片一样）
+  y+=6;const sv=S.sOff&&offSave(L),dp=depOf(tot),BH=inn?262:182;rr(P,y,cw,BH,10,ice,ln);
+  const lx=P+16,rx=W-P-16;
+  txt('合计',lx,y+38,F(19,700),ink);txt(L.length+' 项活动',lx,y+62,F(13),mut);
+  txt('NZD '+fmt(tot),rx,y+42,F(30,800),hc,'right');txt('≈ 人民币 '+ry(tot),rx,y+70,F(18,800),hc,'right');txt('汇率 1 NZD = ¥'+FX,rx,y+90,F(12),mut,'right');
+  if(sv)txt(`比官网价共优惠 NZD ${fmt(sv.o-sv.u)}（${sv.d}%）≈${ry(sv.o-sv.u)}`,lx,y+90,F(13,700),hc);
+  hl(lx,rx,y+106,ln);
+  txt(`预付${dp.lab}`,lx,y+138,F(17,700),ink);txt(`NZD ${fmt(dp.v)}  ≈${ry(dp.v)}`,rx,y+138,F(18,800),hc,'right');
+  txt('尾款',lx,y+164,F(14),mut);txt(`NZD ${fmt(tot-dp.v)}  ≈${ry(tot-dp.v)}`,rx,y+164,F(14),mut,'right');
+  if(inn){hl(lx,rx,y+182,ln);txt(L.some(x=>x.ex)?'成本合计（票务+额外）':'票务成本合计',lx,y+212,F(15),ink);txt(`NZD ${fmt(cost)}  ≈${ry(cost)}`,rx,y+212,F(15,600),ink,'right');
+    txt('回扣合计',lx,y+242,F(17,800),'#b42318');txt(`NZD ${fmt(tot-cost)}（${cost?Math.round((tot-cost)/cost*100):0}%） ≈ ¥${Math.round((tot-cost)*FX).toLocaleString('zh-CN')}`,rx,y+242,F(17,800),'#b42318','right')}
+  y+=BH+26;
+  wrap(inn?`票务价为 Treep 分销价（${META.updated} 更新）。本单仅供内部核算，请勿发给客人。`:'以上价格为新西兰元（NZD），人民币仅供参考。价格及余位以最终预订确认为准。',W-2*P,F(12.5)).forEach(l=>{txt(l,W/2,y,F(12.5),soft,'center');y+=18});
+  y-=6;
   y+=20;const out=document.createElement('canvas');out.width=W*SC;out.height=y*SC;out.getContext('2d').drawImage(cv,0,0);
   const url=out.toDataURL('image/png');let blob=null;out.toBlob(b=>blob=b,'image/png');const nm=(co&&!inn?co.replace(/(活动)?报价单$/,''):'')+(inn?'内部核算':'活动报价单')+'-'+(S.cname||ds)+'.png';
   dlg(`<h4>${inn?'内部核算（含回扣，勿发客人）':'客人报价单'}</h4><p class="hint">点「保存图片」→ 选「存储图像」就进相册，也可直接发微信。微信里打开的页面：长按图片 →「保存图片」。</p><img class="qimg" src="${url}" alt="报价单图片">
