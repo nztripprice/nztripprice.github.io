@@ -247,8 +247,8 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 <body data-mode="all">
 <div id="gate" hidden><form id="gf"><b>新西兰活动报价系统</b><label for="gpw">请输入密码</label><input id="gpw" type="password" autocomplete="current-password" required><button>进入</button><p id="gerr" role="alert"></p></form></div>
 <header class="top">
-  <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">登录 Treep 票务 ↗</a><span>先登录一次，之后点活动名或「Treep ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
-  <p id="sub">Treep 分销价 vs 景点官网价 · NZD · 加载中…</p>
+  <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">登录票务系统 ↗</a><span>先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
+  <p id="sub">票务价 vs 景点官网价 · NZD · 加载中…</p>
   <button type="button" class="alb" id="alb">⚠ 价格预警</button>
   <button type="button" class="upb" id="upb" hidden>🔄 有新数据，点这里刷新</button>
   <div class="figs" id="figs"></div>
@@ -265,12 +265,12 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
   <label class="chk"><input type="checkbox" id="vn">只看新上架·变价·优惠<b id="vnc"></b></label>
   <label class="chk"><input type="checkbox" id="vf">⭐ 只看我的常用<b id="vfc"></b></label>
   <details class="fxd" id="fxd"><summary id="fxs">汇率</summary><div class="fxb"><label class="rt">1 NZD = ¥<input id="fx" type="number" step="0.0001" min="1" inputmode="decimal" placeholder="填汇率" aria-label="手动填写汇率"></label><span class="rtref" id="rtref"></span></div></details>
-  <details class="fxd" id="qd"><summary id="qsum">我们报价</summary><div class="fxb"><div class="qbs"><label class="qbl"><input type="radio" name="qb" value="tb"> 以票务为基础：Treep 价 + <input id="qp" type="number" step="1" min="0" max="300" inputmode="decimal" aria-label="报价加价百分比">%</label><label class="qbl"><input type="radio" name="qb" value="off"> 以官网为基础：官网价 <input id="qo" type="number" step="1" min="-90" max="100" inputmode="decimal" aria-label="官网价百分比">%</label><small class="qbh">官网填 -5 = 比官网便宜 5%；不会低于票务价；没有官网价的项目按 Treep + 加价%。</small></div><span class="rtref">向上取整到 1 纽币。单个价格点「✎」可手填（只存在这台手机/电脑）。</span><button type="button" id="qclr" class="qclr">清除我手填的报价</button></div></details>
+  <details class="fxd" id="qd"><summary id="qsum">我们报价</summary><div class="fxb"><div class="qbs"><label class="qbl"><input type="radio" name="qb" value="tb"> 以票务为基础：票务价 + <input id="qp" type="number" step="1" min="0" max="300" inputmode="decimal" aria-label="报价加价百分比">%</label><label class="qbl"><input type="radio" name="qb" value="off"> 以官网为基础：官网价 <input id="qo" type="number" step="1" min="-90" max="100" inputmode="decimal" aria-label="官网价百分比">%</label><small class="qbh">官网填 -5 = 比官网便宜 5%；不会低于票务价；没有官网价的项目按票务价 + 加价%。</small></div><span class="rtref">向上取整到 1 纽币。单个价格点「✎」可手填（只存在这台手机/电脑）。</span><button type="button" id="qclr" class="qclr">清除我手填的报价</button></div></details>
   <div class="acct"><button type="button" id="rcb">📥 接收报价单</button><button type="button" id="qlb">📁 我的报价单</button><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
 </div></div>
 <main>
   <div class="cntw"><div class="cnt" id="cnt"></div><button type="button" id="fvSh" class="xa" hidden>📤 分享常用</button><button type="button" id="xa" class="xa">▾ 全部展开</button></div>
-  <div class="hd"><span>活动</span><span>Treep 成人 / 儿童</span><span>我们报价</span><span>官网 成人 / 儿童</span><span>差价</span></div>
+  <div class="hd"><span>活动</span><span>票务 成人 / 儿童</span><span>我们报价</span><span>官网 成人 / 儿童</span><span>差价</span></div>
   <div id="list"><div class="empty">正在加载价格数据…</div></div>
   <button class="more" id="more" hidden>显示更多</button>
 </main>
@@ -320,14 +320,14 @@ function card(r){
   const pct=g!=null&&o.a?Math.round(g/o.a*100):null;
   const multi=r.o.length>1;
   return `<article class="t${isX(r)?'':' cl'}" data-id="${esc(r.id)}">
-  <div class="m"><button type="button" class="fv${isF(r.id)?' on':''}" aria-pressed="${isF(r.id)}" aria-label="加入或移出我的常用" title="加入 / 移出我的常用"></button><button type="button" class="xp" aria-label="展开或收起详情"></button><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">Treep 订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${(r.bd||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}</span>`).join('')}${cardInfo(r)}${!multi||o?'':`<span>显示最低价</span>`}</div></div>${r.al?`<div class="cal">⚠ ${r.al.map(esc).join('<br>⚠ ')}</div>`:''}
+  <div class="m"><button type="button" class="fv${isF(r.id)?' on':''}" aria-pressed="${isF(r.id)}" aria-label="加入或移出我的常用" title="加入 / 移出我的常用"></button><button type="button" class="xp" aria-label="展开或收起详情"></button><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${(r.bd||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}</span>`).join('')}${cardInfo(r)}${!multi||o?'':`<span>显示最低价</span>`}</div></div>${r.al?`<div class="cal">⚠ ${r.al.map(esc).join('<br>⚠ ')}</div>`:''}
   <div class="pr">
-    <div><span class="lb">Treep ${unit?'单价':'成人 / 儿童'}</span><span class="big num">${money(a)}</span> <span class="sm num">${!unit&&c?'/ '+money(c):''}</span>${cny(a,!unit&&c)}</div>
+    <div><span class="lb">票务 ${unit?'单价':'成人 / 儿童'}</span><span class="big num">${money(a)}</span> <span class="sm num">${!unit&&c?'/ '+money(c):''}</span>${cny(a,!unit&&c)}</div>
     ${qCell(r)}
     <div><span class="lb">官网 成人 / 儿童${o&&(o.ah>o.a||o.ch>o.c)?' <b class="vary">随日期变</b>':''}</span>${o?`<span class="big num">${mr(o.a,o.ah)}</span> <span class="sm num">${o.c?'/ '+mr(o.c,o.ch):''}</span>${o.ah>o.a||o.ch>o.c?`<span class="cny">${rmb(o.a)}起${o.c?' / '+rmb(o.c)+'起':''}</span>`:cny(o.a,o.c)}`:`<span class="sm">未核对</span>`}</div>
     <div class="sv ${g==null?'no':''}"><span class="lb">差价</span>${g==null?'<span class="sm">—</span>':`<span class="big num${o.ah>o.a?' rng':''}">${g>0?'+':''}${money(g)}${o.ah>o.a?'<wbr>~'+(o.ah-o.ta>0?'+':'')+money(o.ah-o.ta):''}</span><span class="lb num">${pct}% · ${rmb(Math.abs(g))}</span>`}</div>
   </div>
-  <details><summary>${multi?'全部 '+r.o.length+' 个选项':'详情'}<button type="button" class="add" data-i="${mainIdx(r)}">＋报价单</button><a href="${tk(r)}" target="_blank" rel="noopener">Treep ↗</a>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">官网 ↗</a>`:''}</summary>${o&&(o.note||multi)?`<div class="note">${o.opt&&multi?'对比选项：'+esc(o.opt)+'。':''}${esc(o.note)}</div>`:''}${r.age?`<div class="note">${esc(r.age)}</div>`:''}<table class="ol"></table></details>
+  <details><summary>${multi?'全部 '+r.o.length+' 个选项':'详情'}<button type="button" class="add" data-i="${mainIdx(r)}">＋报价单</button><a href="${tk(r)}" target="_blank" rel="noopener">订票 ↗</a>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">官网 ↗</a>`:''}</summary>${o&&(o.note||multi)?`<div class="note">${o.opt&&multi?'对比选项：'+esc(o.opt)+'。':''}${esc(o.note)}</div>`:''}${r.age?`<div class="note">${esc(r.age)}</div>`:''}<table class="ol"></table></details>
 </article>`;
 }
 function render(){if(typeof cBar==='function'&&D&&D.length)setTimeout(cBar,0);
@@ -345,14 +345,14 @@ function render(){if(typeof cBar==='function'&&D&&D.length)setTimeout(cBar,0);
 const TODAY1=(()=>{const d=new Date(Date.now()+864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
 const MOB=/Mobi|Android|iPhone|iPad|MicroMessenger/i.test(navigator.userAgent);
 const tk=r=>MOB?'https://www.treep.cn/distributorWap/#/pages/product/details/index?productId='+r.id:'https://www.treep.cn/distributor/tours/detail/'+r.id;
-if(MOB){const l=document.querySelector('.lg');l.href='https://www.treep.cn/distributorWap/#/pages/login/wapLogin';l.textContent='登录 Treep ↗'}
+if(MOB){const l=document.querySelector('.lg');l.href='https://www.treep.cn/distributorWap/#/pages/login/wapLogin';l.textContent='登录票务 ↗'}
 const QP=()=>S.qp!=null?S.qp:(META.qpct!=null?META.qpct:10);
 const qv=v=>v?Math.ceil(v*(1+QP()/100)):0;
 const QB=()=>S.qb||META.qbase||'tb';                 // 'tb' 以票务为基础 / 'off' 以官网为基础
 const QO=()=>S.qo!=null?S.qo:(META.qopct!=null?META.qopct:-5);  // 官网价 ±%（-5 = 比官网便宜 5%）
 const qo=(v,p)=>v?Math.ceil(v*(1+(p==null?QO():p)/100)):0;
 const sg=n=>(n>0?'+':n<0?'−':'±')+Math.abs(n)+'%';
-const qRule=()=>QB()==='off'?`官网 ${sg(QO())}`:`Treep + ${QP()}%`;
+const qRule=()=>QB()==='off'?`官网 ${sg(QO())}`:`票务 + ${QP()}%`;
 // 按官网 ±% 报价：官网有价才用，不低于 Treep；没有官网价的选项退回 Treep + 加价%
 function offQ(r,i,p){const o=r.o[i],f=offOf(r,i);if(!(f[0]||f[2]))return null;
   const ra=o[1]?qo(f[0]||0,p):qo(f[2]||f[0],p),fl=ra<(o[1]||o[3]||0);
@@ -376,7 +376,7 @@ function qCell(r){const i=mainIdx(r);const q=i>=0?quote(r,i):{};const qa=q.a||q.
 function qsrcB(r,i,q){const f=offOf(r,i),ho=!!(f[0]||f[2]);return `<span class="qsrc"><button type="button" class="qsb${q.src==='tb'?' on':''}" data-i="${i}" data-s="tb" title="报价=票务价（不加价）">票务<span class="qx">价</span></button><button type="button" class="qsb${q.src==='off'?' on':''}${ho?'':' na'}" data-i="${i}" data-s="off"${ho?'':' data-na="1"'} title="${ho?'报价=官网价（浮动价取最低）':'没有官网价'}">官网<span class="qx">价</span></button></span>`}
 function qSrc(r,i,src){const k=r.id+'|'+r.o[i][0];S.qm=S.qm||{};if(S.qm[k]&&S.qm[k].src===src)delete S.qm[k];else S.qm[k]={src};render();reopen(r.id)}
 function qEdit(r,i){const o=r.o[i],k=r.id+'|'+o[0],cur=quote(r,i),unit=!o[1];
-  const a=prompt(`我们报价（${unit?'单价':'成人'}，NZD）\n${o[0]}\nTreep ${money(o[1]||o[3])}，按 ${QP()}% 自动是 ${money(qv(o[1]||o[3]))}\n可填价格（如 120）、票务加价百分比（如 15%），或按官网价百分比（如 官网-5%）\n不能低于 Treep ${money(o[1]||o[3])}；留空 = 恢复自动`,cur.man?(cur.op!=null?'官网'+cur.op+'%':cur.pct!=null?cur.pct+'%':(cur.a||cur.u)):'');
+  const a=prompt(`我们报价（${unit?'单价':'成人'}，NZD）\n${o[0]}\n票务价 ${money(o[1]||o[3])}，按 ${QP()}% 自动是 ${money(qv(o[1]||o[3]))}\n可填价格（如 120）、票务加价百分比（如 15%），或按官网价百分比（如 官网-5%）\n不能低于票务价 ${money(o[1]||o[3])}；留空 = 恢复自动`,cur.man?(cur.op!=null?'官网'+cur.op+'%':cur.pct!=null?cur.pct+'%':(cur.a||cur.u)):'');
   if(a===null)return;S.qm=S.qm||{};
   if(a.trim()===''){delete S.qm[k];render();reopen(r.id);return}
   const om=a.trim().match(/^官网\s*([+\-−]?\s*\d+(?:\.\d+)?)\s*%?$/);
@@ -384,9 +384,9 @@ function qEdit(r,i){const o=r.o[i],k=r.id+'|'+o[0],cur=quote(r,i),unit=!o[1];
     if(!offQ(r,i,pv)){alert('这个选项还没有官网价，不能按官网价百分比报');return}S.qm[k]={op:pv};render();reopen(r.id);return}
   if(/%\s*$/.test(a.trim())){const pv=parseFloat(a);if(!(pv>=0&&pv<=300)){alert('百分比请填 0%–300%');return}S.qm[k]={p:pv};render();reopen(r.id);return}
   const av=parseFloat(a);if(!(av>0)){alert('请填数字');return}
-  const tb=o[1]||o[3];if(av<tb){alert(`报价 ${money(av)} 低于 Treep 票务价 ${money(tb)}，不能这样填。请填 ${money(tb)} 或以上。`);return}
-  let cv=0;if(!unit&&o[2]){const c=prompt(`儿童报价（NZD）\nTreep 儿童 ${money(o[2])}，按 ${QP()}% 自动是 ${money(qv(o[2]))}\n不能低于 Treep ${money(o[2])}`,cur.man?cur.c||'':String(qv(o[2])));if(c===null)return;cv=parseFloat(c)||0;
-    if(cv&&cv<o[2]){alert(`儿童报价 ${money(cv)} 低于 Treep 儿童价 ${money(o[2])}，不能这样填。`);return}}
+  const tb=o[1]||o[3];if(av<tb){alert(`报价 ${money(av)} 低于票务价 ${money(tb)}，不能这样填。请填 ${money(tb)} 或以上。`);return}
+  let cv=0;if(!unit&&o[2]){const c=prompt(`儿童报价（NZD）\n票务儿童价 ${money(o[2])}，按 ${QP()}% 自动是 ${money(qv(o[2]))}\n不能低于票务儿童价 ${money(o[2])}`,cur.man?cur.c||'':String(qv(o[2])));if(c===null)return;cv=parseFloat(c)||0;
+    if(cv&&cv<o[2]){alert(`儿童报价 ${money(cv)} 低于票务儿童价 ${money(o[2])}，不能这样填。`);return}}
   S.qm[k]={a:av,c:cv};render();reopen(r.id)}
 function reopen(id){const a=document.querySelector(`#list article[data-id="${id}"]`);if(!a)return;}
 // ===== 报价单（加入、清单、生成图片） =====
@@ -408,7 +408,7 @@ const stp=(k,lb,v)=>`<div class="stp"><span>${lb}</span><button type="button" da
 function stpWire(d){d.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{const x=d.querySelector('#q_'+b.dataset.k);x.value=Math.max(0,(+x.value||0)+(+b.dataset.d))})}
 function addDlg(r,i){
   const opt=j=>{const o=r.o[j],q=quote(r,j);return o[1]?`成人 ${money(q.a)}${o[2]?' / 儿童 '+money(q.c||qv(o[2])):''}`:`单价 ${money(q.u||qv(o[3]))}`};
-  const valid=r.o.map((o,j)=>j).filter(j=>r.o[j][1]||r.o[j][3]);if(!valid.length){alert('这个活动没有 Treep 价格，不能加入报价单');return}
+  const valid=r.o.map((o,j)=>j).filter(j=>r.o[j][1]||r.o[j][3]);if(!valid.length){alert('这个活动没有票务价格，不能加入报价单');return}
   if(!valid.includes(i))i=valid[0];
   const d=dlg(`<h4>${esc(r.nm)}</h4><label class="dl">选项</label><select id="dOpt">${valid.map(j=>`<option value="${j}"${j===i?' selected':''}>${esc(r.o[j][0])} · ${opt(j)}</option>`).join('')}</select><div id="dQty"></div>
    <div class="dbtn"><button type="button" id="dNo">取消</button><button type="button" id="dOk" class="pri">加入报价单</button></div>`);
@@ -844,13 +844,13 @@ const dCn=d=>{const p=d.split('-');return (+p[1])+'月'+(+p[2])+'日'};
 const dTxt=it=>it&&it.d?dCn(it.d)+' '+dWk(it.d)+(it.tm?' '+it.tm:''):(it&&it.tm?it.tm:'');
 const dKey=it=>(it.d||'9999-99-99')+' '+(it.tm||'99:99');
 function dWarn(x){const it=x.it;if(!it||!it.d)return '';const t0=new Date();t0.setHours(0,0,0,0);const n=Math.round((new Date(it.d+'T00:00')-t0)/864e5);
-  if(n<0)return '这个日期已经过了';const f=cFind(it),k=f&&(f.r.ok||[])[f.i];if(k&&k[0]!=null&&n<k[0])return 'Treep 要提前 '+k[0]+' 天订，这个日期可能来不及';return ''}
+  if(n<0)return '这个日期已经过了';const f=cFind(it),k=f&&(f.r.ok||[])[f.i];if(k&&k[0]!=null&&n<k[0])return '票务要提前 '+k[0]+' 天订，这个日期可能来不及';return ''}
 function dRange(cart){const ds=(cart||[]).map(it=>it.d).filter(Boolean).sort();if(!ds.length)return '';return ds[0]===ds[ds.length-1]?dCn(ds[0]):dCn(ds[0])+'–'+dCn(ds[ds.length-1])}
 const cDt=(x,k)=>{const w=dWarn(x);return `<div class="cdt"><label>📅<input type="date" class="cdD" data-k="${k}" value="${esc(x.it.d||'')}" aria-label="活动日期"></label><label>🕘<input type="time" class="cdT" data-k="${k}" value="${esc(x.it.tm||'')}" aria-label="活动时间"></label>${x.it.d?`<small class="cy">${dWk(x.it.d)}</small>`:'<small class="cy">日期和时间可不填</small>'}</div>${w?`<small class="cdw">⚠ ${esc(w)}</small>`:''}`};
 function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   const t=L.reduce((a,x)=>a+x.sum,0),c=L.reduce((a,x)=>a+x.cost,0);
   const d=dlg(`<h4>报价单（${L.length} 项）${dRange(S.cart)?`<small class="cy" style="font-weight:600"> · 出行 ${dRange(S.cart)}</small>`:''}</h4>${S.cart.filter(it=>it.d).length>=2?'<button type="button" id="cSortD" class="csd">📅 按日期排序</button>':''}<details class="crule" id="cRule"${cRuleOpen?' open':''}><summary>改价规则 <small class="cy">${qRule()}${(()=>{const n=L.filter(x=>!x.ex&&(()=>{const f=cFind(x.it);return f&&quote(f.r,f.i).man})()).length;return n?' · 单独改了 '+n+' 项':''})()}</small></summary>
-    <label class="crl"><input type="radio" name="cqb" value="tb"${QB()==='tb'?' checked':''}> 以票务为基础：Treep 价 + <input id="cQp" type="number" step="1" min="0" max="300" inputmode="decimal" value="${QP()}"> %</label><label class="crl"><input type="radio" name="cqb" value="off"${QB()==='off'?' checked':''}> 以官网为基础：官网价 <input id="cQo" type="number" step="1" min="-90" max="100" inputmode="decimal" value="${QO()}"> %</label><small class="cy">没单独改价的项目一起变（和主页同步）。官网填 -5 = 比官网便宜 5%，不会低于票务价，没有官网价的按 Treep + 加价%。单个项目点该项的「修改」。</small>
+    <label class="crl"><input type="radio" name="cqb" value="tb"${QB()==='tb'?' checked':''}> 以票务为基础：票务价 + <input id="cQp" type="number" step="1" min="0" max="300" inputmode="decimal" value="${QP()}"> %</label><label class="crl"><input type="radio" name="cqb" value="off"${QB()==='off'?' checked':''}> 以官网为基础：官网价 <input id="cQo" type="number" step="1" min="-90" max="100" inputmode="decimal" value="${QO()}"> %</label><small class="cy">没单独改价的项目一起变（和主页同步）。官网填 -5 = 比官网便宜 5%，不会低于票务价，没有官网价的按票务价 + 加价%。单个项目点该项的「修改」。</small>
     </details><div class="cl">${L.map((x,k)=>x.ex?'':`<div class="ci"><div class="cn"><b>${k+1}. ${esc(x.r.nm)}</b><small>${esc(x.o[0])}</small></div>${cDt(x,k)}${cPr(x,k)}
     <div class="cq">${x.o[1]?stp('ad'+k,'成人',x.it.ad)+(x.o[2]?stp('ch'+k,'儿童',x.it.ch):''):stp('ad'+k,'数量',x.it.ad)}</div>
     ${S.sOff?x.rows.map(rw=>{const k2=offD(rw[2],rw[4]);return k2?`<small class="cof">${rw[0]?rw[0]+' ':''}官网 NZD ${fmt(rw[4])} → 我们 ${fmt(rw[2])}，优惠 ${k2.d}%（${k2.z} 折）</small>`:''}).join(''):''}
@@ -979,7 +979,7 @@ function cImg(inn){const L0=cLines(),hasD=L0.some(x=>x.it&&x.it.d),L=hasD?L0.sli
   if(inn){hl(lx,rx,y+182,ln);txt(L.some(x=>x.ex)?'成本合计（票务+额外）':'票务成本合计',lx,y+212,F(15),ink);txt(`NZD ${fmt(cost)}  ≈${ry(cost)}`,rx,y+212,F(15,600),ink,'right');
     txt('回扣合计',lx,y+242,F(17,800),'#b42318');txt(`NZD ${fmt(tot-cost)}（${cost?Math.round((tot-cost)/cost*100):0}%） ≈ ¥${Math.round((tot-cost)*FX).toLocaleString('zh-CN')}`,rx,y+242,F(17,800),'#b42318','right')}
   y+=BH+26;
-  wrap(inn?`票务价为 Treep 分销价（${META.updated} 更新）。本单仅供内部核算，请勿发给客人。`:'以上价格为新西兰元（NZD），人民币仅供参考。价格及余位以最终预订确认为准。',W-2*P,F(12.5)).forEach(l=>{txt(l,W/2,y,F(12.5),soft,'center');y+=18});
+  wrap(inn?`票务价为票务平台分销价（${META.updated} 更新）。本单仅供内部核算，请勿发给客人。`:'以上价格为新西兰元（NZD），人民币仅供参考。价格及余位以最终预订确认为准。',W-2*P,F(12.5)).forEach(l=>{txt(l,W/2,y,F(12.5),soft,'center');y+=18});
   y-=6;
   y+=20;const out=document.createElement('canvas');out.width=W*SC;out.height=y*SC;out.getContext('2d').drawImage(cv,0,0);
   const url=out.toDataURL('image/png');let blob=null;out.toBlob(b=>blob=b,'image/png');const nm=(co&&!inn?co.replace(/(活动)?报价单$/,''):'')+(inn?'内部核算':'活动报价单')+'-'+(S.cname||ds)+'.png';
@@ -1010,7 +1010,7 @@ function cardInfo(r){if(!r.ok)return '';const xs=r.ok;
   return (ldTxt?`<span class="ld">${esc(ldTxt)}</span>`:'')+(s?`<span class="sk ${s[0]}">${esc(s[1])}</span>`:'')}
 function px(a,c,u,ah,ch,uh){return (a?'成人 '+mr(a,ah)+' <small>'+rmb(a)+(ah>a?'起':'')+'</small>':'')+(c?(a?'<br>':'')+'儿童 '+mr(c,ch)+' <small>'+rmb(c)+(ch>c?'起':'')+'</small>':'')+(!a&&!c&&u?'单价 '+mr(u,uh)+' <small>'+rmb(u)+(uh>u?'起':'')+'</small>':'')}
 function opts(r){const any=r.o.some(o=>o[4]);
-  return '<tr class="oh"><td class="n">Treep</td><td class="n">我们报价</td><td class="n">官网</td></tr>'+r.o.map((o,i)=>{const f0=offOf(r,i),f=(f0[0]||f0[2])?f0:null,en=(r.oe||[])[i];let d='';
+  return '<tr class="oh"><td class="n">票务</td><td class="n">我们报价</td><td class="n">官网</td></tr>'+r.o.map((o,i)=>{const f0=offOf(r,i),f=(f0[0]||f0[2])?f0:null,en=(r.oe||[])[i];let d='';
     if(f){const g=f[0]&&o[1]?f[0]-o[1]:(f[2]&&(o[3]||o[1])?f[2]-(o[3]||o[1]):null);if(g!=null)d=`<br><span class="og ${g>0?'up':'dn'}">${g>0?'+':''}${money(g)}${f[0]&&f[5]>f[0]&&o[1]?'~'+(f[5]-o[1]>0?'+':'')+money(f[5]-o[1]):''}</span>`}
     const ob=((r.ob||{})[i]||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}${b[2]?' <s>'+money(b[2])+'</s>':''}</span>`).join('');
     const q=quote(r,i),qa=q.a||q.u,tb=o[1]||o[3];let qs=qa&&tb&&qa===tb?'<br><span class="og pf">= 票务价</span>':qa&&tb?`<br><span class="og pf">票务 ${qa-tb>=0?'+':'-'}${Math.round(Math.abs(qa-tb)/tb*100)}% $${money(Math.round(Math.abs(qa-tb)*100)/100)} <small>${rmb(Math.abs(qa-tb))}</small></span>`:'';
@@ -1021,9 +1021,9 @@ function figs(){const B=base();
   const pcts=off.map(r=>gap(r)/r.off.a*100).sort((a,b)=>a-b);
   const med=pcts.length?Math.round(pcts[Math.floor(pcts.length/2)]):0;
   const best=off.slice().sort((a,b)=>gap(b)-gap(a))[0];
-  $('#figs').innerHTML=[[B.length,'个活动'],[off.length,'个已核对官网价'],[med+'%','官网价比 Treep 高（中位数）'],best?['+'+money(gap(best)),'单人差价最大：'+best.nm.slice(0,12)]:null].filter(Boolean).map(f=>`<div><b class="num">${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}
+  $('#figs').innerHTML=[[B.length,'个活动'],[off.length,'个已核对官网价'],[med+'%','官网价比票务高（中位数）'],best?['+'+money(gap(best)),'单人差价最大：'+best.nm.slice(0,12)]:null].filter(Boolean).map(f=>`<div><b class="num">${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}
 function head(){
-  $('#sub').textContent=`Treep 分销价 vs 景点官网价 · 新西兰元 NZD，下面小字是人民币 ¥ · Treep 价格 ${META.updated} 更新，官网价 ${META.checked} 核对`;
+  $('#sub').textContent=`票务价 vs 景点官网价 · 新西兰元 NZD，下面小字是人民币 ¥ · 票务价格 ${META.updated} 更新，官网价 ${META.checked} 核对`;
   $('#views').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" aria-pressed="false">${v[2]?`<span class="vf">${v[1]}</span><span class="vs">${v[2]}</span>`:v[1]}</button>`).join('');
   const m=META.mkt;
   $('#rtref').innerHTML=(m?`<button type="button" id="usemkt" title="点一下用这个汇率">市场参考 ${m.rate}（${esc(m.source)} ${esc(m.date)}）</button>`:'')+
@@ -1085,10 +1085,10 @@ $('#list').addEventListener('click',e=>{const art=e.target.closest('.t');if(!art
   const id=art.dataset.id,open=art.classList.contains('cl');if(EXP.has(id))EXP.delete(id);else EXP.add(id);art.classList.toggle('cl',!open)});
 $('#fvSh').onclick=favOut;$('#xa').onclick=()=>{S.xa=!S.xa;EXP.clear();save();render()};
 $('#list').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open)return;const t=d.querySelector('table');if(t.rows.length)return;const r=D.find(x=>String(x.id)===d.closest('.t').dataset.id);t.innerHTML=opts(r);t.classList.toggle('x',r.o.some(o=>o[4]))},true);
-const footSet=()=>$('#foot').innerHTML='所有价格以新西兰元 NZD 为准，人民币按「汇率」换算，仅供参考（汇率可改，改后会记住）。差价 = 官网成人价 − Treep 成人价（单人）。「我们报价」= Treep 价 + 加价%（顶部可改，向上取整到 1 纽币），点「✎」可手填单个价格（只存在本机），下面写比票务（Treep）多多少和比官网省多少，高于官网会标红。「提前X天 HH:MM前」是 Treep 要求的最晚下单时间；库存（有位日期、30天内有位天数、余位）是 '+esc(META.stockAt||'')+' 从 Treep 抓的，之后可能变，下单前点「Treep ↗」看实时库存；「需确认位置」表示该选项 Treep 不管库存，要等供应商确认。官网价标“from”的为起价；RealNZ、TSS 蒸汽船等官网价随日期和场次浮动，显示为「最低–最高」并标「随日期变」，差价也按最低~最高显示，以官网下单当天价格为准；未核对的活动请点“官网 ↗”现场查。每天早上自动更新一次。';
+const footSet=()=>$('#foot').innerHTML='所有价格以新西兰元 NZD 为准，人民币按「汇率」换算，仅供参考（汇率可改，改后会记住）。差价 = 官网成人价 − 票务成人价（单人）。「我们报价」= 票务价 + 加价%（顶部可改，向上取整到 1 纽币），点「✎」可手填单个价格（只存在本机），下面写比票务多多少和比官网省多少，高于官网会标红。「提前X天 HH:MM前」是票务要求的最晚下单时间；库存（有位日期、30天内有位天数、余位）是 '+esc(META.stockAt||'')+' 从票务平台抓的，之后可能变，下单前点「订票 ↗」看实时库存；「需确认位置」表示该选项票务不管库存，要等供应商确认。官网价标“from”的为起价；RealNZ、TSS 蒸汽船等官网价随日期和场次浮动，显示为「最低–最高」并标「随日期变」，差价也按最低~最高显示，以官网下单当天价格为准；未核对的活动请点“官网 ↗”现场查。每天早上自动更新一次。';
 function alShow(force){const A=META.alerts||[];const b=$('#alb');b.classList.toggle('on',!!A.length);b.textContent='⚠ 价格预警 '+A.length;if(!A.length)return;
   const h=JSON.stringify(A).length+'|'+A.map(a=>a.l.join()).join().slice(0,400);if(!force&&S.alSeen===h)return;
-  const d=dlg(`<h4>⚠ 价格预警（订票前请先看）</h4><p class="hint">官网正在做活动、或官网价低于 Treep 票务价。订票前先去官网确认，避免报价比官网还贵。</p><ul class="alw">${A.map((a,k)=>`<li><span class="aln">${esc(a.nm)}</span>${a.code?` <small style="display:inline">${esc(a.code)}</small>`:''}<button type="button" class="alv" data-k="${k}">查看</button>${a.l.map(t=>`<small>${esc(t)}</small>`).join('')}</li>`).join('')}</ul><div class="dbtn"><button type="button" class="pri" id="alOk">知道了</button></div>`);
+  const d=dlg(`<h4>⚠ 价格预警（订票前请先看）</h4><p class="hint">官网正在做活动、或官网价低于票务价。订票前先去官网确认，避免报价比官网还贵。</p><ul class="alw">${A.map((a,k)=>`<li><span class="aln">${esc(a.nm)}</span>${a.code?` <small style="display:inline">${esc(a.code)}</small>`:''}<button type="button" class="alv" data-k="${k}">查看</button>${a.l.map(t=>`<small>${esc(t)}</small>`).join('')}</li>`).join('')}</ul><div class="dbtn"><button type="button" class="pri" id="alOk">知道了</button></div>`);
   $('#alOk').onclick=()=>{S.alSeen=h;save();dlgClose()};
   d.querySelectorAll('.alv').forEach(x=>x.onclick=()=>{S.alSeen=h;const a=A[+x.dataset.k];S.q=a.code||a.nm;$('#q').value=S.q;S.v='all';S.rg=null;save();dlgClose();setView('all');render()})}
 function start(j){D=j.items;META=j.meta;FX=S.fx||META.rate||4.15;$('#fx').value=FX;$('#qp').value=QP();qbSync();footSet();head();const cd=cartDiff();cBar();setTimeout(async()=>{if(await xfIn())return;if(!cd)alShow()},300)}
