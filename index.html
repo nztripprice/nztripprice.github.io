@@ -146,7 +146,9 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
 .t .note,.t details{grid-column:1/-1}
 .t:hover{background:var(--ice)}
 }
-.cntw{display:flex;align-items:center;gap:10px}.cntw .cnt{flex:1;min-width:0}.xa{border:1px solid var(--line);background:none;color:var(--lake);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cntw{display:flex;align-items:center;gap:10px}.cntw .cnt{flex:1;min-width:0}.fpin{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 2px;flex-wrap:wrap}.fpin span{font-size:13px;color:var(--mut)}.fpin b{font-size:30px;letter-spacing:6px;color:var(--lake);font-variant-numeric:tabular-nums}.fpin button{border:1px solid var(--line);background:none;color:var(--lake);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.fpi{display:block;width:180px!important;margin:10px auto 0;text-align:center;font-size:28px!important;letter-spacing:10px;padding:10px!important;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.xa{border:1px solid var(--line);background:none;color:var(--lake);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .t{cursor:pointer}.t .m{position:relative;padding-right:76px!important}.fv{position:absolute;top:4px;right:38px;width:34px;height:34px;border:0;background:none;cursor:pointer;padding:0;font-size:21px;line-height:34px;color:var(--mut)}.fv::before{content:'☆'}.fv.on{color:#f5b301}.fv.on::before{content:'★'}#vfc{margin-left:4px;color:#d39b00}.xp{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:var(--mut);cursor:pointer;padding:0}.xp::before{content:'';display:block;width:8px;height:8px;margin:9px auto 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-135deg);transition:transform .15s}.t.cl .xp::before{transform:rotate(45deg);margin-top:6px}
 .t.cl .meta,.t.cl .cal,.t.cl details,.t.cl .note,.t.cl .cny,.t.cl .pr .qt,.t.cl .pr .sv{display:none}.t.cl .pr{grid-template-columns:1fr 1fr}.t.cl .m{padding-bottom:6px}
 @media(min-width:900px){.t.cl .pr{grid-template-columns:140px 185px 150px 130px}.t.cl .pr .qt,.t.cl .pr .sv{display:block;visibility:hidden}.t.cl .m,.t.cl .pr>div{padding-top:8px;padding-bottom:8px}}
@@ -684,7 +686,7 @@ async function xfOut(pk,back){pk=pk?Object.assign({},pk,{t:Date.now()}):xfPack()
   $('#xfD').onclick=qDl;if(qc)qc.onclick=qDl;
   $('#xfC').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('链接已复制，去微信/邮件粘贴发给自己')}catch(_){const t=$('#xfT');t.focus();t.select();document.execCommand&&document.execCommand('copy');toast('已选中链接，长按复制')}};
   if(navigator.share)$('#xfS').onclick=async()=>{try{await navigator.share({title:nm,text:nm+'（新西兰活动报价系统）',url})}catch(_){}};}
-async function xfIn(){const m=location.hash.match(/^#([qf])=([jz][\w-]+)/);if(!m)return false;
+async function xfIn(){const m=location.hash.match(/^#([qf])=([jze][\w-]+)/);if(!m)return false;
   history.replaceState(null,'',location.pathname+location.search);return m[1]==='f'?favRecv(m[2]):xfRecv(m[2])}
 async function xfRecv(code){
   let P;try{P=JSON.parse(await unzip(code))}catch(_){toast('这个报价单链接打不开（可能复制不完整）');return false}
@@ -699,22 +701,38 @@ async function xfRecv(code){
     if(P.co!=null)S.co=P.co;S.qm=Object.assign(S.qm||{},P.qm||{});['qb','qo','qp','sOff'].forEach(k=>{if(P[k]!==undefined&&P[k]!==null)S[k]=P[k]});
     save();if(typeof qbSync==='function')qbSync();render();cBar();cList();toast('报价单已导入')};
   $('#xiR').onclick=()=>apply(false);if(has){$('#xiM').onclick=()=>apply(true);$('#xiS').onclick=()=>{qArchive();apply(false);toast('已导入；你原来那单在「📁 我的报价单」里')}}$('#xiN').onclick=dlgClose;return true}
+async function pinKey(pin,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode('nzfav:'+pin),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function pinEnc(str,pin){const salt=crypto.getRandomValues(new Uint8Array(12)),iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await pinKey(pin,salt),new TextEncoder().encode(str)));
+  const o=new Uint8Array(24+ct.length);o.set(salt);o.set(iv,12);o.set(ct,24);return 'e'+b64u.enc(o)}
+async function pinDec(code,pin){const u=b64u.dec(code.slice(1));return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(12,24)},await pinKey(pin,u.slice(0,12)),u.slice(24)))}
+const newPin=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%10000).padStart(4,'0');
 async function favOut(){const ids=(S.fav||[]).filter(id=>D.some(r=>String(r.id)===id));if(!ids.length){toast('还没有常用活动：先在活动右上角点 ☆ 加入');return}
-  const pk={f:ids,co:S.co||'',t:Date.now()},url=location.origin+location.pathname+'#f='+await zip(JSON.stringify(pk)),nm=(S.co?S.co+' 的':'')+'常用活动（'+ids.length+' 个）';
+  const pin=newPin(),pk={f:ids,co:S.co||'',t:Date.now()},url=location.origin+location.pathname+'#f='+await pinEnc(JSON.stringify(pk),pin),nm=(S.co?S.co+' 的':'')+'常用活动（'+ids.length+' 个）';
   const names=ids.slice(0,6).map(id=>{const r=D.find(x=>String(x.id)===id);return esc(r?r.nm:id)}).join('、')+(ids.length>6?' 等':'');
-  dlg(`<h4>📤 分享我的常用（${ids.length} 个）</h4><p class="hint">${names}</p><div id="fvQ" class="xfq"></div><p class="hint" style="text-align:center">同事打开网页点<b>「📥 接收报价单」→ 扫二维码</b>（或者粘贴链接）就能收进他的常用；没打开网页的，用相机或微信「扫一扫」扫也行。</p><p class="hint">链接和二维码里只有活动编号，不含网页密码和价格。</p>
+  dlg(`<h4>📤 分享我的常用（${ids.length} 个）</h4><p class="hint">${names}</p><div class="fpin"><span>分享密码</span><b id="fvP">${pin}</b><button type="button" id="fvPc">复制密码</button><button type="button" id="fvPn">换一个</button></div><p class="hint" style="text-align:center;margin-top:4px">对方接收时要输入这 4 位数字。<b>密码请单独告诉对方</b>（比如打电话或另发一条消息），不要和二维码放在一起。</p><div id="fvQ" class="xfq"></div><p class="hint" style="text-align:center">同事打开网页点<b>「📥 接收报价单」→ 扫二维码</b>（或者粘贴链接）就能收进他的常用；没打开网页的，用相机或微信「扫一扫」扫也行。</p><p class="hint">链接和二维码已经用分享密码加密，里面只有活动编号，不含网页密码和价格。</p>
     <textarea id="fvT" readonly rows="2" style="width:100%;font-size:12px;border-radius:8px;padding:8px">${esc(url)}</textarea>
     <div class="dbtn"><button type="button" id="fvC">复制链接</button><button type="button" id="fvD">⬇ 下载二维码</button>${navigator.share?'<button type="button" class="pri" id="fvS2">发送…</button>':''}</div><div class="dbtn"><button type="button" id="fvX">关闭</button></div>`);
   let qc=null;try{qc=QRG.canvas(url,560);qc.style.cssText='width:100%;max-width:240px;height:auto;image-rendering:pixelated;display:block;margin:0 auto;cursor:pointer';$('#fvQ').appendChild(qc)}catch(_){$('#fvQ').textContent='常用太多，二维码放不下，请用下面的链接'}
   const dl=async()=>{if(!qc){toast('请用链接');return}const W=qc.width,o=document.createElement('canvas');o.width=W;o.height=W+96;const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,o.height);g.drawImage(qc,0,0);g.textAlign='center';
-    g.fillStyle='#10222b';g.font='bold 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText('⭐ '+nm,W/2,W+30);g.fillStyle='#5b6e76';g.font='19px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText('网页里点「📥 接收报价单」扫码，收进我的常用',W/2,W+68);
+    g.fillStyle='#10222b';g.font='bold 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText('⭐ '+nm,W/2,W+30);g.fillStyle='#5b6e76';g.font='19px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText('网页里点「📥 接收报价单」扫码，输入分享密码',W/2,W+68);
     const fn='常用活动-二维码.png',du=o.toDataURL('image/png'),bl=await new Promise(r=>o.toBlob(r,'image/png')),f=bl&&new File([bl],fn,{type:'image/png'});
     if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
     const a=document.createElement('a');a.href=du;a.download=fn;document.body.appendChild(a);a.click();a.remove();toast(/MicroMessenger/i.test(navigator.userAgent)?'微信里请长按二维码 →「保存图片」':'二维码图片已下载：'+fn)};
-  $('#fvD').onclick=dl;if(qc)qc.onclick=dl;$('#fvX').onclick=dlgClose;
+  $('#fvD').onclick=dl;if(qc)qc.onclick=dl;$('#fvX').onclick=dlgClose;$('#fvPn').onclick=favOut;
+  $('#fvPc').onclick=async()=>{try{await navigator.clipboard.writeText(pin);toast('密码 '+pin+' 已复制')}catch(_){toast('分享密码：'+pin)}};
   $('#fvC').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('链接已复制，去微信粘贴发给同事')}catch(_){const x=$('#fvT');x.focus();x.select();document.execCommand&&document.execCommand('copy');toast('已选中链接，长按复制')}};
   if(navigator.share)$('#fvS2').onclick=async()=>{try{await navigator.share({title:nm,text:nm+'（新西兰活动报价系统）',url})}catch(_){}}}
-async function favRecv(code){let P;try{P=JSON.parse(await unzip(code))}catch(_){toast('这个常用名单链接打不开（可能复制不完整）');return false}
+async function favRecv(code){if(code[0]==='e')return favPin(code);let P;try{P=JSON.parse(await unzip(code))}catch(_){toast('这个常用名单链接打不开（可能复制不完整）');return false}return favGot(P)}
+function favPin(code,bad){dlg(`<h4>🔒 输入分享密码</h4><p class="hint">同事分享的「⭐ 常用名单」有密码保护，请输入对方告诉你的 4 位数字。</p>
+    <input id="fpI" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="4 位数字" class="fpi">${bad?'<p class="hint" style="color:var(--red);text-align:center">密码不对，请再确认一下</p>':''}
+    <div class="dbtn"><button type="button" id="fpN">取消</button><button type="button" class="pri" id="fpO">确定</button></div>`);
+  const I=$('#fpI');setTimeout(()=>I.focus(),50);let busy=false;
+  const go=async()=>{const v=I.value.replace(/\D/g,'');if(v.length!==4){toast('请输入 4 位数字');I.focus();return}if(busy)return;busy=true;let P;
+    try{P=JSON.parse(await pinDec(code,v))}catch(_){busy=false;favPin(code,1);return}favGot(P)};
+  I.addEventListener('input',()=>{I.value=I.value.replace(/\D/g,'').slice(0,4);if(I.value.length===4)go()});I.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  $('#fpO').onclick=go;$('#fpN').onclick=dlgClose;return true}
+function favGot(P){
   if(!P||!Array.isArray(P.f)){toast('这个常用名单打不开');return false}
   const ids=[...new Set(P.f.map(String))].filter(id=>D.some(r=>String(r.id)===id)),gone=P.f.length-ids.length,mine=S.fav||[],dup=ids.filter(id=>mine.includes(id)).length;
   if(!ids.length){toast('名单里的活动现在都下架了');return false}
@@ -726,7 +744,7 @@ async function favRecv(code){let P;try{P=JSON.parse(await unzip(code))}catch(_){
     window.scrollTo({top:$('#list').getBoundingClientRect().top+scrollY-140,behavior:'smooth'})};
   $('#fvM').onclick=()=>ap(false);if($('#fvR'))$('#fvR').onclick=()=>ap(true);$('#fvN').onclick=dlgClose;return true}
 let rcStop=null;
-function rcCode(s){const m=String(s||'').match(/#([qf])=([jz][\w-]+)/);return m?[m[1],m[2]]:null}
+function rcCode(s){const m=String(s||'').match(/#([qf])=([jze][\w-]+)/);return m?[m[1],m[2]]:null}
 function rcGot(s){const c=rcCode(s);if(!c){toast(/^https?:\/\//.test(String(s||'').trim())?'这个二维码/链接不是报价单或常用名单（可能是网站主页）':'没认出报价单，请换个角度或用链接');return false}
   if(rcStop)rcStop();dlgClose();if(c[0]==='f')favRecv(c[1]);else xfRecv(c[1]);return true}
 async function rcDecodeCanvas(c){if(window.BarcodeDetector){try{const bd=new BarcodeDetector({formats:['qr_code']}),r=await bd.detect(c);for(const x of r)if(rcCode(x.rawValue))return x.rawValue;if(r[0])return r[0].rawValue}catch(_){}}
@@ -759,7 +777,7 @@ function rcv(){dlg(`<h4>📥 接收报价单 / 常用名单</h4><p class="hint">
   if($('#rcP'))$('#rcP').onclick=async()=>{try{const x=await navigator.clipboard.readText();T.value=x;if(!rcGot(x))T.focus()}catch(_){toast('请长按输入框，选「粘贴」');T.focus()}};
   $('#rcX').onclick=dlgClose}
 document.addEventListener('click',e=>{if(e.target.closest('#rcb'))rcv()});
-window.addEventListener('hashchange',()=>{if(/^#[qf]=[jz]/.test(location.hash)&&typeof D!=='undefined'&&D)xfIn()});
+window.addEventListener('hashchange',()=>{if(/^#[qf]=[jze]/.test(location.hash)&&typeof D!=='undefined'&&D)xfIn()});
 let cRuleOpen=false;const cEd=new Set();const cKey=it=>it.id+'|'+it.n;
 function cPr(x,k,full){const f=cFind(x.it);if(!f)return '';const {r,i,o}=f,q=quote(r,i);
   const pr=o[1]?(fmt(q.a)+(o[2]&&x.it.ch?' / '+fmt(q.c||qv(o[2])):'')):fmt(q.u||qv(o[3]));
