@@ -227,7 +227,11 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 .rcv{margin-top:12px}.rcvw{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1;overflow:hidden;border-radius:14px;background:#000}.rcvw video{width:100%;height:100%;object-fit:cover;display:block}.rcvw i{position:absolute;inset:12%;border:3px solid rgba(255,255,255,.9);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
 .qtop{display:flex;gap:8px;margin:6px 0 10px}.qtop input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:14px}.qtop button{white-space:nowrap}
 .qi{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:0 0 8px}.qi.qcur{border-color:var(--lake);border-width:1.5px}.qh{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.qh b{font-size:15px}
-.qst,.qsr{font-size:11px;border-radius:6px;padding:1px 6px;font-weight:700;border:1px solid var(--line)}.qst{color:#b26b00;border-color:#e8c27a}.qst.ok{color:#127f8c;border-color:#8fcfd5}.qst.now{color:#fff;background:var(--lake);border-color:var(--lake)}.qsr{color:var(--mut,#5b6e76)}
+.qst,.qsr{font-size:11px;border-radius:6px;padding:1px 6px;font-weight:700;border:1px solid var(--line)}.qst{color:#b26b00;border-color:#e8c27a}.qst.ok{color:#127f8c;border-color:#8fcfd5}
+.qsh{font-size:11px;border-radius:6px;padding:1px 6px;font-weight:700;border:1px solid;background:none;cursor:pointer;margin-left:4px}.qsh.open{color:#c2410c;border-color:#f3b48b;background:#fff4ec}.qsh.done{color:#15803d;border-color:#9bd3ad;background:#effaf2}
+.qch{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 10px}.qch button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}.qch button.on{background:var(--lake);color:#fff;border-color:var(--lake)}
+.shs{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 8px}.shs>span{font-size:13px;font-weight:700}.shs small{display:block;font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.45}.seg{display:flex;gap:6px;margin-top:6px}.seg button{flex:1;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:8px 4px;font-size:13px;font-weight:700;cursor:pointer}.seg button.on{background:var(--lake);color:#fff;border-color:var(--lake)}
+.shr{margin:0 0 8px;padding:7px 10px;border-radius:8px;font-size:14px;font-weight:700}.shr.open{background:#fff4ec;color:#c2410c}.shr.done{background:#effaf2;color:#15803d}.qst.now{color:#fff;background:var(--lake);border-color:var(--lake)}.qsr{color:var(--mut,#5b6e76)}
 .qb{display:flex;gap:6px;margin-top:7px}.qb button{flex:1;padding:6px 4px;font-size:13px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--lake);font-weight:700;cursor:pointer}.qb .qd{color:#b42318;flex:0 0 auto;padding:6px 12px}
 .qrow button{white-space:nowrap;font-size:13px!important;padding-left:4px!important;padding-right:4px!important;min-width:0}
 .qb button{white-space:nowrap;min-width:0}.qb .qf{color:var(--lake)}
@@ -454,23 +458,29 @@ function qNew(){const had=!qEmpty();dlg(`<h4>＋ 新建报价单</h4>${had?'<p c
     toast('已新建「'+(nm||'未填客人')+'」，点「去加活动」开始'+(had?'；原来那单已保存':''))}}
 function qSaveNow(){if(qEmpty()&&!S.cname&&!S.qid){toast('报价单是空的，先加活动再保存');return false}qArchive({force:1});toast('已保存「'+(S.cname||'未填客人')+'」到「我的报价单」');return true}
 let qQ='',cFromQ=false;
+function shMark(id,st){const a=qAll(),e=a.find(x=>x.id===id);if(!e)return;e.sh=st?{st,t:Date.now()}:null;qPut(a)}
+const shTag=e=>e.sh?`<button type="button" class="qsh ${e.sh.st}" data-id="${e.id}" title="点一下切换：未完成 → 已完成 → 取消标记">📤 已分享·${e.sh.st==='done'?'已完成':'未完成'}</button>`:'';
+const shKey=e=>e&&e.sh?(' 已分享 '+(e.sh.st==='done'?'已完成 分享已完成':'未完成 分享未完成')):'';
 function qList(){const a=qAll(),cur=!qEmpty()||!!S.qid,sk=(c,src,cart)=>esc([c||'未填客人',src||''].concat((cart||[]).map(it=>it.n||'')).join(' ').toLowerCase());
   const L=cur&&D&&D.length?cLines():[],curSum=L.reduce((x,y)=>x+y.sum,0);
   const rows=a.filter(e=>!cur||e.id!==S.qid);const me=a.find(e=>e.id===S.qid);
-  const tag=e=>`<span class="qst ${e.done?'ok':''}">${e.done?'已出报价':'进行中'}</span>${e.src?`<span class="qsr">${esc(e.src)}</span>`:''}`;
+  const tag=e=>`<span class="qst ${e.done?'ok':''}">${e.done?'已出报价':'进行中'}</span>${shTag(e)}${e.src?`<span class="qsr">${esc(e.src)}</span>`:''}`;
   const d=dlg(`<h4>📁 我的报价单</h4><p class="hint">切换、新建、导入别人发来的、出图时都会自动存档，最多留最近 ${QMAX} 单。只存在这台设备的这个浏览器里；换设备请用「扫码 / 发链接」。</p>
     <div class="qtop"><input id="qS" type="search" placeholder="搜客人称呼、来源或活动名" value="${esc(qQ)}"><button type="button" class="pri" id="qN">＋ 新建</button><button type="button" id="qRc">📥 接收</button></div>
-    ${cur?`<div class="qi qcur" data-s="${sk(S.cname,S.qsrc,S.cart)}"><div class="qh"><b>${esc(S.cname||'未填客人')}</b><span class="qst now">正在做</span>${S.qsrc?`<span class="qsr">${esc(S.qsrc)}</span>`:''}</div><small class="cy">${L.length} 项 · NZD ${fmt(curSum)} ≈${ry(curSum)}${me?' · 已保存 '+qWhen(me.t):' · 还没保存'}</small><div class="qb"><button type="button" id="qSv">💾 保存</button><button type="button" id="qFw">转发</button><button type="button" id="qCur">${L.length?'打开':'去加活动'}</button></div></div>`:''}
-    ${rows.length?rows.map(e=>`<div class="qi" data-s="${sk(e.cname,e.src,e.d&&e.d.cart)}"><div class="qh"><b>${esc(e.cname||'未填客人')}</b>${tag(e)}</div><small class="cy">${e.n||0} 项 · NZD ${fmt(e.sum||0)} ≈${ry(e.sum||0)}${dRange(e.d&&e.d.cart)?' · 出行 '+dRange(e.d&&e.d.cart):''} · ${qWhen(e.t)}</small>
+    ${a.some(e=>e.sh)?`<div class="qch"><button type="button" data-q="">全部</button><button type="button" data-q="分享未完成">📤 已分享·未完成 ${a.filter(e=>e.sh&&e.sh.st==='open').length}</button><button type="button" data-q="分享已完成">📤 已分享·已完成 ${a.filter(e=>e.sh&&e.sh.st==='done').length}</button></div>`:''}
+    ${cur?`<div class="qi qcur" data-s="${sk(S.cname,S.qsrc,S.cart)+shKey(me)}"><div class="qh"><b>${esc(S.cname||'未填客人')}</b><span class="qst now">正在做</span>${me?shTag(me):''}${S.qsrc?`<span class="qsr">${esc(S.qsrc)}</span>`:''}</div><small class="cy">${L.length} 项 · NZD ${fmt(curSum)} ≈${ry(curSum)}${me?' · 已保存 '+qWhen(me.t):' · 还没保存'}</small><div class="qb"><button type="button" id="qSv">💾 保存</button><button type="button" id="qFw">转发</button><button type="button" id="qCur">${L.length?'打开':'去加活动'}</button></div></div>`:''}
+    ${rows.length?rows.map(e=>`<div class="qi" data-s="${sk(e.cname,e.src,e.d&&e.d.cart)+shKey(e)}"><div class="qh"><b>${esc(e.cname||'未填客人')}</b>${tag(e)}</div><small class="cy">${e.n||0} 项 · NZD ${fmt(e.sum||0)} ≈${ry(e.sum||0)}${dRange(e.d&&e.d.cart)?' · 出行 '+dRange(e.d&&e.d.cart):''} · ${qWhen(e.t)}</small>
       <div class="qb" data-id="${e.id}"><button type="button" class="qo">打开</button><button type="button" class="qc">复制一份</button><button type="button" class="qf">转发</button><button type="button" class="qd">删除</button></div></div>`).join('')+'<p class="hint" id="qE" style="text-align:center" hidden>没有找到符合的报价单</p>':`<p class="hint" style="text-align:center">还没有存档的报价单</p>`}
     <div class="dbtn"><button type="button" id="qX">关闭</button></div>`);
   $('#qX').onclick=dlgClose;$('#qN').onclick=qNew;$('#qRc').onclick=rcv;if(cur){$('#qCur').onclick=()=>{if(cLines().length){cFromQ=true;cList()}else{dlgClose();toast('在列表里点「＋报价单」加活动')}};$('#qSv').onclick=()=>{qSaveNow();qList()};$('#qFw').onclick=()=>xfOut(null,1)}
+  d.querySelectorAll('.qch button').forEach(b=>b.onclick=()=>{sI.value=b.dataset.q;flt();d.querySelectorAll('.qch button').forEach(x=>x.classList.toggle('on',x===b))});
+  d.querySelectorAll('.qsh').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=a.find(x=>x.id===b.dataset.id);const nx=!e.sh?'open':e.sh.st==='open'?'done':null;shMark(e.id,nx);toast(nx?'已标为「已分享·'+(nx==='done'?'已完成':'未完成')+'」':'已取消分享标记');qList()});
   const sI=$('#qS');let ime=false;const flt=()=>{qQ=sI.value;const q=qQ.trim().toLowerCase();let n=0;d.querySelectorAll('.qi[data-s]').forEach(el=>{const ok=!q||el.dataset.s.includes(q);el.hidden=!ok;if(ok)n++});const E=$('#qE');if(E)E.hidden=!!n||!q};
   sI.addEventListener('compositionstart',()=>ime=true);sI.addEventListener('compositionend',()=>{ime=false;flt()});sI.addEventListener('input',e=>{if(!ime&&!e.isComposing)flt()});flt();
   d.querySelectorAll('.qb[data-id]').forEach(b=>{const e=a.find(x=>x.id===b.dataset.id);if(!e)return;
     b.querySelector('.qo').onclick=()=>{qArchive();qLoad(e,false)};
     b.querySelector('.qc').onclick=()=>{qArchive();qLoad(e,true)};
-    b.querySelector('.qf').onclick=()=>xfOut(e.d,1);
+    b.querySelector('.qf').onclick=()=>xfOut(e.d,1,e.id);
     b.querySelector('.qd').onclick=()=>{if(!confirm('删除「'+(e.cname||'未填客人')+'」这个存档？删除后找不回来。'))return;qPut(qAll().filter(x=>x.id!==e.id));if(S.qid===e.id){S.qid=null;save()}qList()}})}
 document.addEventListener('click',e=>{if(e.target.closest('#qlb'))qList()});
 // ===== 跨设备接着做：把报价单打包进链接（#q=…，只在链接里，不经过服务器），在另一台设备打开就能导入 =====
@@ -667,15 +677,19 @@ function canvas(text,px){const q=encode(text),n=q.size+8,s=Math.max(2,Math.floor
   g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';for(let y=0;y<q.size;y++)for(let x=0;x<q.size;x++)if(q.M[y][x])g.fillRect((x+4)*s,(y+4)*s,s,s);return c}
 return {encode,canvas};
 })();
-async function xfOut(pk0,back){let pk=pk0?Object.assign({},pk0,{t:Date.now()}):xfPack();if(!(pk.cart||[]).length&&!(pk.extra||[]).length){toast('报价单是空的');return}
-  const pin=newPin(),url=location.origin+location.pathname+'#q='+await pinEncZ(JSON.stringify(pk),pin);
+async function xfOut(pk0,back,qid,o){o=o||{};let pk=pk0?Object.assign({},pk0,{t:Date.now()}):xfPack();if(!(pk.cart||[]).length&&!(pk.extra||[]).length){toast('报价单是空的');return}
+  if(!pk0&&!qid){qid=qArchive({force:1})}const ent=qid?qAll().find(e=>e.id===qid):null;
+  const st=o.st||(ent&&ent.sh&&ent.sh.st)||(ent&&ent.done?'done':'open');pk.st=st;
+  const pin=o.pin||newPin(),url=location.origin+location.pathname+'#q='+await pinEncZ(JSON.stringify(pk),pin);
   const nm=(pk.cname?pk.cname+' 的':'')+'报价单';
-  const d=dlg(`<h4>📤 ${back?'转发「'+esc(pk.cname||'未填客人')+'」':'发到其他设备继续做'}</h4><div class="fpin"><span>分享密码</span><b>${pin}</b><button type="button" id="xfPc">复制密码</button><button type="button" id="xfPn">换一个</button></div><p class="hint" style="text-align:center;margin-top:4px">对方导入时要输入这 4 位数字。发给同事时<b>密码单独告诉对方</b>；发给自己的其他设备，记住就行。</p><div id="xfQ" class="xfq"></div><p class="hint" style="text-align:center">另一台手机：在已经打开的网页里点<b>「📥 接收报价单」→ 扫二维码</b>，直接导入接着做；没打开网页的，用<b>相机或微信「扫一扫」</b>扫也行。</p><p class="hint">要在电脑上接着做，或者不在身边：复制下面的链接发过去（微信「文件传输助手」、AirDrop、邮件都行）。链接和二维码已经用分享密码加密，不含网页密码；只发给自己或同事。</p>
+  const d=dlg(`<h4>📤 ${back?'转发「'+esc(pk.cname||'未填客人')+'」':'发到其他设备继续做'}</h4>${qid?`<div class="shs"><span>这单发给同事是：</span><div class="seg"><button type="button" data-st="open" class="${st==='open'?'on':''}">🔄 未完成·请接着做</button><button type="button" data-st="done" class="${st==='done'?'on':''}">✅ 已完成·给你参考</button></div><small>复制链接 / 发送 / 下载二维码后，「📁 我的报价单」里会标上「已分享·${st==='open'?'未完成':'已完成'}」；发给自己的设备也会标，不需要可以在列表里点标签取消。</small></div>`:''}<div class="fpin"><span>分享密码</span><b>${pin}</b><button type="button" id="xfPc">复制密码</button><button type="button" id="xfPn">换一个</button></div><p class="hint" style="text-align:center;margin-top:4px">对方导入时要输入这 4 位数字。发给同事时<b>密码单独告诉对方</b>；发给自己的其他设备，记住就行。</p><div id="xfQ" class="xfq"></div><p class="hint" style="text-align:center">另一台手机：在已经打开的网页里点<b>「📥 接收报价单」→ 扫二维码</b>，直接导入接着做；没打开网页的，用<b>相机或微信「扫一扫」</b>扫也行。</p><p class="hint">要在电脑上接着做，或者不在身边：复制下面的链接发过去（微信「文件传输助手」、AirDrop、邮件都行）。链接和二维码已经用分享密码加密，不含网页密码；只发给自己或同事。</p>
     <textarea id="xfT" readonly rows="2" style="width:100%;font-size:12px;border-radius:8px;padding:8px">${esc(url)}</textarea>
     <div class="dbtn"><button type="button" id="xfC">复制链接</button><button type="button" id="xfD">⬇ 下载二维码</button>${navigator.share?'<button type="button" class="pri" id="xfS">发送…</button>':''}</div>
     <div class="dbtn"><button type="button" id="xfB">${back?'← 返回我的报价单':'返回报价单'}</button></div>`);
   let qc=null;try{const c=QRG.canvas(url,560);qc=c;c.title='点击下载二维码图片';c.style.cssText='width:100%;max-width:260px;height:auto;image-rendering:pixelated;display:block;margin:0 auto;cursor:pointer';$('#xfQ').appendChild(c)}catch(_){$('#xfQ').textContent='报价单太大，二维码放不下，请用下面的链接'}
-  $('#xfB').onclick=back?qList:cList;$('#xfPn').onclick=()=>xfOut(pk0,back);
+  $('#xfB').onclick=back?qList:cList;$('#xfPn').onclick=()=>xfOut(pk0,back,qid,{st});
+  d.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>xfOut(pk0,back,qid,{st:b.dataset.st,pin}));
+  const mark=()=>{if(qid)shMark(qid,st)};
   $('#xfPc').onclick=async()=>{try{await navigator.clipboard.writeText(pin);toast('密码 '+pin+' 已复制')}catch(_){toast('分享密码：'+pin)}};
   const qDl=async()=>{if(!qc){toast('报价单太大，没有二维码，请用链接');return}const W=qc.width,o=document.createElement('canvas');o.width=W;o.height=W+96;const g=o.getContext('2d');
     g.fillStyle='#fff';g.fillRect(0,0,W,o.height);g.drawImage(qc,0,0);g.textAlign='center';g.fillStyle='#10222b';g.font='bold 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText(nm,W/2,W+30);
@@ -684,9 +698,9 @@ async function xfOut(pk0,back){let pk=pk0?Object.assign({},pk0,{t:Date.now()}):x
     if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
     const a=document.createElement('a');a.href=du;a.download=fn;document.body.appendChild(a);a.click();a.remove();
     toast(/MicroMessenger/i.test(navigator.userAgent)?'微信里请长按二维码 →「保存图片」':'二维码图片已下载：'+fn)};
-  $('#xfD').onclick=qDl;if(qc)qc.onclick=qDl;
-  $('#xfC').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('链接已复制，去微信/邮件粘贴发给自己')}catch(_){const t=$('#xfT');t.focus();t.select();document.execCommand&&document.execCommand('copy');toast('已选中链接，长按复制')}};
-  if(navigator.share)$('#xfS').onclick=async()=>{try{await navigator.share({title:nm,text:nm+'（新西兰活动报价系统）',url})}catch(_){}};}
+  $('#xfD').onclick=()=>{mark();qDl()};if(qc)qc.onclick=()=>{mark();qDl()};
+  $('#xfC').onclick=async()=>{mark();try{await navigator.clipboard.writeText(url);toast('链接已复制，去微信/邮件粘贴发给自己')}catch(_){const t=$('#xfT');t.focus();t.select();document.execCommand&&document.execCommand('copy');toast('已选中链接，长按复制')}};
+  if(navigator.share)$('#xfS').onclick=async()=>{mark();try{await navigator.share({title:nm,text:nm+'（新西兰活动报价系统）',url})}catch(_){}};}
 async function xfIn(){const m=location.hash.match(/^#([qf])=([jze][\w-]+)/);if(!m)return false;
   history.replaceState(null,'',location.pathname+location.search);return m[1]==='f'?favRecv(m[2]):xfRecv(m[2])}
 async function xfRecv(code){if(code[0]==='e')return favPin(code,0,'q');
@@ -694,7 +708,7 @@ async function xfRecv(code){if(code[0]==='e')return favPin(code,0,'q');
 function xfGot(P){
   if(!P||!Array.isArray(P.cart)){toast('这个报价单链接打不开');return false}
   const n=P.cart.length+(P.extra||[]).length,has=(S.cart||[]).length+(S.extra||[]).length,when=new Date(P.t||Date.now());
-  const d=dlg(`<h4>📥 收到一个报价单</h4><p class="hint">${P.cname?'客人：<b>'+esc(P.cname)+'</b> · ':''}${n} 项 · ${when.getMonth()+1}月${when.getDate()}日 ${String(when.getHours()).padStart(2,'0')}:${String(when.getMinutes()).padStart(2,'0')} 发出</p>
+  const d=dlg(`<h4>📥 收到一个报价单</h4>${P.st?`<p class="shr ${P.st}">${P.st==='done'?'✅ 对方标注：已完成，给你参考':'🔄 对方标注：未完成，请你接着做'}</p>`:''}<p class="hint">${P.cname?'客人：<b>'+esc(P.cname)+'</b> · ':''}${n} 项 · ${when.getMonth()+1}月${when.getDate()}日 ${String(when.getHours()).padStart(2,'0')}:${String(when.getMinutes()).padStart(2,'0')} 发出</p>
     ${has?`<p class="hint">这台设备上已经有一个报价单（${has} 项）。</p>`:''}
     <div class="dbtn col">${has?'<button type="button" class="pri" id="xiS">另存为新报价单（我手上的先存起来）</button>':''}<button type="button" class="${has?'':'pri'}" id="xiR">${has?'替换掉我手上的（不存档）':'导入'}</button>${has?'<button type="button" id="xiM">合并（两边的项目都保留）</button>':''}<button type="button" id="xiN">不导入</button></div>`);
   const from=P.co?'「'+P.co+'」发来':'别人发来';
