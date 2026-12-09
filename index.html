@@ -667,18 +667,19 @@ function canvas(text,px){const q=encode(text),n=q.size+8,s=Math.max(2,Math.floor
   g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';for(let y=0;y<q.size;y++)for(let x=0;x<q.size;x++)if(q.M[y][x])g.fillRect((x+4)*s,(y+4)*s,s,s);return c}
 return {encode,canvas};
 })();
-async function xfOut(pk,back){pk=pk?Object.assign({},pk,{t:Date.now()}):xfPack();if(!(pk.cart||[]).length&&!(pk.extra||[]).length){toast('报价单是空的');return}
-  const url=location.origin+location.pathname+'#q='+await zip(JSON.stringify(pk));
+async function xfOut(pk0,back){let pk=pk0?Object.assign({},pk0,{t:Date.now()}):xfPack();if(!(pk.cart||[]).length&&!(pk.extra||[]).length){toast('报价单是空的');return}
+  const pin=newPin(),url=location.origin+location.pathname+'#q='+await pinEncZ(JSON.stringify(pk),pin);
   const nm=(pk.cname?pk.cname+' 的':'')+'报价单';
-  const d=dlg(`<h4>📤 ${back?'转发「'+esc(pk.cname||'未填客人')+'」':'发到其他设备继续做'}</h4><div id="xfQ" class="xfq"></div><p class="hint" style="text-align:center">另一台手机：在已经打开的网页里点<b>「📥 接收报价单」→ 扫二维码</b>，直接导入接着做；没打开网页的，用<b>相机或微信「扫一扫」</b>扫也行。</p><p class="hint">要在电脑上接着做，或者不在身边：复制下面的链接发过去（微信「文件传输助手」、AirDrop、邮件都行）。链接和二维码里只有报价单内容，不含网页密码；只发给自己或同事。</p>
+  const d=dlg(`<h4>📤 ${back?'转发「'+esc(pk.cname||'未填客人')+'」':'发到其他设备继续做'}</h4><div class="fpin"><span>分享密码</span><b>${pin}</b><button type="button" id="xfPc">复制密码</button><button type="button" id="xfPn">换一个</button></div><p class="hint" style="text-align:center;margin-top:4px">对方导入时要输入这 4 位数字。发给同事时<b>密码单独告诉对方</b>；发给自己的其他设备，记住就行。</p><div id="xfQ" class="xfq"></div><p class="hint" style="text-align:center">另一台手机：在已经打开的网页里点<b>「📥 接收报价单」→ 扫二维码</b>，直接导入接着做；没打开网页的，用<b>相机或微信「扫一扫」</b>扫也行。</p><p class="hint">要在电脑上接着做，或者不在身边：复制下面的链接发过去（微信「文件传输助手」、AirDrop、邮件都行）。链接和二维码已经用分享密码加密，不含网页密码；只发给自己或同事。</p>
     <textarea id="xfT" readonly rows="2" style="width:100%;font-size:12px;border-radius:8px;padding:8px">${esc(url)}</textarea>
     <div class="dbtn"><button type="button" id="xfC">复制链接</button><button type="button" id="xfD">⬇ 下载二维码</button>${navigator.share?'<button type="button" class="pri" id="xfS">发送…</button>':''}</div>
     <div class="dbtn"><button type="button" id="xfB">${back?'← 返回我的报价单':'返回报价单'}</button></div>`);
   let qc=null;try{const c=QRG.canvas(url,560);qc=c;c.title='点击下载二维码图片';c.style.cssText='width:100%;max-width:260px;height:auto;image-rendering:pixelated;display:block;margin:0 auto;cursor:pointer';$('#xfQ').appendChild(c)}catch(_){$('#xfQ').textContent='报价单太大，二维码放不下，请用下面的链接'}
-  $('#xfB').onclick=back?qList:cList;
+  $('#xfB').onclick=back?qList:cList;$('#xfPn').onclick=()=>xfOut(pk0,back);
+  $('#xfPc').onclick=async()=>{try{await navigator.clipboard.writeText(pin);toast('密码 '+pin+' 已复制')}catch(_){toast('分享密码：'+pin)}};
   const qDl=async()=>{if(!qc){toast('报价单太大，没有二维码，请用链接');return}const W=qc.width,o=document.createElement('canvas');o.width=W;o.height=W+96;const g=o.getContext('2d');
     g.fillStyle='#fff';g.fillRect(0,0,W,o.height);g.drawImage(qc,0,0);g.textAlign='center';g.fillStyle='#10222b';g.font='bold 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText(nm,W/2,W+30);
-    g.fillStyle='#5b6e76';g.font='19px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText('扫码打开网页，输入密码后导入，接着做',W/2,W+68);
+    g.fillStyle='#5b6e76';g.font='19px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText('网页里点「📥 接收报价单」扫码，输入分享密码',W/2,W+68);
     const fn=(pk.cname||'报价单')+'-二维码.png',du=o.toDataURL('image/png'),bl=await new Promise(r=>o.toBlob(r,'image/png')),f=bl&&new File([bl],fn,{type:'image/png'});
     if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
     const a=document.createElement('a');a.href=du;a.download=fn;document.body.appendChild(a);a.click();a.remove();
@@ -688,8 +689,9 @@ async function xfOut(pk,back){pk=pk?Object.assign({},pk,{t:Date.now()}):xfPack()
   if(navigator.share)$('#xfS').onclick=async()=>{try{await navigator.share({title:nm,text:nm+'（新西兰活动报价系统）',url})}catch(_){}};}
 async function xfIn(){const m=location.hash.match(/^#([qf])=([jze][\w-]+)/);if(!m)return false;
   history.replaceState(null,'',location.pathname+location.search);return m[1]==='f'?favRecv(m[2]):xfRecv(m[2])}
-async function xfRecv(code){
-  let P;try{P=JSON.parse(await unzip(code))}catch(_){toast('这个报价单链接打不开（可能复制不完整）');return false}
+async function xfRecv(code){if(code[0]==='e')return favPin(code,0,'q');
+  let P;try{P=JSON.parse(await unzip(code))}catch(_){toast('这个报价单链接打不开（可能复制不完整）');return false}return xfGot(P)}
+function xfGot(P){
   if(!P||!Array.isArray(P.cart)){toast('这个报价单链接打不开');return false}
   const n=P.cart.length+(P.extra||[]).length,has=(S.cart||[]).length+(S.extra||[]).length,when=new Date(P.t||Date.now());
   const d=dlg(`<h4>📥 收到一个报价单</h4><p class="hint">${P.cname?'客人：<b>'+esc(P.cname)+'</b> · ':''}${n} 项 · ${when.getMonth()+1}月${when.getDate()}日 ${String(when.getHours()).padStart(2,'0')}:${String(when.getMinutes()).padStart(2,'0')} 发出</p>
@@ -706,6 +708,10 @@ async function pinKey(pin,salt){const k=await crypto.subtle.importKey('raw',new 
 async function pinEnc(str,pin){const salt=crypto.getRandomValues(new Uint8Array(12)),iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await pinKey(pin,salt),new TextEncoder().encode(str)));
   const o=new Uint8Array(24+ct.length);o.set(salt);o.set(iv,12);o.set(ct,24);return 'e'+b64u.enc(o)}
 async function pinDec(code,pin){const u=b64u.dec(code.slice(1));return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(12,24)},await pinKey(pin,u.slice(0,12)),u.slice(24)))}
+async function pinEncB(u8,pin){const salt=crypto.getRandomValues(new Uint8Array(12)),iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await pinKey(pin,salt),u8));
+  const o=new Uint8Array(24+ct.length);o.set(salt);o.set(iv,12);o.set(ct,24);return 'e'+b64u.enc(o)}
+async function pinDecB(code,pin){const u=b64u.dec(code.slice(1));return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(12,24)},await pinKey(pin,u.slice(0,12)),u.slice(24)))}
+async function pinEncZ(str,pin){const z=await zip(str),b=b64u.dec(z.slice(1)),u=new Uint8Array(b.length+1);u[0]=z.charCodeAt(0);u.set(b,1);return pinEncB(u,pin)}
 const newPin=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%10000).padStart(4,'0');
 async function favOut(){const ids=(S.fav||[]).filter(id=>D.some(r=>String(r.id)===id));if(!ids.length){toast('还没有常用活动：先在活动右上角点 ☆ 加入');return}
   const pin=newPin(),pk={f:ids,co:S.co||'',t:Date.now()},url=location.origin+location.pathname+'#f='+await pinEnc(JSON.stringify(pk),pin),nm=(S.co?S.co+' 的':'')+'常用活动（'+ids.length+' 个）';
@@ -724,12 +730,12 @@ async function favOut(){const ids=(S.fav||[]).filter(id=>D.some(r=>String(r.id)=
   $('#fvC').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('链接已复制，去微信粘贴发给同事')}catch(_){const x=$('#fvT');x.focus();x.select();document.execCommand&&document.execCommand('copy');toast('已选中链接，长按复制')}};
   if(navigator.share)$('#fvS2').onclick=async()=>{try{await navigator.share({title:nm,text:nm+'（新西兰活动报价系统）',url})}catch(_){}}}
 async function favRecv(code){if(code[0]==='e')return favPin(code);let P;try{P=JSON.parse(await unzip(code))}catch(_){toast('这个常用名单链接打不开（可能复制不完整）');return false}return favGot(P)}
-function favPin(code,bad){dlg(`<h4>🔒 输入分享密码</h4><p class="hint">同事分享的「⭐ 常用名单」有密码保护，请输入对方告诉你的 4 位数字。</p>
+function favPin(code,bad,kind){dlg(`<h4>🔒 输入分享密码</h4><p class="hint">同事分享的${kind==='q'?'报价单':'「⭐ 常用名单」'}有密码保护，请输入对方告诉你的 4 位数字。</p>
     <input id="fpI" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="4 位数字" class="fpi">${bad?'<p class="hint" style="color:var(--red);text-align:center">密码不对，请再确认一下</p>':''}
     <div class="dbtn"><button type="button" id="fpN">取消</button><button type="button" class="pri" id="fpO">确定</button></div>`);
   const I=$('#fpI');setTimeout(()=>I.focus(),50);let busy=false;
   const go=async()=>{const v=I.value.replace(/\D/g,'');if(v.length!==4){toast('请输入 4 位数字');I.focus();return}if(busy)return;busy=true;let P;
-    try{P=JSON.parse(await pinDec(code,v))}catch(_){busy=false;favPin(code,1);return}favGot(P)};
+    try{if(kind==='q'){const u=await pinDecB(code,v);P=JSON.parse(await unzip(String.fromCharCode(u[0])+b64u.enc(u.slice(1))))}else P=JSON.parse(await pinDec(code,v))}catch(_){busy=false;favPin(code,1,kind);return}if(kind==='q')xfGot(P);else favGot(P)};
   I.addEventListener('input',()=>{I.value=I.value.replace(/\D/g,'').slice(0,4);if(I.value.length===4)go()});I.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
   $('#fpO').onclick=go;$('#fpN').onclick=dlgClose;return true}
 function favGot(P){
