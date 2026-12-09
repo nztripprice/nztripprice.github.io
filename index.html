@@ -259,7 +259,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
   <div class="acct"><button type="button" id="rcb">📥 接收报价单</button><button type="button" id="qlb">📁 我的报价单</button><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
 </div></div>
 <main>
-  <div class="cntw"><div class="cnt" id="cnt"></div><button type="button" id="xa" class="xa">▾ 全部展开</button></div>
+  <div class="cntw"><div class="cnt" id="cnt"></div><button type="button" id="fvSh" class="xa" hidden>📤 分享常用</button><button type="button" id="xa" class="xa">▾ 全部展开</button></div>
   <div class="hd"><span>活动</span><span>Treep 成人 / 儿童</span><span>我们报价</span><span>官网 成人 / 儿童</span><span>差价</span></div>
   <div id="list"><div class="empty">正在加载价格数据…</div></div>
   <button class="more" id="more" hidden>显示更多</button>
@@ -303,7 +303,7 @@ function filt(){
 }
 const isF=id=>(S.fav||[]).includes(String(id));
 const EXP=new Set();const isX=r=>!!S.xa!==EXP.has(String(r.id));
-function xaSync(){const b=$('#xa');if(b)b.textContent=S.xa?'▴ 全部收起':'▾ 全部展开'}
+function xaSync(){const s=$('#fvSh');if(s)s.hidden=!S.vf;const b=$('#xa');if(b)b.textContent=S.xa?'▴ 全部收起':'▾ 全部展开'}
 function card(r){
   const a=adult(r),c=child(r),g=gap(r),o=r.off;
   const unit=!r.off&&!r.o.some(x=>x[1]);
@@ -324,7 +324,7 @@ function render(){if(typeof cBar==='function'&&D&&D.length)setTimeout(cBar,0);
   const L=filt();
   {const n=base().filter(r=>r.bd).length;$('#vnc').textContent=n?n:'';$('#vfc').textContent=(S.fav||[]).length||''}
   $('#cnt').textContent=`共 ${L.length} 个活动`+(S.vo?'':`，其中 ${L.filter(r=>r.off).length} 个已核对官网价`);
-  xaSync();$('#list').innerHTML=L.length?L.slice(0,shown).map(card).join(''):(S.vf&&!(S.fav||[]).length?'<div class="empty">还没有常用活动：在活动右上角点 ☆ 就能加入，以后勾「⭐ 只看我的常用」一下就找到</div>':'<div class="empty">没有匹配的活动，换个关键词试试</div>');
+  xaSync();$('#list').innerHTML=L.length?L.slice(0,shown).map(card).join(''):(S.vf&&!(S.fav||[]).length?'<div class="empty">还没有常用活动：在活动右上角点 ☆ 就能加入，以后勾「⭐ 只看我的常用」一下就找到；同事分享的常用名单，点「📥 接收报价单」扫码或粘贴链接收进来</div>':'<div class="empty">没有匹配的活动，换个关键词试试</div>');
   $('#more').hidden=L.length<=shown;$('#more').textContent=`显示更多（还有 ${L.length-shown} 个）`;
   document.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===S.rg)));
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.v)));
@@ -684,8 +684,8 @@ async function xfOut(pk,back){pk=pk?Object.assign({},pk,{t:Date.now()}):xfPack()
   $('#xfD').onclick=qDl;if(qc)qc.onclick=qDl;
   $('#xfC').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('链接已复制，去微信/邮件粘贴发给自己')}catch(_){const t=$('#xfT');t.focus();t.select();document.execCommand&&document.execCommand('copy');toast('已选中链接，长按复制')}};
   if(navigator.share)$('#xfS').onclick=async()=>{try{await navigator.share({title:nm,text:nm+'（新西兰活动报价系统）',url})}catch(_){}};}
-async function xfIn(){const m=location.hash.match(/^#q=([jz][\w-]+)/);if(!m)return false;
-  history.replaceState(null,'',location.pathname+location.search);return xfRecv(m[1])}
+async function xfIn(){const m=location.hash.match(/^#([qf])=([jz][\w-]+)/);if(!m)return false;
+  history.replaceState(null,'',location.pathname+location.search);return m[1]==='f'?favRecv(m[2]):xfRecv(m[2])}
 async function xfRecv(code){
   let P;try{P=JSON.parse(await unzip(code))}catch(_){toast('这个报价单链接打不开（可能复制不完整）');return false}
   if(!P||!Array.isArray(P.cart)){toast('这个报价单链接打不开');return false}
@@ -699,10 +699,36 @@ async function xfRecv(code){
     if(P.co!=null)S.co=P.co;S.qm=Object.assign(S.qm||{},P.qm||{});['qb','qo','qp','sOff'].forEach(k=>{if(P[k]!==undefined&&P[k]!==null)S[k]=P[k]});
     save();if(typeof qbSync==='function')qbSync();render();cBar();cList();toast('报价单已导入')};
   $('#xiR').onclick=()=>apply(false);if(has){$('#xiM').onclick=()=>apply(true);$('#xiS').onclick=()=>{qArchive();apply(false);toast('已导入；你原来那单在「📁 我的报价单」里')}}$('#xiN').onclick=dlgClose;return true}
+async function favOut(){const ids=(S.fav||[]).filter(id=>D.some(r=>String(r.id)===id));if(!ids.length){toast('还没有常用活动：先在活动右上角点 ☆ 加入');return}
+  const pk={f:ids,co:S.co||'',t:Date.now()},url=location.origin+location.pathname+'#f='+await zip(JSON.stringify(pk)),nm=(S.co?S.co+' 的':'')+'常用活动（'+ids.length+' 个）';
+  const names=ids.slice(0,6).map(id=>{const r=D.find(x=>String(x.id)===id);return esc(r?r.nm:id)}).join('、')+(ids.length>6?' 等':'');
+  dlg(`<h4>📤 分享我的常用（${ids.length} 个）</h4><p class="hint">${names}</p><div id="fvQ" class="xfq"></div><p class="hint" style="text-align:center">同事打开网页点<b>「📥 接收报价单」→ 扫二维码</b>（或者粘贴链接）就能收进他的常用；没打开网页的，用相机或微信「扫一扫」扫也行。</p><p class="hint">链接和二维码里只有活动编号，不含网页密码和价格。</p>
+    <textarea id="fvT" readonly rows="2" style="width:100%;font-size:12px;border-radius:8px;padding:8px">${esc(url)}</textarea>
+    <div class="dbtn"><button type="button" id="fvC">复制链接</button><button type="button" id="fvD">⬇ 下载二维码</button>${navigator.share?'<button type="button" class="pri" id="fvS2">发送…</button>':''}</div><div class="dbtn"><button type="button" id="fvX">关闭</button></div>`);
+  let qc=null;try{qc=QRG.canvas(url,560);qc.style.cssText='width:100%;max-width:240px;height:auto;image-rendering:pixelated;display:block;margin:0 auto;cursor:pointer';$('#fvQ').appendChild(qc)}catch(_){$('#fvQ').textContent='常用太多，二维码放不下，请用下面的链接'}
+  const dl=async()=>{if(!qc){toast('请用链接');return}const W=qc.width,o=document.createElement('canvas');o.width=W;o.height=W+96;const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,o.height);g.drawImage(qc,0,0);g.textAlign='center';
+    g.fillStyle='#10222b';g.font='bold 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText('⭐ '+nm,W/2,W+30);g.fillStyle='#5b6e76';g.font='19px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText('网页里点「📥 接收报价单」扫码，收进我的常用',W/2,W+68);
+    const fn='常用活动-二维码.png',du=o.toDataURL('image/png'),bl=await new Promise(r=>o.toBlob(r,'image/png')),f=bl&&new File([bl],fn,{type:'image/png'});
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+    const a=document.createElement('a');a.href=du;a.download=fn;document.body.appendChild(a);a.click();a.remove();toast(/MicroMessenger/i.test(navigator.userAgent)?'微信里请长按二维码 →「保存图片」':'二维码图片已下载：'+fn)};
+  $('#fvD').onclick=dl;if(qc)qc.onclick=dl;$('#fvX').onclick=dlgClose;
+  $('#fvC').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('链接已复制，去微信粘贴发给同事')}catch(_){const x=$('#fvT');x.focus();x.select();document.execCommand&&document.execCommand('copy');toast('已选中链接，长按复制')}};
+  if(navigator.share)$('#fvS2').onclick=async()=>{try{await navigator.share({title:nm,text:nm+'（新西兰活动报价系统）',url})}catch(_){}}}
+async function favRecv(code){let P;try{P=JSON.parse(await unzip(code))}catch(_){toast('这个常用名单链接打不开（可能复制不完整）');return false}
+  if(!P||!Array.isArray(P.f)){toast('这个常用名单打不开');return false}
+  const ids=[...new Set(P.f.map(String))].filter(id=>D.some(r=>String(r.id)===id)),gone=P.f.length-ids.length,mine=S.fav||[],dup=ids.filter(id=>mine.includes(id)).length;
+  if(!ids.length){toast('名单里的活动现在都下架了');return false}
+  const names=ids.slice(0,8).map(id=>esc(D.find(x=>String(x.id)===id).nm)).join('<br>')+(ids.length>8?'<br>…等 '+ids.length+' 个':'');
+  dlg(`<h4>⭐ 收到${P.co?'「'+esc(P.co)+'」的':'一份'}常用名单（${ids.length} 个）</h4><p class="hint" style="font-size:13px;line-height:1.6">${names}</p>
+    <p class="hint">${mine.length?'你现在有 '+mine.length+' 个常用'+(dup?'，其中 '+dup+' 个已经有了':'')+'。':''}${gone?'有 '+gone+' 个活动已经下架，自动跳过。':''}</p>
+    <div class="dbtn col"><button type="button" class="pri" id="fvM">${mine.length?'加进我的常用（原来的保留）':'收进我的常用'}</button>${mine.length?'<button type="button" id="fvR">替换掉我的常用</button>':''}<button type="button" id="fvN">不要</button></div>`);
+  const ap=rep=>{S.fav=rep?ids.slice():mine.concat(ids.filter(id=>!mine.includes(id)));S.vf=true;$('#vf').checked=true;shown=60;save();dlgClose();render();toast('已收进「我的常用」，现在只显示常用活动');
+    window.scrollTo({top:$('#list').getBoundingClientRect().top+scrollY-140,behavior:'smooth'})};
+  $('#fvM').onclick=()=>ap(false);if($('#fvR'))$('#fvR').onclick=()=>ap(true);$('#fvN').onclick=dlgClose;return true}
 let rcStop=null;
-function rcCode(s){const m=String(s||'').match(/#q=([jz][\w-]+)/);return m?m[1]:null}
-function rcGot(s){const c=rcCode(s);if(!c){toast(/^https?:\/\//.test(String(s||'').trim())?'这个二维码/链接不是报价单（可能是网站主页）':'没认出报价单，请换个角度或用链接');return false}
-  if(rcStop)rcStop();dlgClose();xfRecv(c);return true}
+function rcCode(s){const m=String(s||'').match(/#([qf])=([jz][\w-]+)/);return m?[m[1],m[2]]:null}
+function rcGot(s){const c=rcCode(s);if(!c){toast(/^https?:\/\//.test(String(s||'').trim())?'这个二维码/链接不是报价单或常用名单（可能是网站主页）':'没认出报价单，请换个角度或用链接');return false}
+  if(rcStop)rcStop();dlgClose();if(c[0]==='f')favRecv(c[1]);else xfRecv(c[1]);return true}
 async function rcDecodeCanvas(c){if(window.BarcodeDetector){try{const bd=new BarcodeDetector({formats:['qr_code']}),r=await bd.detect(c);for(const x of r)if(rcCode(x.rawValue))return x.rawValue;if(r[0])return r[0].rawValue}catch(_){}}
   const g=c.getContext('2d',{willReadFrequently:true}),d=g.getImageData(0,0,c.width,c.height);try{return QRD.image(d.data,c.width,c.height)}catch(_){return null}}
 async function rcImgFile(f){toast('正在识别…');let src;try{src=await createImageBitmap(f)}catch(_){src=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(f)}).catch(()=>null)}
@@ -720,9 +746,9 @@ async function rcCam(){const box=$('#rcV'),v=$('#rcVid'),st=$('#rcSt');
   const tick=async()=>{if(!alive)return;if(!document.body.contains(v)||$('#dlg').hidden){rcStop&&rcStop();return}
     const vw=v.videoWidth,vh=v.videoHeight;if(vw&&vh){const side=Math.min(vw,vh)*0.92,k=Math.min(1,1000/side);c.width=c.height=Math.round(side*k);
       c.getContext('2d',{willReadFrequently:true}).drawImage(v,(vw-side)/2,(vh-side)/2,side,side,0,0,c.width,c.height);const r=await rcDecodeCanvas(c);
-      if(r&&alive){if(rcCode(r)){if(navigator.vibrate)navigator.vibrate(60);rcGot(r);return}st.textContent='扫到的是别的二维码（不是报价单），请扫同事发来的报价单二维码'}}
+      if(r&&alive){if(rcCode(r)){if(navigator.vibrate)navigator.vibrate(60);rcGot(r);return}st.textContent='扫到的是别的二维码（不是报价单/常用名单），请扫同事发来的二维码'}}
     setTimeout(tick,120)};tick()}
-function rcv(){dlg(`<h4>📥 接收报价单</h4><p class="hint">同事发来的报价单（二维码或链接），在这里直接收进来，不用另外打开网页。</p>
+function rcv(){dlg(`<h4>📥 接收报价单 / 常用名单</h4><p class="hint">同事发来的报价单或「⭐ 常用名单」（二维码或链接），在这里直接收进来，不用另外打开网页。</p>
   <div class="dbtn col"><button type="button" class="pri" id="rcCam">📷 扫二维码（开相机）</button><button type="button" id="rcImg">🖼 从相册选二维码图片 / 截图</button></div>
   <input type="file" id="rcF" accept="image/*" hidden>
   <div id="rcV" class="rcv" hidden><div class="rcvw"><video id="rcVid" playsinline muted autoplay></video><i></i></div><p id="rcSt" class="hint" style="text-align:center"></p></div>
@@ -733,7 +759,7 @@ function rcv(){dlg(`<h4>📥 接收报价单</h4><p class="hint">同事发来的
   if($('#rcP'))$('#rcP').onclick=async()=>{try{const x=await navigator.clipboard.readText();T.value=x;if(!rcGot(x))T.focus()}catch(_){toast('请长按输入框，选「粘贴」');T.focus()}};
   $('#rcX').onclick=dlgClose}
 document.addEventListener('click',e=>{if(e.target.closest('#rcb'))rcv()});
-window.addEventListener('hashchange',()=>{if(/^#q=[jz]/.test(location.hash)&&typeof D!=='undefined'&&D)xfIn()});
+window.addEventListener('hashchange',()=>{if(/^#[qf]=[jz]/.test(location.hash)&&typeof D!=='undefined'&&D)xfIn()});
 let cRuleOpen=false;const cEd=new Set();const cKey=it=>it.id+'|'+it.n;
 function cPr(x,k,full){const f=cFind(x.it);if(!f)return '';const {r,i,o}=f,q=quote(r,i);
   const pr=o[1]?(fmt(q.a)+(o[2]&&x.it.ch?' / '+fmt(q.c||qv(o[2])):'')):fmt(q.u||qv(o[3]));
@@ -951,7 +977,7 @@ $('#list').addEventListener('click',e=>{const art=e.target.closest('.t');if(!art
   const xp=e.target.closest('.xp');if(!xp){if(e.target.closest('a,button,input,select,textarea,label,summary,details,.qsb,.qe'))return;
     if(!art.classList.contains('cl')&&!e.target.closest('.m'))return;if(String(getSelection&&getSelection())!=='')return}
   const id=art.dataset.id,open=art.classList.contains('cl');if(EXP.has(id))EXP.delete(id);else EXP.add(id);art.classList.toggle('cl',!open)});
-$('#xa').onclick=()=>{S.xa=!S.xa;EXP.clear();save();render()};
+$('#fvSh').onclick=favOut;$('#xa').onclick=()=>{S.xa=!S.xa;EXP.clear();save();render()};
 $('#list').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open)return;const t=d.querySelector('table');if(t.rows.length)return;const r=D.find(x=>String(x.id)===d.closest('.t').dataset.id);t.innerHTML=opts(r);t.classList.toggle('x',r.o.some(o=>o[4]))},true);
 const footSet=()=>$('#foot').innerHTML='所有价格以新西兰元 NZD 为准，人民币按「汇率」换算，仅供参考（汇率可改，改后会记住）。差价 = 官网成人价 − Treep 成人价（单人）。「我们报价」= Treep 价 + 加价%（顶部可改，向上取整到 1 纽币），点「✎」可手填单个价格（只存在本机），下面写比票务（Treep）多多少和比官网省多少，高于官网会标红。「提前X天 HH:MM前」是 Treep 要求的最晚下单时间；库存（有位日期、30天内有位天数、余位）是 '+esc(META.stockAt||'')+' 从 Treep 抓的，之后可能变，下单前点「Treep ↗」看实时库存；「需确认位置」表示该选项 Treep 不管库存，要等供应商确认。官网价标“from”的为起价；RealNZ、TSS 蒸汽船等官网价随日期和场次浮动，显示为「最低–最高」并标「随日期变」，差价也按最低~最高显示，以官网下单当天价格为准；未核对的活动请点“官网 ↗”现场查。每天早上自动更新一次。';
 function alShow(force){const A=META.alerts||[];const b=$('#alb');b.classList.toggle('on',!!A.length);b.textContent='⚠ 价格预警 '+A.length;if(!A.length)return;
