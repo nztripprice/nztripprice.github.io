@@ -224,7 +224,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 .qbs{display:grid;gap:6px;width:100%}.qbl{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-weight:600}.qbl input[type=number]{width:62px}.qbh{color:var(--mut,#5b6e76);font-size:12px}.crl input[type=radio]{margin:0 4px 0 0}
 .xrow button{background:none!important;border:1.5px dashed var(--lake)!important;color:var(--lake)!important;font-size:14px!important}.xcap{display:block;font-size:12px;color:var(--mut);margin:4px 0 -4px}
 .cdf{margin:4px 0 12px;padding-left:18px;font-size:13px;line-height:1.6}.cdf.gone li{color:#dc2626}
-.xfq{background:#fff;padding:8px;border-radius:12px;margin:6px auto 4px;max-width:276px}
+.xfq{margin:8px auto 4px;max-width:300px}
 .rcv{margin-top:12px}.rcvw{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1;overflow:hidden;border-radius:14px;background:#000}.rcvw video{width:100%;height:100%;object-fit:cover;display:block}.rcvw i{position:absolute;inset:12%;border:3px solid rgba(255,255,255,.9);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
 .qtop{display:flex;gap:8px;margin:6px 0 10px}.qtop input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:14px}.qtop button{white-space:nowrap}
 .qi{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:0 0 8px}.qi.qcur{border-color:var(--lake);border-width:1.5px}.qh{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.qh b{font-size:15px}
@@ -689,6 +689,22 @@ function canvas(text,px){const q=encode(text),n=q.size+8,s=Math.max(2,Math.floor
   g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';for(let y=0;y<q.size;y++)for(let x=0;x<q.size;x++)if(q.M[y][x])g.fillRect((x+4)*s,(y+4)*s,s,s);return c}
 return {encode,canvas};
 })();
+// 分享二维码卡片：和网页同一套样式（湖蓝抬头 + 小标签 + 白底细边框 + 浅冰蓝说明条）
+function qrCard(qc,o){const FF='"PingFang SC","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif',F=(s,w)=>`${w||400} ${s}px ${FF}`;
+  const Q=qc.width,P=36,W=Q+2*P,c=document.createElement('canvas'),g=c.getContext('2d');
+  const rr=(x,y,w,h,r,fill,stroke)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=1.5;g.stroke()}};
+  const tw=(s,f)=>{g.font=f;return g.measureText(s).width};
+  const cf=F(19,600),pos=[];let cx=P,cy=88;(o.chips||[]).filter(Boolean).forEach(s=>{const w=tw(s,cf)+24;if(cx+w>W-P&&cx>P){cx=P;cy+=46}pos.push([s,cx,cy,w]);cx+=w+10});
+  const H=cy+38+22,steps=o.steps||[],SH=26+steps.length*34+(o.note?34:0);const CH=H+24+Q+24+SH+P;c.width=W*2;c.height=CH*2;g.scale(2,2);g.imageSmoothingEnabled=false;
+  g.fillStyle='#fff';g.fillRect(0,0,W,CH);g.fillStyle='#127f8c';g.fillRect(0,0,W,H);
+  let tf=34;while(tw(o.title,F(tf,700))>W-2*P&&tf>20)tf--;g.font=F(tf,700);g.fillStyle='#fff';g.textAlign='left';g.fillText(o.title,P,56);
+  pos.forEach(([s,x,y,w])=>{rr(x,y,w,38,8,'rgba(255,255,255,.16)');g.font=cf;g.fillStyle='#fff';g.fillText(s,x+12,y+26)});
+  let y=H+24;rr(P-12,y-12,Q+24,Q+24,14,'#fff','#d5e3e6');g.drawImage(qc,P,y);y+=Q+24;
+  rr(P-12,y,Q+24,SH,12,'#e7f4f5');let sy=y+40;
+  steps.forEach((s,i)=>{g.beginPath();g.arc(P+8,sy-7,13,0,7);g.fillStyle='#127f8c';g.fill();g.font=F(15,800);g.fillStyle='#fff';g.textAlign='center';g.fillText(String(i+1),P+8,sy-2);
+    g.textAlign='left';g.font=F(19,600);g.fillStyle='#10222b';g.fillText(s,P+32,sy);sy+=34});
+  if(o.note){g.font=F(16);g.fillStyle='#5b6e76';g.fillText(o.note,P-2,sy);}
+  return c}
 async function xfOut(pk0,back,qid,o){o=o||{};let pk=pk0?Object.assign({},pk0,{t:Date.now()}):xfPack();if(!(pk.cart||[]).length&&!(pk.extra||[]).length){toast('报价单是空的');return}
   if(!pk0&&!qid){qid=qArchive({force:1})}const ent=qid?qAll().find(e=>e.id===qid):null;
   const st=o.st||(ent&&ent.done?'done':'open');pk.st=st;
@@ -698,14 +714,15 @@ async function xfOut(pk0,back,qid,o){o=o||{};let pk=pk0?Object.assign({},pk0,{t:
     <textarea id="xfT" readonly rows="2" style="width:100%;font-size:12px;border-radius:8px;padding:8px">${esc(url)}</textarea>
     <div class="dbtn"><button type="button" id="xfC">复制链接</button><button type="button" id="xfD">⬇ 下载二维码</button>${navigator.share?'<button type="button" class="pri" id="xfS">发送…</button>':''}</div>
     <div class="dbtn"><button type="button" id="xfB">${back?'← 返回我的报价单':'返回报价单'}</button></div>`);
-  let qc=null;try{const c=QRG.canvas(url,560);qc=c;c.title='点击下载二维码图片';c.style.cssText='width:100%;max-width:260px;height:auto;image-rendering:pixelated;display:block;margin:0 auto;cursor:pointer';$('#xfQ').appendChild(c)}catch(_){$('#xfQ').textContent='报价单太大，二维码放不下，请用下面的链接'}
+  const nIt=(pk.cart||[]).length+(pk.extra||[]).length,tdy=new Date();
+  let qc=null;try{const c0=QRG.canvas(url,560);qc=qrCard(c0,{title:(pk.cname?pk.cname+' 的':'')+'报价单',chips:[nIt+' 项活动',st==='done'?'✅ 已完成·给你参考':'🔄 未完成·请接着做',(tdy.getMonth()+1)+'月'+tdy.getDate()+'日'],
+    steps:['打开报价网页，点「📥 接收报价单」','扫这个二维码（或粘贴链接）','输入 4 位分享密码'],note:'密码另外告诉对方，不要和二维码放在一起'});
+    qc.title='点击下载二维码图片';qc.style.cssText='width:100%;max-width:300px;height:auto;display:block;margin:0 auto;cursor:pointer;border-radius:10px;border:1px solid var(--line)';$('#xfQ').appendChild(qc)}catch(_){$('#xfQ').textContent='报价单太大，二维码放不下，请用下面的链接'}
   $('#xfB').onclick=back?qList:cList;$('#xfPn').onclick=()=>xfOut(pk0,back,qid,{st,fix:o.fix});
   d.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>xfOut(pk0,back,qid,{st:b.dataset.st,pin}));
   const mark=()=>{if(qid)shMark(qid,st)};
   $('#xfPc').onclick=async()=>{try{await navigator.clipboard.writeText(pin);toast('密码 '+pin+' 已复制')}catch(_){toast('分享密码：'+pin)}};
-  const qDl=async()=>{if(!qc){toast('报价单太大，没有二维码，请用链接');return}const W=qc.width,o=document.createElement('canvas');o.width=W;o.height=W+96;const g=o.getContext('2d');
-    g.fillStyle='#fff';g.fillRect(0,0,W,o.height);g.drawImage(qc,0,0);g.textAlign='center';g.fillStyle='#10222b';g.font='bold 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText(nm,W/2,W+30);
-    g.fillStyle='#5b6e76';g.font='19px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText('网页里点「📥 接收报价单」扫码，输入分享密码',W/2,W+68);
+  const qDl=async()=>{if(!qc){toast('报价单太大，没有二维码，请用链接');return}const o=qc;
     const fn=(pk.cname||'报价单')+'-二维码.png',du=o.toDataURL('image/png'),bl=await new Promise(r=>o.toBlob(r,'image/png')),f=bl&&new File([bl],fn,{type:'image/png'});
     if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
     const a=document.createElement('a');a.href=du;a.download=fn;document.body.appendChild(a);a.click();a.remove();
@@ -745,9 +762,10 @@ async function favOut(){const ids=(S.fav||[]).filter(id=>D.some(r=>String(r.id)=
   dlg(`<h4>📤 分享我的常用（${ids.length} 个）</h4><p class="hint">${names}</p><div class="fpin"><span>分享密码</span><b id="fvP">${pin}</b><button type="button" id="fvPc">复制密码</button><button type="button" id="fvPn">换一个</button></div><p class="hint" style="text-align:center;margin-top:4px">对方接收时要输入这 4 位数字。<b>密码请单独告诉对方</b>（比如打电话或另发一条消息），不要和二维码放在一起。</p><div id="fvQ" class="xfq"></div><p class="hint" style="text-align:center">同事打开网页点<b>「📥 接收报价单」→ 扫二维码</b>（或者粘贴链接）就能收进他的常用；没打开网页的，用相机或微信「扫一扫」扫也行。</p><p class="hint">链接和二维码已经用分享密码加密，里面只有活动编号，不含网页密码和价格。</p>
     <textarea id="fvT" readonly rows="2" style="width:100%;font-size:12px;border-radius:8px;padding:8px">${esc(url)}</textarea>
     <div class="dbtn"><button type="button" id="fvC">复制链接</button><button type="button" id="fvD">⬇ 下载二维码</button>${navigator.share?'<button type="button" class="pri" id="fvS2">发送…</button>':''}</div><div class="dbtn"><button type="button" id="fvX">关闭</button></div>`);
-  let qc=null;try{qc=QRG.canvas(url,560);qc.style.cssText='width:100%;max-width:240px;height:auto;image-rendering:pixelated;display:block;margin:0 auto;cursor:pointer';$('#fvQ').appendChild(qc)}catch(_){$('#fvQ').textContent='常用太多，二维码放不下，请用下面的链接'}
-  const dl=async()=>{if(!qc){toast('请用链接');return}const W=qc.width,o=document.createElement('canvas');o.width=W;o.height=W+96;const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,o.height);g.drawImage(qc,0,0);g.textAlign='center';
-    g.fillStyle='#10222b';g.font='bold 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText('⭐ '+nm,W/2,W+30);g.fillStyle='#5b6e76';g.font='19px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';g.fillText('网页里点「📥 接收报价单」扫码，输入分享密码',W/2,W+68);
+  let qc=null;try{qc=qrCard(QRG.canvas(url,560),{title:'⭐ '+(S.co?S.co+' 的':'')+'常用活动',chips:[ids.length+' 个活动','只含活动编号，不含价格'],
+    steps:['打开报价网页，点「📥 接收报价单」','扫这个二维码（或粘贴链接）','输入 4 位分享密码'],note:'密码另外告诉对方，不要和二维码放在一起'});
+    qc.title='点击下载二维码图片';qc.style.cssText='width:100%;max-width:300px;height:auto;display:block;margin:0 auto;cursor:pointer;border-radius:10px;border:1px solid var(--line)';$('#fvQ').appendChild(qc)}catch(_){$('#fvQ').textContent='常用太多，二维码放不下，请用下面的链接'}
+  const dl=async()=>{if(!qc){toast('请用链接');return}const o=qc;
     const fn='常用活动-二维码.png',du=o.toDataURL('image/png'),bl=await new Promise(r=>o.toBlob(r,'image/png')),f=bl&&new File([bl],fn,{type:'image/png'});
     if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
     const a=document.createElement('a');a.href=du;a.download=fn;document.body.appendChild(a);a.click();a.remove();toast(/MicroMessenger/i.test(navigator.userAgent)?'微信里请长按二维码 →「保存图片」':'二维码图片已下载：'+fn)};
