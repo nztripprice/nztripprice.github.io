@@ -42,6 +42,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans SC","PingFan
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
 .bar .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1240px;margin:0 auto}
 #q{flex:1 1 220px;font:16px inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.und{font-size:13px;color:var(--lake);padding:4px 2px 0}
 #q:focus,select:focus,button:focus-visible{outline:2px solid var(--lake);outline-offset:1px}
 select{font:15px inherit;font-family:inherit;padding:9px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 .seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
@@ -258,7 +259,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 <body data-mode="all">
 <div id="gate" hidden><form id="gf"><b>新西兰活动报价系统</b><label for="gpw">请输入密码</label><input id="gpw" type="password" autocomplete="current-password" required><button>进入</button><p id="gerr" role="alert"></p></form></div>
 <header class="top">
-  <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><p class="login"><a class="lg" href="https://www.treep.cn/distributor/login?redirect=/home" target="_blank" rel="noopener">登录票务系统 ↗</a><span>先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
+  <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><p class="login"><a class="lg" href="http://new.treep.cc/distributor/login?redirect=/home" target="_blank" rel="noopener">登录票务系统 ↗</a><span>先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
   <p id="sub">票务价 vs 景点官网价 · NZD · 加载中…</p>
   <button type="button" class="alb" id="alb">⚠ 价格预警</button>
   <button type="button" class="upb" id="upb" hidden>🔄 有新数据，点这里刷新</button>
@@ -268,7 +269,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
   <nav class="stops" id="stops" aria-label="地点"></nav>
 </header>
 <div class="bar"><div class="r">
-  <input id="q" type="search" placeholder="搜活动、景点、编号（如 YY098、缆车、Skyline）" autocomplete="off">
+  <input id="q" type="search" placeholder="像说话一样搜，如：峡湾直升机回皇后镇、特卡波带小孩观星150以内、YY098" autocomplete="off">
   <select id="so" aria-label="排序">
     <option value="d">默认排序</option><option value="s">差价从大到小</option><option value="lo">成人价从低到高</option><option value="hi">成人价从高到低</option>
   </select>
@@ -278,7 +279,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
   <details class="fxd" id="fxd"><summary id="fxs">汇率</summary><div class="fxb"><label class="rt">1 NZD = ¥<input id="fx" type="number" step="0.0001" min="1" inputmode="decimal" placeholder="填汇率" aria-label="手动填写汇率"></label><span class="rtref" id="rtref"></span></div></details>
   <details class="fxd" id="qd"><summary id="qsum">我们报价</summary><div class="fxb"><div class="qbs"><label class="qbl"><input type="radio" name="qb" value="tb"> 以票务为基础：票务价 + <input id="qp" type="number" step="1" min="0" max="300" inputmode="decimal" aria-label="报价加价百分比">%</label><label class="qbl"><input type="radio" name="qb" value="off"> 以官网为基础：官网价 <input id="qo" type="number" step="1" min="-90" max="100" inputmode="decimal" aria-label="官网价百分比">%</label><small class="qbh">官网填 -5 = 比官网便宜 5%；不会低于票务价；没有官网价的项目按票务价 + 加价%。</small></div><span class="rtref">向上取整到 1 纽币。单个价格点「✎」可手填（只存在这台手机/电脑）。</span><button type="button" id="qclr" class="qclr">清除我手填的报价</button></div></details>
   <div class="acct"><button type="button" id="rcb">📥 接收报价单</button><button type="button" id="qlb">📁 我的报价单</button><button type="button" id="pxb">📋 粘贴文字</button><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
-</div></div>
+</div><div id="und" class="und" hidden></div></div>
 <main>
   <div class="cntw"><div class="cnt" id="cnt"></div><button type="button" id="fvSh" class="xa" hidden>📤 分享常用</button><button type="button" id="xa" class="xa">▾ 全部展开</button></div>
   <div class="hd"><span>活动</span><span>票务 成人 / 儿童</span><span>我们报价</span><span>官网 成人 / 儿童</span><span>差价</span></div>
@@ -311,10 +312,59 @@ function base(){const v=S.v;ROUTE=['route','tek','cook'].includes(v);
   if(v==='all')return D; if(v==='北岛'||v==='南岛')return D.filter(r=>r.is===v);if(v==='west')return D.filter(r=>r.rg==='西海岸冰川');
   const ss=stopsOf(v);return D.filter(r=>r.st&&ss.includes(r.st))}
 const place=r=>ROUTE?r.st:r.rg;
+// ===== 一句话搜索：「峡湾直升机回皇后镇」「特卡波带小孩观星150以内」自动拆成 地区/活动/方向/预算/儿童（词表在 scripts/search_vocab.py、search_regions.py）=====
+const NLQ={"syn":[["直升机","直升飞机","heli","helicopter"],["固定翼","观光飞机","飞机","scenic flight","flight","飞行"],["游船","游轮","船","cruise","boat"],["冰川","glacier"],["跳伞","skydive","skydiving"],["蹦极","bungy","bungee"],["喷射艇","快艇","jet boat","jetboat"],["骑马","horse"],["徒步","hike","walk","健行","步道","track"],["星空","观星","stargazing","dark sky","天文","star"],["温泉","hot pool","hot pools","spa","泡池"],["萤火虫","glowworm","glow worm"],["霍比特","hobbiton","魔戒"],["鲸","whale","观鲸"],["海豚","dolphin"],["企鹅","penguin"],["海豹","seal"],["酒庄","wine","winery","品酒","葡萄酒"],["滑雪","ski","雪场"],["缆车","gondola","天空缆车","skyline"],["滑道","luge","斜坡滑车"],["毛利","maori","māori"],["农场","farm","牧场","剪羊毛","sheep"],["接送","transfer","接机","送机","pick up","pickup"],["一日游","day tour","全天","full day"],["半日","半天","half day","half-day"],["皮划艇","kayak","独木舟","canoe"],["漂流","rafting","raft"],["钓鱼","fishing","垂钓"],["自助餐","buffet"],["午餐","lunch"],["晚餐","dinner"],["早餐","breakfast"],["过夜","overnight","住宿"],["门票","ticket","入场"],["博物馆","museum"],["动物园","zoo","野生动物","wildlife"],["几维鸟","kiwi"],["火山","volcano","volcanic"],["地热","geothermal","间歇泉","geyser"],["湖","lake"],["雪地摩托","snowmobile"],["四驱","4wd","越野"],["摄影","photo","拍照","旅拍"],["秋千","swing","峡谷秋千"],["溜索","zipline","zip line","飞狐"],["自行车","bike","cycle","骑行"],["高尔夫","golf"],["潜水","dive","浮潜","snorkel"],["游泳","swim"],["蒸汽船","earnslaw","厄恩斯劳"],["火车","train","railway","铁路"]],"kid":["亲子","家庭","儿童","小孩","孩子","小朋友","带娃","带孩子","宝宝","family","kids"],"soft":["单程","往返","中文","英文","中文讲解","小团","私人","包团","日落","日出","夜晚","晚上","早上","下午","雪降","雪地降落","降落","高山","自驾","接驳","含餐","最便宜","便宜","刺激","经典","豪华","vip"],"alias":{"皇后镇":[["格林诺奇","皇后镇"],["皇后镇","Queenstown"]],"米尔福德":[["米尔福德","蒂阿瑙/峡湾"],["米尔福德","米佛","米福","Milford"]],"峡湾":[["米尔福德","蒂阿瑙/峡湾"],["峡湾","Milford","Doubtful","神奇峡湾","Fiordland"]],"神奇峡湾":[[],["神奇峡湾","Doubtful"]],"蒂阿瑙":[["蒂阿瑙/峡湾"],["蒂阿瑙","蒂安瑙","Te Anau"]],"特卡波":[["库克山/特卡波","特卡波"],["特卡波","蒂卡波","蒂卡坡","Tekapo"]],"库克山":[["库克山/特卡波","特威泽尔"],["库克山","Mt Cook","Mount Cook","Aoraki"]],"特威泽尔":[["特威泽尔"],["特威泽尔","Twizel"]],"瓦纳卡":[["瓦纳卡"],["瓦纳卡","瓦纳卡湖","Wanaka"]],"冰川":[["西海岸冰川"],["冰川","Glacier"]],"福克斯":[["西海岸冰川"],["福克斯","Fox"]],"弗朗兹":[["西海岸冰川"],["弗朗兹","Franz"]],"西海岸":[["西海岸冰川"],["西海岸","格雷茅斯","霍基蒂卡","Hokitika"]],"基督城":[["基督城","汉默温泉","阿卡罗阿"],["基督城","Christchurch"]],"凯库拉":[["凯库拉","基督城"],["凯库拉","Kaikoura"]],"阿卡罗阿":[["阿卡罗阿"],["阿卡罗阿","Akaroa"]],"汉默":[["汉默温泉"],["汉默","Hanmer"]],"但尼丁":[["但尼丁/尼尔森"],["但尼丁","Dunedin"]],"尼尔森":[["但尼丁/尼尔森"],["尼尔森","Nelson","亚伯塔斯曼"]],"马尔堡":[["马尔堡"],["马尔堡","Marlborough","布伦海姆","皮克顿","Picton"]],"奥马鲁":[["奥马鲁"],["奥马鲁","Oamaru"]],"斯图尔特":[["因弗卡吉尔/斯图尔特岛"],["斯图尔特","Stewart","因弗卡吉尔"]],"奥克兰":[["奥克兰"],["奥克兰","Auckland","激流岛","Waiheke"]],"罗托鲁瓦":[["罗托鲁瓦/陶波"],["罗托鲁瓦","Rotorua"]],"陶波":[["罗托鲁瓦/陶波","陶波"],["陶波","Taupo"]],"怀托摩":[["玛塔玛塔/怀托摩"],["怀托摩","Waitomo","萤火虫"]],"惠灵顿":[["惠灵顿"],["惠灵顿","Wellington"]],"岛屿湾":[["岛屿湾"],["岛屿湾","Bay of Islands","派希亚"]],"科罗曼德":[["科罗曼德"],["科罗曼德","Coromandel"]],"陶朗加":[["陶朗加/怀卡托"],["陶朗加","Tauranga"]],"汉密尔顿":[["汉密尔顿"],["汉密尔顿","Hamilton"]],"北岛":[["北岛综合","奥克兰","岛屿湾","惠灵顿","汉密尔顿","玛塔玛塔/怀托摩","科罗曼德","罗托鲁瓦/陶波","陶朗加/怀卡托","陶波"],[]],"南岛":[["但尼丁/尼尔森","凯库拉","南岛综合","因弗卡吉尔/斯图尔特岛","基督城","奥马鲁","库克山/特卡波","格林诺奇","汉默温泉","特卡波","特威泽尔","瓦纳卡","皇后镇","米尔福德","蒂阿瑙/峡湾","西海岸冰川","阿卡罗阿","马尔堡"],[]]}};
+const NQ=(()=>{if(!NLQ)return null;
+  const CJK=/[一-鿿]/,STOP='的了和跟与及去从到回在想要找有吗呢个些下推荐哪什么可以能我们客人请给看一帮玩坐乘搭用做',DPRE=['飞回','返回','回到','回','至','到','飞'],AL=NLQ.alias,SYN={},DICT={};
+  NLQ.syn.forEach(g=>g.forEach(w=>SYN[w.toLowerCase()]=g.map(x=>x.toLowerCase())));
+  Object.entries(AL).forEach(([k,[r,ns]])=>{DICT[k]=['reg',k];ns.forEach(n=>{if(CJK.test(n)&&!DICT[n])DICT[n]=['reg',k]})});
+  NLQ.syn.forEach(g=>g.forEach(w=>{if(!DICT[w.toLowerCase()])DICT[w.toLowerCase()]=['syn',w]}));
+  NLQ.kid.forEach(w=>DICT[w.toLowerCase()]=['kid',w]);NLQ.soft.forEach(w=>{if(!DICT[w.toLowerCase()])DICT[w.toLowerCase()]=['soft',w]});
+  const MAXL=Math.max(...Object.keys(DICT).map(k=>k.length)),SR=new RegExp('['+STOP+']+');
+  function parse(q){const r={regs:[],words:[],soft:[],dest:null,max:null,kid:false};
+    q=q.replace(/(预算|不超过|低于|少于|[<≤])?\s*(?<![A-Za-z\d])(\d+(?:\.\d+)?)\s*(纽币|纽|元|块|nzd|刀)?\s*(以内|以下|之内|内|左右)?/gi,(m,a,n,u,b)=>{if(a||u||b){r.max=+n;return ' '}return m});
+    const flush=b=>b.split(SR).forEach(p=>{if(p.length>=2)r.soft.push(p)});
+    for(const ch of q.trim().split(/[\s,，、。；;！!？?]+/)){if(!ch)continue;
+      if(ch.includes('|')||!CJK.test(ch)){const h=DICT[ch.toLowerCase()];if(h&&h[0]==='reg'){if(!r.regs.includes(h[1]))r.regs.push(h[1])}else if(h&&h[0]==='kid')r.kid=true;else r.words.push(ch);continue}
+      let i=0,buf='';
+      while(i<ch.length){let hit=null;
+        for(let L=Math.min(MAXL,ch.length-i);L>0;L--){const w=ch.substr(i,L).toLowerCase();if(DICT[w]&&(L>1||DICT[w][0]==='reg')){hit=w;break}}
+        if(!hit){buf+=ch[i++];continue}
+        const [t,v]=DICT[hit];if(t==='reg'&&DPRE.some(p=>buf.endsWith(p)))r.dest=v;flush(buf);buf='';
+        if(t==='reg'){if(!r.regs.includes(v))r.regs.push(v)}else if(t==='syn')r.words.push(hit);else if(t==='kid')r.kid=true;else r.soft.push(hit);
+        i+=hit.length}
+      flush(buf)}
+    return r}
+  const vars=w=>w.split('|').flatMap(x=>SYN[x.toLowerCase()]||[x.toLowerCase()]);
+  const dpat=k=>{const ns=(AL[k][1].length?AL[k][1]:[k]).map(n=>n.toLowerCase());return ['单程','flyback','fly back','one way','one-way'].concat(...ns.map(n=>['飞'+n,'至'+n,'到'+n,'回'+n,'返回'+n,'to '+n]))};
+  const hay=r=>r._h||(r._h=(r.code+' '+r.nm+' '+(r.ne||'')+' '+r.rg+' '+(r.st||'')+' '+r.o.map(o=>o[0]).join(' ')+' '+(r.oe||[]).join(' ')).toLowerCase());
+  const regS=(r,k)=>{if(k==='北岛'||k==='南岛')return r.is===k?3:0;const [rgs,ns]=AL[k];if(r.st===k||rgs.includes(r.rg))return 3;return ns.some(n=>hay(r).includes(n.toLowerCase()))?2:0};
+  // 返回 {score(r)→分数或 null, und:理解说明}
+  function make(q){const P=parse(q),ws=P.words.map(vars),soft=P.soft.map(x=>x.toLowerCase()),dp=P.dest?dpat(P.dest):[];
+    const und=[P.regs.length&&'地区 '+P.regs.join('、'),P.words.length&&'活动 '+P.words.join('、'),P.soft.length&&'加分词 '+P.soft.join('、'),P.dest&&'方向 回/到'+P.dest,P.max!=null&&'成人价≤'+P.max,P.kid&&'要有儿童价'].filter(Boolean);
+    const ql=q.trim().toLowerCase();
+    function score(r){const h=hay(r);let s=0;
+      if(h.includes(ql))s+=10;
+      else{for(const k of P.regs){const v=regS(r,k);if(!v)return null;s+=v}
+        for(const vs of ws){if(vs.some(v=>h.includes(v)))s+=5;else return null}
+        let sh=0;for(const w of soft)if(h.includes(w)){s+=3;sh++}
+        if(soft.length&&!ws.length&&!P.regs.length&&!sh)return null}
+      if(P.max!=null&&!r.o.some(o=>{const v=o[1]||o[3];return v>0&&v<=P.max}))return null;
+      if(P.kid&&!r.o.some(o=>o[2]))return null;
+      // 同一个选项里同时有活动词和方向（如「峡湾飞皇后镇单程」），排更前
+      let best=0;r.o.forEach((o,i)=>{const t=(o[0]+' '+((r.oe||[])[i]||'')).toLowerCase();const b=ws.reduce((a,vs)=>a+(vs.some(v=>t.includes(v))?2:0),0)+(dp.length&&dp.some(p=>t.includes(p))?3:0)+soft.reduce((a,w)=>a+(t.includes(w)?1:0),0);if(b>best)best=b});
+      return s+best*2}
+    return {score,und:und.length?'理解为：'+und.join('；'):''}}
+  return make})();
 function filt(){
   const q=S.q.trim().toLowerCase();
-  let L=base().filter(r=>(!S.rg||place(r)===S.rg)&&(!S.vo||r.off)&&(!S.vn||r.bd)&&(!S.vf||isF(r.id))&&
-    (!q||(r.code+' '+r.nm+' '+r.rg+' '+(r.st||'')+' '+r.o.map(o=>o[0]).join(' ')).toLowerCase().includes(q)));
+  const M=q&&NQ?NQ(S.q):null,sc=new Map();
+  const ue=$('#und');if(ue){ue.textContent=M?M.und:'';ue.hidden=!(M&&M.und)}
+  let L=base().filter(r=>{if(!((!S.rg||place(r)===S.rg)&&(!S.vo||r.off)&&(!S.vn||r.bd)&&(!S.vf||isF(r.id))))return false;
+    if(!q)return true;
+    if(!M)return (r.code+' '+r.nm+' '+r.rg+' '+(r.st||'')+' '+r.o.map(o=>o[0]).join(' ')).toLowerCase().includes(q);
+    const v=M.score(r);if(v==null)return false;sc.set(r,v);return true});
+  if(M&&S.so==='d'){L.sort((a,b)=>sc.get(b)-sc.get(a)||(b.off?1:0)-(a.off?1:0));return L}
   if(S.so==='s')L.sort((a,b)=>(gap(b)??-1e9)-(gap(a)??-1e9));
   else if(S.so==='lo')L.sort((a,b)=>(adult(a)||1e9)-(adult(b)||1e9));
   else if(S.so==='hi')L.sort((a,b)=>adult(b)-adult(a));
@@ -355,8 +405,8 @@ function render(){if(typeof cBar==='function'&&D&&D.length)setTimeout(cBar,0);
 }
 const TODAY1=(()=>{const d=new Date(Date.now()+864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
 const MOB=/Mobi|Android|iPhone|iPad|MicroMessenger/i.test(navigator.userAgent);
-const tk=r=>MOB?'https://www.treep.cn/distributorWap/#/pages/product/details/index?productId='+r.id:'https://www.treep.cn/distributor/tours/detail/'+r.id;
-if(MOB){const l=document.querySelector('.lg');l.href='https://www.treep.cn/distributorWap/#/pages/login/wapLogin';l.textContent='登录票务 ↗'}
+const tk=r=>MOB?'http://new.treep.cc/distributorWap/#/pages/product/details/index?productId='+r.id:'http://new.treep.cc/distributor/tours/detail/'+r.id;
+if(MOB){const l=document.querySelector('.lg');l.href='http://new.treep.cc/distributorWap/#/pages/login/wapLogin';l.textContent='登录票务 ↗'}
 const QP=()=>S.qp!=null?S.qp:(META.qpct!=null?META.qpct:10);
 const qv=v=>v?Math.ceil(v*(1+QP()/100)):0;
 const QB=()=>S.qb||META.qbase||'tb';                 // 'tb' 以票务为基础 / 'off' 以官网为基础
