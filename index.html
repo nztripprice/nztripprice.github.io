@@ -250,6 +250,9 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 .cdt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 2px}.cdt label{display:flex;align-items:center;gap:3px;font-size:13px}
 .cdt input{font-size:14px;padding:4px 6px;border-radius:7px;border:1px solid var(--line);background:var(--card,transparent);color:inherit;min-height:30px}.cdt .cdD{width:150px}.cdt .cdT{width:104px}
 .cdw{display:block;color:#b42318;font-weight:700;margin:2px 0}.csd{display:block;margin:2px 0 8px;border:1px solid var(--lake);color:var(--lake);background:none;border-radius:8px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.pxr{border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.pxr.off{opacity:.45}
+.pxr select{width:100%;font-size:13px;padding:5px}.pxh{display:flex;gap:6px;align-items:center;font-size:13px}.pxq{font-size:13px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pxq input{width:64px;padding:4px}
+.pxw{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:6px 10px;margin-top:8px;font-size:13px;color:#9a3412}
 </style>
 </head>
 <body data-mode="all">
@@ -274,7 +277,7 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
   <label class="chk"><input type="checkbox" id="vf">⭐ 只看我的常用<b id="vfc"></b></label>
   <details class="fxd" id="fxd"><summary id="fxs">汇率</summary><div class="fxb"><label class="rt">1 NZD = ¥<input id="fx" type="number" step="0.0001" min="1" inputmode="decimal" placeholder="填汇率" aria-label="手动填写汇率"></label><span class="rtref" id="rtref"></span></div></details>
   <details class="fxd" id="qd"><summary id="qsum">我们报价</summary><div class="fxb"><div class="qbs"><label class="qbl"><input type="radio" name="qb" value="tb"> 以票务为基础：票务价 + <input id="qp" type="number" step="1" min="0" max="300" inputmode="decimal" aria-label="报价加价百分比">%</label><label class="qbl"><input type="radio" name="qb" value="off"> 以官网为基础：官网价 <input id="qo" type="number" step="1" min="-90" max="100" inputmode="decimal" aria-label="官网价百分比">%</label><small class="qbh">官网填 -5 = 比官网便宜 5%；不会低于票务价；没有官网价的项目按票务价 + 加价%。</small></div><span class="rtref">向上取整到 1 纽币。单个价格点「✎」可手填（只存在这台手机/电脑）。</span><button type="button" id="qclr" class="qclr">清除我手填的报价</button></div></details>
-  <div class="acct"><button type="button" id="rcb">📥 接收报价单</button><button type="button" id="qlb">📁 我的报价单</button><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
+  <div class="acct"><button type="button" id="rcb">📥 接收报价单</button><button type="button" id="qlb">📁 我的报价单</button><button type="button" id="pxb">📋 粘贴文字</button><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
 </div></div>
 <main>
   <div class="cntw"><div class="cnt" id="cnt"></div><button type="button" id="fvSh" class="xa" hidden>📤 分享常用</button><button type="button" id="xa" class="xa">▾ 全部展开</button></div>
@@ -506,6 +509,74 @@ function qList(){const a=qAll(),cur=!qEmpty()||!!S.qid,sk=(c,src,cart)=>esc([c||
     b.querySelector('.qf').onclick=()=>xfOut(e.d,1,e.id);
     b.querySelector('.qd').onclick=()=>{if(!confirm('删除「'+(e.cname||'未填客人')+'」这个存档？删除后找不回来。'))return;qPut(qAll().filter(x=>x.id!==e.id));if(S.qid===e.id){S.qid=null;save()}qList()}})}
 document.addEventListener('click',e=>{if(e.target.closest('#qlb'))qList()});
+// ===== 📋 粘贴文字：客人要的活动（文字，或 Claude 按指令整理的 JSON）→ 自动找活动、选场次、填人数，确认后加进报价单 =====
+const PXP=[['皇后镇','Queenstown'],['罗托鲁瓦','罗托鲁阿','Rotorua'],['陶波','Taupo'],['奥克兰','Auckland'],['库克山','Mt Cook','Mount Cook'],['基督城','Christchurch'],['特卡波','蒂卡波','Tekapo'],['冰川','Franz','Fox Glacier','福克斯','弗朗茨','弗朗兹'],['玛塔玛塔','霍比特','Hobbiton'],['怀托摩','萤火虫','Waitomo'],['瓦纳卡','Wanaka'],['凯库拉','Kaikoura'],['惠灵顿','Wellington'],['蒂阿瑙','Te Anau'],['米尔福德','米佛','Milford'],['但尼丁','达尼丁','Dunedin'],['阿卡罗阿','Akaroa'],['汉默','Hanmer'],['因弗卡吉尔','斯图尔特','Stewart'],['奥马鲁','Oamaru'],['格林诺奇','Glenorchy'],['岛屿湾','Bay of Islands'],['科罗曼德','Coromandel'],['陶朗加','Tauranga'],['汉密尔顿','Hamilton'],['尼尔森','Nelson']];
+const pxBig=t=>{t=String(t).toLowerCase().replace(/\d+/g,' ').replace(/[^一-龥a-z]+/g,' ');const B=new Set();t.split(' ').forEach(w=>{if(/^[a-z]+$/.test(w)){if(w.length>=3)B.add(w)}else for(let i=0;i<w.length-1;i++)B.add(w.slice(i,i+2))});return [...B]};
+const pxTm=t=>{const m=String(t).match(/(?<![\d.])([01]?\d|2[0-3])[:：.]([0-5]\d)(?!\d)/);return m?m[1].padStart(2,'0')+':'+m[2]:''};
+const PXFANCY=/尊享|豪华|VIP|香槟|家庭票|私人|包团|总价/i;
+const pxFancy=(t,nm)=>{const f=String(t).match(PXFANCY);return f&&!new RegExp(f[0],'i').test(nm)?-1.5:0};
+const pxLang=(h,nm)=>{let v=0;if(/中文/.test(h)&&!/英文|日文|韩文/.test(nm))v+=1;if(/日文|日语|韩文|韩语|德语|法语/.test(h)&&!/日文|日语|韩文|韩语|德语|法语/.test(nm))v-=3;return v};
+let PXH=null;const pxHay=()=>PXH||(PXH=new Map(D.map(r=>[r.id,(r.nm+' '+(r.rg||'')+' '+r.o.map(o=>o[0]).join(' ')).toLowerCase()])));
+// 一句话 → 前几个候选活动（分数高的在前）
+function pxCands(nm,place,time){const core=String(nm).replace(/\d+\s*(大|小|成人|儿童|大人|小孩|位|人|张|个)/g,' ').replace(/\d{1,2}\s*月\s*\d{1,2}\s*[日号]?/g,' ');const B=pxBig(core);if(!B.length)return [];
+  const pg=PXP.filter(g=>g.some(a=>(core+' '+(place||'')).toLowerCase().includes(a.toLowerCase())));const need=Math.min(2,B.length),tv=time?[time,time.replace(':','.'),String(+time.slice(0,2))+':'+time.slice(3)]:[];
+  return D.map(r=>{const H=pxHay().get(r.id);let sc=B.filter(b=>H.includes(b)).length;if(sc<need)return null;
+    if(pg.length)sc+=pg.some(g=>g.some(a=>H.includes(a.toLowerCase())))?2:-1;if(tv.length&&r.o.some(o=>tv.some(t=>o[0].includes(t))))sc+=3;
+    sc+=pxLang(H,nm)+pxFancy(r.nm,nm)-(/包车|一日游|拼车|往返/.test(r.nm)&&!/包车|一日游|拼车|往返/.test(nm))*1.5-H.length/8000+(r.o.some(o=>o[1]||o[3])?0:-5);return {r,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,6)}
+function pxOpt(r,nm,time){const B=pxBig(nm),tv=time?[time,time.replace(':','.'),String(+time.slice(0,2))+':'+time.slice(3)]:[];let j=-1,bs=-1e9;
+  r.o.forEach((o,k)=>{if(!o[1]&&!o[3])return;const L=o[0].toLowerCase();let sc=B.filter(b=>L.includes(b)).length;if(tv.some(t=>o[0].includes(t)))sc+=20;if(/中文/.test(nm)&&/中文/.test(o[0]))sc+=5;if(o[1])sc+=0.5;if(/私人|包团|总价/.test(o[0])&&!/私人|包团/.test(nm))sc-=1;sc+=pxLang(L,nm)+pxFancy(o[0],nm)-(/飞机|直升机|一日游|往返/.test(o[0])&&!/飞机|直升机|一日游|往返/.test(nm))*1;if(sc>bs){bs=sc;j=k}});return j<0?0:j}
+const pxPax=t=>{let m;t=String(t);if((m=t.match(/(\d+)\s*大\s*(\d+)\s*小/)))return {ad:+m[1],ch:+m[2]};const o={};if((m=t.match(/(\d+)\s*(?:位|个)?\s*(?:大人|成人)/)))o.ad=+m[1];if((m=t.match(/(\d+)\s*(?:位|个)?\s*(?:小孩|儿童|孩子|小朋友)/)))o.ch=+m[1];
+  if(o.ad==null&&(m=t.match(/(\d+)\s*(?:位|人|张|pax)(?!民)/i)))o.ad=+m[1];return o};
+// 文字 → {cname, items:[{n,time,ad,ch}]}
+function pxParse(raw){const T=String(raw).replace(/\r/g,''),J={items:[],warn:[]};let m;
+  if((m=T.match(/(?:客人|联系人|称呼)\s*[:：]?\s*([一-龥A-Za-z]{1,12}(?:先生|女士|小姐)?)/)))J.cname=m[1];else if((m=T.match(/([一-龥]{1,3}(?:先生|女士|小姐)(?:一家)?)/)))J.cname=m[1];
+  const g=pxPax(T.split('\n').find(l=>Object.keys(pxPax(l)).length&&!pxCands(l).length)||'');J.ad=g.ad;J.ch=g.ch;
+  T.split(/\n|[；;]/).map(x=>x.trim()).filter(Boolean).forEach(l=>{l.split(/[，,、](?=[^，,、]*?[一-龥]{2})/).forEach(c=>{c=c.trim();if(c.length<2)return;const px=pxPax(c);J.items.push(Object.assign({n:c,time:pxTm(c)},px))})});return J}
+let PX=null;
+function pxRun(){const raw=$('#pxT').value.trim();if(!raw){toast('先粘贴文字');return}let J=null,src='页面识别';const js=raw.replace(/^```(?:json)?\s*|\s*```$/g,'').trim(),a=js.indexOf('{'),b=js.lastIndexOf('}');
+  if(a>=0&&b>a&&/"items"/.test(js)){try{J=JSON.parse(js.slice(a,b+1));src='Claude 整理'}catch(_){J=null}}if(!J)J=pxParse(raw);
+  const dA=J.ad!=null?+J.ad:2,dC=J.ch!=null?+J.ch:0,W=(J.warn||[]).slice();
+  const rows=[];(J.items||[]).forEach(x=>{const nm=typeof x==='string'?x:(x.n||''),tm=x.time||pxTm(nm),C=pxCands(nm+(x.place?' '+x.place:''),x.place,tm);
+    if(!C.length){if(src!=='页面识别'||/[一-龥]{2}/.test(nm)&&!/^(客人|联系人|称呼)/.test(nm)&&!Object.keys(pxPax(nm)).length)W.push('没找到：'+nm.slice(0,40));return}
+    if(rows.some(r=>r.C[0].r.id===C[0].r.id&&r.nm===nm))return;const r0=C[0].r;rows.push({nm,tm,C,k:0,j:pxOpt(r0,nm,tm),ad:x.ad!=null?+x.ad:dA,ch:x.ch!=null?+x.ch:(x.ad!=null?0:dC),on:true})});
+  PX={rows,cname:J.cname||'',src,W};pxShow()}
+function pxShow(){const {rows,W,src}=PX,box=$('#pxR');
+  const opt=(r,j)=>{const o=r.o[j],q=quote(r,j);return o[1]?`成人 ${money(q.a)}${o[2]?' / 儿童 '+money(q.c||qv(o[2])):''}`:`单价 ${money(q.u||qv(o[3]))}`};
+  box.innerHTML=`<h4 style="margin:12px 0 6px">识别结果 <span class="hint">（${src}）共 ${rows.length} 项，可以改活动、选项、人数，不要的取消勾选</span></h4>
+   <label class="dl">客人称呼</label><input id="pxN" type="text" value="${esc(PX.cname)}" placeholder="可不填">
+   ${rows.map((x,i)=>{const r=x.C[x.k].r,o=r.o[x.j];return `<div class="pxr${x.on?'':' off'}" data-i="${i}"><label class="pxh"><input type="checkbox" class="pxOn"${x.on?' checked':''}> <span>「${esc(x.nm.slice(0,40))}」</span></label>
+     <select class="pxK">${x.C.map((c,k)=>`<option value="${k}"${k===x.k?' selected':''}>${esc(c.r.nm.slice(0,50))}${c.r.rg?' · '+esc(c.r.rg):''}</option>`).join('')}</select>
+     <select class="pxJ">${r.o.map((o2,j)=>o2[1]||o2[3]?`<option value="${j}"${j===x.j?' selected':''}>${esc(o2[0].slice(0,60))} · ${opt(r,j)}</option>`:'').join('')}</select>
+     <div class="pxq">${o[1]?`成人 <input class="pxA" type="number" min="0" inputmode="numeric" value="${x.ad}">${o[2]?` 儿童 <input class="pxC" type="number" min="0" inputmode="numeric" value="${x.ch}">`:x.ch?` <span class="hint">（这个选项没有儿童价，儿童 ${x.ch} 位请核对）</span>`:''}`:`数量 <input class="pxA" type="number" min="0" inputmode="numeric" value="${x.ad||1}">`}</div></div>`}).join('')}
+   ${W.length?`<div class="pxw"><b>请核对</b>${W.map(w=>`<div>⚠ ${esc(w)}</div>`).join('')}</div>`:''}
+   ${rows.length?`<label class="pxh" style="margin-top:10px">${qEmpty()?'':`<input type="checkbox" id="pxNew" checked> 手上这单（${esc(S.cname||'未填客人')}）先存进「我的报价单」，新建一单`}</label>
+   <div class="dbtn"><button type="button" class="pri" id="pxOk">加入报价单（${rows.filter(x=>x.on).length} 项）</button></div>`:''}`;
+  box.querySelectorAll('.pxr').forEach(el=>{const x=rows[+el.dataset.i];
+    el.querySelector('.pxOn').onchange=e=>{x.on=e.target.checked;pxShow()};
+    el.querySelector('.pxK').onchange=e=>{x.k=+e.target.value;x.j=pxOpt(x.C[x.k].r,x.nm,x.tm);pxShow()};
+    el.querySelector('.pxJ').onchange=e=>{x.j=+e.target.value;pxShow()};
+    const A=el.querySelector('.pxA'),C=el.querySelector('.pxC');if(A)A.oninput=()=>{x.ad=+A.value||0};if(C)C.oninput=()=>{x.ch=+C.value||0}});
+  if($('#pxN'))$('#pxN').oninput=e=>{PX.cname=e.target.value};
+  if($('#pxOk'))$('#pxOk').onclick=()=>{const L=rows.filter(x=>x.on);if(!L.length){toast('没有勾选的活动');return}
+    if($('#pxNew')&&$('#pxNew').checked){qArchive();S.cart=[];S.extra=[];S.cname='';S.qid=null;S.qsrc='';S.cs=null}
+    if(PX.cname.trim()&&!S.cname)S.cname=PX.cname.trim();
+    L.forEach(x=>{const r=x.C[x.k].r,o=r.o[x.j],ad=o[1]?x.ad:(x.ad||1),ch=o[1]&&o[2]?x.ch:0;if(!ad&&!ch)return;
+      const ex=S.cart.find(c=>String(c.id)===String(r.id)&&c.n===o[0]);if(ex){ex.ad+=ad;ex.ch+=ch}else S.cart.push({id:r.id,n:o[0],ad,ch})});
+    save();cBar();render();dlgClose();toast(`已加入 ${L.length} 项，请打开报价单核对`)}}
+function pxOpen(){dlg(`<h4>📋 粘贴文字，自动加活动</h4><p class="hint">把客人要的活动整段粘贴进来（每行或用逗号分开一项，可以写人数、场次时间，如「霍比特中文团 12:20 2大1小」），点「识别」。也可以先用 Claude 整理：点「复制给 Claude 的指令」，连同文字/截图/PDF 发给 Claude，再把它的回复粘贴到这里。</p>
+  <textarea id="pxT" rows="7" style="width:100%;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px" placeholder="例如：&#10;王先生一家 2大1小&#10;霍比特人村中文团 12:20&#10;皇后镇跳伞 1人&#10;米尔福德峡湾游船"></textarea>
+  <div class="dbtn"><button type="button" id="pxAi">复制给 Claude 的指令</button><button type="button" id="pxX">关闭</button><button type="button" class="pri" id="pxGo">识别</button></div><div id="pxR"></div>`);
+  $('#pxX').onclick=dlgClose;$('#pxGo').onclick=pxRun;$('#pxT').focus();
+  $('#pxAi').onclick=async()=>{const t=`请把我接下来发的客人需求（文字、截图或 PDF）里提到的新西兰活动整理成下面这个 JSON，只回复 JSON，不要别的文字。
+规则：
+- 每个活动一项；n 写活动名称和要求（如「霍比特人村中文团」「皇后镇双人跳伞 15000英尺」），尽量保留原文里的关键词和地点。
+- place 写活动所在地（如 皇后镇、罗托鲁瓦、特卡波），time 写场次时间 HH:MM（没有就留空）。
+- ad、ch 写这一项的成人、儿童人数；没单独写就用整单人数。
+- 不确定或缺的信息放进 warn（中文短句），不要自己编。
+格式：
+{"cname":"客人称呼","ad":2,"ch":0,"items":[{"n":"","place":"","time":"","ad":2,"ch":0}],"warn":[]}`;
+    try{await navigator.clipboard.writeText(t);toast('已复制：发给 Claude，再附上客人需求；把回复粘贴回来点「识别」')}catch(_){$('#pxT').value=t;$('#pxT').select();toast('请手动复制框里的指令')}}}
+document.addEventListener('click',e=>{if(e.target.closest('#pxb'))pxOpen()});
 // ===== 跨设备接着做：把报价单打包进链接（#q=…，只在链接里，不经过服务器），在另一台设备打开就能导入 =====
 const b64u={enc:u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
   dec:t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))};
