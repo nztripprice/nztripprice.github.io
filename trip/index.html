@@ -293,6 +293,15 @@ h2[data-no]::before,.secno::before{min-width:18px;height:18px;font-size:11px;bac
 .cats[data-no]::before,.tplbox[data-no]::before{align-self:center}
 .tplbox[data-no]{display:inline-flex;align-items:center}
 .bar .tplbox{flex:0 1 auto;flex-wrap:nowrap}.bar #tpl{width:214px;max-width:214px;min-width:0}.bar{align-items:center}
+/* 第一行（南岛 / 套用路线 / 总天数）做成和下面一样的卡片，左右对齐 */
+.bar{margin:8px 8px 0;border:1px solid var(--line);border-radius:10px}
+/* 顶部「私人定制行程报价」绿色标题栏也做成圆角卡片，和下面左右对齐 */
+header.top{margin:8px 8px 0;border-radius:10px}
+/* 第一行和下面卡片同一套样式：标题 15px 粗体，按钮/输入框 26px 高、12.5px 字 */
+.bar{padding:9px 12px;gap:6px}.bar .barT{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;margin-right:4px}
+.bar #isle button,.bar #tplBox button,.bar #selfRt{height:26px;min-height:0;padding:0 10px;font-size:12.5px;font-weight:600;line-height:24px}
+.bar .totd{font-size:12.5px}.bar .totd small{font-size:11px}.bar #totDays{height:26px;min-height:0;padding:0 6px;font-size:12.5px;border-radius:5px;width:52px}
+.bar #addDay{height:26px;min-height:0;padding:0 10px;font-size:12.5px;border-radius:6px}
 #roster .srt{cursor:pointer;user-select:none;border-radius:3px}#roster .srt:hover{color:var(--b);text-decoration:underline}
 #roster .srt.on{color:var(--b);font-weight:700}#roster .srt.on::after{content:attr(data-ar);font-size:8px;margin-left:2px;vertical-align:1px}
 #pinC{display:flex;flex-direction:column;gap:3px}#pinC[hidden]{display:none}
@@ -368,7 +377,20 @@ h2[data-no]::before,.secno::before{min-width:18px;height:18px;font-size:11px;bac
 #dayNav .dc.ok{background:#dcfce7;border-color:#86efac;color:#15803d}
 #dayNav .dc.todo{background:#fef3c7;border-color:#fcd34d;color:#b45309}#dayNav .dc.todo em{font-style:normal;background:#f59e0b;color:#fff;border-radius:999px;padding:0 5px;font-size:10px;margin-left:2px}
 #dayNav .dc.no{background:#fff;border-color:var(--line);color:var(--mute)}
+/* 每天进度紧凑：标题、D1…Dn、计数、按钮排成一行（天数多时自动换行） */
+#dayNav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 10px!important}
+#dayNav .dnh{display:contents}#dayNav .dnh>b{order:1;font-size:12.5px;white-space:nowrap}
+#dayNav .dnc{order:2;margin:0;gap:3px}#dayNav .dnh .hint{order:3;font-size:11.5px;white-space:nowrap}#dayNav .dnb{order:4}
+#dayNav .dc{height:20px;padding:0 6px;font-size:11px}#dayNav .dc.todo em{font-size:9.5px;padding:0 4px;margin-left:1px}
+#dayNav .dnb button{height:20px;padding:0 6px;font-size:11px}
 @media print{#dayNav{display:none!important}}
+/* 网页版（html.pub，同事用）在电脑上铺宽：最宽 1280，「客人和车辆」和「接送机」并排；本地版仍是一页纸宽（860） */
+@media (min-width:1100px){html.pub .wrap{max-width:1280px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+  html.pub .wrap>*{grid-column:1/-1}html.pub .wrap>#gsec{grid-column:1}html.pub .wrap>#xfer{grid-column:2}
+  html.pub #xfer .xf{grid-template-columns:1fr}html.pub .tot .in{max-width:1280px}}
+/* 手机：标题和「行程单」按钮不挤成两行 */
+@media (max-width:600px){header.top h1{font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}
+  header.top h1 button{white-space:nowrap;padding:2px 8px;font-size:12px;min-height:0}header.top p{font-size:11px}}
 #days .day.folded{cursor:pointer}#days .day.folded:hover{box-shadow:0 0 0 2px var(--soft),0 1px 4px rgba(0,0,0,.08)}
 #days .day .dh{cursor:pointer}#days .day .dfold .fx{color:var(--b);font-weight:600}
 /* 客人和车辆：收起 */
@@ -645,7 +667,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
 <div class="wrap">
 <header class="top"><div class="mini"><button id="clrAll" title="清空整张单，重新开始">🔄 重新填写</button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button></h1><p id="sub">正在载入预设数据…</p></header>
 <div class="bar">
-  <i class="secno" data-no="A"></i><div class="isle islW" id="isle" data-no="1"></div>
+  <i class="secno" data-no="A"></i><b class="barT">路线和天数</b><div class="isle islW" id="isle" data-no="1"></div>
   <span class="tplbox tpW" id="tplBox" data-no="2"></span>
   <span class="tpW srW" id="srBox"><button id="selfRt" class="selfRt" aria-haspopup="true">✏️ 自选路线 ▾</button><div class="tpM" id="srM" hidden></div></span>
   <label class="totd" for="totDays" data-no="3">总天数<small>（D1 起算）</small><input id="totDays" type="number" min="1" max="60" inputmode="numeric" aria-label="总天数，D1 开始用车当天算第1天"><span id="totN">天</span></label>
@@ -759,7 +781,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
 <dialog id="trips"><div class="exph trh"><b>📁 行程单</b><span class="hint" id="trN"></span>
 <span class="tra"><button class="sm pri" id="trNew">＋ 新建</button><button class="sm" id="tImp">📋 粘贴文字</button><button class="sm" id="trBin">🗑 回收站</button><button class="sm" id="trIn" title="导入同事发来的订单文件（.json），或换电脑时导入备份">📥 导入</button><button class="sm" id="trAll" title="把这台设备上的全部订单导出成一个文件（备份、换电脑用）">⇩ 全部导出</button><input type="file" id="trFile" accept=".json,application/json" multiple hidden></span><button class="sm dX" id="trX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
 <div class="trbar"><label class="trq"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="trQ" placeholder="搜客人、订单号、公司、地点、日期…" aria-label="搜索"></label><span class="trf" id="trF" role="tablist"></span></div>
-<div id="trL"></div><p class="hint trft">存在这台设备的浏览器里，最多 100 单 · 正在做的那单会自动保存 · 交给同事或换设备：点那单的「⇩ 导出」发文件，对方点「📥 导入」</p></dialog>
+<div id="trL"></div><p class="hint trft">存在这台设备的浏览器里，最多 100 单 · 正在做的那单会自动保存 · 本机版同时存成文件：私人定制行程/订单/ · 交给同事或换设备：点那单的「⇩ 导出」发文件，对方点「📥 导入」</p></dialog>
 <dialog id="bin"><div class="exph"><b>🗑 回收站</b><span class="hint" id="binN"></span><button class="sm dX" id="binX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
 <div id="binL"></div><div class="binb"><span class="hint">清空或删除的行程先放在这里，可以恢复到「行程单」。</span><button class="sm" id="binAll">一键清空回收站</button></div></dialog>
 <dialog id="imp"><div class="exph"><b>📋 粘贴文字，自动填写</b><button class="sm dX" id="impX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
@@ -773,7 +795,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
 
 <script>
 // 网页版密码门：build.js 把这段插进 site_pub/index.html。解锁后这台设备记住，下次直接进
-window.__PUB__ = 1;
+window.__PUB__ = 1; document.documentElement.classList.add('pub');
 window.__DATAP__ = (async () => {
   const hx = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
   const dec = async (e, raw) => { const k = await crypto.subtle.importKey('raw', raw, 'AES-CBC', false, ['decrypt']);
@@ -1562,8 +1584,8 @@ function updDayStatus(i) { const c = document.querySelector(`#days .day[data-i="
   c.querySelector('.dst').innerHTML = dayStHtml(d, i); c.querySelector('.dfold').innerHTML = dayFoldHtml(d, i); renderDayNav(); }
 function renderDayNav() { const box = $('#dayNav'); if (!box) return; const n = S.days.length;
   const st = S.days.map((d, i) => ({ ok: !!d.ok, t: dayTodo(d, i) })), okN = st.filter(x => x.ok && !x.t.length).length, todoN = st.filter(x => x.t.length).length;
-  box.innerHTML = `<div class="dnh"><b>每天进度</b><span class="hint">已确定 <b class="g">${okN}</b> / ${n} 天${todoN ? `　·　待跟进 <b class="a">${todoN}</b> 天` : ''}</span>
-    <span class="dnb"><button class="sm" data-dn="open">全部展开</button><button class="sm" data-dn="close">全部收起</button><button class="sm" data-dn="todo"${todoN ? '' : ' disabled'}>只展开待跟进</button></span></div>
+  box.innerHTML = `<div class="dnh"><b>每天进度</b><span class="hint" title="已确定 ${okN} / ${n} 天${todoN ? '，待跟进 ' + todoN + ' 天' : ''}">✓ <b class="g">${okN}</b>/${n}${todoN ? ` · ⚠ <b class="a">${todoN}</b>` : ''}</span>
+    <span class="dnb"><button class="sm" data-dn="open" title="全部展开">全展开</button><button class="sm" data-dn="close" title="全部收起">全收起</button><button class="sm" data-dn="todo"${todoN ? '' : ' disabled'} title="只展开待跟进的天">只看待跟进</button></span></div>
     <div class="dnc">${st.map((x, i) => `<button class="dc ${x.t.length ? 'todo' : x.ok ? 'ok' : 'no'}" data-dj="${i}" title="${esc(x.t.length ? x.t.join('\n') : x.ok ? '已确定' : '还没确定')}">D${i + 1}${x.t.length ? ` <em>${x.t.length}</em>` : x.ok ? ' ✓' : ''}</button>`).join('')}</div>`; }
 $('#dayNav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.dn) { S.days.forEach((d, i) => { d.fold = b.dataset.dn === 'close' ? true : b.dataset.dn === 'open' ? false : !dayTodo(d, i).length; }); renderDays(); return save(); }
@@ -2255,7 +2277,13 @@ $('#addDay').onclick =() => { const last = S.days[S.days.length - 1]; const d = 
 // ---- 行程单：本机存多张单（localStorage nz-custom-trip-saved），正在做的这单改动自动存 ----
 const TRK = 'nz-custom-trip-saved', TRMAX = 100;
 const trLoad = () => { try { return JSON.parse(localStorage.getItem(TRK)) || []; } catch (e) { return []; } };
-const trPut = L => { try { localStorage.setItem(TRK, JSON.stringify(L.slice(0, TRMAX))); return true; } catch (e) { toast('存不下了：请删掉一些旧行程'); return false; } };
+const trPut = L => { try { localStorage.setItem(TRK, JSON.stringify(L.slice(0, TRMAX))); trSync(L.slice(0, TRMAX)); return true; } catch (e) { toast('存不下了：请删掉一些旧行程'); return false; } };
+// 本机版：行程单同步成文件（私人定制行程/订单/，serve.py）；只发改过的单，删掉的由服务移到 订单/回收站/。网页版不做
+const TFS = {};
+function trSync(L) { if (!/^https?:/.test(location.protocol) || window.__PUB__) return; clearTimeout(trSync.t);
+  trSync.t = setTimeout(() => { const sig = r => `${r.t}|${r.st || ''}|${JSON.stringify(r.S).length}`, ch = L.filter(r => TFS[r.id] !== sig(r));
+    fetch('/api/trips', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: L.map(r => r.id), rows: ch }) })
+      .then(x => { if (x.ok) ch.forEach(r => TFS[r.id] = sig(r)); }).catch(() => {}); }, 800); }
 const hasContent = o => !!((o.g.name || '').trim() || (o.g.list || []).some(x => (x.n || '').trim()) || o.days.some(d => d.from || d.to || (d.text || '').trim()));
 const newId = () => 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 // force：手动点保存（没内容也存）；返回存了没有
@@ -2744,7 +2772,7 @@ $('#copyIn').onclick = () => copy(guestText(true), '内部明细');
   S.days.forEach(d => { d.sch = d.sch || []; d.acts = d.acts || []; d.other = d.other || []; });
   initLib();
   $('#sub').textContent = `预设：${D.places.length} 个地点 · ${D.acts.length} 个活动报价（${D.priceDate}）· 酒店库 ${HLIB.length} 家 · 填写内容自动保存在这台设备`;
-  renderAll(); loadServerLib();
+  renderAll(); loadServerLib(); trSync(trLoad());
 }).catch(() => { $('#sub').textContent = '预设数据没载入，请刷新页面。'; });
 }
 </script>
