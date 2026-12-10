@@ -365,7 +365,7 @@ const qRule=()=>QB()==='off'?`官网 ${sg(QO())}`:`票务 + ${QP()}%`;
 function offQ(r,i,p){const o=r.o[i],f=offOf(r,i);if(!(f[0]||f[2]))return null;
   const ra=o[1]?qo(f[0]||0,p):qo(f[2]||f[0],p),fl=ra<(o[1]||o[3]||0);
   return {fl,a:o[1]?Math.max(qo(f[0]||0,p),o[1]):0,c:o[1]&&o[2]?(f[1]?Math.max(qo(f[1],p),o[2]):qv(o[2])):0,u:o[1]?0:Math.max(qo(f[2]||f[0],p),o[3]||0),op:p==null?QO():p}}
-function quote(r,i){const o=r.o[i];if(!o)return {};const k=r.id+'|'+o[0],m=(S.qm||{})[k]||(META.qm||{})[k];
+function quote(r,i){const o=r.o[i];if(!o)return {};const k=r.id+'|'+o[0],b=(r.sb||{})[i],kb=b&&r.id+'|'+b,m=(S.qm||{})[k]||(META.qm||{})[k]||(kb&&((S.qm||{})[kb]||(META.qm||{})[kb]));
   if(m&&m.src){const f=offOf(r,i);if(m.src==='tb')return {a:o[1]||0,c:o[1]?o[2]||0:0,u:o[1]?0:o[3]||0,man:1,src:'tb'};
     if(f[0]||f[2])return {a:o[1]?Math.max(f[0]||0,o[1]):0,c:o[1]&&o[2]?Math.max(f[1]||qv(o[2]),o[2]):0,u:o[1]?0:Math.max(f[2]||f[0]||0,o[3]||0),man:1,src:'off'}}
   if(m&&m.op!=null){const q=offQ(r,i,m.op);if(q)return {...q,man:1}}
