@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>司导行程</title>
+<!-- 司导网页：私人定制行程「📱 司导网页」发布的加密行程（d/<编号>.json），地址 d/#<编号>，输入这单的密码打开。
+     司导的操作（做完、隐藏票、排序、换成手机照片）只存在这台手机上。 -->
+<style>
+:root{--b:#127f8c;--ink:#10222b;--mute:#5b6b73;--line:#dbe3e6;--soft:#e7f4f5;--warn:#b45309;--hot:#ea580c;--ok:#1f7a3a}
+*{box-sizing:border-box}html,body{margin:0;background:#f4f7f8;color:var(--ink);font:15px/1.5 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}a{color:var(--b)}
+#gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f4f7f8;z-index:50}
+#gate form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 20px;width:min(330px,90vw);display:flex;flex-direction:column;gap:10px}
+#gate b{font-size:18px}#gate input{height:44px;font-size:18px;border:1px solid var(--line);border-radius:8px;padding:0 10px;letter-spacing:2px}
+#gate button{height:44px;background:var(--b);color:#fff;border:0;border-radius:8px;font-size:16px}#gate p{margin:0;min-height:18px;color:#b91c1c;font-size:13px}
+header{background:var(--b);color:#fff;padding:14px 14px 10px;position:sticky;top:0;z-index:5;padding-top:max(14px,env(safe-area-inset-top))}
+header h1{margin:0;font-size:18px}header .sub{font-size:13px;opacity:.92;margin-top:2px}
+.tabs{display:flex;gap:6px;margin-top:10px}.tabs button{flex:1;height:34px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:8px;font-size:14px}
+.tabs button.on{background:#fff;color:var(--b);font-weight:700}
+main{padding:10px 10px 80px;max-width:720px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.card h2{margin:0 0 6px;font-size:15px;color:var(--b)}
+.who a{font-weight:700;text-decoration:none}
+.fl{margin:4px 0;font-weight:600}.fl.w{color:var(--warn)}
+.day.today{border-color:var(--hot);box-shadow:0 0 0 2px rgba(234,88,12,.18)}
+.dh{display:flex;align-items:center;gap:8px;margin:-10px -12px 8px;padding:8px 12px;background:var(--soft);border-radius:12px 12px 0 0}
+.dh .dn{background:var(--b);color:#fff;border-radius:6px;padding:0 7px;font-weight:700;font-size:13px}.dh b{font-size:15px}.dh .td{margin-left:auto;color:var(--hot);font-weight:700;font-size:13px}
+.route{font-weight:700}.drive{color:var(--mute);font-size:13px}
+.it{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px dashed #e6eef0}
+.tm{flex:none;min-width:50px;text-align:center;font-weight:700;font-size:13px;border-radius:6px;padding:1px 6px;background:var(--soft);color:var(--b)}
+.it.act .tm{background:var(--hot);color:#fff}.it.act .tm.no{background:#fde68a;color:#92400e}
+.it .w{flex:1;min-width:0}.it .w small{display:block;color:var(--mute);font-size:12px}
+.it.done .w,.it.done .tm{opacity:.45}.it.done .w b{text-decoration:line-through}
+.tkb{flex:none;border:1px solid var(--ok);background:#ecfdf3;color:var(--ok);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700}
+.tkb.none{border-color:var(--warn);background:#fff7ed;color:var(--warn);font-weight:600}
+.dn2{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 8px;font-size:13px;color:var(--mute)}
+.it.done .dn2{background:var(--ok);border-color:var(--ok);color:#fff}
+.ln{margin:6px 0 0;font-size:14px}.ln .nav{margin-left:6px;font-size:13px;white-space:nowrap}
+.ln.gd{color:#7c3aed;font-weight:600}.ln.w{color:var(--warn);font-weight:600}
+.txt{color:var(--mute);font-size:13px;margin-top:6px;white-space:pre-wrap}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+#tv{position:fixed;inset:0;background:#0b1418;z-index:30;display:none;flex-direction:column}#tv.on{display:flex}
+#tv .th{display:flex;align-items:center;gap:8px;padding:10px 12px;color:#fff;padding-top:max(10px,env(safe-area-inset-top))}
+#tv .th b{flex:1;font-size:15px;min-width:0}#tv .th button{border:0;background:#fff;color:var(--ink);border-radius:8px;padding:6px 12px;font-weight:700}
+#tv .tb{flex:1;overflow:auto;padding:0 10px 30px}
+.tk{background:#fff;border-radius:10px;margin:10px 0;overflow:hidden}
+.tk .tkh{display:flex;align-items:center;gap:6px;padding:6px 10px;font-size:13px;border-bottom:1px solid var(--line)}
+.tk .tkh span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}
+.tk .tkh button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px;font-size:13px}.tk .tkh button.del{color:#b91c1c}
+.tk img{display:block;width:100%}
+.tv-f{display:flex;gap:8px;padding:0 10px 14px}.tv-f button,.tv-f label{flex:1;height:42px;border-radius:10px;border:0;background:#fff;color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.hid{color:#9fb3ba;font-size:13px;text-align:center;margin:8px 0}.hid button{border:0;background:none;color:#7dd3fc;text-decoration:underline}
+.foot{color:var(--mute);font-size:12px;text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<div id="gate"><form><b>司导行程</b><label for="pw">请输入这单的密码</label><input id="pw" autocomplete="off" autocapitalize="off" spellcheck="false" required><button>打开</button><p role="alert"></p></form></div>
+<header hidden><h1 id="ttl"></h1><div class="sub" id="sub"></div><div class="tabs"><button data-f="all" class="on">全部</button><button data-f="need">还要换票</button><button data-f="today">今天</button></div></header>
+<main id="m" hidden></main>
+<div id="tv"><div class="th"><b id="tvT"></b><button id="tvX">关闭</button></div><div class="tb" id="tvB"></div>
+<div class="tv-f"><label>📷 加手机里的票<input type="file" id="tvAdd" accept="image/*" hidden></label><button id="tvDone">✓ 这项做完了</button></div></div>
+<script>
+(() => {
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const id = (location.hash.slice(1) || new URLSearchParams(location.search).get('id') || '').replace(/[^a-z0-9]/gi, '');
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), hex = u => [...u].map(x => x.toString(16).padStart(2, '0')).join(''), unhex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+const KK = 'drv-key-' + id, SK = 'drv-st-' + id;
+let D = null, E = null, F = 'all';
+// 司导自己的记录：做完的活动、隐藏的票、票的顺序
+const st = (() => { try { return JSON.parse(localStorage.getItem(SK)) || {}; } catch (e) { return {}; } })(); st.done = st.done || {}; st.hide = st.hide || {}; st.ord = st.ord || {};
+const saveSt = () => localStorage.setItem(SK, JSON.stringify(st));
+// 手机里加的票（IndexedDB）
+const idb = () => new Promise((ok, no) => { const r = indexedDB.open('drv-photos', 1); r.onupgradeneeded = () => r.result.createObjectStore('p', { keyPath: 'k' }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const phAll = async () => { try { const db = await idb(); return await new Promise(ok => { const q = db.transaction('p').objectStore('p').getAll(); q.onsuccess = () => ok(q.result.filter(x => x.id === id)); q.onerror = () => ok([]); }); } catch (e) { return []; } };
+const phPut = async r => { const db = await idb(); await new Promise(ok => { const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').put(r); tx.oncomplete = ok; }); };
+const phDel = async k => { const db = await idb(); await new Promise(ok => { const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').delete(k); tx.oncomplete = ok; }); };
+let PH = [];
+async function dec(raw) { const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(E.i) }, k, b64(E.c)))); }
+async function derive(pw) { const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw.trim().toLowerCase()), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: b64(E.s), iterations: E.n, hash: 'SHA-256' }, m, 256)); }
+async function start() {
+  const g = $('#gate'), err = g.querySelector('p');
+  if (!id) { err.textContent = '链接不完整，请向公司要完整的司导链接'; return; }
+  try { E = await (await fetch(id + '.json?t=' + Date.now(), { cache: 'no-store' })).json(); } catch (e) { err.textContent = '找不到这单的行程（可能已撤下），请联系公司'; return; }
+  const kh = localStorage.getItem(KK + '-' + E.s);
+  if (kh) { try { D = await dec(unhex(kh)); } catch (e) { localStorage.removeItem(KK + '-' + E.s); } }
+  if (D) return show();
+  g.querySelector('input').focus();
+  g.querySelector('form').addEventListener('submit', async ev => { ev.preventDefault(); err.textContent = '打开中…';
+    try { const raw = await derive($('#pw').value); D = await dec(raw); localStorage.setItem(KK + '-' + E.s, hex(raw)); show(); }
+    catch (e) { err.textContent = '密码不对，请再试一次'; } });
+}
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const nav = q => q ? `<a class="nav" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">📍导航</a>` : '';
+const tel = t => t ? ` <a class="nav" href="tel:${esc(String(t).replace(/[^\d+]/g, ''))}">☎ ${esc(t)}</a>` : '';
+// 一个活动现在要看的票：公司发的（去掉隐藏的、按司导排的顺序）+ 手机里加的
+function tks(key) { const A = D.acts[key]; if (!A) return [];
+  const base = (A.tk || []).filter(t => !st.hide[t]).map(t => ({ k: t, src: 'c' })), mine = PH.filter(p => p.a === key).map(p => ({ k: p.k, src: 'p' }));
+  const all = [...base, ...mine], o = st.ord[key] || [];
+  return all.sort((x, y) => { const i = o.indexOf(x.k), j = o.indexOf(y.k); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j); }); }
+async function show() {
+  $('#gate').remove(); $('header').hidden = false; $('#m').hidden = false; PH = await phAll();
+  document.title = '司导行程 · ' + (D.name || '');
+  $('#ttl').textContent = `${D.name || '贵宾'} · ${D.pax || ''}`; $('#sub').textContent = [D.no, D.dates, D.car].filter(Boolean).join(' · ');
+  if (D.days.some(d => d.iso === todayISO())) F = 'today';
+  document.querySelectorAll('.tabs button').forEach(b => { b.classList.toggle('on', b.dataset.f === F); b.onclick = () => { F = b.dataset.f; document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); render(); }; });
+  render();
+}
+function render() { const ti = todayISO(); let h = '';
+  if (F === 'all') { h += `<div class="card who"><h2>联系人</h2>${(D.contacts || []).map(c => `<div>${esc(c.n)}${tel(c.tel)}</div>`).join('') || '—'}${D.names ? `<div class="txt">名单：${esc(D.names)}</div>` : ''}</div>`;
+    h += `<div class="card"><h2>✈ 接送机</h2>${D.xf.map(l => `<div class="fl${/⚠/.test(l) ? ' w' : ''}">${esc(l)}</div>`).join('')}</div>`; }
+  let n = 0;
+  D.days.forEach((d, i) => {
+    if (F === 'today' && d.iso !== ti) return;
+    const items = d.items.filter(x => F !== 'need' || (x.a != null && !st.done[x.a]));
+    if (F === 'need' && !items.length) return; n++;
+    h += `<div class="card day${d.iso === ti ? ' today' : ''}" id="d${i}"><div class="dh"><span class="dn">D${i + 1}</span><b>${esc(d.date)}</b>${d.iso === ti ? '<span class="td">今天</span>' : ''}</div>`;
+    h += `<div class="route">${esc(d.route)}</div>${d.drive ? `<div class="drive">车程 ${esc(d.drive)}</div>` : ''}${d.cross ? `<div class="fl">✈ ${esc(d.cross)}</div>` : ''}`;
+    items.forEach(x => { if (x.a == null) { h += `<div class="it"><span class="tm">${esc(x.t || '—')}</span><div class="w">${esc(x.w)}</div></div>`; return; }
+      const A = D.acts[x.a], T = tks(x.a), dn = !!st.done[x.a];
+      h += `<div class="it act${dn ? ' done' : ''}"><span class="tm${x.t ? '' : ' no'}">${esc(x.t || '待定')}</span><div class="w"><b>${esc(A.n)}</b>${A.opt ? '<small>客人可选</small>' : ''}${A.sub ? `<small>${esc(A.sub)}</small>` : ''}</div>
+        <button class="tkb${T.length ? '' : ' none'}" data-tk="${esc(x.a)}">${T.length ? '🎫 ' + T.length : '未出票'}</button><button class="dn2" data-dn="${esc(x.a)}">${dn ? '✓ 做完' : '做完'}</button></div>`; });
+    if (F !== 'need') {
+      d.hotels.forEach(ho => h += `<div class="ln">🏨 <b>${esc(ho.n)}</b>${ho.addr ? '<br>' + esc(ho.addr) : ''}${nav(ho.addr || ho.n)}${tel(ho.tel)}</div>`);
+      if (!d.hotels.length && !d.last) h += '<div class="ln w">🏨 ⚠ 住宿未定，请联系公司</div>';
+      if (d.gd) h += `<div class="ln gd">🛏 司导：${esc(d.gd.t)}${d.gd.addr ? '<br>' + esc(d.gd.addr) : ''}${d.gd.addr || d.gd.n ? nav(d.gd.addr || d.gd.n) : ''}${tel(d.gd.tel)}</div>`;
+      if (d.text) h += `<div class="txt">${esc(d.text)}</div>`; }
+    h += '</div>'; });
+  if (!n) h += `<div class="empty">${F === 'today' ? '今天不在行程日期里' : F === 'need' ? '都做完了 👍' : '没有内容'}</div>`;
+  h += `<div class="foot">更新于 ${esc(D.built)}　·　做完、隐藏、加的照片只存在这台手机</div>`;
+  $('#m').innerHTML = h;
+  if (F === 'all') { const t = $('.day.today'); if (t) t.scrollIntoView({ block: 'start' }); } }
+// 看票
+let cur = null;
+async function tvOpen(key) { cur = key; const A = D.acts[key]; $('#tvT').textContent = `${A.t ? A.t + ' ' : ''}${A.n}`; $('#tvDone').textContent = st.done[key] ? '↩ 改回没做完' : '✓ 这项做完了'; tvRender(); $('#tv').classList.add('on'); }
+function tvRender() { const key = cur, T = tks(key), H_ = (D.acts[key].tk || []).filter(t => st.hide[t]);
+  $('#tvB').innerHTML = (T.length ? T.map((x, k) => { const nm = x.src === 'c' ? (D.tk[x.k] || {}).n : '手机里加的照片', imgs = x.src === 'c' ? (D.tk[x.k] || {}).img || [] : [PH.find(p => p.k === x.k)?.url];
+    return `<div class="tk"><div class="tkh"><span>${k + 1}. ${esc(nm || '')}</span><button data-mv="-1" data-k="${esc(x.k)}"${k ? '' : ' disabled'}>↑</button><button data-mv="1" data-k="${esc(x.k)}"${k < T.length - 1 ? '' : ' disabled'}>↓</button><button class="del" data-del="${esc(x.k)}" data-src="${x.src}">删除</button></div>${imgs.filter(Boolean).map(u => `<img src="${u}" alt="">`).join('')}</div>`; }).join('') : '<div class="empty" style="color:#cbd5e1">这项还没有票</div>')
+    + (H_.length ? `<div class="hid">已删除 ${H_.length} 张公司发的票　<button id="tvUn">恢复</button></div>` : ''); }
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-tk]'); if (t) return tvOpen(t.dataset.tk);
+  const d = e.target.closest('[data-dn]'); if (d) { const k = d.dataset.dn; if (st.done[k]) delete st.done[k]; else st.done[k] = Date.now(); saveSt(); return render(); }
+  const mv = e.target.closest('[data-mv]'); if (mv) { const T = tks(cur).map(x => x.k), i = T.indexOf(mv.dataset.k), j = i + +mv.dataset.mv; [T[i], T[j]] = [T[j], T[i]]; st.ord[cur] = T; saveSt(); return tvRender(); }
+  const dl = e.target.closest('[data-del]'); if (dl) { if (!confirm('删除这张票？（只在这台手机上删除）')) return;
+    if (dl.dataset.src === 'c') st.hide[dl.dataset.del] = 1; else { await phDel(dl.dataset.del); PH = await phAll(); } saveSt(); tvRender(); return render(); }
+  if (e.target.id === 'tvUn') { (D.acts[cur].tk || []).forEach(t => delete st.hide[t]); saveSt(); tvRender(); return render(); }
+});
+$('#tvX').onclick = () => $('#tv').classList.remove('on');
+$('#tvDone').onclick = () => { if (st.done[cur]) delete st.done[cur]; else st.done[cur] = Date.now(); saveSt(); $('#tv').classList.remove('on'); render(); };
+$('#tvAdd').onchange = async e => { const f = e.target.files[0]; if (!f) return; const url = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(f); });
+  await phPut({ k: 'p' + Date.now().toString(36), id, a: cur, url }); PH = await phAll(); e.target.value = ''; tvRender(); render(); };
+start();
+})();
+</script>
+</body>
+</html>
