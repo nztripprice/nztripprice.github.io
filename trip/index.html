@@ -35,7 +35,7 @@ input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:7px
 textarea{resize:vertical;min-height:60px;line-height:1.5}
 label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:3px}
 .give{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.give b{font-size:14px}.give .hint{margin:0 0 0 4px}
-.give .cats{margin-top:8px}.give .cats button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff;font-weight:600}
+.give .cats{margin-top:8px}.give .vers{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);flex-wrap:wrap}.give .vers b{font-size:14px}.give .vers .sm{min-height:26px;padding:0 10px;font-size:12px}#give.cats{gap:3px}#give.cats button{min-height:20px!important;height:20px;padding:0 7px!important;font-size:11px!important;line-height:1;border-radius:999px}.give .cats button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff;font-weight:600}
 .xf{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.xf{grid-template-columns:1fr}}
 .xb{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--soft)}.xb h3{margin:0 0 8px;font-size:15px;color:var(--b)}
 .xb .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.xb .r>div{display:flex;flex-direction:column;gap:2px;flex:1 1 130px}.xb .r small{font-size:11px;color:var(--mute)}
@@ -369,6 +369,7 @@ header.top{margin:8px 8px 0;border-radius:10px}
 .st.ok{background:#dcfce7;color:#15803d}.st.todo{background:#fef3c7;color:#b45309;cursor:help}.st.no{background:#f1f5f9;color:#94a3b8;font-weight:500}
 #days .day .okb{border-color:#16a34a!important;color:#15803d!important}
 #days .day .okb.on{background:#16a34a!important;color:#fff!important}
+#days .day .dh>.okb{flex:none;margin-left:8px}
 #days .day.okd:not(.folded){border-left-color:#16a34a}
 #days .day .sec.fu input{flex:1 1 100%}
 #days .day .sec.fu>.hint{font-size:11px}
@@ -416,7 +417,7 @@ html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn .toast{z-in
 @media (max-width:600px){
   #dayNav .dnb{display:none!important}
   #days .day.folded{padding:8px 10px!important;margin-bottom:6px}
-  #days .day.folded .dh .tools{display:none!important}
+  #days .day.folded .dh .tools,#days .day.folded .dh>.okb{display:none!important}
   #days .day.folded .dfold{padding-left:0;font-size:12px;color:var(--ink)}
   #days .day.folded .dfold>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   html.sheetOn,html.sheetOn body{overflow:hidden!important}
@@ -539,6 +540,26 @@ html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn .toast{z-in
 #pvd[open]{display:flex}#pvd::backdrop{background:rgba(0,0,0,.55)}
 #pvd .pvdh{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
 #pvd .pvdb{overflow:auto;background:#e9eff1;padding:14px;flex:1;min-height:200px;text-align:center}#pvd .pvdb img{width:100%;max-width:700px;box-shadow:0 2px 10px rgba(0,0,0,.15);border-radius:6px}
+#verDlg{border:0;border-radius:14px;padding:14px 16px;width:min(760px,96vw);max-height:92vh;box-shadow:0 18px 48px rgba(0,0,0,.25)}#verDlg[open]{display:flex;flex-direction:column}#verDlg .verV{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:12px;background:#f4f7f8}#verDlg .verV canvas{display:block}@media(max-width:600px){#verDlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;padding:12px}}#verDlg::backdrop{background:rgba(15,23,42,.45)}
+#verDlg .exph{display:flex;align-items:center;justify-content:space-between;gap:8px}#verDlg .exph b{font-size:16px}#verDlg .hint{margin:6px 0 12px;font-size:12.5px}
+#verDlg .verB{display:flex;gap:8px}#verDlg .verB button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:15px;cursor:pointer}#verDlg .verB button.pri{background:var(--b);border-color:var(--b);color:#fff}
+#verP{display:none}
+#tkDlg{border:0;border-radius:14px;padding:14px 16px;width:min(720px,96vw);max-height:92vh;box-shadow:0 18px 48px rgba(0,0,0,.25)}#tkDlg[open]{display:flex;flex-direction:column}#tkDlg::backdrop{background:rgba(15,23,42,.45)}
+#tkDlg .exph{display:flex;align-items:center;gap:8px}#tkDlg .exph b{font-size:16px}#tkDlg .exph .hint{flex:1;margin:0}#tkDlg .tkOnly{font-size:12.5px;white-space:nowrap;display:inline-flex!important;align-items:center;gap:4px;margin:0;width:auto!important}#tkDlg .tkOnly input{width:auto!important;margin:0}#tkDlg>.hint{margin:6px 0 8px;font-size:12px}
+#tkDlg .tkBody{flex:1;min-height:0;overflow:auto}.tkD{font-weight:700;color:var(--b);font-size:13px;margin:10px 0 4px;padding:3px 8px;background:#e7f4f5;border-radius:6px}
+.tkA{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:4px 0}.tkA.fo{border-color:#ea580c;box-shadow:0 0 0 2px rgba(234,88,12,.2)}
+.tkAh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tkAh b{flex:1;min-width:120px;font-size:13.5px}.tkT{font-size:12px;font-weight:700;color:#fff;background:#ea580c;border-radius:5px;padding:1px 6px}.tkT.no{background:#fde68a;color:#92400e}
+.tkS{font-size:12px;font-weight:600}.tkS.ok{color:#1f7a3a}.tkS.no{color:#b45309}.tkAh .sm{min-height:26px;padding:0 10px;font-size:12px}
+.tkI{display:flex;align-items:center;gap:6px;margin-top:4px;padding:4px 6px;background:#f7fafb;border-radius:6px}.tkN{flex:1;min-width:0;text-align:left;border:0;background:none;color:var(--b);font-size:13px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 0}
+.tkOps{display:inline-flex;gap:3px}.tkOps button{min-height:24px;height:24px;padding:0 7px;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:5px;cursor:pointer}.tkOps button:disabled{opacity:.35}.tkOps .del{color:#b91c1c}
+.tkB{min-height:0!important;height:22px;padding:0 5px!important;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:11.5px;cursor:pointer;margin-left:3px;color:#94a3b8;flex:none;width:auto!important}.tkB.on{border-color:#1f7a3a;color:#1f7a3a;background:#ecfdf3;font-weight:700}.tkB.need{border-color:#ea580c;color:#ea580c;background:#fff7ed}
+.st.tkw{background:#fff7ed;color:#c2410c;border:1px solid #fdba74;cursor:pointer;font-style:normal}
+.tkV{border:1px solid #1f7a3a;background:#ecfdf3;color:#1f7a3a;border-radius:5px;font-size:11px;padding:0 5px;margin-left:5px;cursor:pointer;min-height:0;height:18px;line-height:16px}
+@media print{.tkV{display:none!important}html.vpOn #verP .vpPg{position:relative;break-after:page}html.vpOn #verP .vpPg img{display:block;width:100%}html.vpOn #verP .vpLk{position:absolute;left:0;right:0;display:block}
+ html.vpOn #verP .vpTk{break-before:page}html.vpOn #verP .vpTh{display:flex;gap:10px;align-items:baseline;margin-bottom:6px;font-size:13px}html.vpOn #verP .vpTh b{flex:1;color:#127f8c;font-size:15px}html.vpOn #verP .vpTh a{color:#127f8c}
+ html.vpOn #verP .vpTk img{display:block;max-width:100%;max-height:245mm;margin:0 auto 6px;object-fit:contain}}
+@media print{html.vpOn .wrap,html.vpOn .tot,html.vpOn dialog,html.vpOn #dayNav,html.vpOn #shBg{display:none!important}html.vpOn #verP{display:block!important;font:13px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#10222b}
+ #verP img{display:block;width:100%}#verP h1{font-size:20px;margin:0 0 8px}#verP h2{font-size:15px;margin:10px 0 4px}#verP h3{font-size:14px;margin:8px 0 2px;padding:3px 6px;background:#e7f4f5;color:#127f8c;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:avoid}#verP p{margin:0}#verP p.in{padding-left:14px}#verP p.w{color:#b45309}#verP br{line-height:.6}}
 #pvd .pvdf{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line)}#pvd .pvdf .sp{flex:1}
 #pvd .pvdf button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:7px 12px}#pvd .pvdf button.pri{background:var(--b);color:#fff;border-color:var(--b)}
 #pvd #copyIn{color:var(--mute)}
@@ -755,7 +776,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
 #days .day .sec .aline .incw{justify-content:flex-start}
 @media(max-width:600px){#days .day .sec .aline,#days .day .sec .ahead{grid-template-columns:minmax(0,1fr) 64px 64px 28px}#days .day .sec .ahead .ahI{display:none}#days .day .sec .aline .incw{grid-column:1/-1}}
 .aline .anm{display:flex;align-items:center;gap:2px;min-width:0}
-.aline .anm input{flex:1;min-width:0}
+.aline .anm input{flex:1;min-width:0}html body #days .day .aline .anm input.ast{flex:none;width:74px!important;min-width:0;height:24px;min-height:0;padding:0 3px!important;font-size:12px!important;margin-right:3px;color:var(--b);font-weight:600}
 .aline .drg{flex:none;cursor:grab;color:#94a3b8;font-size:15px;padding:0 3px;user-select:none;line-height:1}
 .aline .drg:hover{color:var(--b)}
 .aline.dragging{opacity:.4}
@@ -860,12 +881,15 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
 </section>
 
 <section class="card sfo" id="bsec" data-fk="foldBr">
-  <div class="rhd fh"><h2><button class="fold" aria-expanded="true" title="收起">▾</button>费用明细</h2><span class="hint">内部用，默认不展开</span><button class="sm tg" id="brTg" aria-expanded="false">显示明细</button></div>
+  <div class="rhd fh"><h2><button class="fold" aria-expanded="true" title="收起">▾</button>费用查看规则</h2><span class="hint">内部用，默认不展开</span><button class="sm tg" id="brTg" aria-expanded="false">显示明细</button></div>
   <div class="sfold"></div>
   <div id="brBox" hidden><table class="br" id="br"></table>
   <p class="hint" id="priceHint"></p></div>
-  <div class="give"><b>给客人看的价格</b><span class="hint">（订单员决定，勾上的才会出现在「复制给客人」和下面的预览里）</span>
-    <div class="cats" id="give" role="group" aria-label="给客人看的价格"></div></div>
+  <div class="give"><b>客人版本</b><span class="hint">（订单员决定，勾上的才会出现在「复制给客人」和下面的预览里）</span>
+    <div class="cats" id="give" role="group" aria-label="给客人看的价格"></div>
+    <div class="vers"><span><b>公司版本</b><span class="hint">所有明细：成本、司导房、名单、护照</span></span><button class="sm" id="verCo" data-ver="co">公司版本 ▸ 图片 / PDF</button></div>
+    <div class="vers"><span><b>司导版本</b><span class="hint">住宿地址、活动和时间、司导房类型和地址，不含价格</span></span><button class="sm" id="verDr" data-ver="dr">司导版本 ▸ 图片 / PDF</button></div>
+    <div class="vers"><span><b>🎫 票夹</b><span class="hint" id="tkSum">订好的票放这里，公司版、司导版 PDF 点活动就能看票</span></span><button class="sm" data-tko>打开票夹</button></div></div>
 </section>
 
 <section class="card pv" id="pv" aria-label="行程预览"></section>
@@ -881,7 +905,9 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
 
 <dialog id="pvd" aria-label="行程预览"><div class="pvdh"><b id="pvdT">给客人看的行程（含路线地图）</b><button class="sm dX" id="pvdX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
 <div class="pvdb" id="pvdB"></div><p class="pvMn" id="pvMn"></p>
-<div class="pvdf"><button id="imgBtn" class="pri">下载图片</button><button id="pvdCopy">复制图片</button><button id="copyGuest">复制文字</button><button id="pdfBtn">下载 PDF</button><span class="sp"></span><button id="copyIn" title="含成本、司导房，只给自己人">复制内部明细</button></div></dialog>
+<div class="pvdf"><button id="imgBtn" class="pri">下载图片</button><button id="pvdCopy">复制图片</button><button id="copyGuest">复制文字</button><button id="pdfBtn">下载 PDF</button><span class="sp"></span><button data-tko>🎫 票夹</button><button id="copyDr" data-ver="dr" title="住宿地址、活动和时间、司导房、接送机信息，不含价格">司导版本</button><button id="copyIn" data-ver="co" title="所有明细，含成本、司导房，只给自己人">公司版本</button></div></dialog>
+<dialog id="tkDlg" aria-label="票夹"><div class="exph"><b>🎫 票夹</b><span class="hint" id="tkN"></span><label class="ck tkOnly"><input type="checkbox" id="tkOnly">只看还没票的</label><button class="sm dX" id="tkX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><p class="hint">图片或 PDF 都可以。票存在这台设备的浏览器里；导出公司版 / 司导版 PDF 时会附在后面，点活动就跳到票。</p><div id="tkB" class="tkBody"></div><input type="file" id="tkFile" accept="image/*,application/pdf" multiple hidden></dialog>
+<dialog id="verDlg" aria-label="导出"><div class="exph"><b id="verT">公司版本</b><button class="sm dX" id="verX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><p class="hint" id="verH"></p><div class="verV" id="verV"></div><div class="verB"><button id="verImgB" class="pri">🖼 图片</button><button id="verPdfB">📄 PDF</button></div></dialog>
 <dialog id="exp"><div class="exph"><b>导出客人名单</b><span class="hint" id="expN"></span><button class="sm dX" id="expX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
 <div class="expo"><span class="lb">给谁看</span><span id="expP"></span></div>
 <div class="expo"><span class="lb">显示哪些</span><span id="expC"></span></div>
@@ -1140,6 +1166,9 @@ function actSave(d, a) { const n = (a.n || '').trim(); if (!isManual(a) || !n ||
   libPost('act', { '地点': pname(item.k), '活动名称': n, '成人单价': item.a, '儿童单价': item.c, '总金额': item.t }).then(ok => toast(ok ? `已存进手写活动表：${n}` : `已存在这台设备：${n}`)); }
 const isManual = a => a.m || (!a.sub && !a.code);
 // 客人看到的活动名称：g 优先，没有就用产品名
+const stOf = a => { if (a.st != null) return a.st; const m = String(a.sub || '').split(' · ')[0].match(/(?:^|[^\d])([01]?\d|2[0-3])[:：]([0-5]\d)(?!\d)\s*(am|pm|a\.m\.|p\.m\.)?/i); if (!m) return ''; let h = +m[1]; const ap = (m[3] || '').toLowerCase();
+  if (ap.startsWith('p') && h < 12) h += 12; if (ap.startsWith('a') && h === 12) h = 0; return String(h).padStart(2, '0') + ':' + m[2]; };
+const stP = a => stOf(a) ? stOf(a) + ' ' : '';
 const gN = a => String(a.g ?? '').trim() || (isManual(a) ? (gMem()[a.n] || autoG(a.n)) : a.n);
 const GMK = 'nz-act-gname', gKey = a => a.code || a.n;
 const gMem = () => { try { return JSON.parse(localStorage.getItem(GMK) || '{}'); } catch (e) { return {}; } };
@@ -1157,7 +1186,7 @@ const fvPut = L => { try { localStorage.setItem(FVK, JSON.stringify(L)); } catch
 const fvHas = a => fvLoad().some(f => f.k === fvKey(a));
 function fvToggle(a, d) { let L = fvLoad(); const k = fvKey(a);
   if (L.some(f => f.k === k)) { fvPut(L.filter(f => f.k !== k)); toast('已从常用里移除'); return; }
-  const c = JSON.parse(JSON.stringify(a)); delete c.inc; L.unshift({ k, pl: actPl(a) || (d && (d.to || d.from)) || '', at: Date.now(), a: c }); fvPut(L); toast('已加入常用'); }
+  const c = JSON.parse(JSON.stringify(a)); delete c.inc; delete c.tk; L.unshift({ k, pl: actPl(a) || (d && (d.to || d.from)) || '', at: Date.now(), a: c }); fvPut(L); toast('已加入常用'); }
 function fvAdd(d, f) { const a = JSON.parse(JSON.stringify(f.a)); a.inc = true;
   // 票务活动：按代码和套餐找最新价格
   if (a.code) { const nm = t => String(t || '').replace(/\s+/g, ''), opt = nm(String(a.sub || '').split(' · ')[0]);
@@ -1377,8 +1406,8 @@ function renderDays() { const mob = popM(); if (!$('#shBg')) document.body.inser
     const to = P[d.to];
     return `<section class="card day${fd ? ' folded' : ''}${mob && i === MOPEN ? ' sheet' : ''}${d.ok ? ' okd' : ''}" data-i="${i}">
 <div class="dh"><button class="fold" data-act="fold" aria-expanded="${!fd}" title="${fd ? '展开这一天' : '收起这一天'}">${fd ? '▸' : '▾'}</button><button type="button" class="dDone" data-act="done">✓ 完成</button><span class="dn">D${i + 1}</span><span class="dd">${esc(fmtD(dayDate(i)))}</span><span class="dst">${dayStHtml(d, i)}</span>
-<span class="tools"><button class="sm okb${d.ok ? ' on' : ''}" data-act="ok" title="${d.ok ? '取消确定' : '这一天定制完了，标记为已确定（会自动收起）'}">${d.ok ? '✓ 已确定' : '确定这天'}</button><button class="sm pvb" data-act="pv" title="看这一天给客人的样子">👀 预览</button><details class="dmenu"><summary class="sm" title="上移 / 下移 / 插一天 / 清空 / 删除">⋯</summary><div class="dmP"><button class="sm" data-act="up"${i ? '' : ' disabled'}>↑ 上移这一天</button><button class="sm" data-act="down"${isLast ? ' disabled' : ''}>↓ 下移这一天</button><button class="sm" data-act="ins">＋ 下面插一天</button><button class="sm" data-clr="day">清空这一天</button><button class="sm dl" data-act="del">删除这一天</button></div></details></span>
-<span class="dsum">${money(c.sum)}</span></div>
+<span class="tools"><button class="sm pvb" data-act="pv" title="看这一天给客人的样子">👀 预览</button><details class="dmenu"><summary class="sm" title="上移 / 下移 / 插一天 / 清空 / 删除">⋯</summary><div class="dmP"><button class="sm" data-act="up"${i ? '' : ' disabled'}>↑ 上移这一天</button><button class="sm" data-act="down"${isLast ? ' disabled' : ''}>↓ 下移这一天</button><button class="sm" data-act="ins">＋ 下面插一天</button><button class="sm" data-clr="day">清空这一天</button><button class="sm dl" data-act="del">删除这一天</button></div></details></span>
+<span class="dsum">${money(c.sum)}</span><button class="sm okb${d.ok ? ' on' : ''}" data-act="ok" title="${d.ok ? '取消确定' : '这一天定制完了，标记为已确定（会自动收起）'}">${d.ok ? '✓ 已确定' : '确定这天'}</button></div>
 <div class="dfold">${dayFoldHtml(d, i)}</div>
 <div class="row2">
  <div><label>从</label><input data-f="from" list="plist" value="${esc(pname(d.from))}" placeholder="选或直接输入地点"></div>
@@ -1406,12 +1435,12 @@ ${d.hotel.ok ? hotelDone(d, c) : ` <div class="line h"><input data-h="n" value="
  </details>
 `}${hxHtml(d)}${d.hotel.ok ? '' : gdHtml(d, c, to)}</div>
 <div class="sec asec"><b>活动${d.acts.length ? `<span class="acnt">${d.acts.length} 项 · 已含 ${money(d.acts.filter(a => a.inc).reduce((s, a) => s + actCost(a), 0))}</span>` : ''}${d.acts.length > 1 ? `<span class="aall"><button type="button" class="sm" data-a2="open">全部展开</button><button type="button" class="sm" data-a2="close">全部收起</button></span>` : ''}</b>
- ${d.acts.some(aOpen) ? `<div class="ahead"><span>客人看到的名称 · ↑↓ 或 ⠿ 拖动排序</span><span>成人 NZ$</span><span>儿童 NZ$</span><span class="ahI">已含/可选 · ☆常用</span><span></span></div>` : ''}
- ${d.acts.map((a, j) => `<div class="line aline${aOpen(a) ? '' : ' ac'}${a.inc ? '' : ' aopt'}" data-j="${j}"><div class="anm"><button type="button" class="atg" data-a="tg" aria-expanded="${aOpen(a)}" title="${aOpen(a) ? '收起' : '展开：人数、价格对比、详情'}">${aOpen(a) ? '▾' : '▸'}</button><span class="ano">${j + 1}</span><span class="drg" draggable="true" title="按住拖动排序" aria-label="拖动排序">⠿</span>${isManual(a) ? `<input data-a="g" class="gname" value="${esc(a.g ?? '')}" placeholder="${esc((a.n || '').trim() ? gN({ ...a, g: '' }) : '客人看到的名称')}" aria-label="客人看到的活动名称" title="客人看到的名称"${a.nSync || !(a.n || '').trim() ? ' list="mlist"' : ''}>` : `<textarea data-a="g" class="gname gwrap" rows="1" placeholder="客人看到的名称" aria-label="客人看到的活动名称" title="客人看到的名称（可改）">${esc(a.g ?? a.n)}</textarea>`}</div>
+ ${d.acts.some(aOpen) ? `<div class="ahead"><span>开始时间 · 客人看到的名称 · ↑↓ 或 ⠿ 拖动排序</span><span>成人 NZ$</span><span>儿童 NZ$</span><span class="ahI">已含/可选 · ☆常用</span><span></span></div>` : ''}
+ ${d.acts.map((a, j) => `<div class="line aline${aOpen(a) ? '' : ' ac'}${a.inc ? '' : ' aopt'}" data-j="${j}"><div class="anm"><button type="button" class="atg" data-a="tg" aria-expanded="${aOpen(a)}" title="${aOpen(a) ? '收起' : '展开：人数、价格对比、详情'}">${aOpen(a) ? '▾' : '▸'}</button><span class="ano">${j + 1}</span><span class="drg" draggable="true" title="按住拖动排序" aria-label="拖动排序">⠿</span><input data-a="st" type="time" class="ast" value="${esc(stOf(a))}" title="活动开始时间" aria-label="活动开始时间">${isManual(a) ? `<input data-a="g" class="gname" value="${esc(a.g ?? '')}" placeholder="${esc((a.n || '').trim() ? gN({ ...a, g: '' }) : '客人看到的名称')}" aria-label="客人看到的活动名称" title="客人看到的名称"${a.nSync || !(a.n || '').trim() ? ' list="mlist"' : ''}>` : `<textarea data-a="g" class="gname gwrap" rows="1" placeholder="客人看到的名称" aria-label="客人看到的活动名称" title="客人看到的名称（可改）">${esc(a.g ?? a.n)}</textarea>`}</div>
   <input data-a="a" type="number" min="0" inputmode="decimal" value="${esc(a.a)}" placeholder="${a.u ? '每单' : isManual(a) ? '单价' : '成人'}" aria-label="成人价">
   <input data-a="c" type="number" min="0" inputmode="decimal" value="${esc(a.c)}" placeholder="儿童" aria-label="儿童价"${a.u ? ' disabled' : ''}>
   <span class="asum" title="点一下展开">${aSum(a)}</span>
-  <span class="incw"><button class="chip${a.inc ? ' on' : ''}" data-a="inc">${a.inc ? '已含' : '可选'}</button>${(a.n || '').trim() ? `<button class="fvS${fvHas(a) ? ' on' : ''}" data-a="fav" title="${fvHas(a) ? '已在常用里，点一下移除' : '加入常用'}" aria-label="加入常用">${fvHas(a) ? '★' : '☆'}</button>` : ''}<span class="aord"><button type="button" data-a="up" aria-label="上移"${j ? '' : ' disabled'}>↑</button><button type="button" data-a="dn" aria-label="下移"${j < d.acts.length - 1 ? '' : ' disabled'}>↓</button></span></span>
+  <span class="incw"><button class="chip${a.inc ? ' on' : ''}" data-a="inc">${a.inc ? '已含' : '可选'}</button>${(a.n || '').trim() ? `<button class="fvS${fvHas(a) ? ' on' : ''}" data-a="fav" title="${fvHas(a) ? '已在常用里，点一下移除' : '加入常用'}" aria-label="加入常用">${fvHas(a) ? '★' : '☆'}</button>` : ''}<button type="button" class="tkB${(a.tk || []).length ? ' on' : a.inc ? ' need' : ''}" data-a="tk" title="${(a.tk || []).length ? '已出票 ' + a.tk.length + ' 张，点开查看 / 替换' : a.inc ? '已选定，还没放票：点开放票' : '还没放票，点开放票'}" aria-label="票">🎫${(a.tk || []).length || ''}</button><span class="aord"><button type="button" data-a="up" aria-label="上移"${j ? '' : ' disabled'}>↑</button><button type="button" data-a="dn" aria-label="下移"${j < d.acts.length - 1 ? '' : ' disabled'}>↓</button></span></span>
   <button class="x" data-a="del" aria-label="删除活动">×</button>
   ${a.u ? '' : `<div class="sub apx${aNeed(a) ? ' need' : ''}"><label>人数</label>成人 <input data-a="na" type="number" min="0" inputmode="numeric" value="${esc(a.na ?? num(S.g.adults))}" placeholder="0" aria-label="这个活动成人几位">儿童 <input data-a="nc" type="number" min="0" inputmode="numeric" value="${esc(a.nc ?? num(S.g.children))}" placeholder="0" aria-label="这个活动儿童几位"${num(a.c) || a.na === undefined || num(a.nc) ? '' : ' title="没有儿童价也可以不填"'}><span class="apxT">${aNeed(a) ? '⚠ 还没填人数，不计费用' : `= NZ$${mtAuto(a).toLocaleString('en')}`}</span>${(() => { const o = aSrc(a); return o ? cmpHtml(o, a.a, a.c, a.u, 1) : ''; })()}</div>`}
   ${isManual(a) ? `<div class="sub gsub"><label>产品名称</label><input data-a="n" value="${esc(a.nSync ? '' : a.n)}" placeholder="完整产品名（可不填，打几个字，写过的会自动出来）" aria-label="产品名称" list="mlist"></div>` : ''}
@@ -1538,7 +1567,7 @@ function guestText(internal) {
     if (legLines(d).length) L.push('　🚗 ' + legLines(d).join('　|　'));
     if (d.text) L.push(...d.text.split('\n').filter(Boolean).map(x => '　' + x));
     (d.sch || []).filter(x => x.w || x.t).slice().sort((a, b) => (a.t || '99') < (b.t || '99') ? -1 : 1).forEach(x => L.push(`　${x.t ? x.t + '　' : ''}${x.w}`));
-    if (d.acts.length) L.push('　活动：' + d.acts.map(a => `${gN(a)}${internal && (a.code || gN(a) !== a.n) ? '〔' + [a.code, a.n].filter(Boolean).join(' ') + (a.sub ? ' — ' + a.sub.split(' · ')[0] : '') + '〕' : ''}${a.inc ? '（已含）' : (internal || showOn('opt')) ? `（可选，${isManual(a) && mtSet(a) ? '总价' : a.u ? '每单' : '成人'} NZ$${isManual(a) && mtSet(a) ? num(a.t) : num(a.a)}${!a.u && num(a.c) ? ' / 儿童 NZ$' + num(a.c) : ''}）` : '（可选，费用另计）'}`).join('；'));
+    if (d.acts.length) L.push('　活动：' + d.acts.map(a => `${stP(a)}${gN(a)}${internal && (a.code || gN(a) !== a.n) ? '〔' + [a.code, a.n].filter(Boolean).join(' ') + (a.sub ? ' — ' + a.sub.split(' · ')[0] : '') + '〕' : ''}${a.inc ? '（已含）' : (internal || showOn('opt')) ? `（可选，${isManual(a) && mtSet(a) ? '总价' : a.u ? '每单' : '成人'} NZ$${isManual(a) && mtSet(a) ? num(a.t) : num(a.a)}${!a.u && num(a.c) ? ' / 儿童 NZ$' + num(a.c) : ''}）` : '（可选，费用另计）'}`).join('；'));
     [d.hotel, ...(d.hx || [])].filter(h => (h.n || '').trim()).forEach(h => L.push(`　住宿：${h.n}${h.addr ? '（' + h.addr + '）' : ''}${internal && h.tel ? ' ☎ ' + h.tel : ''}`));
     if (internal) { const G = d.gd || {}, gr = (G.r ?? '') === '' ? defGd(d) : num(G.r);
       const gm = gdM(G), gp = gm === 'same' ? num(G.p) || num(d.hotel.p) : num(G.p);
@@ -1568,6 +1597,43 @@ function guestText(internal) {
   if (S.x.exc) L.push('', '费用不含：', ...S.x.exc.split('\n').filter(Boolean).map(x => '· ' + x));
   L.push('', `* ${D.note}。价格为纽币，人民币按当日汇率估算。`);
   return L.join('\n');
+}
+// 司导版本：行程、时间、活动、住宿地址、司导房（类型 + 酒店地址），不含任何价格
+const HW = { app: '（帮客人约 Didi/Uber）', self: '（客人自理）' };
+function drFl(k) { const x = xf(k), h = xfH(k);
+    if (xfCn(k)) return '✈ ' + xfLine(k).replace(/ · [^·]*$/, '') + (HW[h] || '');
+    const ap = x.ap || (pname(xfCity(k)) ? pname(xfCity(k)) + '机场' : ''), d = xfDate(k);
+    const miss = [x.fl ? '' : '航班号', x.tm ? '' : (k === 'pk' ? '落地时间' : '起飞时间')].filter(Boolean);
+    return `✈ ${k === 'pk' ? '接机' : '送机'} ${d ? fmtD(d) : '日期待定'}${x.tm ? ' ' + x.tm + (k === 'pk' ? ' 落地' : ' 起飞') : ''}${ap ? ' · ' + ap : ''}${x.fl ? ' · ' + x.fl : ''}${HW[h] || ''}${miss.length ? `　⚠ ${miss.join('、')}待补` : ''}`; }
+function driverText() {
+  // 司导版：只放司导要用的重点——接送机、每天去哪、几点做什么、住哪、司导住哪；不含价格和介绍文字
+  const g = S.g, L = [], di = dateInfo(), n = S.days.length;
+  const PL = (g.list || []).filter(x => (x.n || '').trim());
+  L.push(`【司导单】${(g.name || '').trim() || '贵宾'} · ${num(g.adults)} 成人${num(g.children) ? ' ' + num(g.children) + ' 儿童' : ''} · ${carTxt()}`);
+  L.push([g.no, di.arr ? `${fmtD(di.arr)} — ${fmtD(di.end)}` : '', `${n} 天`].filter(Boolean).join(' · '));
+  if (isPin()) grpList().forEach((G, k) => L.push(`第 ${k + 1} 组联系人：${G.c || '未填'}${G.tel ? ' ☎ ' + G.tel : ''}`));
+  else L.push(`联系人：${(g.name || '').trim() || '未填'}${PL[0] && PL[0].tel ? ' ☎ ' + PL[0].tel : ''}`);
+  if (PL.length) L.push('名单：' + PL.map(x => x.n.trim()).join('、'));
+  L.push('', '【接送机】');
+  const fl = drFl;
+  L.push(fl('pk'), ...xCrossLines().map(l => '✈ ' + l.replace(/（收费[^）]*）/, '')), fl('dp'), '', '【每天】');
+  S.days.forEach((d, i) => {
+    const dr = d.drive === '' ? dayMin(d) : num(d.drive);
+    L.push(`D${i + 1}　${fmtD(dayDate(i))}　${routeOf(d)}${dr ? `（车程 ${fmtRange(dr)}）` : ''}`);
+    if (isX(d)) L.push('　✈ ' + crossLine(d));
+    const T = [...(d.sch || []).filter(x => x.w || x.t).map(x => ({ t: x.t || '', w: x.w || '' })),
+      ...d.acts.map(a => ({ t: stOf(a), w: gN(a) + (a.inc ? '' : '（可选）') }))]
+      .sort((a, b) => (a.t || '99') < (b.t || '99') ? -1 : (a.t || '99') > (b.t || '99') ? 1 : 0);
+    T.forEach(x => L.push(`　${x.t ? x.t + '　' : '⏰ 时间待定　'}${x.w}`));
+    [d.hotel, ...(d.hx || [])].filter(h => (h.n || '').trim()).forEach(h => L.push(`　🏨 ${h.n}${h.addr ? ' · ' + h.addr : ''}`));
+    if (!(d.hotel.n || '').trim() && !(d.hx || []).some(h => (h.n || '').trim()) && i < n - 1) L.push('　🏨 ⚠ 住宿未定');
+    const G = d.gd || {}, gm = gdM(G);
+    if (gm === 'same') L.push('　🛏 司导：同住');
+    else if (gm === 'own') L.push(`　🛏 司导：另住 ${(G.n || '').trim() || '酒店未填'}${G.addr ? ' · ' + G.addr : ''}`);
+    else if (i < n - 1) L.push('　🛏 司导：⚠ 未安排');
+    L.push('');
+  });
+  return L.join('\n').trim();
 }
 async function copy(text, what) {
   try { await navigator.clipboard.writeText(text); toast(`已复制${what}`); }
@@ -1636,10 +1702,10 @@ function priceRows() { const t = totals(), R = [], cny = '≈ ¥' + Math.round(t
   return R; }
 // 活动：名称在左，价格在右
 const actPrice = a => a.inc ? '已含' : showOn('opt') ? `可选 · ${isManual(a) && mtSet(a) ? '总价' : a.u ? '每单' : '成人'} NZ$${isManual(a) && mtSet(a) ? num(a.t) : num(a.a)}` : '可选';
-function pvImage(mapCv) { const W = 900, PAD = 36, R = 2, F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+function pvImage(mapCv, mode = 'g') { const W = 900, PAD = 36, R = 2, F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
   const B = '#127f8c', INK = '#10222b', MUT = '#5b6b73', SOFT = '#e7f4f5';
   const t = totals(), g = S.g, di = dateInfo(), n = S.days.length;
-  const cv = document.createElement('canvas'), x = cv.getContext('2d');
+  const cv = document.createElement('canvas'), x = cv.getContext('2d'), LK = [], BK = [];
   const run = draw => { let y = 0; const font = (sz, w) => { x.font = `${w || 400} ${sz}px ${F}`; };
     const wrap = (txt, maxW) => { const out = []; String(txt).split('\n').forEach(par => { let line = ''; for (const ch of par) { if (x.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; } out.push(line); }); return out; };
     const text = (txt, sz, o = {}) => { font(sz, o.w); const L = wrap(txt, W - PAD * 2 - (o.indent || 0)), lh = Math.round(sz * 1.55);
@@ -1647,19 +1713,29 @@ function pvImage(mapCv) { const W = 900, PAD = 36, R = 2, F = '-apple-system,"Pi
     const row = (l, r, sz, o = {}) => { font(sz, o.w); const rw = x.measureText(r).width, L = wrap(l, W - PAD * 2 - (o.indent || 0) - rw - 24), lh = Math.round(sz * 1.6);
       L.forEach((s_, j) => { if (draw) { x.fillStyle = o.c || INK; x.textAlign = 'left'; x.fillText(s_, PAD + (o.indent || 0), y + sz);
         if (!j) { x.fillStyle = o.rc || o.c || INK; x.textAlign = 'right'; x.fillText(r, W - PAD - (o.ri || 0), y + sz); x.textAlign = 'left'; } } y += lh; }); };
+    // 活动一行：开始时间做成色块（司导版用橙色突出），公司版右边是详细价格、下面是产品代码和场次
+    const coPrice = a => `${a.inc ? '已含' : '可选'} · ${isManual(a) && mtSet(a) ? '总价 NZ$' + num(a.t) : a.u ? '每单 NZ$' + num(a.a) : '成人 NZ$' + num(a.a) + (num(a.c) ? ' / 儿童 NZ$' + num(a.c) : '')}${a.inc ? ' = ' + money(actCost(a)) : ''}`;
+    const actRow = (a, di_) => { const tm = stOf(a) || (mode === 'dr' ? '时间待定' : ''), y0 = y, nt = (a.tk || []).length; let ind = 12;
+      if (tm) { font(13, 700); const pw = x.measureText(tm).width + 14, hot = mode === 'dr';
+        if (draw) { x.fillStyle = hot ? (stOf(a) ? '#ea580c' : '#fde68a') : SOFT; x.beginPath(); x.roundRect(PAD + 12, y0 + 1, pw, 21, 6); x.fill(); x.fillStyle = hot ? (stOf(a) ? '#fff' : '#92400e') : B; x.fillText(tm, PAD + 19, y0 + 16); }
+        ind += pw + 8; }
+      row((nt && mode !== 'g' ? '🎫 ' : '🎟 ') + gN(a), mode === 'dr' ? (a.inc ? '' : '可选 · ') + (nt ? `已出票 ${nt} 张 ▸` : '未出票') : mode === 'co' ? coPrice(a) : actPrice(a), 14, { indent: ind, ri: 12, rc: mode === 'dr' ? (nt ? '#1f7a3a' : '#b45309') : a.inc ? '#1f7a3a' : MUT, w: mode === 'dr' ? 600 : 400 });
+      if (mode === 'co' && (a.code || gN(a) !== a.n || a.sub)) text('〔' + [a.code, a.n].filter(Boolean).join(' ') + (a.sub ? ' — ' + a.sub.split(' · ')[0] : '') + '〕', 12, { c: MUT, indent: ind + 22 });
+      if (mode === 'co') text(nt ? `🎫 已出票 ${nt} 张 ▸ 点这里看票` : '未出票', 12, { c: nt ? '#1f7a3a' : '#b45309', indent: ind + 22 });
+      if (draw && nt) LK.push({ a, di: di_, y0, y1: y }); };
     // 抬头
-    if (draw) { x.fillStyle = B; x.fillRect(0, 0, W, 118); }
-    y = 30; font(26, 700); if (draw) { x.fillStyle = '#fff'; x.fillText(`${g.name || '贵宾'} · ${titleOf()}`, PAD, y + 26); } y += 44;
+    if (draw) { x.fillStyle = mode === 'co' ? '#334155' : B; x.fillRect(0, 0, W, 118); }
+    y = 30; font(26, 700); if (draw) { x.fillStyle = '#fff'; x.fillText(`${mode === 'co' ? '公司版 · ' : mode === 'dr' ? '司导版 · ' : ''}${g.name || '贵宾'} · ${titleOf()}`, PAD, y + 26); } y += 44;
     font(15); const tags = [g.no ? '订单号 ' + g.no : '', (g.co || '').trim(), catName(), (g.trip || '').trim(), carTxt(), di.arr ? `${fmtD(di.arr)} — ${fmtD(di.end)}` : '日期待定', `${n} 天 ${Math.max(n - 1, 0)} 晚`, `${num(g.adults)} 成人${num(g.children) ? ' + ' + num(g.children) + ' 儿童' : ''}`].filter(Boolean).join('  ·  ');
     if (draw) { x.fillStyle = 'rgba(255,255,255,.92)'; x.fillText(tags.length > 70 ? tags.slice(0, 70) + '…' : tags, PAD, y + 15); } y = 140;
-    [xfLine('pk'), ...xCrossLines(), xfLine('dp')].filter(Boolean).forEach(l => text('✈ ' + l, 15, { c: B, w: 600 }));
+    (mode === 'dr' ? [drFl('pk'), ...xCrossLines().map(l => '✈ ' + l.replace(/（收费[^）]*）/, '')), drFl('dp')].map(l => l.replace(/^✈ /, '')) : [xfLine('pk', mode === 'co'), ...xCrossLines(), xfLine('dp', mode === 'co')]).filter(Boolean).forEach(l => text('✈ ' + l, 15, { c: /⚠/.test(l) ? '#b45309' : B, w: 600 }));
     if (mapCv) { y += 8; text('🗺 行程路线', 18, { c: B, w: 700 }); y += 2; const mw = W - PAD * 2, mh = mapCv.height / mapCv.width * mw;
       if (draw) { x.save(); x.beginPath(); x.roundRect(PAD, y, mw, mh, 10); x.clip(); x.drawImage(mapCv, PAD, y, mw, mh); x.restore(); x.strokeStyle = '#d5e3e6'; x.lineWidth = 1; x.beginPath(); x.roundRect(PAD, y, mw, mh, 10); x.stroke(); }
       y += mh + 10; }
     y += 6; const dl = dual(), seen = new Set(); let last = '';
     S.days.forEach((d, i) => { const is = dl ? (isleOf(d.to) || isleOf(d.from)) : '';
       if (is && is !== last) { y += 8; text(seen.has(is) ? '回到' + is : is + '篇', 18, { c: B, w: 700 }); if (draw) { x.fillStyle = B; x.fillRect(PAD, y - 4, W - PAD * 2, 2); } y += 6; last = is; seen.add(is); }
-      y += 6; const top = y; font(16, 700); const h0 = 34;
+      y += 6; const top = y; if (draw) BK.push(y - 6); font(16, 700); const h0 = 34;
       if (draw) { x.fillStyle = SOFT; x.fillRect(PAD, y, W - PAD * 2, h0); x.fillStyle = B; x.fillText(`D${i + 1}  ${fmtD(dayDate(i)) || ''}`, PAD + 12, y + 23); }
       y += h0 + 8;
       const dr = d.drive === '' ? dayMin(d) : num(d.drive);
@@ -1669,21 +1745,29 @@ function pvImage(mapCv) { const W = 900, PAD = 36, R = 2, F = '-apple-system,"Pi
       if ((d.text || '').trim()) text(d.text.trim(), 15, { indent: 12 });
       const sch = (d.sch || []).filter(z => z.w || z.t).slice().sort((a, b) => (a.t || '99') < (b.t || '99') ? -1 : 1);
       sch.forEach(z => text((z.t ? z.t + '  ' : '') + z.w, 14, { c: MUT, indent: 12 }));
-      d.acts.forEach(a => row('🎟 ' + gN(a), actPrice(a), 14, { indent: 12, ri: 12, rc: a.inc ? '#1f7a3a' : MUT }));
-      [d.hotel, ...(d.hx || [])].filter(h => (h.n || '').trim()).forEach(h => text('🏨 ' + h.n + (h.addr ? '   ' + h.addr : ''), 14, { indent: 12 }));
+      d.acts.forEach(a => actRow(a, i));
+      [d.hotel, ...(d.hx || [])].filter(h => (h.n || '').trim()).forEach(h => text('🏨 ' + h.n + (h.addr ? '   ' + h.addr : '') + (mode === 'dr' && h.tel ? '  ☎ ' + h.tel : ''), 14, { indent: 12, w: mode === 'dr' ? 600 : 400 }));
+      if (mode !== 'g') { if (mode === 'dr' && !(d.hotel.n || '').trim() && !(d.hx || []).some(h => (h.n || '').trim()) && i < n - 1) text('🏨 ⚠ 住宿未定', 14, { indent: 12, w: 600, c: '#b45309' });
+        const G = d.gd || {}, gm = gdM(G), gr = (G.r ?? '') === '' ? defGd(d) : num(G.r), gp = num(G.p);
+        const gl = gm === 'same' ? '🛏 司导房：司客同住' + (d.hotel.n ? '（' + d.hotel.n + '）' : '') : gm === 'own' ? `🛏 司导房：另住 ${(G.n || '').trim() || '酒店未填'}${G.addr ? '   ' + G.addr : ''}${G.tel ? '  ☎ ' + G.tel : ''}${gr ? '   ' + gr + ' 间' : ''}${mode === 'co' && gp ? '   ' + money(gp * gr) : ''}` : i < n - 1 ? '🛏 司导房：⚠ 未安排' : '';
+        if (gl) text(gl, 14, { indent: 12, w: 600, c: /⚠/.test(gl) ? '#b45309' : '#7c3aed' });
+        if (mode === 'co') { const c = dayCost(d); text(`住宿 ${money(c.hotel)}${c.gd ? '   司导房 ' + money(c.gd) : c.gdc ? '   司导房成本 ' + money(c.gdc) + '（包车已含）' : ''}   已含活动 ${money(c.acts)}   其他 ${money(c.other)}   小计 ${money(c.sum)}`, 13, { indent: 12, w: 600, c: '#334155' }); } }
       if (draw) { x.fillStyle = B; x.fillRect(PAD, top, 3, y - top); } });
     // 价格（按「给客人看的价格」勾选）
-    y += 14; const PR = priceRows();
+    if (mode === 'dr') y += 4;
+    else if (mode === 'co') { y += 14; if (draw) { x.fillStyle = '#334155'; x.fillRect(PAD, y, W - PAD * 2, 1); } y += 12;
+      const FL = guestText(true).split('\n'); FL.slice(FL.indexOf('【费用】')).forEach(l => !l.trim() ? (y += 6) : /^【/.test(l) ? text(l.replace(/[【】]/g, ''), 16, { w: 700 }) : /^合计/.test(l) ? text(l, 20, { w: 700, c: B }) : /^费用(包含|不含)/.test(l) ? text(l, 15, { w: 700 }) : text(l, 14, { c: /^\*/.test(l) ? MUT : INK })); }
+    else { y += 14; const PR = priceRows();
     if (draw) { x.fillStyle = B; x.fillRect(PAD, y, W - PAD * 2, 1); } y += 12;
     if (!PR.length) text('费用：另行报价', 15, { c: MUT });
     PR.forEach(([l, r, k]) => k === 'tot' ? row(l, r, 22, { w: 700, rc: B }) : k === 'pp' ? row(l, r, 16, { w: 600 }) : row(l, r, 14, { c: MUT }));
     if (S.x.inc) { y += 6; text('费用包含', 15, { w: 700 }); S.x.inc.split('\n').filter(Boolean).forEach(l => text('· ' + l, 14, { c: MUT })); }
     if (S.x.exc) { y += 6; text('费用不含', 15, { w: 700 }); S.x.exc.split('\n').filter(Boolean).forEach(l => text('· ' + l, 14, { c: MUT })); }
-    y += 8; text(`* ${D.note}。价格为纽币，人民币按当日汇率估算。`, 12, { c: MUT });
+    y += 8; text(`* ${D.note}。价格为纽币，人民币按当日汇率估算。`, 12, { c: MUT }); }
     return y + PAD; };
   cv.width = W * R; cv.height = 10; x.scale(R, R); const H = run(false);
   cv.width = W * R; cv.height = Math.ceil(H * R); x.setTransform(R, 0, 0, R, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); run(true);
-  return cv; }
+  cv._lk = LK; cv._bk = BK; cv._W = W; return cv; }
 $('#imgBtn').onclick = () => { const d = dateInfo().arr, nm = `新西兰行程_${(S.g.name || '').trim() || '贵宾'}${d ? '_' + isoD(d) : ''}${S.g.no ? '_' + S.g.no : ''}`.replace(/[\\/:*?"<>|\s]+/g, '_') + '.png';
   (pvCv ? Promise.resolve(pvCv) : pvFull()).then(cv => cv.toBlob(b => b ? expSave(b, nm) : toast('图片生成失败'), 'image/png')); };
 $('#pdfBtn').onclick = () => { const t0 = document.title, d = dateInfo().arr;
@@ -1734,11 +1818,13 @@ function dayTodo(d, i) { const last = i === S.days.length - 1, t = [];
   else if (!last && d.hotel.p === '') t.push('房价没填');
   else if (!last && (!d.hotel.ok || (d.hx || []).some(h => (h.n || '').trim() && !h.ok))) t.push('住宿没确定');
   d.acts.forEach(a => { if ((a.n || '').trim() && a.a === '' && (a.t ?? '') === '') t.push(`「${a.n.slice(0, 12)}」没价格`); });
+  { const nt = d.acts.filter(a => a.inc && !(a.tk || []).length).length; if (nt) t.push(`${nt} 项活动未出票`); }
   if (isX(d) && !((d.x || {}).no || '').trim()) t.push((d.x || {}).by === 'ferry' ? '船班没填' : '航班没填');
   if ((d.fu || '').trim()) t.push('跟进：' + d.fu.trim());
   return t; }
 function dayStHtml(d, i) { const t = dayTodo(d, i);
-  return (d.ok ? '<i class="st ok">✓ 已确定</i>' : '') + (t.length ? `<i class="st todo" title="${esc(t.join('\n'))}">⚠ 待跟进 ${t.length}</i>` : d.ok ? '' : '<i class="st no">未确定</i>'); }
+  const nt = d.acts.filter(a => a.inc && !(a.tk || []).length).length;
+  return (d.ok ? '<i class="st ok">✓ 已确定</i>' : '') + (nt ? `<i class="st tkw" data-tko-d="${i}" title="已选定的活动还没放票，点开票夹">🎫 未出票 ${nt}</i>` : '') + (t.length ? `<i class="st todo" title="${esc(t.join('\n'))}">⚠ 待跟进 ${t.length}</i>` : d.ok ? '' : '<i class="st no">未确定</i>'); }
 function dayFoldHtml(d, i) { const t = dayTodo(d, i), r = routeOf(d) || '地点未填';
   const acts = d.acts.filter(a => (a.n || '').trim()).map(a => gN(a).trim().slice(0, 14));
   return `<span>${esc(r)}</span>${isX(d) ? `<span>${esc(crossLine(d))}</span>` : ''}${(d.hotel.n || '').trim() ? `<span>🏨 ${esc([d.hotel.n.trim() + (d.hotel.ok ? ' ✓' : ''), ...(d.hx || []).filter(h => (h.n || '').trim()).map(h => h.n.trim() + (h.ok ? ' ✓' : ''))].join('、'))}</span>` : ''}${acts.length ? `<span>🎟 ${esc(acts.join('、'))}</span>` : ''}`
@@ -2104,6 +2190,7 @@ document.addEventListener('click', e => {
     if (b.dataset.qs === 'off') { if (!fA) return; return qTag(o, a.a, a.c) === '=官网价' ? (auto(), renderAll(), save()) : put(Math.max(fA, tA), fC ? Math.max(fC, tC) : (tC ? Math.ceil(num(o[9]) * num(o[1]) / num(o[8])) : '')); }
     return qPop(b, d, a, o); }
   if (b.dataset.a === 'fav') { fvToggle(d.acts[+ln.dataset.j], d); return renderAll(); }
+  if (b.dataset.a === 'tk' && ln) { tkOpen(i, +ln.dataset.j); return; }
   if (b.dataset.a === 'del') { d.acts.splice(+ln.dataset.j, 1); return renderAll(); }
   if (b.dataset.o === 'del') { d.other.splice(+ln.dataset.j, 1); return renderAll(); }
 });
@@ -2541,7 +2628,7 @@ function renderPreview() {
       ${legLines(d).length ? `<div class="legs" ${go(i + ':from', '改地点')}>🚗 ${legLines(d).map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
       ${(d.text || '').trim() ? `<p ${go(i + ':text', '改当天行程')}>${esc(d.text.trim())}</p>` : ''}
       ${sch.length ? `<p class="m" ${go(i + ':sch', '改时间安排')}>${sch.map(x => esc((x.t ? x.t + ' ' : '') + x.w)).join('<br>')}</p>` : ''}
-      ${d.acts.length ? `<div class="pacts" ${go(i + ':acts', '改活动')}>${d.acts.map(a => `<p class="prow"><span>🎟 ${esc(gN(a))}</span><em class="${a.inc ? 'inc' : ''}">${esc(actPrice(a))}</em></p>`).join('')}</div>` : ''}
+      ${d.acts.length ? `<div class="pacts" ${go(i + ':acts', '改活动')}>${d.acts.map((a, j) => `<p class="prow"><span>🎟 ${esc(stP(a) + gN(a))}${(a.tk || []).length ? `<button type="button" class="tkV" data-tkd="${i}" data-tkj="${j}" title="看票">🎫${a.tk.length}</button>` : ''}</span><em class="${a.inc ? 'inc' : ''}">${esc(actPrice(a))}</em></p>`).join('')}</div>` : ''}
       ${[d.hotel, ...(d.hx || [])].filter(h => (h.n || '').trim()).map(h => `<p ${go(i + ':hotel', '改住宿')}>🏨 ${esc(h.n)}${h.addr ? `<span class="m">　${esc(h.addr)}</span>` : ''}</p>`).join('')}
       ${m.length ? `<div class="miss" ${go(i + ':' + F[m[0]], '去填写')}>⚠ 还没填：${m.join('、')}</div>` : ''}</div>`; }).join('');
   const pct = n ? Math.round(ok / n * 100) : 0;
@@ -3058,7 +3145,109 @@ $('#newTrip').onclick = () => openDlg('新建空白行程', hasContent(S) ? '当
 $('#saveOut').onclick = () => copy(JSON.stringify(S), '存档：发给同事或存到备忘录，之后用「粘贴存档」打开');
 $('#loadIn').onclick = () => openDlg('粘贴存档', '把之前复制的存档整段粘贴进来，点「确定」会替换当前内容。', '', v => { try { const o = JSON.parse(v); if (!o.g || !Array.isArray(o.days)) throw 0; o.days.forEach(d => { d.sch = d.sch || []; d.acts = d.acts || []; d.other = d.other || []; d.hotel = d.hotel || { n: '', p: '', r: '' }; }); tripStore(false); delete o.id; S = o; renderAll(); toast('已打开存档'); } catch (e) { toast('存档格式不对'); } });
 $('#copyGuest').onclick = () => copy(guestText(false), '客人版，可以直接粘贴到微信');
-$('#copyIn').onclick = () => copy(guestText(true), '内部明细');
+// ---- 票夹：每个活动的票（图片 / PDF）存在这台设备的 IndexedDB，活动上只记票的编号 a.tk ----
+const tkDB = (() => { let pr; return () => pr || (pr = new Promise((res, rej) => { const r = indexedDB.open('nz-trip-tickets', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('t', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); })();
+const tkReq = async (mode, fn) => { const db = await tkDB(); return new Promise((res, rej) => { const tx = db.transaction('t', mode), q = fn(tx.objectStore('t')); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); }); };
+const tkGet = id => tkReq('readonly', st => st.get(id)), tkPut = r => tkReq('readwrite', st => st.put(r)), tkDel = id => tkReq('readwrite', st => st.delete(id));
+const tkAll = () => { const R = []; S.days.forEach((d, i) => d.acts.forEach((a, j) => R.push({ d, i, a, j }))); return R; };
+let tkFocus = null, tkPick = null;
+function tkSumTxt() { const R = tkAll(), n = R.filter(r => (r.a.tk || []).length).length; return R.length ? `已出票 ${n} / ${R.length} 项` : '还没有活动'; }
+async function tkRender() { const box = $('#tkB'), only = $('#tkOnly').checked; $('#tkN').textContent = tkSumTxt(); const sm = $('#tkSum'); if (sm) sm.textContent = tkSumTxt() + '，公司版、司导版 PDF 点活动就能看票';
+  const meta = {}; await Promise.all(tkAll().flatMap(r => (r.a.tk || []).map(async id => { try { const t = await tkGet(id); meta[id] = t; } catch (e) {} })));
+  let h = '', lastD = -1;
+  tkAll().forEach(({ d, i, a, j }) => { const T = a.tk || []; if (only && T.length) return;
+    if (i !== lastD) { h += `<div class="tkD">D${i + 1}　${esc(fmtD(dayDate(i)) || '')}　${esc(routeOf(d) || '')}</div>`; lastD = i; }
+    h += `<div class="tkA${tkFocus && tkFocus[0] === i && tkFocus[1] === j ? ' fo' : ''}" data-i="${i}" data-j="${j}"><div class="tkAh"><span class="tkT${stOf(a) ? '' : ' no'}">${esc(stOf(a) || '时间待定')}</span><b>${esc(gN(a))}</b><span class="tkS ${T.length ? 'ok' : 'no'}">${T.length ? '已出票 ' + T.length + ' 张' : '未出票'}</span><button class="sm" data-tk="add">＋ 放票</button></div>` +
+      T.map((id, k) => { const t = meta[id]; return `<div class="tkI" data-k="${k}"><button class="tkN" data-tk="view" title="查看">${t ? (/pdf/.test(t.type) ? '📄 ' : '🖼 ') + esc(t.name) : '⚠ 这台设备上找不到这张票'}</button><span class="tkOps"><button data-tk="up"${k ? '' : ' disabled'} aria-label="上移">↑</button><button data-tk="dn"${k < T.length - 1 ? '' : ' disabled'} aria-label="下移">↓</button><button data-tk="rep">替换</button><button data-tk="del" class="del">删除</button></span></div>`; }).join('') + '</div>'; });
+  box.innerHTML = h || '<p class="hint" style="padding:16px">没有活动，或者都已出票。</p>';
+  const f = box.querySelector('.tkA.fo'); if (f) f.scrollIntoView({ block: 'center' }); }
+function tkOpen(i, j) { tkFocus = i == null ? null : [i, j]; $('#tkOnly').checked = false; $('#tkDlg').showModal(); tkRender(); }
+async function tkView(id) { const t = await tkGet(id).catch(() => null); if (!t) return toast('这台设备上找不到这张票');
+  const u = URL.createObjectURL(t.blob), w = window.open(u, '_blank'); if (!w) { const a_ = document.createElement('a'); a_.href = u; a_.target = '_blank'; a_.click(); } setTimeout(() => URL.revokeObjectURL(u), 120000); }
+const tkChanged = () => { save(); renderAll(); schedPreview(); tkRender(); };
+$('#tkB').addEventListener('click', async e => { const b = e.target.closest('[data-tk]'); if (!b) return; const A = b.closest('.tkA'), a = S.days[+A.dataset.i].acts[+A.dataset.j], I = b.closest('.tkI'), k = I ? +I.dataset.k : -1, T = a.tk = a.tk || [];
+  const op = b.dataset.tk;
+  if (op === 'add' || op === 'rep') { tkPick = { a, k: op === 'rep' ? k : -1 }; $('#tkFile').multiple = op === 'add'; $('#tkFile').value = ''; $('#tkFile').click(); return; }
+  if (op === 'view') return tkView(T[k]);
+  if (op === 'up' || op === 'dn') { const n_ = k + (op === 'up' ? -1 : 1); [T[k], T[n_]] = [T[n_], T[k]]; return tkChanged(); }
+  if (op === 'del') { if (!confirm('删除这张票？（这台设备上的文件也会删掉）')) return; const id = T.splice(k, 1)[0]; try { await tkDel(id); } catch (er) {} if (!T.length) delete a.tk; return tkChanged(); } });
+$('#tkFile').addEventListener('change', async e => { const F = [...e.target.files]; if (!F.length || !tkPick) return; const { a, k } = tkPick; a.tk = a.tk || [];
+  for (const f of F) { if (!/^image\/|pdf/.test(f.type)) { toast('只能放图片或 PDF'); continue; }
+    const id = k >= 0 ? a.tk[k] : 'tk' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    await tkPut({ id, name: f.name, type: f.type, blob: f, t: Date.now() }); if (k < 0) a.tk.push(id); }
+  toast(k >= 0 ? '已替换' : `已放入 ${F.length} 张票`); tkPick = null; tkChanged(); });
+$('#tkOnly').onchange = tkRender; $('#tkX').onclick = () => $('#tkDlg').close();
+$('#tkDlg').addEventListener('click', e => { if (e.target === $('#tkDlg')) $('#tkDlg').close(); });
+document.addEventListener('click', e => { const w_ = e.target.closest('[data-tko-d]'); if (w_) { e.stopPropagation(); e.preventDefault(); const i_ = +w_.dataset.tkoD; return tkOpen(i_, Math.max(0, S.days[i_].acts.findIndex(a => a.inc && !(a.tk || []).length))); }
+  const o = e.target.closest('[data-tko]'); if (o) { e.stopPropagation(); e.preventDefault(); return tkOpen(); }
+  const v = e.target.closest('[data-tkd]'); if (v) { e.stopPropagation(); e.preventDefault(); const a = S.days[+v.dataset.tkd].acts[+v.dataset.tkj]; if ((a.tk || []).length === 1) tkView(a.tk[0]); else tkOpen(+v.dataset.tkd, +v.dataset.tkj); } }, true);
+// 公司版本 / 司导版本：点了弹出「图片 / PDF」。图片在手机上用分享面板存进相册，电脑 / 网页版直接下载
+const VER = { co: { n: '公司版本', t: () => guestText(true), c: '#334155' }, dr: { n: '司导版本', t: () => driverText(), c: '#127f8c' } };
+let verK = 'co';
+const verName = ext => { const d = dateInfo().arr; return `${VER[verK].n}_${(S.g.name || '').trim() || '贵宾'}${d ? '_' + isoD(d) : ''}${S.g.no ? '_' + S.g.no : ''}`.replace(/[\\/:*?"<>|\s]+/g, '_') + ext; };
+function verCanvas() { const V = VER[verK], W = 900, PAD = 36, R = 2, F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+  const L = V.t().split('\n'), cv = document.createElement('canvas'), x = cv.getContext('2d');
+  const wrap = (t, mw) => { const out = []; let line = ''; for (const ch of t) { if (x.measureText(line + ch).width > mw && line) { out.push(line); line = ch; } else line += ch; } out.push(line); return out; };
+  const run = draw => { let y = 92;
+    if (draw) { x.fillStyle = V.c; x.fillRect(0, 0, W, 70); x.fillStyle = '#fff'; x.font = `700 24px ${F}`; x.textBaseline = 'alphabetic'; x.fillText(`${V.n} · ${(S.g.name || '').trim() || '贵宾'}`, PAD, 44); x.font = `13px ${F}`; x.fillText(verK === 'dr' ? '给司导：不含价格' : '内部用：含成本，请勿发给客人', W - PAD - 200, 44); }
+    L.forEach(l => { const head = /^【/.test(l), day = /^D\d+　/.test(l), ind = /^　/.test(l), sz = head ? 17 : day ? 16 : 14, lh = Math.round(sz * 1.6);
+      if (!l.trim()) { y += 8; return; }
+      x.font = `${head || day || /^　?(✈|🏨|🛏)/.test(l) ? 700 : 400} ${sz}px ${F}`; const t = l.replace(/^　/, ''), W2 = W - PAD * 2 - (ind ? 16 : 0) - (day ? 16 : 0);
+      const rows = wrap(t, W2);
+      if (day && draw) { x.fillStyle = '#e7f4f5'; x.fillRect(PAD, y - 2, W - PAD * 2, lh * rows.length + 4); }
+      rows.forEach(r => { if (draw) { x.fillStyle = head ? V.c : day ? '#127f8c' : /⚠/.test(r) ? '#b45309' : '#10222b'; x.fillText(r, PAD + (ind ? 16 : 0) + (day ? 8 : 0), y + sz); } y += lh; }); });
+    return y + PAD; };
+  x.font = `14px ${F}`; cv.width = W * R; cv.height = 10; x.setTransform(R, 0, 0, R, 0, 0); x.font = `14px ${F}`; const H = run(false);
+  cv.width = W * R; cv.height = Math.ceil(H * R); x.setTransform(R, 0, 0, R, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); run(true); return cv; }
+let verCv = null;
+async function verImg() { if (!verCv) return toast('预览还在生成，请稍等'); const cv = verCv, nm = verName('.png');
+  const b = await new Promise(r => cv.toBlob(r, 'image/png')); if (!b) return toast('图片生成失败');
+  const f = new File([b], nm, { type: 'image/png' }), touch = matchMedia('(pointer:coarse)').matches;
+  if (touch && navigator.canShare && navigator.canShare({ files: [f] })) {
+    try { await navigator.share({ files: [f], title: nm }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  expSave(b, nm); }
+let pdfjsP = null;
+const loadPdfjs = () => pdfjsP || (pdfjsP = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(window.pdfjsLib); }; sc.onerror = () => { pdfjsP = null; rej(new Error('pdf.js')); }; document.head.appendChild(sc); }));
+async function tkImgs(t) { if (!/pdf/.test(t.type)) return [URL.createObjectURL(t.blob)];
+  const lib = await loadPdfjs(), doc = await lib.getDocument({ data: await t.blob.arrayBuffer() }).promise, out = [];
+  for (let n = 1; n <= doc.numPages; n++) { const pg = await doc.getPage(n), vp = pg.getViewport({ scale: 2 }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+    await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; out.push(c.toDataURL('image/jpeg', .9)); }
+  return out; }
+async function verPdf() { const V = VER[verK], cv = verCv, t0 = document.title; document.querySelectorAll('#verP').forEach(e => e.remove());
+  toast('正在准备 PDF…'); const box = document.createElement('div'); box.id = 'verP';
+  const R = cv.width / cv._W, H = cv.height / R, ph = cv._W * 262 / 186, pages = [];
+  let st = 0; while (st < H - 1) { let en = Math.min(st + ph, H); if (en < H) { const b = cv._bk.filter(v => v > st + ph * .45 && v <= en).pop(); if (b) en = b; } pages.push([st, en]); st = en; }
+  const ids = new Set(); pages.forEach(([a0, a1], n) => { const c = document.createElement('canvas'); c.width = cv.width; c.height = Math.ceil((a1 - a0) * R); c.getContext('2d').drawImage(cv, 0, a0 * R, cv.width, (a1 - a0) * R, 0, 0, cv.width, (a1 - a0) * R);
+    const pg = document.createElement('div'); pg.className = 'vpPg'; pg.id = 'vp' + (n + 1); const im = new Image(); im.src = c.toDataURL('image/jpeg', .92); pg.appendChild(im);
+    cv._lk.filter(l => l.y0 >= a0 && l.y0 < a1).forEach(l => { const k = document.createElement('a'); k.href = '#tk-' + l.a.tk[0]; k.className = 'vpLk'; k.title = '看票';
+      k.style.top = ((l.y0 - a0) / (a1 - a0) * 100) + '%'; k.style.height = ((Math.min(l.y1, a1) - l.y0) / (a1 - a0) * 100) + '%'; pg.appendChild(k); l.pg = n + 1; });
+    box.appendChild(pg); });
+  for (const l of cv._lk) for (const [q, id] of l.a.tk.entries()) { if (ids.has(id)) continue; ids.add(id);
+    const t = await tkGet(id).catch(() => null), pg = document.createElement('div'); pg.className = 'vpTk'; pg.id = 'tk-' + id;
+    pg.innerHTML = `<div class="vpTh"><b>🎫 D${l.di + 1}　${esc(stOf(l.a) || '')}　${esc(gN(l.a))}</b><span>第 ${q + 1} / ${l.a.tk.length} 张</span><a href="#vp${l.pg || 1}">↩ 回到行程</a></div>`;
+    if (!t) pg.insertAdjacentHTML('beforeend', '<p>这台设备上找不到这张票。</p>');
+    else { let srcs = []; try { srcs = await tkImgs(t); } catch (e) { pg.insertAdjacentHTML('beforeend', `<p>PDF 票要联网才能附进来：${esc(t.name)}</p>`); }
+      srcs.forEach(u => { const im = new Image(); im.src = u; im.alt = t.name; pg.appendChild(im); }); }
+    box.appendChild(pg); }
+  document.body.appendChild(box); await Promise.all([...box.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  document.documentElement.classList.add('vpOn'); document.title = verName('');
+  const clean = () => { box.querySelectorAll('img').forEach(im => im.src.startsWith('blob:') && URL.revokeObjectURL(im.src)); box.remove(); document.documentElement.classList.remove('vpOn'); document.title = t0; window.removeEventListener('afterprint', clean); };
+  window.addEventListener('afterprint', clean); setTimeout(() => window.print(), 80); setTimeout(clean, 120000); }
+async function verOpen(k) { verK = k; $('#verT').textContent = VER[k].n; $('#verH').textContent = k === 'dr' ? '接送机信息、每天行程、活动和时间、住宿地址、司导房，不含价格' : '所有明细：成本、司导房、名单、护照，只给自己人';
+  $('#verImgB').textContent = matchMedia('(pointer:coarse)').matches ? '🖼 图片（存进相册）' : '🖼 图片（下载）';
+  verCv = null; $('#verV').innerHTML = '<p class="hint" style="padding:20px;text-align:center">正在生成预览（画路线地图）…</p>'; $('#verDlg').showModal();
+  let m = { cv: null }; try { m = await mapCanvas(900 - 72); } catch (e) {}
+  if (verK !== k || !$('#verDlg').open) return;
+  verCv = pvImage(m.cv, k); verCv.style.cursor = 'default'; verCv.onclick = ev => { const r = verCv.getBoundingClientRect(), yy = (ev.clientY - r.top) / r.height * verCv.height / 2, L_ = verCv._lk.find(l => yy >= l.y0 && yy <= l.y1); if (L_) { $('#verDlg').close(); L_.a.tk.length === 1 ? tkView(L_.a.tk[0]) : tkOpen(L_.di, S.days[L_.di].acts.indexOf(L_.a)); } };
+  verCv.onmousemove = ev => { const r = verCv.getBoundingClientRect(), yy = (ev.clientY - r.top) / r.height * verCv.height / 2; verCv.style.cursor = verCv._lk.some(l => yy >= l.y0 && yy <= l.y1) ? 'pointer' : 'default'; };
+  verCv.style.width = '100%'; verCv.style.height = 'auto'; $('#verV').replaceChildren(verCv); $('#verV').scrollTop = 0; }
+document.addEventListener('click', e => { const b = e.target.closest('[data-ver]'); if (!b) return; e.stopPropagation(); e.preventDefault(); verOpen(b.dataset.ver); }, true);
+$('#verX').onclick = () => $('#verDlg').close();
+$('#verDlg').addEventListener('click', e => { if (e.target === $('#verDlg')) $('#verDlg').close(); });
+$('#verImgB').onclick = () => { if (!verCv) return toast('预览还在生成，请稍等'); $('#verDlg').close(); toast('正在生成图片…'); verImg(); };
+$('#verPdfB').onclick = () => { if (!verCv) return toast('预览还在生成，请稍等'); $('#verDlg').close(); verPdf(); };
 
 // ---- 载入 ----
 (window.__DATA__ ? Promise.resolve(window.__DATA__) : window.__DATAP__ || fetch('data.json').then(r => r.json())).then(data => {
