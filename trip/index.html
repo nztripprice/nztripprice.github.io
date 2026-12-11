@@ -958,7 +958,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}header.top h1 #coBtn,h
     <div class="vOut"><button id="outBtn" class="pri">👀 预览 / 导出</button></div></div>
 </section>
 <section class="card pv" id="pv" data-pg="8" aria-label="行程预览"></section>
-<dialog id="qtDlg" class="qtd" aria-label="报价单预览"><div class="qth"><b>报价单预览</b><span class="qseg"><button type="button" data-qm="pg">自动分页</button><button type="button" data-qm="one">一页看全</button></span><span style="flex:1"></span><button class="sm" type="button" data-ord>📁 存入行程订单</button><button class="sm pri" type="button" data-ver="qt">导出图片 / PDF</button><button class="sm" type="button" id="qtDX" aria-label="关闭">✕</button></div><div id="qtDB"></div></dialog>
+<dialog id="qtDlg" class="qtd" aria-label="报价单预览"><div class="qth"><b>报价单预览</b><span class="qseg"><button type="button" data-qm="pg">按页（和 PDF 一样）</button><button type="button" data-qm="one">整张长图</button></span><span style="flex:1"></span><button class="sm" type="button" data-ord>📁 存入行程订单</button><button class="sm pri" type="button" data-ver="qt">导出图片 / PDF</button><button class="sm" type="button" id="qtDX" aria-label="关闭">✕</button></div><div id="qtDB"></div></dialog>
 <section class="card" id="qsec" data-pg="6" aria-label="正式报价单"><div class="qhd"><h2 data-no="J">报价单设置</h2><button id="qtOrdB" type="button" data-ord title="确定的正式报价存进 📁 行程单 里这一单">📁 存入行程订单</button><button class="pri" id="qtPvB" type="button">👀 报价单预览</button></div>
     <p class="hint">给客人的正式报价：行程 + 合计、约合人民币、人均、费用包含与不含、付款规则、公司收款信息、公司资质。填好下面的内容，点底部黑框里的「📄 正式报价」导出图片 / PDF；报价确定后点「📁 存入行程订单」，存进 📁 行程单 里这一单。</p>
     <div class="qtr"><label>汇率 1 NZD =<input id="q_rate" data-x="qRate" type="number" min="0" step="0.0001" inputmode="decimal"> 元</label><span class="hint">或</span><label>直接填人民币金额 ¥<input id="q_cny" data-x="qCny" type="number" min="0" inputmode="decimal" placeholder="不填按汇率算"></label><b class="qtv" id="qtV"></b></div>
@@ -1635,17 +1635,21 @@ document.addEventListener('click', async e => { if (e.target.closest('[data-ord]
   if (b.dataset.oa === 'del') { if (!confirm('删除这份正式报价？（只删这台设备里的，本机文件夹里的文件不动）')) return; await ordTx(st => st.delete(k)); const n = (await ordAll(tid)).length;
     const L = trLoad(), r = L.find(x => x.id === tid); if (r) { r.S.g.ord = n ? { ...(r.S.g.ord || {}), n } : null; trPut(L); } if (S && S.id === tid) { S.g.ord = n ? { ...(S.g.ord || {}), n } : null; save(); }
     ordOpen(tid, D_.dataset.nm); if ($('#trips').open) trRender(); } }, true);
+// 正式报价分页：尽量一页（整张缩进一页，不小于 60%）；不行：第 1 页 = 抬头 + 路线地图，其余放第 2 页（第 2 页太长才按空白处再分）
+function qtPages(cv) { const R = cv.width / cv._W, H = cv.height / R, ph = cv._W * 262 / 186, MIN = .6;
+  let segs = [[0, H]];
+  if (ph / H < MIN && cv._map > 0) { const a0 = cv._map; segs = [[0, a0]];
+    if (ph / (H - a0) >= .45) segs.push([a0, H]);
+    else { let st = a0; while (st < H - 1) { let en = Math.min(st + ph / MIN, H); if (en < H) { const b = cv._bk.filter(v => v > st + ph * .4 && v <= en).pop(); if (b) en = b; } segs.push([st, en]); st = en; } } }
+  return segs.map(([a0, a1]) => { const pw = cv.width, phx = Math.round(pw * 262 / 186), c = document.createElement('canvas'); c.width = pw; c.height = phx; const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, pw, phx); const sh = (a1 - a0) * R, k = Math.min(1, phx / sh), dw = pw * k; g.drawImage(cv, 0, a0 * R, pw, sh, (pw - dw) / 2, 0, dw, sh * k); return c; }); }
 let qtMode = 'pg';
 async function qtDraw() { const box = document.getElementById('qtDB'), dl = document.getElementById('qtDlg'); if (!box || !dl.open) return;
   if (!qtMap) { try { qtMap = (await mapCanvas(900 - 72)).cv; } catch (e) {} if (!dl.open) return; }
   const cv = pvImage(qtMap, 'qt'); cv.onclick = cv.onmousemove = null; box.className = 'qm-' + qtMode; box.replaceChildren();
   dl.querySelectorAll('[data-qm]').forEach(b => b.classList.toggle('on', b.dataset.qm === qtMode));
   if (qtMode === 'one') { cv.style.cssText = 'display:block;height:100%;width:auto;max-width:100%;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,.15)'; box.appendChild(cv); return; }
-  // 自动分页：A4 比例，尽量在空白行断开
-  const W = cv.width, ph = Math.round(W * 297 / 210), g = cv.getContext('2d'), pages = []; let y = 0;
-  while (y < cv.height - 4) { let e = Math.min(cv.height, y + ph);
-    if (e < cv.height) { const lo = Math.max(y + Math.round(ph * .7), y + 1); for (let r = e; r > lo; r -= 3) { const d = g.getImageData(0, r, W, 1).data; let ok = true; for (let i = 0; i < d.length; i += 16) if (d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245) { ok = false; break; } if (ok) { e = r; break; } } }
-    const pc = document.createElement('canvas'); pc.width = W; pc.height = ph; const pg = pc.getContext('2d'); pg.fillStyle = '#fff'; pg.fillRect(0, 0, W, ph); pg.drawImage(cv, 0, y, W, e - y, 0, 0, W, e - y); pages.push(pc); y = e; }
+  const pages = qtPages(cv);
   pages.forEach((pc, i) => { const f = document.createElement('figure'); f.appendChild(pc); const c = document.createElement('figcaption'); c.textContent = `第 ${i + 1} / ${pages.length} 页 · 点击放大`; f.appendChild(c);
     f.onclick = () => { const big = !f.classList.contains('big'); box.querySelectorAll('figure').forEach(x => x.classList.remove('big')); f.classList.toggle('big', big); c.textContent = `第 ${i + 1} / ${pages.length} 页 · ${big ? '点击缩小' : '点击放大'}`; if (big) f.scrollIntoView({ block: 'start' }); };
     box.appendChild(f); });
@@ -1931,7 +1935,7 @@ document.addEventListener('change', async e => { if (e.target.id !== 'ci_f') ret
     cv.getContext('2d').drawImage(bm, 0, 0, cv.width, cv.height); const c = coInfo(); c.logo = cv.toDataURL('image/png'); coSave(c); toast('Logo 已上传'); } catch (er) { toast('这张图片打不开，换一张试试'); } }, true);
 document.addEventListener('click', e => { if (e.target.id !== 'ci_x') return; e.stopPropagation(); const c = coInfo(); delete c.logo; coSave(c); }, true);
 setTimeout(coLoad);
-function pvImage(mapCv, mode = 'g') { if (mode === 'qt') { QTF = true; try { return pvImage(mapCv, 'g'); } finally { QTF = false; } } const W = 900, PAD = 36, R = 2, F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; if (mode === 'qt') { QTF = true; try { return pvImage(mapCv, 'g'); } finally { QTF = false; } } const W = 900, PAD = 36, R = 2, F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
   const B = '#127f8c', INK = '#10222b', MUT = '#5b6b73', SOFT = '#e7f4f5';
   const t = totals(), g = S.g, di = dateInfo(), n = S.days.length;
   const cv = document.createElement('canvas'), x = cv.getContext('2d'), LK = [], BK = [];
@@ -1967,7 +1971,7 @@ function pvImage(mapCv, mode = 'g') { if (mode === 'qt') { QTF = true; try { ret
     if (mapCv) { y += 8; text('🗺 行程路线', 18, { c: B, w: 700 }); y += 2; const mw = W - PAD * 2, mh = mapCv.height / mapCv.width * mw;
       if (draw) { x.save(); x.beginPath(); x.roundRect(PAD, y, mw, mh, 10); x.clip(); x.drawImage(mapCv, PAD, y, mw, mh); x.restore(); x.strokeStyle = '#d5e3e6'; x.lineWidth = 1; x.beginPath(); x.roundRect(PAD, y, mw, mh, 10); x.stroke(); }
       y += mh + 10; }
-    y += 6; const dl = dual(), seen = new Set(); let last = '';
+    MAPY = y; y += 6; const dl = dual(), seen = new Set(); let last = '';
     S.days.forEach((d, i) => { const is = dl ? (isleOf(d.to) || isleOf(d.from)) : '';
       if (is && is !== last) { y += 8; text(seen.has(is) ? '回到' + is : is + '篇', 18, { c: B, w: 700 }); if (draw) { x.fillStyle = B; x.fillRect(PAD, y - 4, W - PAD * 2, 2); } y += 6; last = is; seen.add(is); }
       y += 6; const top = y; if (draw) BK.push(y - 6); font(16, 700); const h0 = 34;
@@ -2002,7 +2006,7 @@ function pvImage(mapCv, mode = 'g') { if (mode === 'qt') { QTF = true; try { ret
       if (draw) { x.fillStyle = '#e2e8f0'; x.fillRect(PAD + cw + 10, y0 + 2, 1, yE - y0 - 6); } y = yE; }
     else IE.forEach(([h, t]) => { y += 6; text(h, 15, { w: 700 }); t.split('\n').filter(Boolean).forEach(l => text('· ' + l, 14, { c: MUT })); });
     y += 8; text(QTF ? `* ${D.note}。价格为纽币，${num(S.x.qCny) > 0 ? '人民币金额为约定金额' : `人民币按 1 NZD ≈ ${qRate()} 元计算`}。` : `* ${D.note}。价格为纽币，人民币按当日汇率估算。`, 12, { c: MUT });
-    if (QTF) { const P = payRule(totals()); y += 14; if (draw) { x.fillStyle = B; x.fillRect(PAD, y, W - PAD * 2, 1); } y += 12; text('付款规则', 16, { w: 700, c: B });
+    if (QTF) { const P = payRule(totals()); PAYY = y; y += 14; if (draw) { x.fillStyle = B; x.fillRect(PAD, y, W - PAD * 2, 1); } y += 12; text('付款规则', 16, { w: 700, c: B });
       text(`报价有效期：${P.valid}`, 14, { w: 700 }); P.lines.forEach(l => text('· ' + l, 14, { c: INK })); }
     const C = coInfo();
     if (showOn('pay') && (C.cn || C.nz || C.swift || QR_IMGS.length)) { y += 14; if (draw) { x.fillStyle = B; x.fillRect(PAD, y, W - PAD * 2, 1); } y += 12; text('付款信息', 16, { w: 700, c: B });
@@ -2022,7 +2026,7 @@ function pvImage(mapCv, mode = 'g') { if (mode === 'qt') { QTF = true; try { ret
     return y + PAD; };
   cv.width = W * R; cv.height = 10; x.scale(R, R); const H = run(false);
   cv.width = W * R; cv.height = Math.ceil(H * R); x.setTransform(R, 0, 0, R, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); run(true);
-  cv._lk = LK; cv._bk = BK; cv._W = W; return cv; }
+  cv._lk = LK; cv._bk = BK; cv._W = W; cv._pay = PAYY; cv._map = MAPY; return cv; }
 $('#imgBtn').onclick = () => { const d = dateInfo().arr, nm = `新西兰行程_${(S.g.name || '').trim() || '贵宾'}${d ? '_' + isoD(d) : ''}${S.g.no ? '_' + S.g.no : ''}`.replace(/[\\/:*?"<>|\s]+/g, '_') + '.png';
   (pvCv ? Promise.resolve(pvCv) : pvFull()).then(cv => cv.toBlob(b => b ? expSave(b, nm) : toast('图片生成失败'), 'image/png')); };
 $('#pdfBtn').onclick = () => { const t0 = document.title, d = dateInfo().arr;
@@ -2750,7 +2754,7 @@ $('#roster').addEventListener('click', e => { const b = e.target.closest('[data-
 // ---- 给客人看哪些价格（S.x.show）：默认只给合计，其余由订单员勾选 ----
 const GIVE = [['tot', '合计'], ['cny', '约合人民币'], ['pp', '人均'], ['br', '费用分项（包车 / 住宿 / 活动 / 其他）'], ['opt', '可选活动单价'], ['pay', '付款信息']];
 const shows = () => (S.x.show = S.x.show || { tot: 1 });
-let QTF = false;   // 正在出「正式报价单」
+let QTF = false, PAYY = 0, MAPY = 0;   // 正在出「正式报价单」
 const showOn = k => QTF ? ['tot', 'cny', 'pp', 'pay'].includes(k) : !!shows()[k];
 // 人民币：正式报价可以手填汇率（S.x.qRate）或直接填人民币金额（S.x.qCny）
 const qRate = () => num(S.x.qRate) || D.rate.rate;
@@ -3558,7 +3562,7 @@ async function verPdf() { const V = VER[verK], cv = verCv, t0 = document.title; 
   toast('正在准备 PDF…'); const box = document.createElement('div'); box.id = 'verP';
   const R = cv.width / cv._W, H = cv.height / R, ph = cv._W * 262 / 186, pages = [];
   let st = 0; while (st < H - 1) { let en = Math.min(st + ph, H); if (en < H) { const b = cv._bk.filter(v => v > st + ph * .45 && v <= en).pop(); if (b) en = b; } pages.push([st, en]); st = en; }
-  const ids = new Set(); pages.forEach(([a0, a1], n) => { const c = document.createElement('canvas'); c.width = cv.width; c.height = Math.ceil((a1 - a0) * R); c.getContext('2d').drawImage(cv, 0, a0 * R, cv.width, (a1 - a0) * R, 0, 0, cv.width, (a1 - a0) * R);
+  const ids = new Set(); if (verK === 'qt') qtPages(cv).forEach((c, n) => { const pg = document.createElement('div'); pg.className = 'vpPg'; pg.id = 'vp' + (n + 1); const im = new Image(); im.src = c.toDataURL('image/jpeg', .92); pg.appendChild(im); box.appendChild(pg); }); else pages.forEach(([a0, a1], n) => { const c = document.createElement('canvas'); c.width = cv.width; c.height = Math.ceil((a1 - a0) * R); c.getContext('2d').drawImage(cv, 0, a0 * R, cv.width, (a1 - a0) * R, 0, 0, cv.width, (a1 - a0) * R);
     const pg = document.createElement('div'); pg.className = 'vpPg'; pg.id = 'vp' + (n + 1); const im = new Image(); im.src = c.toDataURL('image/jpeg', .92); pg.appendChild(im);
     cv._lk.filter(l => l.y0 >= a0 && l.y0 < a1).forEach(l => { const k = document.createElement('a'); k.href = '#tk-' + l.a.tk[0]; k.className = 'vpLk'; k.title = '看票';
       k.style.top = ((l.y0 - a0) / (a1 - a0) * 100) + '%'; k.style.height = ((Math.min(l.y1, a1) - l.y0) / (a1 - a0) * 100) + '%'; pg.appendChild(k); l.pg = n + 1; });
