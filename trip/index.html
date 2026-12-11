@@ -399,8 +399,20 @@ header.top{margin:8px 8px 0;border-radius:10px}
   #trips .tra{order:3;flex:1 1 100%;flex-wrap:wrap;gap:6px}#trips .tra .sm{flex:1 1 auto!important;width:auto!important;white-space:nowrap;height:32px;padding:0 10px;font-size:13px}
   #trips .trh .dX{order:2}}
 @media (max-width:420px){header.top .mini .clrT{display:none}}
-/* 手机：每天摘要卡 + 整屏弹出编辑 */
+/* 每天摘要卡 + 弹出编辑（手机整屏；电脑居中弹窗） */
 #days .day .dh .dDone{display:none}
+#shBg{display:none}
+html.sheetOn,html.sheetOn body{overflow:hidden!important}
+html.sheetOn #shBg{display:block;position:fixed;inset:0;z-index:899;background:rgba(15,23,42,.45)}
+#days .day.sheet .dh .fold{display:none}
+#days .day.sheet .dh .dDone{display:inline-flex;align-items:center;order:-1;height:30px;padding:0 12px;border-radius:8px;border:0;background:var(--b);color:#fff;font-weight:700;font-size:14px;margin-right:4px;cursor:pointer}
+html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn .toast{z-index:1000!important}
+@media (min-width:601px){
+  #days .day.sheet{position:fixed!important;top:3vh!important;left:0!important;right:0!important;bottom:auto!important;margin:0 auto!important;width:min(900px,96vw)!important;max-width:none!important;max-height:94vh;
+    overflow-y:auto;overscroll-behavior:contain;z-index:900;background:#fff;border-radius:12px!important;box-shadow:0 20px 60px rgba(15,23,42,.35);padding:0 16px 20px!important}
+  #days .day.sheet .dh{position:sticky;top:0;z-index:5;background:#fff;margin:0 -16px 8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+  html.sheetOn #apkP,html.sheetOn #qeP{position:fixed!important;top:8vh!important;left:0!important;right:0!important;bottom:auto!important;margin:0 auto!important;max-height:84vh!important;overflow:auto;box-shadow:0 20px 60px rgba(15,23,42,.4)!important}
+}
 @media (max-width:600px){
   #dayNav .dnb{display:none!important}
   #days .day.folded{padding:8px 10px!important;margin-bottom:6px}
@@ -415,6 +427,7 @@ header.top{margin:8px 8px 0;border-radius:10px}
   #days .day.sheet .dh .dDone{display:inline-flex;align-items:center;order:-1;height:30px;padding:0 12px;border-radius:8px;border:0;background:var(--b);color:#fff;font-weight:700;font-size:14px;margin-right:4px;cursor:pointer}
   html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn #toast,html.sheetOn .toast{z-index:1000!important}
   html.sheetOn .tot{display:none}
+  html body #days .day .aline .gname{font-size:13px!important;font-weight:700;color:#111}html body #days .day .aline textarea.gwrap{line-height:1.4;padding:5px 7px!important}
   html.sheetOn #apkP,html.sheetOn #qeP{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-height:72vh;overflow:auto;border-radius:14px 14px 0 0!important;box-shadow:0 -8px 30px rgba(15,23,42,.25)!important}
 }
 .afind b{flex:none!important;white-space:nowrap}.afind span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -508,7 +521,8 @@ header.top{margin:8px 8px 0;border-radius:10px}
 #days .gdseg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 #days .gdseg button{border:0;border-radius:0;background:#fff;color:var(--mut);font-size:12.5px;padding:3px 10px;min-height:0;cursor:pointer}
 #days .gdseg button+button{border-left:1px solid var(--line)}#days .gdseg button.on{background:var(--b);color:#fff}
-#days .gdc{font-size:13px;margin-left:auto}#days .gdh{flex-basis:100%;margin:0}
+#days .gdc{font-size:13px;margin-left:auto}.gdc.gdcst{color:var(--mute);font-weight:600;font-size:12px}.gdin{color:var(--mute);font-size:12px}
+#br tr.cst td{color:var(--mute);font-size:12px;border-top:1px dashed var(--line)}#days .gdh{flex-basis:100%;margin:0}
 #days .gdf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--mut)}
 #days .gdf .gdi{width:62px}#days .gdf .gdp{width:80px}#days .gdf .gdname{flex:1 1 200px}#days .gdf .gdtel{flex:0 1 150px}
 #xfer .xck{display:flex;align-items:center;gap:5px;font-size:12.5px;margin:4px 0 0;cursor:pointer;color:var(--ink)}
@@ -968,7 +982,7 @@ document.addEventListener('click', e => { const h = e.target.closest('#gsec .gsh
 function gdM(G) { G = G || {}; return G.m != null ? G.m : G.same ? 'same' : ((G.n || '').trim() || num(G.p) || (G.addr || '').trim()) ? 'own' : ''; }
 // 住宿确定后：一行看清（酒店、房价、间数、地址电话、司导房），点「重新编辑」才能改
 function hotelDone(d, c) { const h = d.hotel, G = d.gd || {}, m = gdM(G), r = num(h.r) || defRooms();
-  const gd = m === 'same' ? `司导房：司客同住${G.s === 'ded' ? '（抵扣房费）' : ''}` : m === 'own' ? `司导房：另住 ${esc(G.n || '酒店未填')}${c.gd ? ' · ' + money(c.gd) : ''}` : '';
+  const gd = m === 'same' ? `司导房：司客同住${G.s === 'ded' ? '（抵扣房费）' : ''}` : m === 'own' ? `司导房：另住 ${esc(G.n || '酒店未填')}${c.gdc ? ' · ' + gdLbl(c) : ''}` : '';
   return `<div class="hok"><div class="hokL"><b>🏨 ${esc(h.n || '（没填酒店名）')}</b><span>${h.p !== '' ? `NZ$${num(h.p).toLocaleString('en')}/间 × ${r} 间 = <b>${money(num(h.p) * r)}</b>` : '<span class="aw">房价没填</span>'}</span>
     ${h.addr || h.tel ? `<small>${esc([h.addr, h.tel].filter(Boolean).join(' · '))}</small>` : ''}${gd ? `<small>${gd}</small>` : ''}</div>
     <button type="button" class="sm" data-hk="edit">✎ 重新编辑</button></div>`; }
@@ -981,6 +995,7 @@ function hxHtml(d) { const L = d.hx || [], lst = `hlp-${d.to && HLIB.some(h => h
       <div class="line h"><input data-x2="n" value="${esc(h.n)}" placeholder="酒店名称" list="${lst}" aria-label="酒店名称"><input data-x2="p" type="number" min="0" inputmode="decimal" value="${esc(h.p)}" placeholder="每间每晚" aria-label="每间每晚价格"><input data-x2="r" type="number" min="0" inputmode="numeric" value="${esc(h.r)}" placeholder="1间" aria-label="房间数"><span class="hr hint hxs" style="margin:0;text-align:right">${h.p !== '' ? money(hxCost(h)) : ''}</span><span></span></div>
       <div class="line ha"><input data-x2="addr" value="${esc(h.addr || '')}" placeholder="地址（选库里的酒店自动带出）" aria-label="酒店地址"><input data-x2="tel" value="${esc(h.tel || '')}" placeholder="电话" aria-label="酒店电话"><span></span></div></div>`).join('')
     + `<button type="button" class="sm hxadd" data-hxk="add" title="同一晚客人分住几家酒店时用">＋ 再加一家酒店</button>`; }
+const gdLbl = c => c.gdc ? (gdIn() ? `成本 ${money(c.gdc)} · 包车已含` : money(c.gd)) : '';
 function gdHtml(d, c, to) { const G = d.gd || {}, m = gdM(G), v = k => esc(G[k] ?? '');
   const seg = [['none', '无'], ['same', '司客同住'], ['own', '另住酒店']].map(([k, t]) => `<label class="gdck"><input type="checkbox" data-gm="${k}"${(m || 'none') === k ? ' checked' : ''}> ${t}</label>`).join('');
   const rp = `<input class="gdi" data-g2="r" type="number" min="0" inputmode="numeric" value="${v('r')}" placeholder="${defGd(d)}" aria-label="司导房间数"> 间 × NZ$<input class="gdi gdp" data-g2="p" type="number" min="0" inputmode="decimal" value="${v('p')}" placeholder="${m === 'same' && d.hotel.p ? d.hotel.p : '房价'}" aria-label="司导房每间每晚">/晚`;
@@ -990,7 +1005,8 @@ function gdHtml(d, c, to) { const G = d.gd || {}, m = gdM(G), v = k => esc(G[k] 
       ${sb === 'ded' ? `<span class="gdded">司导每晚分摊 NZ$<input class="gdi gdp" data-g2="dp" type="number" min="0" inputmode="decimal" value="${v('dp')}" placeholder="金额" aria-label="司导每晚分摊金额">，从客人房费里扣</span>` : ''}</div>`; }
   if (m === 'own') body = `<div class="gdf"><input class="gdname" data-g2="n" value="${v('n')}" placeholder="司导住的酒店" aria-label="司导房酒店" list="hlp-${d.to && HLIB.some(h => h.k === d.to) ? d.to : 'all'}">${rp}</div>
  <div class="gdf"><input class="gdname" data-g2="addr" value="${v('addr')}" placeholder="地址（可不填）" aria-label="司导房地址"><input class="gdtel" data-g2="tel" value="${v('tel')}" placeholder="电话（可不填）" aria-label="司导房电话"><a class="sm btnlink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(((G.n || d.hotel.n || '') + ' ' + (to ? to.en : '') + ' New Zealand').trim())}">查地址</a></div>`;
-  return `<div class="gdw"><span class="gdt">司导房</span>${seg}${c.gd ? `<b class="gdc hr2">${money(c.gd)}</b>` : '<b class="gdc hr2"></b>'}${m === 'same' && d.hotel.n ? `<span class="hint gdh">同住 ${esc(d.hotel.n)}</span>` : ''}</div>${body}`; }
+  return `<div class="gdw"><span class="gdt">司导房</span>${seg}<label class="gdck gdin" title="整单通用：勾上 = 包车价里已经含司导住宿，司导房只记成本给核算看，不加进报价；不勾 = 司导房另外加进报价"><input type="checkbox" data-gdin${gdIn() ? ' checked' : ''}> 包车已含</label><b class="gdc hr2${gdIn() ? ' gdcst' : ''}">${gdLbl(c)}</b>${m === 'same' && d.hotel.n ? `<span class="hint gdh">同住 ${esc(d.hotel.n)}</span>` : ''}</div>${body}`; }
+document.addEventListener('change', e => { const b = e.target.closest('#days [data-gdin]'); if (!b) return; S.g.gdIn = b.checked; renderAll(); save(); toast(b.checked ? '包车已含司导住宿：司导房只记成本，不加进报价' : '司导房另外加进报价'); });
 document.addEventListener('change', e => { const b = e.target.closest('#days [data-gs]'); if (!b) return; const d = S.days[+b.closest('.day').dataset.i];
   d.gd = d.gd || {}; d.gd.s = b.dataset.gs; renderAll(); save(); });
 document.addEventListener('change', e => { const b = e.target.closest('#days [data-gm]'); if (!b) return; const card = b.closest('.day'), d = S.days[+card.dataset.i];
@@ -1155,28 +1171,30 @@ const fmtMin = m => m == null || m === '' ? '' : (m >= 60 ? `${Math.floor(m / 60
 const placeKey = t => { t = String(t || '').trim(); const p = D.places.find(p => p.n === t || p.en.toLowerCase() === t.toLowerCase() || p.k === t); return p ? p.k : t; };
 
 // ---- 计算 ----
+const gdIn = () => !S || !S.g || S.g.gdIn !== false;   // 包车价已含司导住宿（默认是）
 function dayCost(d) {
   const rooms = d.hotel.r === '' ? defRooms() : num(d.hotel.r);
   let hotel = num(d.hotel.p) * rooms + (d.hx || []).reduce((s, h) => s + hxCost(h), 0);
   const acts = d.acts.filter(a => a.inc).reduce((s, a) => s + actCost(a), 0);
   const other = d.other.reduce((s, o) => s + num(o.amt), 0), cross = crossCost(d), G = d.gd || {};
-  const gm = gdM(G); let gd = 0;
-  if (gm === 'own') gd = num(G.p) * ((G.r ?? '') === '' ? defGd(d) : num(G.r));
-  else if (gm === 'same' && G.s === 'ded') { gd = Math.min(num(G.dp), hotel); hotel -= gd; }
-  return { hotel, acts, other, cross, gd, sum: hotel + acts + other + cross + gd };
+  const gm = gdM(G); let gdc = 0;
+  if (gm === 'own') gdc = num(G.p) * ((G.r ?? '') === '' ? defGd(d) : num(G.r));
+  else if (gm === 'same' && G.s === 'ded') { gdc = Math.min(num(G.dp), hotel); hotel -= gdc; }
+  const gd = gdIn() ? 0 : gdc;   // gd = 加进报价的司导房；gdc = 司导房实际成本（给核算看）
+  return { hotel, acts, other, cross, gd, gdc, sum: hotel + acts + other + cross + gd };
 }
 function totals() {
   const n = S.days.length, cp = carPrice(), cars = carsN();
   const tw = two(), dS = tw ? daysS() : n, dN = tw ? daysN() : 0, cpN = carPriceN(), carsN2 = carsNN();
   const carS = dS * cp * cars, carN = tw ? dN * cpN * carsN2 : 0, car = carS + carN;
-  let hotel = 0, acts = 0, other = 0, nights = 0, tix = 0, gd = 0, gdN = 0;
-  S.days.forEach(d => { const c = dayCost(d); hotel += c.hotel; acts += c.acts; other += c.other; tix += c.cross; gd += c.gd; if (c.gd) gdN++; if (c.hotel) nights++; });
+  let hotel = 0, acts = 0, other = 0, nights = 0, tix = 0, gd = 0, gdN = 0, gdc = 0, gdcN = 0;
+  S.days.forEach(d => { const c = dayCost(d); hotel += c.hotel; acts += c.acts; other += c.other; tix += c.cross; gd += c.gd; if (c.gd) gdN++; gdc += c.gdc; if (c.gdc) gdcN++; if (c.hotel) nights++; });
   const extra = num(S.x.deadhead) + xferFee('pk') + xferFee('dp') + num(S.x.other);
   const auto = car + hotel + acts + other + extra + tix + gd;
   const manual = (S.g.cat === '其他' && num(S.g.manual) > 0) ? num(S.g.manual) : 0;
   const total = manual || auto;
   const r = num(S.x.round) || 1, pp = pax() ? Math.ceil(total / pax() / r) * r : 0;
-  return { n, cp, cars, car, hotel, acts, other, extra, auto, manual, total, pp, nights, tw, dS, dN, cpN, carsN2, carS, carN, tix, gd, gdN };
+  return { n, cp, cars, car, hotel, acts, other, extra, auto, manual, total, pp, nights, tw, dS, dN, cpN, carsN2, carS, carN, tix, gd, gdN, gdc, gdcN };
 }
 
 // ---- 画页面 ----
@@ -1344,11 +1362,15 @@ function aSum(a) { if (a.u) return `每单 <b>${money(num(a.a))}</b>`;
 document.addEventListener('click', e => { document.querySelectorAll('details.dmenu[open]').forEach(m => { if (!m.contains(e.target)) m.open = false; }); });
 // ---- 手机（≤600px）：每天一张摘要卡，点一天就在当前页面整屏弹出这一天，改完点「完成」回到原位置 ----
 const MOBQ = matchMedia('(max-width:600px)'), isMob = () => MOBQ.matches; let MOPEN = -1;
+const POPK = 'nz-custom-daypop', popM = () => isMob() || localStorage.getItem(POPK) !== '0';
+addEventListener('keydown', e => { if (e.key !== 'Escape' || MOPEN < 0) return; const ap = $('#apkP'), qe = $('#qeP');
+  if ((ap && ap.style.display === 'block') || (qe && qe.style.display === 'block') || document.querySelector('dialog[open]') || document.querySelector('.dmenu[open]')) return; dayDone(); }, true);
+document.addEventListener('click', e => { if (e.target.id === 'shBg') dayDone(); });
 MOBQ.addEventListener('change', () => { MOPEN = -1; renderDays(); });
-function dayOpen(i) { if (isMob()) { MOPEN = i; renderDays(); } else { S.days[i].fold = false; renderDays(); save(); } }
+function dayOpen(i) { if (popM()) { MOPEN = i; renderDays(); } else { S.days[i].fold = false; renderDays(); save(); } }
 function dayDone() { const i = MOPEN; MOPEN = -1; renderDays(); const c = document.querySelector(`#days .day[data-i="${i}"]`);
   if (c) { c.scrollIntoView({ block: 'center' }); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1200); } }
-function renderDays() { const mob = isMob(); if (MOPEN >= S.days.length) MOPEN = -1;
+function renderDays() { const mob = popM(); if (!$('#shBg')) document.body.insertAdjacentHTML('beforeend', '<div id="shBg"></div>'); if (MOPEN >= S.days.length) MOPEN = -1;
   const old = document.querySelector('#days .day.sheet'), keep = old ? old.scrollTop : 0;
   $('#days').innerHTML = S.days.map((d, i) => { const fd = mob ? i !== MOPEN : d.fold;
     const c = dayCost(d), dm = dayMin(d), hh = dayHint(d), isLast = i === S.days.length - 1;
@@ -1417,10 +1439,11 @@ function renderTot() { setTimeout(renderSFolds);
     : [[`包车 ${veh().n} ${t.n} 天 × ${money(t.cp)}${t.cars > 1 ? ' × ' + t.cars + ' 辆' : ''}`, t.car]]), ['跨岛机票 / 船票', t.tix], [`住宿 ${t.nights} 晚`, t.hotel], [`司导住宿 ${t.gdN} 晚`, t.gd], ['已含活动', t.acts], ['其他（每天）', t.other], ['空驶 / 接送机 / 服务费', t.extra]];
   $('#br').innerHTML = rows.filter(x => x[1]).map(x => `<tr><td>${esc(x[0])}</td><td>${money(x[1])}</td></tr>`).join('')
     + (t.manual ? `<tr><td>自动算出的合计（仅供参考）</td><td>${money(t.auto)}</td></tr>` : '')
-    + `<tr class="t"><td>合计（${pax()} 人）${t.manual ? '· 手动报价' : ''}</td><td>${money(t.total)}</td></tr>` + (t.pp ? `<tr><td>人均${num(S.x.round) > 1 ? '（已取整）' : ''}</td><td>${money(t.pp)}</td></tr>` : '');
+    + `<tr class="t"><td>合计（${pax()} 人）${t.manual ? '· 手动报价' : ''}</td><td>${money(t.total)}</td></tr>` + (t.pp ? `<tr><td>人均${num(S.x.round) > 1 ? '（已取整）' : ''}</td><td>${money(t.pp)}</td></tr>` : '')
+    + (gdIn() && t.gdc ? `<tr class="cst"><td>核算：司导房成本 ${t.gdcN} 晚（包车已含，不在合计里）</td><td>${money(t.gdc)}</td></tr><tr class="cst"><td>核算：包车扣掉司导房后</td><td>${money(t.car - t.gdc)}</td></tr>` : '');
   $('#priceHint').textContent = `活动价 = 报价系统「我们报价」（${D.rule}，${D.priceDate} 价格），可直接改。人民币按 ${D.rate.date} 汇率 1 NZD ≈ ${r} 元估算。`;
   document.querySelectorAll('.day').forEach(el => { const d = S.days[+el.dataset.i]; if (!d) return; const c = dayCost(d);
-    el.querySelector('.dsum').textContent = money(c.sum); const h = el.querySelector('.hr'); if (h) h.textContent = c.hotel ? money(c.hotel) : ''; const h2 = el.querySelector('.hr2'); if (h2) h2.textContent = c.gd ? money(c.gd) : '';
+    el.querySelector('.dsum').textContent = money(c.sum); const h = el.querySelector('.hr'); if (h) h.textContent = c.hotel ? money(c.hotel) : ''; const h2 = el.querySelector('.hr2'); if (h2) h2.textContent = gdLbl(c);
     const hh = dayHint(d), dh = el.querySelector('.dhint'); dh.textContent = hh.t; dh.classList.toggle('warn', hh.long); });
 }
 function resizeDays(want, after) { want = Math.round(num(want)); if (!want || want < 1) return;
@@ -1521,7 +1544,7 @@ function guestText(internal) {
       const gm = gdM(G), gp = gm === 'same' ? num(G.p) || num(d.hotel.p) : num(G.p);
       if (gm === 'same') L.push(`　司导房：司客同住${d.hotel.n ? '（' + d.hotel.n + '）' : ''}　${G.s === 'ded' ? (num(G.dp) ? `抵扣房费，司导分摊 ${money(num(G.dp))}（客人房费已减去）` : '抵扣房费，分摊金额未填') : '不另收费'}`);
       else if (gm === 'own') L.push(`　司导房：${(G.n || '').trim() || '酒店未填'}${G.addr ? '（' + G.addr + '）' : ''}${G.tel ? ' ☎ ' + G.tel : ''}${gp ? `　${gr} 间 × ${money(gp)} = ${money(gp * gr)}` : '　房价未填'}`); }
-    if (internal) { const c = dayCost(d); L.push(`　〔住宿 ${money(c.hotel)}${c.gd ? '　司导房 ' + money(c.gd) : ''}　已含活动 ${money(c.acts)}　其他 ${money(c.other)}　小计 ${money(c.sum)}〕`); }
+    if (internal) { const c = dayCost(d); L.push(`　〔住宿 ${money(c.hotel)}${c.gd ? '　司导房 ' + money(c.gd) : c.gdc ? '　司导房成本 ' + money(c.gdc) + '（包车已含）' : ''}　已含活动 ${money(c.acts)}　其他 ${money(c.other)}　小计 ${money(c.sum)}〕`); }
     L.push('');
   });
   L.push('【费用】');
@@ -1529,7 +1552,7 @@ function guestText(internal) {
     if (t.tw) { const cl = [`包车（南岛 ${carNm('s', 1)}）：${t.dS} 天 × ${money(t.cp)}${t.cars > 1 ? ' × ' + t.cars : ''} = ${money(t.carS)}`, `包车（北岛 ${carNm('n', 1)}）：${t.dN} 天 × ${money(t.cpN)}${t.carsN2 > 1 ? ' × ' + t.carsN2 : ''} = ${money(t.carN)}`]; if (firstIsle() === '北岛') cl.reverse(); L.push(...cl); }
     else L.push(`包车：${t.n} 天 × ${money(t.cp)}${t.cars > 1 ? ' × ' + t.cars : ''} = ${money(t.car)}`);
     if (t.tix) L.push(`跨岛机票 / 船票：${money(t.tix)}`);
-    L.push(`住宿：${money(t.hotel)}`); if (t.gd) L.push(`司导住宿：${t.gdN} 晚 = ${money(t.gd)}`); L.push(`已含活动：${money(t.acts)}`);
+    L.push(`住宿：${money(t.hotel)}`); if (t.gd) L.push(`司导住宿：${t.gdN} 晚 = ${money(t.gd)}`); if (gdIn() && t.gdc) L.push(`司导房成本（包车已含，不在合计里）：${t.gdcN} 晚 = ${money(t.gdc)}；包车扣掉司导房后 ${money(t.car - t.gdc)}`); L.push(`已含活动：${money(t.acts)}`);
     if (t.other) L.push(`其他：${money(t.other)}`);
     if (t.extra) L.push(`空驶 / 接送机 / 服务费：${money(t.extra)}`);
     if (xferFee('pk') + xferFee('dp')) L.push(`（其中接送机 ${money(xferFee('pk') + xferFee('dp'))}）`);
@@ -1725,11 +1748,12 @@ function updDayStatus(i) { const c = document.querySelector(`#days .day[data-i="
 function renderDayNav() { const box = $('#dayNav'); if (!box) return; const n = S.days.length;
   const st = S.days.map((d, i) => ({ ok: !!d.ok, t: dayTodo(d, i) })), okN = st.filter(x => x.ok && !x.t.length).length, todoN = st.filter(x => x.t.length).length;
   box.innerHTML = `<div class="dnh"><b>每天进度</b><span class="hint" title="已确定 ${okN} / ${n} 天${todoN ? '，待跟进 ' + todoN + ' 天' : ''}">✓ <b class="g">${okN}</b>/${n}${todoN ? ` · ⚠ <b class="a">${todoN}</b>` : ''}</span>
-    <span class="dnb"><button class="sm" data-dn="open" title="全部展开">全展开</button><button class="sm" data-dn="close" title="全部收起">全收起</button><button class="sm" data-dn="todo"${todoN ? '' : ' disabled'} title="只展开待跟进的天">只看待跟进</button></span></div>
+    <span class="dnb">${popM() ? `<button class="sm" data-dpop="0" title="不用弹窗，每天直接在页面上展开编辑（只影响这台设备）">改成页面展开</button>` : `<button class="sm" data-dn="open" title="全部展开">全展开</button><button class="sm" data-dn="close" title="全部收起">全收起</button><button class="sm" data-dn="todo"${todoN ? '' : ' disabled'} title="只展开待跟进的天">只看待跟进</button><button class="sm" data-dpop="1" title="每天只显示摘要，点一下弹出编辑（只影响这台设备）">改成弹窗编辑</button>`}</span></div>
     <div class="dnc">${st.map((x, i) => `<button class="dc ${x.t.length ? 'todo' : x.ok ? 'ok' : 'no'}" data-dj="${i}" title="${esc(x.t.length ? x.t.join('\n') : x.ok ? '已确定' : '还没确定')}">D${i + 1}${x.t.length ? ` <em>${x.t.length}</em>` : x.ok ? ' ✓' : ''}</button>`).join('')}</div>`; }
 $('#dayNav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.dpop) { localStorage.setItem(POPK, b.dataset.dpop); MOPEN = -1; renderDays(); return toast(b.dataset.dpop === '1' ? '已改成弹窗编辑：点哪一天就弹出那一天' : '已改成页面展开编辑'); }
   if (b.dataset.dn) { S.days.forEach((d, i) => { d.fold = b.dataset.dn === 'close' ? true : b.dataset.dn === 'open' ? false : !dayTodo(d, i).length; }); renderDays(); return save(); }
-  if (b.dataset.dj != null) { const i = +b.dataset.dj; if (isMob()) return dayOpen(i); S.days[i].fold = false; renderDays(); save();
+  if (b.dataset.dj != null) { const i = +b.dataset.dj; if (popM()) return dayOpen(i); S.days[i].fold = false; renderDays(); save();
     const c = document.querySelector(`#days .day[data-i="${i}"]`); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('#days').addEventListener('input', e => { const c = e.target.closest('.day'); if (c) setTimeout(() => updDayStatus(+c.dataset.i)); });
 // 收起的那一天：点卡片任何地方（按钮除外）就展开；展开时点标题栏空白处也能收起
@@ -1737,7 +1761,7 @@ $('#days').addEventListener('click', e => { const sm = e.target.closest('.aline 
 $('#days').addEventListener('click', e => { const c = e.target.closest('.day'); if (!c || e.target.closest('button,input,select,textarea,a,label,summary,.dmenu,.aline,.cmp')) return;
   const d = S.days[+c.dataset.i]; if (!d) return;
   if (c.classList.contains('folded')) dayOpen(+c.dataset.i);
-  else if (e.target.closest('.dh') && !isMob()) { d.fold = true; renderDays(); save(); } });
+  else if (e.target.closest('.dh') && !popM()) { d.fold = true; renderDays(); save(); } });
 // 「客人和车辆」收起 / 展开：收起时只显示重要信息（类别、联系人、人数、日期、车型和车辆数、要注意的问题）
 function renderGFold() { const sec = $('#gsec'); if (!sec) return; const f = !!S.g.foldB, g = S.g;
   sec.classList.toggle('folded', f); $('#gFold').textContent = f ? '▸' : '▾'; $('#gFold').setAttribute('aria-expanded', !f); $('#gFold').title = f ? '展开' : '收起';
@@ -2047,7 +2071,7 @@ document.addEventListener('click', e => {
   if (b.id === 'fitDays') return resizeDays(dateInfo().want);
   if (b.dataset.act === 'pv') return dayPv(i);
   if (b.dataset.act === 'done') return dayDone();
-  if (b.dataset.act === 'fold') { if (isMob()) return MOPEN === i ? dayDone() : dayOpen(i); d.fold = !d.fold; return renderDays(), save(); }
+  if (b.dataset.act === 'fold') { if (popM()) return MOPEN === i ? dayDone() : dayOpen(i); d.fold = !d.fold; return renderDays(), save(); }
   if (b.dataset.act === 'ok') { d.ok = !d.ok; if (d.ok) d.fold = true; renderDays(); save();
     const t = dayTodo(d, i); if (d.ok && t.length) toast(`D${i + 1} 已确定，但还有 ${t.length} 项待跟进`); return; }
   if (b.dataset.act === 'del') { if (S.days.length > 1) S.days.splice(i, 1); else S.days = [blankDay()]; syncEnd(); return renderAll(); }
@@ -2534,8 +2558,8 @@ let pvT = 0; const schedPreview = () => { cancelAnimationFrame(pvT); pvT = reque
 $('#pv').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; e.stopPropagation(); goEdit(b.dataset.go); });
 function goEdit(k) { let el = null, focus = null;
   const m = k.match(/^(\d+)(?::(\w+))?$/);
-  if (isMob()) { const dl = $("#pv") && $("#pv").closest("dialog"); if (dl && dl.open) dl.close(); }
-  if (m) { if (isMob() && MOPEN !== +m[1]) { MOPEN = +m[1]; renderDays(); } const c = document.querySelector(`.day[data-i="${m[1]}"]`); if (!c) return;
+  if (popM()) { const dl = $("#pv") && $("#pv").closest("dialog"); if (dl && dl.open) dl.close(); }
+  if (m) { if (popM() && MOPEN !== +m[1]) { MOPEN = +m[1]; renderDays(); } const c = document.querySelector(`.day[data-i="${m[1]}"]`); if (!c) return;
     const q = { from: '[data-f=from]', text: '[data-f=text]', hotel: '[data-h=n]', acts: '[data-find]', sch: '[data-add=sch], .sec button' }[m[2]];
     focus = q ? c.querySelector(q) : null; el = focus ? (focus.closest('.sec, .row2, .grid, label, div') || focus) : c;
     if (!focus) el = c; }
