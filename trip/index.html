@@ -114,6 +114,9 @@ label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:3px}
 .add select{flex:1 1 220px;width:auto}
 .ahead{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:6px}
 .sub{font-size:12px;color:var(--mute);grid-column:1/-1;margin-top:-2px}
+.sub.apx{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.sub.apx label{color:var(--ink);margin-right:2px}
+.sub.apx input{width:46px;min-height:22px;height:22px;padding:0 4px;font-size:12px}.sub.apx .apxT{margin-left:4px}
+.sub.apx.need .apxT{color:#b45309;font-weight:600}.sub.apx.need input{border-color:#f59e0b;background:#fffbeb}
 .tot{position:fixed;left:0;right:0;bottom:0;background:#1d1d1f;color:#fff;z-index:5}
 .tot .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .tot span{font-size:13px;opacity:.85;white-space:nowrap}.tot b{font-size:20px;white-space:nowrap}
@@ -215,7 +218,7 @@ header.top h1{padding-right:190px}
 #roster{padding:4px 8px;margin-top:4px}
 #roster .rh b{font-size:12.5px}#roster .rh .hint{font-size:11.5px}#roster .rh .tg{min-height:22px;padding:0 8px;font-size:12px}
 #roster .pr{padding:2px 0;gap:2px 4px;grid-template-columns:20px minmax(0,1.6fr) 56px 56px 66px auto 22px}
-#roster .pr .f{gap:0}#roster .pr .f small{font-size:10px;line-height:1.2}
+#roster .pr .f{gap:0}#roster .pr .f small{font-size:11px;line-height:1.2}
 #roster .pr input,#roster .pr select{padding:1px 4px;font-size:12.5px;min-height:0;height:24px;border-radius:5px}
 #roster .pr .no{font-size:11px}
 #roster .pr .dt{min-height:24px;height:24px;padding:0 6px;font-size:11.5px}
@@ -232,14 +235,14 @@ header.top h1{padding-right:190px}
 /* 详情：一行排开，小标题放在框左边，全部小号 */
 #roster .pr .pd{display:flex;flex-wrap:wrap;gap:3px 10px;padding:3px 6px;margin:1px 0 2px}
 #roster .pr .pd .f{flex-direction:row;align-items:center;gap:3px;flex:0 1 auto}
-#roster .pr .pd .f small{font-size:10.5px;white-space:nowrap;color:var(--mute)}
+#roster .pr .pd .f small{font-size:11px;white-space:nowrap;color:var(--mute)}
 #roster .pr .pd input,#roster .pr .pd select{height:22px;font-size:12px;padding:0 4px}
 #roster .pr .pd input[type=date]{width:118px}#roster .pr .pd [data-p=pp]{width:110px}#roster .pr .pd [data-p=tel]{width:130px}
 #roster .pr .pd .fo{flex:1 1 180px}#roster .pr .pd .fo input{width:100%}
 /* 资料按钮：小胶囊，› 箭头打开时转下；灰=没填，橙=填了一部分，绿=4 项都填了 */
 #roster .pr .dt2{display:inline-flex;align-items:center;gap:3px;height:22px;min-height:0;padding:0 8px 0 6px;border-radius:999px;font-size:11.5px;line-height:1;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
 #roster .pr .dt2 i{font-style:normal;font-size:13px;display:inline-block;transition:transform .15s}
-#roster .pr .dt2 em{font-style:normal;font-size:10.5px;opacity:.8;margin-left:1px}
+#roster .pr .dt2 em{font-style:normal;font-size:11px;opacity:.8;margin-left:1px}
 #roster .pr .dt2.none{border:1px dashed #c3cfd3;color:var(--mute);background:#fff}
 #roster .pr .dt2.part{border:1px solid #f0cf8f;color:#a8620a;background:#fff8ea}
 #roster .pr .dt2.full{border:1px solid #b7dcc2;color:var(--ok);background:#eef8f1}
@@ -261,7 +264,7 @@ header.top h1{padding-right:190px}
 #carHint{font-size:11px;line-height:1.35;margin-top:2px}
 /* 出发那一排日期：小号 */
 .grid.dates{gap:3px 6px;padding:4px 6px;margin-top:4px;border-radius:7px}
-.grid.dates label{font-size:11px;margin:0 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grid.dates label small{font-size:10px;opacity:.75}
+.grid.dates label{font-size:11px;margin:0 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grid.dates label small{font-size:11px;opacity:.75}
 .grid.dates input{height:24px;padding:0 4px;font-size:12px;border-radius:5px}
 #dateHint{font-size:11px;margin-top:2px;line-height:1.35}#dateHint button{min-height:0;height:20px;padding:0 6px;font-size:11px}
 #roster .rh .rexp{min-height:22px;height:22px;padding:0 8px;font-size:12px;margin-left:auto;color:var(--b)}#roster .rh .rexp+.tg{margin-left:4px}
@@ -330,6 +333,7 @@ header.top{margin:8px 8px 0;border-radius:10px}
 #days .day label{font-size:11px!important;margin:0 0 1px!important;line-height:1.3}
 #days .day input,#days .day select{height:28px!important;min-height:0!important;padding:0 7px!important;font-size:13px!important;border-radius:6px}
 #days .day input[type="time"]{padding:0 4px!important}
+#days .day textarea.gwrap{resize:none;overflow:hidden;line-height:1.35;padding:4px 7px!important;min-height:28px!important;white-space:normal}
 #days .day textarea{font-size:13px!important;padding:5px 7px!important;min-height:0!important;line-height:1.45}
 #days .day .row2{gap:4px 6px!important}
 #days .day .dhint{font-size:11px!important;margin:2px 0 0!important;line-height:1.35}
@@ -338,14 +342,14 @@ header.top{margin:8px 8px 0;border-radius:10px}
 #days .day .sec>b{font-size:12px;display:inline-block;margin-bottom:2px}
 #days .day .sec>.hint{font-size:11px}
 #days .day .line{gap:4px!important;margin:3px 0!important}
-#days .day .ahead{font-size:10.5px!important;margin:0!important}
+#days .day .ahead{font-size:11px!important;margin:0!important}
 #days .day .add{gap:4px!important;margin-top:3px!important}
 #days .day .add button,#days .day .sm{height:24px!important;min-height:0!important;padding:0 8px!important;font-size:12px!important}
 #days .day .add input,#days .day .add select{height:26px!important}
 #days .day .chip{height:24px!important;min-height:0;padding:0 8px!important;font-size:12px!important}
 #days .day .x{width:24px;height:24px;min-height:0;font-size:15px}
 #days .day .sub{font-size:11px!important;margin-top:1px!important}
-#days .day .legs{font-size:10.5px}
+#days .day .legs{font-size:11px}
 /* 段落标题和「加一项」按钮排在同一行（没有内容时省一行） */
 #days .day .sec{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
 #days .day .sec>*{flex:1 1 100%}#days .day .sec>b,#days .day .sec>.hint{flex:0 0 auto;margin-bottom:0}
@@ -367,7 +371,7 @@ header.top{margin:8px 8px 0;border-radius:10px}
 #days .day .okb.on{background:#16a34a!important;color:#fff!important}
 #days .day.okd:not(.folded){border-left-color:#16a34a}
 #days .day .sec.fu input{flex:1 1 100%}
-#days .day .sec.fu>.hint{font-size:10.5px}
+#days .day .sec.fu>.hint{font-size:11px}
 #dayNav{padding:6px 10px!important;margin-bottom:8px!important}
 #dayNav .dnh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#dayNav .dnh>b{font-size:13px}
 #dayNav .dnh .hint{margin:0;font-size:12px}#dayNav .g{color:#15803d}#dayNav .a{color:#b45309}
@@ -533,7 +537,7 @@ header.top{margin:8px 8px 0;border-radius:10px}
 #gsec .gsub[data-sub="o"] .cat,#gsec .gsub[data-sub="o"] .catrow{gap:4px 10px;margin:0}
 #gsec .gsub[data-sub="o"] .grid{gap:3px 10px;margin-top:4px}
 #gsec .gsub[data-sub="o"] #g_no{font-size:13px;line-height:26px}
-#gsec .gsub[data-sub="o"] .pm{font-size:10.5px}
+#gsec .gsub[data-sub="o"] .pm{font-size:11px}
 .gclr{margin-left:auto;flex:none;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:6px;font-size:11.5px;padding:1px 8px;min-height:0;height:22px;cursor:pointer}
 .gclr:hover,.day [data-clr="day"]:hover{color:#b91c1c;border-color:#fca5a5}
 #gsec .gsh .gss{flex:1}.rhd .gclr{margin-left:8px}
@@ -638,9 +642,77 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
 #apkP .apkNb em{margin-left:auto;font-style:normal;font-weight:400;font-size:12px;color:var(--mut);white-space:nowrap}
 #apkP .apkO{display:flex;gap:10px;width:100%;padding:6px 8px;border:0;border-radius:6px;background:none;text-align:left;cursor:pointer;font-size:13px;min-height:0;color:var(--ink)}
 #apkP .apkO:hover{background:#eef6f7}
+#days .day .add .aadd{flex:none;height:30px;min-height:0;padding:0 10px;font-size:12.5px;white-space:nowrap;width:auto}
+.afind{flex:1 1 0;display:flex;align-items:center;gap:8px;min-width:0;text-align:left;border:1px dashed var(--b);background:#f5fbfc;color:var(--b);border-radius:8px;padding:0 10px;height:30px;min-height:0;font-size:13px;cursor:pointer}
+.afind b{white-space:nowrap}.afind span{color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.afind:hover{background:#eaf5f7}
+#apkP .fBdg{display:inline-block;font-size:11px;line-height:16px;border-radius:4px;padding:0 4px;background:#eef6f7;color:var(--b);margin-right:5px;font-weight:500;white-space:nowrap;vertical-align:1px}
+#apkP .fBs{background:#f0fdf4;color:#15803d}#apkP .fBf{background:#fef9c3;color:#854d0e}#apkP .fBm{background:#f1f5f9;color:#475569}
+#apkP .fPl{font-size:11px;color:var(--mute);margin-left:6px;font-weight:400;white-space:nowrap}
+#apkP .apkO small{display:block;font-size:11.5px;color:var(--mute);font-weight:400}
+#apkP .fSec{padding:6px 12px;font-size:12px;color:var(--mute);background:#f8fafc;border-bottom:1px solid #f1f5f9}
+#apkP .fNote{margin:0;padding:6px 12px;font-size:12px;color:#b45309}
+#apkP .fman{display:block;width:calc(100% - 20px);margin:8px 10px 10px;border:1px dashed #cbd5e1;background:#fff;border-radius:8px;padding:6px;min-height:0;color:var(--ink);font-size:13px;cursor:pointer}
+#apkP .fman:hover{background:#f8fafc}
+#apkP.find{width:min(760px,94vw)}
+/* 确定（已订好）/ 重新编辑 */
+#days .day .hsec>b{display:inline-flex;align-items:center;gap:6px}
+#days .day .sec>.okbtn{flex:0 0 auto!important;margin-left:auto!important}#days .day .okbtn{float:none;width:auto!important;display:inline-flex;align-items:center;margin-left:8px;vertical-align:middle;height:22px;min-height:0;padding:0 8px;font-size:12px;border-color:#16a34a;color:#15803d;background:#f0fdf4;font-weight:600}
+#days .day .okbtn:hover{background:#dcfce7}
+#days .day .okt{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:#16a34a;border-radius:9px;padding:1px 7px}
+#days .day .hok{display:flex;align-items:center;gap:10px;margin-top:4px;padding:6px 10px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:8px}
+#days .day .hok .hokL{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:13px}
+#days .day .hok .hokL small{flex-basis:100%;color:var(--mute);font-size:11.5px}#days .day .hok .aw{color:#b45309}
+#days .day .hx.hxe{margin-top:6px;padding:4px 6px 2px;border:1px dashed #cbd5e1;border-radius:8px}
+#days .day .hxT{display:flex;align-items:center;gap:6px;font-size:12.5px}#days .day .hxT .okbtn{margin-left:auto}
+#days .day .hxT .hxdel{height:22px;min-height:0;padding:0 8px;font-size:12px;color:#b91c1c;width:auto}
+#days .day .sec>.hxadd{flex:0 0 auto!important}#days .day .hxadd{display:inline-flex;width:auto!important;height:24px;min-height:0;padding:0 10px;font-size:12px;margin-top:5px;border-style:dashed}
+#days .day .hok.hx{margin-top:4px}#days .day .hx .ha input{border:1px solid var(--line)!important;background:#fff!important;border-radius:6px}
+#days .day .hok button{flex:none;height:24px;min-height:0;padding:0 9px;font-size:12px}
+/* 活动：编号 + 收起成一行 */
+#days .day .aline .anm .atg{flex:none;width:18px;height:20px;min-height:0;padding:0;border:0;background:none;color:var(--b);font-size:12px;cursor:pointer}
+#days .day .aline .ano{flex:none;min-width:17px;height:17px;border-radius:9px;background:var(--b);color:#fff;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-right:2px;cursor:pointer}
+#days .day .aline.aopt .ano{background:#94a3b8}
+#days .day .aline>.asum{display:none}
+#days .day .aline.ac>[data-a=a],#days .day .aline.ac>[data-a=c],#days .day .aline.ac>.sub{display:none}
+#days .day .aline.ac>.asum{display:flex;align-items:baseline;gap:4px;grid-column:2/4;font-size:12px;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:flex-end}
+#days .day .aline.ac>.asum small{color:var(--mute)}#days .day .aline .asum .aw{color:#b45309}
+#days .day .aline.ac{padding:2px 0;border-bottom:1px dashed #eef2f4;margin-top:0}
+#days .day .aline:not(.ac){background:#fbfdfe;border:1px solid #e6eef0;border-radius:8px;padding:4px 6px;margin:3px 0}
+#days .day .aline .aord{display:inline-flex;gap:1px;margin-left:2px}#days .day .aline .aord button{width:18px;height:20px;min-height:0;padding:0;border:1px solid var(--line);background:#fff;border-radius:4px;font-size:11px;cursor:pointer;color:var(--b)}
+#days .day .aline .aord button:disabled{opacity:.3;cursor:default}
+@media(max-width:600px){#days .day .sec .aline.ac{grid-template-columns:minmax(0,1fr) auto 28px}#days .day .aline.ac>.anm{grid-column:1/3}#days .day .aline.ac>.asum{grid-column:1/2;justify-content:flex-start;order:3}#days .day .sec .aline.ac>.incw{grid-column:2/4;order:4;justify-content:flex-end}#days .day .aline.ac .incw .chip{height:22px;min-height:0;padding:0 8px;width:auto;flex:none}}
+#days .day .asec>b{display:flex;align-items:center;width:100%}#days .day .asec .incw{gap:3px;flex-wrap:nowrap}#days .day .asec>b .acnt{font-weight:400;font-size:11.5px;color:var(--mute);margin-left:8px}
+#days .day .asec .aall{display:inline-flex;gap:4px;margin-left:auto}#days .day .asec .aall button{height:20px;min-height:0;padding:0 6px;font-size:11px}
+/* 每天标题栏：⋯ 菜单 */
+#days .day .dmenu{position:relative}#days .day .dmenu>summary{list-style:none;cursor:pointer;height:24px;min-width:26px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;background:#fff;font-weight:700;padding:0 6px}
+#days .day .dmenu>summary::-webkit-details-marker{display:none}
+#days .day .dmenu .dmP{position:absolute;right:0;top:28px;z-index:30;background:#fff;border:1px solid #d5e3e6;border-radius:10px;box-shadow:0 10px 24px rgba(15,23,42,.16);padding:6px;display:flex;flex-direction:column;gap:3px;min-width:130px}
+#days .day .dmenu .dmP button{justify-content:flex-start;text-align:left;width:100%}#days .day .dmenu .dmP .dl{color:#b91c1c}
+.cmp{display:inline-grid;grid-template-columns:repeat(4,auto);gap:0;align-items:stretch;font-size:12px;line-height:1.25;border:1px solid #e2e8f0;border-radius:6px;overflow:hidden;background:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cmp>span{padding:2px 7px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center}.cmp>span+span{border-left:1px dashed #e2e8f0}
+.cmp i{font-style:normal;font-size:11px;color:var(--mute)}.cmp small{font-size:11px;color:var(--mute);margin-left:1px}
+.cmp .cQ{background:rgba(37,99,235,.07);font-weight:700}.cmp .cG{background:#dc2626;color:#fff;font-weight:700;min-width:4.2em}.cmp .cG i,.cmp .cG small{color:#fee2e2}
+.cmp .cG.no{background:#f8fafc;color:var(--mute);font-weight:400}.cmp .cG.no i{color:var(--mute)}.cmp .cG.neg{background:#64748b}
+.cmp.hi{border-color:#dc2626}.cmp.hi .cQ{color:#b91c1c}.cmp .cHi{grid-column:1/-1;font-size:11px;color:#b91c1c;background:#fef2f2;padding:1px 6px;text-align:center}
+#apkP .apkO.fo{align-items:center}#apkP .apkO.fo>span:first-child{flex:1;min-width:0;white-space:normal}#apkP .apkO.fo .cmp{flex:none;margin-left:auto}
+.sub.acmp{margin-top:1px}
+.aline .cmp .cQ{cursor:pointer}.aline .cmp .cQ:hover{background:rgba(37,99,235,.16)}.cmp .qe{border:0;background:none;padding:0 2px;min-height:0;height:auto;font-size:11px;color:var(--b);cursor:pointer;line-height:1}
+.cmp .qtg{font-style:normal;font-size:11px;font-weight:600;color:#1d4ed8}
+.cmp .qsrc{display:flex;gap:2px;margin-top:1px}.cmp .qsrc button{border:1px solid #bfdbfe;background:#fff;color:#1d4ed8;border-radius:4px;padding:0 3px;min-height:0;height:15px;font-size:9.5px;line-height:13px;cursor:pointer;font-weight:500}
+#qeP{display:none;position:absolute;z-index:70;width:min(420px,94vw);background:#fff;border:1px solid #d5e3e6;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:10px 12px;font-size:13px}
+#qeP .qeH{display:flex;align-items:center;justify-content:space-between}#qeP .qeX{border:0;background:none;min-height:0;font-size:14px;cursor:pointer;color:var(--mute)}
+#qeP .qeN{font-size:12px;color:var(--mute);margin:2px 0 4px}#qeP .qeI{font-size:12px;margin-bottom:6px}
+#qeP .qeC{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}#qeP .qeC button{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:6px;padding:2px 6px;min-height:0;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+#qeP .qeC button small{font-size:11px;color:#475569}#qeP .qeC button:hover{background:#dbeafe}
+#qeP .qeF{display:flex;flex-wrap:wrap;gap:8px}#qeP .qeF label{display:flex;flex-direction:column;font-size:11.5px;color:var(--mute);gap:2px}#qeP .qeF input{width:96px;height:28px;min-height:0;padding:0 6px;font-size:13px}#qeP #qeR{width:120px}
+#qeP .qeE{color:#b91c1c;font-size:12px;min-height:16px;margin-top:4px}#qeP .qeB{display:flex;justify-content:flex-end;gap:6px}#qeP .qeB button{min-height:0;height:28px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px}
+#qeP .qeB .pri{background:var(--b);color:#fff;border-color:var(--b);font-weight:600}
+.cmp .qsrc button.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}.cmp .qsrc button:disabled{opacity:.4;cursor:default}.cmp b.v{font-weight:inherit;white-space:nowrap}.sub.apx .cmp{margin-left:auto}
+@media(max-width:600px){#apkP .apkO.fo{flex-wrap:wrap}#apkP .apkO.fo .cmp{margin-left:0}}@media(max-width:600px){#apkP .apkNb{flex-wrap:wrap}#apkP .apkNb em{margin-left:20px;width:100%}}#apkP .apkNb>span:nth-child(2){flex:1;min-width:0}#apkP .apkNb em,#apkP .apkO em{flex:none}
 #apkP .apkO em{margin-left:auto;font-style:normal;color:var(--mut);white-space:nowrap}
 .apkB{flex:1 1 200px;text-align:left}
-#days .day .sec .aline,#days .day .sec .ahead{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 104px 28px;gap:4px;align-items:center}
+#days .day .sec .aline,#days .day .sec .ahead{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 128px 28px;gap:4px;align-items:center}
 #days .day .sec .ahead span{padding-left:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #days .day .sec .aline .incw{justify-content:flex-start}
 @media(max-width:600px){#days .day .sec .aline,#days .day .sec .ahead{grid-template-columns:minmax(0,1fr) 64px 64px 28px}#days .day .sec .ahead .ahI{display:none}#days .day .sec .aline .incw{grid-column:1/-1}}
@@ -663,6 +735,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
 #apkP .fvO small{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #apkP .fvDel{flex:none;border:0;background:none;color:#cbd5e1;cursor:pointer;min-height:0;padding:4px 6px;font-size:13px}
 #apkP .fvDel:hover{color:#dc2626}
+@media (max-width:760px){html body input:not([type=checkbox]):not([type=radio]),html body select,html body textarea,html body #days .day input:not([type=checkbox]):not([type=radio]),html body #days .day select,html body #days .day textarea{font-size:16px!important}html body #days .day input:not([type=checkbox]):not([type=radio]),html body #days .day select{height:32px!important}}
 </style></head><body>
 <div class="wrap">
 <header class="top"><div class="mini"><button id="clrAll" title="清空整张单，重新开始">🔄 重新填写</button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button></h1><p id="sub">正在载入预设数据…</p></header>
@@ -869,6 +942,21 @@ function renderGsub() { if (!S || !$('#ss_o')) return; const f = subF(), g = S.g
 document.addEventListener('click', e => { const h = e.target.closest('#gsec .gsh'); if (!h) return; e.stopPropagation(); const k = h.parentElement.dataset.sub, f = subF(); f[k] = !f[k]; renderGsub(); save(); });
 // 司导房：三选一（不需要 / 司客同住 / 另住酒店）；旧数据按内容推断
 function gdM(G) { G = G || {}; return G.m != null ? G.m : G.same ? 'same' : ((G.n || '').trim() || num(G.p) || (G.addr || '').trim()) ? 'own' : ''; }
+// 住宿确定后：一行看清（酒店、房价、间数、地址电话、司导房），点「重新编辑」才能改
+function hotelDone(d, c) { const h = d.hotel, G = d.gd || {}, m = gdM(G), r = num(h.r) || defRooms();
+  const gd = m === 'same' ? `司导房：司客同住${G.s === 'ded' ? '（抵扣房费）' : ''}` : m === 'own' ? `司导房：另住 ${esc(G.n || '酒店未填')}${c.gd ? ' · ' + money(c.gd) : ''}` : '';
+  return `<div class="hok"><div class="hokL"><b>🏨 ${esc(h.n || '（没填酒店名）')}</b><span>${h.p !== '' ? `NZ$${num(h.p).toLocaleString('en')}/间 × ${r} 间 = <b>${money(num(h.p) * r)}</b>` : '<span class="aw">房价没填</span>'}</span>
+    ${h.addr || h.tel ? `<small>${esc([h.addr, h.tel].filter(Boolean).join(' · '))}</small>` : ''}${gd ? `<small>${gd}</small>` : ''}</div>
+    <button type="button" class="sm" data-hk="edit">✎ 重新编辑</button></div>`; }
+// ---- 同一天住好几家酒店（d.hx：第 2 家起，每家也能「确定（已订好）」）----
+const hxCost = h => num(h.p) * (num(h.r) || 1);
+function hxHtml(d) { const L = d.hx || [], lst = `hlp-${d.to && HLIB.some(h => h.k === d.to) ? d.to : 'all'}`;
+  return L.map((h, k) => h.ok
+    ? `<div class="hok hx" data-hx="${k}"><div class="hokL"><b>🏨 ${esc(h.n || '（没填酒店名）')}</b><span>${h.p !== '' ? `NZ$${num(h.p).toLocaleString('en')}/间 × ${num(h.r) || 1} 间 = <b>${money(hxCost(h))}</b>` : '<span class="aw">房价没填</span>'}</span>${h.addr || h.tel ? `<small>${esc([h.addr, h.tel].filter(Boolean).join(' · '))}</small>` : ''}</div><button type="button" class="sm" data-hxk="edit">✎ 重新编辑</button></div>`
+    : `<div class="hx hxe" data-hx="${k}"><div class="hxT"><b>酒店 ${k + 2}</b><button type="button" class="sm okbtn" data-hxk="ok" title="这家已经订好">✓ 确定（已订好）</button><button type="button" class="sm hxdel" data-hxk="del">删除这家</button></div>
+      <div class="line h"><input data-x2="n" value="${esc(h.n)}" placeholder="酒店名称" list="${lst}" aria-label="酒店名称"><input data-x2="p" type="number" min="0" inputmode="decimal" value="${esc(h.p)}" placeholder="每间每晚" aria-label="每间每晚价格"><input data-x2="r" type="number" min="0" inputmode="numeric" value="${esc(h.r)}" placeholder="1间" aria-label="房间数"><span class="hr hint hxs" style="margin:0;text-align:right">${h.p !== '' ? money(hxCost(h)) : ''}</span><span></span></div>
+      <div class="line ha"><input data-x2="addr" value="${esc(h.addr || '')}" placeholder="地址（选库里的酒店自动带出）" aria-label="酒店地址"><input data-x2="tel" value="${esc(h.tel || '')}" placeholder="电话" aria-label="酒店电话"><span></span></div></div>`).join('')
+    + `<button type="button" class="sm hxadd" data-hxk="add" title="同一晚客人分住几家酒店时用">＋ 再加一家酒店</button>`; }
 function gdHtml(d, c, to) { const G = d.gd || {}, m = gdM(G), v = k => esc(G[k] ?? '');
   const seg = [['none', '无'], ['same', '司客同住'], ['own', '另住酒店']].map(([k, t]) => `<label class="gdck"><input type="checkbox" data-gm="${k}"${(m || 'none') === k ? ' checked' : ''}> ${t}</label>`).join('');
   const rp = `<input class="gdi" data-g2="r" type="number" min="0" inputmode="numeric" value="${v('r')}" placeholder="${defGd(d)}" aria-label="司导房间数"> 间 × NZ$<input class="gdi gdp" data-g2="p" type="number" min="0" inputmode="decimal" value="${v('p')}" placeholder="${m === 'same' && d.hotel.p ? d.hotel.p : '房价'}" aria-label="司导房每间每晚">/晚`;
@@ -895,7 +983,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-clr]
   const k = b.dataset.clr;
   if (k === 'day') { const i = +b.closest('.day').dataset.i, d = S.days[i];
     return openDlg(`清空 D${i + 1}？`, '这一天的行程文字、时间安排、住宿、司导房、活动、其他费用、跟进备注会清空（地点保留），清空后找不回。', '', () => {
-      Object.assign(d, { text: '', sch: [], acts: [], other: [], fu: '', gd: {}, hotel: { n: '', p: '', r: '' }, ok: false }); renderAll(); save(); toast(`D${i + 1} 已清空`); }, false); }
+      Object.assign(d, { text: '', sch: [], acts: [], other: [], fu: '', gd: {}, hotel: { n: '', p: '', r: '' }, hx: [], ok: false }); renderAll(); save(); toast(`D${i + 1} 已清空`); }, false); }
   const c = CLR[k]; if (!c) return;
   openDlg(`清除「${c[0]}」？`, c[1] + '清除后找不回。', '', () => { c[2](); renderAll(); renderRouteEd(); save(); toast(`「${c[0]}」已清除`); }, false); }, true);
 $('#clrAll').onclick = () => openDlg('重新填写？', '页面上所有内容都会清空，重新开始一张空白单。' + (hasContent(S) ? '\n这单会放进「🗑 回收站」，点错了可以去那里恢复。' : ''), '', () => {
@@ -951,11 +1039,14 @@ const fmtRange = m => { m = num(m); if (!m) return '';
   return `${h(lo)}-${h(hi)} 小时`; };
 const legLines = d => { const L = dayLegs(d); return L.length > 1 ? L.map(x => `${pname(x[0])}→${pname(x[1])}${x[2] == null ? '' : ' ' + fmtMin(x[2])}`) : []; };
 function dayMin(d) { const L = dayLegs(d); if (!L.length || L.some(x => x[2] == null)) return null; return L.reduce((t, x) => t + x[2], 0); }
-const mtAuto = a => num(a.a) * num(S.g.adults) + num(a.c) * num(S.g.children);
+// 活动人数：新加的活动要自己填（a.na 成人 / a.nc 儿童，空=0）；旧订单的活动没有 na 字段，仍按订单人数
+const aNA = a => a.na === undefined ? num(S.g.adults) : num(a.na), aNC = a => a.na === undefined ? num(S.g.children) : num(a.nc);
+const aNeed = a => !a.u && a.na !== undefined && !(isManual(a) && mtSet(a)) && !num(a.na) && !num(a.nc);
+const mtAuto = a => num(a.a) * aNA(a) + num(a.c) * aNC(a);
 const mtSet = a => a.t !== '' && a.t != null;
-const actCost = a => isManual(a) && mtSet(a) ? num(a.t) : a.u ? num(a.a) : num(a.a) * num(S.g.adults) + num(a.c) * num(S.g.children);
+const actCost = a => isManual(a) && mtSet(a) ? num(a.t) : a.u ? num(a.a) : mtAuto(a);
 const mtText = a => mtSet(a) ? `按填的总金额算${num(a.a) ? `（单价自动算的是 NZ$${mtAuto(a).toLocaleString('en')}）` : ''}，清空就改回按单价自动算`
-  : `自动 = 成人 ${num(a.a)} × ${num(S.g.adults)}${num(S.g.children) ? ` + 儿童 ${num(a.c)} × ${num(S.g.children)}` : ''} = NZ$${mtAuto(a).toLocaleString('en')}；也可以直接填总金额`;
+  : `自动 = 成人 ${num(a.a)} × ${aNA(a)}${aNC(a) ? ` + 儿童 ${num(a.c)} × ${aNC(a)}` : ''} = NZ$${mtAuto(a).toLocaleString('en')}；也可以直接填总金额`;
 // ---- 酒店库 / 手写活动库：预设 + 酒店表/手写活动表（serve.py）+ 本机记录；手动填的新内容自动存进去 ----
 const LIBK = 'nz-custom-lib-v1';
 let HLIB = [], ALIB = [];
@@ -1033,7 +1124,7 @@ function fvAdd(d, f) { const a = JSON.parse(JSON.stringify(f.a)); a.inc = true;
     const cands = a.aid ? D.acts.filter(x => x.id === a.aid) : D.acts.filter(x => x.code === a.code); let r = null, j = -1;
     for (const x of cands) { const k = x.o.findIndex(o => nm(o[0]) === opt); if (k >= 0) { r = x; j = k; break; } }
     if (j >= 0) { const g = a.g; const na = addAct(d, r, j); if (na && g) na.g = g; return; } }
-  d.acts.push(a); }
+  a.na = ''; a.nc = ''; d.acts.push(a); }
 const viaList = d => String(d.via || '').split(/[,，、;；]+/).map(x => x.trim()).filter(Boolean);
 const routeOf = d => { const a = [pname(d.from), ...viaList(d), pname(d.to)].filter(Boolean); return a.filter((x, i) => x !== a[i - 1]).join(' → '); };
 const fmtMin = m => m == null || m === '' ? '' : (m >= 60 ? `${Math.floor(m / 60)}小时${m % 60 ? (m % 60) + '分' : ''}` : `${m}分钟`);
@@ -1042,7 +1133,7 @@ const placeKey = t => { t = String(t || '').trim(); const p = D.places.find(p =>
 // ---- 计算 ----
 function dayCost(d) {
   const rooms = d.hotel.r === '' ? defRooms() : num(d.hotel.r);
-  let hotel = num(d.hotel.p) * rooms;
+  let hotel = num(d.hotel.p) * rooms + (d.hx || []).reduce((s, h) => s + hxCost(h), 0);
   const acts = d.acts.filter(a => a.inc).reduce((s, a) => s + actCost(a), 0);
   const other = d.other.reduce((s, o) => s + num(o.amt), 0), cross = crossCost(d), G = d.gd || {};
   const gm = gdM(G); let gd = 0;
@@ -1218,13 +1309,22 @@ function dayHint(d) {
   const t = [top, segs.map(x => x.trim()).join('　|　')].filter(Boolean).join('\n') + (long ? '\n⚠ 开车超过 5 小时，建议中途加景点或拆成两天' : '');
   return { t, long };
 }
+// 活动收起 / 展开：默认收起成一行；新加的、还没填人数的自动展开；点过的记住（只在这次打开页面时）
+const AOPEN = new WeakSet(), ACLOSE = new WeakSet();
+const aOpen = a => AOPEN.has(a) || (!ACLOSE.has(a) && (aNeed(a) || (isManual(a) && !(a.n || a.g || '').trim())));
+const aSet = (a, on) => { if (on) { AOPEN.add(a); ACLOSE.delete(a); } else { AOPEN.delete(a); ACLOSE.add(a); } };
+function aSum(a) { if (a.u) return `每单 <b>${money(num(a.a))}</b>`;
+  if (isManual(a) && mtSet(a)) return `总价 <b>${money(num(a.t))}</b>`;
+  if (aNeed(a)) return `<b class="aw">⚠ 还没填人数</b><small>${money(num(a.a))}/人</small>`;
+  return `${aNA(a)}大${aNC(a) ? ' ' + aNC(a) + '小' : ''} × ${money(num(a.a))}${aNC(a) && num(a.c) ? '/' + num(a.c) : ''} = <b>${money(mtAuto(a))}</b>`; }
+document.addEventListener('click', e => { document.querySelectorAll('details.dmenu[open]').forEach(m => { if (!m.contains(e.target)) m.open = false; }); });
 function renderDays() {
   $('#days').innerHTML = S.days.map((d, i) => {
     const c = dayCost(d), dm = dayMin(d), hh = dayHint(d), isLast = i === S.days.length - 1;
     const to = P[d.to];
     return `<section class="card day${d.fold ? ' folded' : ''}${d.ok ? ' okd' : ''}" data-i="${i}">
 <div class="dh"><button class="fold" data-act="fold" aria-expanded="${!d.fold}" title="${d.fold ? '展开这一天' : '收起这一天'}">${d.fold ? '▸' : '▾'}</button><span class="dn">D${i + 1}</span><span class="dd">${esc(fmtD(dayDate(i)))}</span><span class="dst">${dayStHtml(d, i)}</span>
-<span class="tools"><button class="sm okb${d.ok ? ' on' : ''}" data-act="ok" title="${d.ok ? '取消确定' : '这一天定制完了，标记为已确定（会自动收起）'}">${d.ok ? '✓ 已确定' : '确定这天'}</button><button class="sm pvb" data-act="pv" title="看这一天给客人的样子">👀 预览</button><button class="sm" data-act="up" aria-label="上移"${i ? '' : ' disabled'}>↑</button><button class="sm" data-act="down" aria-label="下移"${isLast ? ' disabled' : ''}>↓</button><button class="sm" data-act="ins">下面插一天</button><button class="sm" data-clr="day">清空</button><button class="sm" data-act="del">删除</button></span>
+<span class="tools"><button class="sm okb${d.ok ? ' on' : ''}" data-act="ok" title="${d.ok ? '取消确定' : '这一天定制完了，标记为已确定（会自动收起）'}">${d.ok ? '✓ 已确定' : '确定这天'}</button><button class="sm pvb" data-act="pv" title="看这一天给客人的样子">👀 预览</button><details class="dmenu"><summary class="sm" title="上移 / 下移 / 插一天 / 清空 / 删除">⋯</summary><div class="dmP"><button class="sm" data-act="up"${i ? '' : ' disabled'}>↑ 上移这一天</button><button class="sm" data-act="down"${isLast ? ' disabled' : ''}>↓ 下移这一天</button><button class="sm" data-act="ins">＋ 下面插一天</button><button class="sm" data-clr="day">清空这一天</button><button class="sm dl" data-act="del">删除这一天</button></div></details></span>
 <span class="dsum">${money(c.sum)}</span></div>
 <div class="dfold">${dayFoldHtml(d, i)}</div>
 <div class="row2">
@@ -1241,8 +1341,8 @@ ${(d.sch || []).length ? `<div class="sec"><b>时间安排</b>
  ${(d.sch || []).map((x, j) => `<div class="line s" data-j="${j}"><input data-s="t" type="time" value="${esc(x.t)}" aria-label="时间"><input data-s="w" value="${esc(x.w)}" placeholder="例如 出发前往… / 午餐 / 游览…" aria-label="安排"><button class="x" data-s="del" aria-label="删除">×</button></div>`).join('')}
  <div class="add"><button class="sm" data-add="sch">＋ 加一项</button></div>
 </div>` : ''}
-<div class="sec"><b>住宿</b>${to && to.stay && to.stay[1] ? `<span class="hint">　${esc(to.n)}参考：每人每晚 ${to.stay[0]}–${to.stay[1]}（两人一间均摊）</span>` : ''}
- <div class="line h"><input data-h="n" value="${esc(d.hotel.n)}" placeholder="酒店名称${isLast ? '（最后一天可不填）' : ''}" list="hlp-${d.to && HLIB.some(h => h.k === d.to) ? d.to : 'all'}" aria-label="酒店名称">
+<div class="sec hsec${d.hotel.ok ? ' hdone' : ''}"><b>住宿${d.hotel.ok ? '<i class="okt">✓ 已订好</i>' : ''}</b>${to && to.stay && to.stay[1] ? `<span class="hint">　${esc(to.n)}参考：每人每晚 ${to.stay[0]}–${to.stay[1]}（两人一间均摊）</span>` : ''}${d.hotel.ok ? '' : `<button type="button" class="sm okbtn" data-hk="ok" title="酒店已经订好：确定后锁住，要改点「重新编辑」">✓ 确定（已订好）</button>`}
+${d.hotel.ok ? hotelDone(d, c) : ` <div class="line h"><input data-h="n" value="${esc(d.hotel.n)}" placeholder="酒店名称${isLast ? '（最后一天可不填）' : ''}" list="hlp-${d.to && HLIB.some(h => h.k === d.to) ? d.to : 'all'}" aria-label="酒店名称">
  <input data-h="p" type="number" min="0" inputmode="decimal" value="${esc(d.hotel.p)}" placeholder="每间每晚" aria-label="每间每晚价格">
  <input data-h="r" type="number" min="0" inputmode="numeric" value="${esc(d.hotel.r)}" placeholder="${defRooms()}间" aria-label="房间数">
  <span class="hr hint" style="margin:0;text-align:right">${c.hotel ? money(c.hotel) : ''}</span><span></span></div>
@@ -1251,21 +1351,21 @@ ${(d.sch || []).length ? `<div class="sec"><b>时间安排</b>
   <input data-h="tel" value="${esc(d.hotel.tel || '')}" placeholder="电话" aria-label="酒店电话">
   <a class="sm btnlink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(((d.hotel.n || '') + ' ' + (to ? to.en : '') + ' New Zealand').trim())}">查地址</a></div>
  </details>
- ${gdHtml(d, c, to)}
-</div>
-<div class="sec"><b>活动</b>
- ${d.acts.length ? `<div class="ahead"><span>客人看到的名称 · ⠿ 拖动排序</span><span>成人 NZ$</span><span>儿童 NZ$</span><span class="ahI">已含/可选 · ☆常用</span><span></span></div>` : ''}
- ${d.acts.map((a, j) => `<div class="line aline" data-j="${j}"><div class="anm"><span class="drg" draggable="true" title="按住拖动排序" aria-label="拖动排序">⠿</span>${isManual(a) ? `<input data-a="g" class="gname" value="${esc(a.g ?? '')}" placeholder="${esc((a.n || '').trim() ? gN({ ...a, g: '' }) : '客人看到的名称')}" aria-label="客人看到的活动名称" title="客人看到的名称"${a.nSync || !(a.n || '').trim() ? ' list="mlist"' : ''}>` : `<input data-a="g" class="gname" value="${esc(a.g ?? a.n)}" placeholder="客人看到的名称" aria-label="客人看到的活动名称" title="客人看到的名称（可改）">`}</div>
+`}${hxHtml(d)}${d.hotel.ok ? '' : gdHtml(d, c, to)}</div>
+<div class="sec asec"><b>活动${d.acts.length ? `<span class="acnt">${d.acts.length} 项 · 已含 ${money(d.acts.filter(a => a.inc).reduce((s, a) => s + actCost(a), 0))}</span>` : ''}${d.acts.length > 1 ? `<span class="aall"><button type="button" class="sm" data-a2="open">全部展开</button><button type="button" class="sm" data-a2="close">全部收起</button></span>` : ''}</b>
+ ${d.acts.some(aOpen) ? `<div class="ahead"><span>客人看到的名称 · ↑↓ 或 ⠿ 拖动排序</span><span>成人 NZ$</span><span>儿童 NZ$</span><span class="ahI">已含/可选 · ☆常用</span><span></span></div>` : ''}
+ ${d.acts.map((a, j) => `<div class="line aline${aOpen(a) ? '' : ' ac'}${a.inc ? '' : ' aopt'}" data-j="${j}"><div class="anm"><button type="button" class="atg" data-a="tg" aria-expanded="${aOpen(a)}" title="${aOpen(a) ? '收起' : '展开：人数、价格对比、详情'}">${aOpen(a) ? '▾' : '▸'}</button><span class="ano">${j + 1}</span><span class="drg" draggable="true" title="按住拖动排序" aria-label="拖动排序">⠿</span>${isManual(a) ? `<input data-a="g" class="gname" value="${esc(a.g ?? '')}" placeholder="${esc((a.n || '').trim() ? gN({ ...a, g: '' }) : '客人看到的名称')}" aria-label="客人看到的活动名称" title="客人看到的名称"${a.nSync || !(a.n || '').trim() ? ' list="mlist"' : ''}>` : `<textarea data-a="g" class="gname gwrap" rows="1" placeholder="客人看到的名称" aria-label="客人看到的活动名称" title="客人看到的名称（可改）">${esc(a.g ?? a.n)}</textarea>`}</div>
   <input data-a="a" type="number" min="0" inputmode="decimal" value="${esc(a.a)}" placeholder="${a.u ? '每单' : isManual(a) ? '单价' : '成人'}" aria-label="成人价">
   <input data-a="c" type="number" min="0" inputmode="decimal" value="${esc(a.c)}" placeholder="儿童" aria-label="儿童价"${a.u ? ' disabled' : ''}>
-  <span class="incw"><button class="chip${a.inc ? ' on' : ''}" data-a="inc">${a.inc ? '已含' : '可选'}</button>${(a.n || '').trim() ? `<button class="fvS${fvHas(a) ? ' on' : ''}" data-a="fav" title="${fvHas(a) ? '已在常用里，点一下移除' : '加入常用'}" aria-label="加入常用">${fvHas(a) ? '★' : '☆'}</button>` : ''}</span>
+  <span class="asum" title="点一下展开">${aSum(a)}</span>
+  <span class="incw"><button class="chip${a.inc ? ' on' : ''}" data-a="inc">${a.inc ? '已含' : '可选'}</button>${(a.n || '').trim() ? `<button class="fvS${fvHas(a) ? ' on' : ''}" data-a="fav" title="${fvHas(a) ? '已在常用里，点一下移除' : '加入常用'}" aria-label="加入常用">${fvHas(a) ? '★' : '☆'}</button>` : ''}<span class="aord"><button type="button" data-a="up" aria-label="上移"${j ? '' : ' disabled'}>↑</button><button type="button" data-a="dn" aria-label="下移"${j < d.acts.length - 1 ? '' : ' disabled'}>↓</button></span></span>
   <button class="x" data-a="del" aria-label="删除活动">×</button>
+  ${a.u ? '' : `<div class="sub apx${aNeed(a) ? ' need' : ''}"><label>人数</label>成人 <input data-a="na" type="number" min="0" inputmode="numeric" value="${esc(a.na ?? num(S.g.adults))}" placeholder="0" aria-label="这个活动成人几位">儿童 <input data-a="nc" type="number" min="0" inputmode="numeric" value="${esc(a.nc ?? num(S.g.children))}" placeholder="0" aria-label="这个活动儿童几位"${num(a.c) || a.na === undefined || num(a.nc) ? '' : ' title="没有儿童价也可以不填"'}><span class="apxT">${aNeed(a) ? '⚠ 还没填人数，不计费用' : `= NZ$${mtAuto(a).toLocaleString('en')}`}</span>${(() => { const o = aSrc(a); return o ? cmpHtml(o, a.a, a.c, a.u, 1) : ''; })()}</div>`}
   ${isManual(a) ? `<div class="sub gsub"><label>产品名称</label><input data-a="n" value="${esc(a.nSync ? '' : a.n)}" placeholder="完整产品名（可不填，打几个字，写过的会自动出来）" aria-label="产品名称" list="mlist"></div>` : ''}
   ${isManual(a) ? `<div class="sub mt"><label>总金额 NZ$</label><input data-a="t" type="number" min="0" inputmode="decimal" value="${esc(a.t ?? '')}" placeholder="${mtAuto(a)}" aria-label="总金额">
     <span class="mtx">${mtText(a)}</span></div>` : ''}
-  ${a.code ? `<div class="sub tk">🎫 ${qLink(a) ? `<a href="${qLink(a)}" target="nzsearch" title="打开活动详情（包含什么、须知、全部套餐）">${esc(a.code)} ${esc(a.n)} ↗</a>` : esc(a.code) + ' ' + esc(a.n)}</div>` : ''}${a.sub ? `<div class="sub${/⚠/.test(a.sub) ? ' warn' : ''}">${esc(a.sub)}</div>` : ''}</div>`).join('')}
- <div class="add"><button class="sm" data-add="manual" title="报价库里没有的活动，自己填名称和价格">＋ 自定义活动</button><button class="sm fvB" data-fvb aria-label="从常用活动里加">⭐ 常用</button><input data-add="code" list="alist" placeholder="输入活动代码（如 YY040）或名称，从活动报价单里选" aria-label="按代码或名称加活动" style="flex:1 1 260px">
-  <button class="sm apkB" data-apk aria-label="按当天地点加活动"${dayPlaces(d).length ? '' : ' disabled title="先选当天地点，才有活动可选"'}>＋ 选活动（报价系统 / 常规景点）▾</button></div>
+  ${a.code ? `<div class="sub tk">🎫 ${qLink(a) ? `<a href="${qLink(a)}" target="nzsearch" title="打开活动详情（包含什么、须知、全部套餐）">${esc(a.code)} ${esc(a.n)} ↗</a>` : esc(a.code) + ' ' + esc(a.n)}</div>` : ''}${(() => { const o = a.u && aSrc(a); return o ? `<div class="sub acmp">${cmpHtml(o, a.a, a.c, a.u, 1)}</div>` : ''; })()}${subShow(a.sub) ? `<div class="sub${/⚠/.test(subShow(a.sub)) ? ' warn' : ''}">${esc(subShow(a.sub))}</div>` : ''}</div>`).join('')}
+ <div class="add"><button type="button" class="sm aadd" data-add="manual" title="报价库里没有的活动，自己填名称和价格">✏️ 手动加活动</button><button type="button" class="sm aadd fvB" data-fvb title="从常用活动里加">⭐ 常用</button><button class="afind" data-find aria-label="找活动"><b>🔍 找活动</b><span>直接打中文，如「米佛 游船」「皇后镇 蹦极」「霍比特」，或代码 YY040</span></button></div>
 </div>
 ${d.other.length ? `<div class="sec"><b>其他（餐费、门票、小费等，填合计）</b>
  ${d.other.map((o, j) => `<div class="line o" data-j="${j}"><input data-o="label" value="${esc(o.label)}" placeholder="项目" aria-label="项目"><input data-o="amt" type="number" inputmode="decimal" value="${esc(o.amt)}" placeholder="NZ$ 合计" aria-label="金额"><button class="x" data-o="del" aria-label="删除">×</button></div>`).join('')}
@@ -1310,7 +1410,14 @@ function autoIsle() { let n = false, so = false; S.days.forEach(d => { const I =
   if (cur === want || S.g.isleSig === isleSig() || (isDual(cur) && !(n && so))) return; S.g.isle = want; }
 // 手动点了上面的岛：在每天地点没再改之前，不自动改回去
 const isleSig = () => S.days.map(d => (d.from || '') + '>' + (d.to || '')).join('|');
-function renderAll() { autoIsle(); setTimeout(dayWarn); syncXferText(); syncViaText(); renderG(); renderDays(); renderTot(); renderTotDays(); renderRouteEd(); renderTpl(); renderGive(); renderXfer(); schedPreview(); save(); }
+function gFit(t) { if (!t.offsetParent) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+const gFitAll = () => document.querySelectorAll('textarea.gwrap').forEach(gFit);
+addEventListener('input', e => { if (e.target.matches && e.target.matches('textarea.gwrap')) gFit(e.target); }, true);
+addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('textarea.gwrap')) { e.preventDefault(); e.target.blur(); } }, true);
+addEventListener('resize', () => requestAnimationFrame(gFitAll));
+let gFitQ = 0; new MutationObserver(() => { if (!gFitQ) gFitQ = requestAnimationFrame(() => { gFitQ = 0; gFitAll(); }); }).observe(document.documentElement, { childList: true, subtree: true });
+addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-a=tg],[data-a2],[data-dn],.fold')) setTimeout(gFitAll); }, true);
+function renderAll() { setTimeout(gFitAll); autoIsle(); setTimeout(dayWarn); syncXferText(); syncViaText(); renderG(); renderDays(); renderTot(); renderTotDays(); renderRouteEd(); renderTpl(); renderGive(); renderXfer(); schedPreview(); save(); }
 const soft = () => { renderG(); renderTot(); if (!document.activeElement || !document.activeElement.closest('#xfer')) renderXfer(); schedPreview(); save(); };
 
 // ---- 套用路线 ----
@@ -1377,7 +1484,7 @@ function guestText(internal) {
     if (d.text) L.push(...d.text.split('\n').filter(Boolean).map(x => '　' + x));
     (d.sch || []).filter(x => x.w || x.t).slice().sort((a, b) => (a.t || '99') < (b.t || '99') ? -1 : 1).forEach(x => L.push(`　${x.t ? x.t + '　' : ''}${x.w}`));
     if (d.acts.length) L.push('　活动：' + d.acts.map(a => `${gN(a)}${internal && (a.code || gN(a) !== a.n) ? '〔' + [a.code, a.n].filter(Boolean).join(' ') + (a.sub ? ' — ' + a.sub.split(' · ')[0] : '') + '〕' : ''}${a.inc ? '（已含）' : (internal || showOn('opt')) ? `（可选，${isManual(a) && mtSet(a) ? '总价' : a.u ? '每单' : '成人'} NZ$${isManual(a) && mtSet(a) ? num(a.t) : num(a.a)}${!a.u && num(a.c) ? ' / 儿童 NZ$' + num(a.c) : ''}）` : '（可选，费用另计）'}`).join('；'));
-    if (d.hotel.n) L.push(`　住宿：${d.hotel.n}${d.hotel.addr ? '（' + d.hotel.addr + '）' : ''}${internal && d.hotel.tel ? ' ☎ ' + d.hotel.tel : ''}`);
+    [d.hotel, ...(d.hx || [])].filter(h => (h.n || '').trim()).forEach(h => L.push(`　住宿：${h.n}${h.addr ? '（' + h.addr + '）' : ''}${internal && h.tel ? ' ☎ ' + h.tel : ''}`));
     if (internal) { const G = d.gd || {}, gr = (G.r ?? '') === '' ? defGd(d) : num(G.r);
       const gm = gdM(G), gp = gm === 'same' ? num(G.p) || num(d.hotel.p) : num(G.p);
       if (gm === 'same') L.push(`　司导房：司客同住${d.hotel.n ? '（' + d.hotel.n + '）' : ''}　${G.s === 'ded' ? (num(G.dp) ? `抵扣房费，司导分摊 ${money(num(G.dp))}（客人房费已减去）` : '抵扣房费，分摊金额未填') : '不另收费'}`);
@@ -1508,7 +1615,7 @@ function pvImage(mapCv) { const W = 900, PAD = 36, R = 2, F = '-apple-system,"Pi
       const sch = (d.sch || []).filter(z => z.w || z.t).slice().sort((a, b) => (a.t || '99') < (b.t || '99') ? -1 : 1);
       sch.forEach(z => text((z.t ? z.t + '  ' : '') + z.w, 14, { c: MUT, indent: 12 }));
       d.acts.forEach(a => row('🎟 ' + gN(a), actPrice(a), 14, { indent: 12, ri: 12, rc: a.inc ? '#1f7a3a' : MUT }));
-      if (d.hotel.n) text('🏨 ' + d.hotel.n + (d.hotel.addr ? '   ' + d.hotel.addr : ''), 14, { indent: 12 });
+      [d.hotel, ...(d.hx || [])].filter(h => (h.n || '').trim()).forEach(h => text('🏨 ' + h.n + (h.addr ? '   ' + h.addr : ''), 14, { indent: 12 }));
       if (draw) { x.fillStyle = B; x.fillRect(PAD, top, 3, y - top); } });
     // 价格（按「给客人看的价格」勾选）
     y += 14; const PR = priceRows();
@@ -1570,6 +1677,7 @@ function dayTodo(d, i) { const last = i === S.days.length - 1, t = [];
   if (!(d.text || '').trim()) t.push('行程文字没写');
   if (!last && !(d.hotel.n || '').trim()) t.push('住宿没定');
   else if (!last && d.hotel.p === '') t.push('房价没填');
+  else if (!last && (!d.hotel.ok || (d.hx || []).some(h => (h.n || '').trim() && !h.ok))) t.push('住宿没确定');
   d.acts.forEach(a => { if ((a.n || '').trim() && a.a === '' && (a.t ?? '') === '') t.push(`「${a.n.slice(0, 12)}」没价格`); });
   if (isX(d) && !((d.x || {}).no || '').trim()) t.push((d.x || {}).by === 'ferry' ? '船班没填' : '航班没填');
   if ((d.fu || '').trim()) t.push('跟进：' + d.fu.trim());
@@ -1578,7 +1686,7 @@ function dayStHtml(d, i) { const t = dayTodo(d, i);
   return (d.ok ? '<i class="st ok">✓ 已确定</i>' : '') + (t.length ? `<i class="st todo" title="${esc(t.join('\n'))}">⚠ 待跟进 ${t.length}</i>` : d.ok ? '' : '<i class="st no">未确定</i>'); }
 function dayFoldHtml(d, i) { const t = dayTodo(d, i), r = routeOf(d) || '地点未填';
   const acts = d.acts.filter(a => (a.n || '').trim()).map(a => gN(a).trim().slice(0, 14));
-  return `<span>${esc(r)}</span>${isX(d) ? `<span>${esc(crossLine(d))}</span>` : ''}${(d.hotel.n || '').trim() ? `<span>🏨 ${esc(d.hotel.n.trim())}</span>` : ''}${acts.length ? `<span>🎟 ${esc(acts.join('、'))}</span>` : ''}`
+  return `<span>${esc(r)}</span>${isX(d) ? `<span>${esc(crossLine(d))}</span>` : ''}${(d.hotel.n || '').trim() ? `<span>🏨 ${esc([d.hotel.n.trim() + (d.hotel.ok ? ' ✓' : ''), ...(d.hx || []).filter(h => (h.n || '').trim()).map(h => h.n.trim() + (h.ok ? ' ✓' : ''))].join('、'))}</span>` : ''}${acts.length ? `<span>🎟 ${esc(acts.join('、'))}</span>` : ''}`
     + (t.length ? `<span class="ft">⚠ ${esc(t.join('；'))}</span>` : ''); }
 function updDayStatus(i) { const c = document.querySelector(`#days .day[data-i="${i}"]`), d = S.days[i]; if (!c || !d) return;
   c.querySelector('.dst').innerHTML = dayStHtml(d, i); c.querySelector('.dfold').innerHTML = dayFoldHtml(d, i); renderDayNav(); }
@@ -1593,7 +1701,8 @@ $('#dayNav').addEventListener('click', e => { const b = e.target.closest('button
     const c = document.querySelector(`#days .day[data-i="${i}"]`); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('#days').addEventListener('input', e => { const c = e.target.closest('.day'); if (c) setTimeout(() => updDayStatus(+c.dataset.i)); });
 // 收起的那一天：点卡片任何地方（按钮除外）就展开；展开时点标题栏空白处也能收起
-$('#days').addEventListener('click', e => { const c = e.target.closest('.day'); if (!c || e.target.closest('button,input,select,textarea,a,label')) return;
+$('#days').addEventListener('click', e => { const sm = e.target.closest('.aline .asum, .aline .ano'); if (sm) { const c0 = sm.closest('.day'), d0 = S.days[+c0.dataset.i], a0 = d0 && d0.acts[+sm.closest('.aline').dataset.j]; if (a0) { aSet(a0, !aOpen(a0)); renderAll(); } return; } });
+$('#days').addEventListener('click', e => { const c = e.target.closest('.day'); if (!c || e.target.closest('button,input,select,textarea,a,label,summary,.dmenu,.aline,.cmp')) return;
   const d = S.days[+c.dataset.i]; if (!d) return;
   if (d.fold) { d.fold = false; renderDays(); save(); }
   else if (e.target.closest('.dh')) { d.fold = true; renderDays(); save(); } });
@@ -1608,6 +1717,7 @@ function renderGFold() { const sec = $('#gsec'); if (!sec) return; const f = !!S
   { const v2 = vehN(), c2 = carsNN(); if (two() && v2.pax && pax() > v2.pax * c2) warn.push(`${pax()} 人超过 ${v2.pax * c2} 座（北岛）`); }
   if (di.want && di.want !== S.days.length) warn.push(`总天数 ${S.days.length} 天 ≠ 日期 ${di.want} 天`);
   if (di.bad.length) warn.push(di.bad.join('、'));
+  { const na = S.days.map((d, i) => d.acts.some(a => a.inc && aNeed(a)) ? 'D' + (i + 1) : '').filter(Boolean); if (na.length) warn.push(`活动还没填人数：${na.join('、')}`); }
   const it = [[g.cat === '其他' ? (g.catx || '其他') : (g.cat || '全程定制')], [g.trip], [car], [who ? '联系人 ' + who : '联系人未填', !who],
     [`${num(g.adults)} 成人${num(g.children) ? ' + ' + num(g.children) + ' 儿童' : ''}`], [L.length ? `名单 ${L.length} 人${lack ? `（${lack} 人资料不全）` : ''}` : '名单未填', !L.length || lack],
     [di.arr ? `${fmtD(di.arr)} → ${fmtD(di.end)}` : '日期未填', !di.arr]];
@@ -1675,12 +1785,16 @@ document.addEventListener('input', e => {
     const ct = card.querySelector('.xct'), cc = crossCost(d); if (ct) ct.textContent = cc ? money(cc) : ''; updDayStatus(+card.dataset.i); return soft(); }
   if (el.dataset.f) { d[el.dataset.f] = ['from', 'to'].includes(el.dataset.f) ? placeKey(el.value) : el.value; return soft(); }
   if (el.dataset.g2) { d.gd = d.gd || {}; if (el.dataset.g2 === 'same') { d.gd.same = el.checked; return renderAll(); } d.gd[el.dataset.g2] = el.value; return soft(); }
+  if (el.dataset.x2) { const hx = (d.hx || [])[+el.closest('[data-hx]').dataset.hx]; if (!hx) return; hx[el.dataset.x2] = el.value;
+    if (el.dataset.x2 === 'n') { const m = HLIB.find(x => low(x.n) === low(el.value)); if (m) { const box = el.closest('[data-hx]'); ['addr', 'tel'].forEach(f => { if (!hx[f] && m[f]) { hx[f] = m[f]; const i = box.querySelector(`[data-x2=${f}]`); if (i) i.value = m[f]; } }); } }
+    if (el.dataset.x2 === 'p' || el.dataset.x2 === 'r') { const sp = el.closest('[data-hx]').querySelector('.hxs'); if (sp) sp.textContent = hx.p !== '' ? money(hxCost(hx)) : ''; }
+    return soft(); }
   if (el.dataset.h) { d.hotel[el.dataset.h] = el.value; if (el.dataset.h === 'n') hotelPick(d, card); else if (el.dataset.h !== 'p' && el.dataset.h !== 'r') d.hotel.auto = 0; return soft(); }
   const ln = el.closest('.line'); if (!ln) return;
-  if (el.dataset.a) { const a = d.acts[+ln.dataset.j];
+  if (el.dataset.a) { const a = d.acts[+ln.dataset.j]; if (a) AOPEN.add(a);
     if (el.dataset.a === 'n' && isManual(a)) { a.nSync = !el.value.trim(); if (a.nSync) { a.n = a.g || ''; return soft(); } }
     if (el.dataset.a === 'g' && isManual(a) && (a.nSync || !(a.n || '').trim())) { a.nSync = true; a.n = el.value; actPick(a, ln); }
-    a[el.dataset.a] = el.value; if (el.dataset.a === 'g' && !(isManual(a) && a.nSync)) gMemSet(a, el.value); if (el.dataset.a === 'n' && isManual(a)) { actPick(a, ln); const gi = ln.querySelector('[data-a=g]'); if (gi) gi.placeholder = (a.n || '').trim() ? gN({ ...a, g: '' }) : '客人看到的名称'; } const mx = ln.querySelector('.mtx'); if (mx) mx.textContent = mtText(a); const ti = ln.querySelector('[data-a=t]'); if (ti) ti.placeholder = mtAuto(a); return soft(); }
+    a[el.dataset.a] = el.value; if (el.dataset.a === 'g' && !(isManual(a) && a.nSync)) gMemSet(a, el.value); if (el.dataset.a === 'n' && isManual(a)) { actPick(a, ln); const gi = ln.querySelector('[data-a=g]'); if (gi) gi.placeholder = (a.n || '').trim() ? gN({ ...a, g: '' }) : '客人看到的名称'; } const mx = ln.querySelector('.mtx'); if (mx) mx.textContent = mtText(a); const px = ln.querySelector('.apx'); if (px) { px.classList.toggle('need', aNeed(a)); { const cm = px.querySelector('.cmp'), o2 = aSrc(a); if (cm && o2) cm.outerHTML = cmpHtml(o2, a.a, a.c, a.u, 1); } px.querySelector('.apxT').textContent = aNeed(a) ? '⚠ 还没填人数，不计费用' : `= NZ$${mtAuto(a).toLocaleString('en')}`; } const ti = ln.querySelector('[data-a=t]'); if (ti) ti.placeholder = mtAuto(a); return soft(); }
   if (el.dataset.o) { d.other[+ln.dataset.j][el.dataset.o] = el.value; return soft(); }
   if (el.dataset.s) { d.sch[+ln.dataset.j][el.dataset.s] = el.value; return save(); }
 });
@@ -1694,7 +1808,7 @@ document.addEventListener('change', e => {
   if (el.dataset.add !== 'act' || !el.value) return;
   addPick(S.days[+el.closest('.day').dataset.i], el.value); el.value = ''; renderAll(); });
 function addPick(d, v) { const [kind, id, j] = v.split('|');
-  if (kind === 's') { const s = P[id].sights[+j]; const p = Array.isArray(s.p) ? s.p[0] : s.p; d.acts.push({ n: s.n, a: p || 0, c: '', u: 0, inc: true, sub: [s.d && '时长 ' + s.d, Array.isArray(s.p) && `价格 ${s.p.join('–')}，按档位改`].filter(Boolean).join(' · ') }); }
+  if (kind === 's') { const s = P[id].sights[+j]; const p = Array.isArray(s.p) ? s.p[0] : s.p; d.acts.push({ n: s.n, a: p || 0, c: '', na: '', nc: '', u: 0, inc: true, sub: [s.d && '时长 ' + s.d, Array.isArray(s.p) && `价格 ${s.p.join('–')}，按档位改`].filter(Boolean).join(' · ') }); }
   else addAct(d, D.acts.find(x => String(x.id) === id), +j); }
 // 选活动面板：按地点收起 / 展开，可搜索
 const apkOpen = {}, apkPr = {}; let apkDay = -1;
@@ -1719,9 +1833,58 @@ function apkHtml(d, q) { const ks = dayPlaces(d); q = (q || '').trim().toLowerCa
       + (list.length ? '<div class="apkS">活动报价</div>' + list.map(a => { const one = a.o.length === 1, po = one || !!q || apkPr[a.id], ps = a.o.map(o => +o[1]).filter(x => x >= 0), lo = Math.min(...ps), hi = Math.max(...ps);
         const name = `${a.code ? `<code>${esc(a.code)}</code> ` : ''}${esc(a.n)}${HASQ && a.code ? ` <a class="apkD" href="search.html#q=${encodeURIComponent(a.code)}&id=${a.id}" target="nzsearch" title="看详情">详情↗</a>` : ''}`;
         return `<div class="apkP">${one ? `<div class="apkN">${name}</div>` : `<button class="apkN apkNb" data-apkp="${a.id}"><span class="apkA">${po ? '▾' : '▸'}</span><span>${name}</span><em>${a.o.length} 个套餐 · NZ$${lo === hi ? lo : lo + '–' + hi}</em></button>`}`
-          + (po ? a.o.map((o, j) => `<button class="apkO" data-apkv="a|${a.id}|${j}"><span>${esc(o[0])}</span><em>NZ$${o[1]}</em></button>`).join('') : '') + '</div>'; }).join('') : '') + '</div>';
+          + (po ? a.o.map((o, j) => `<button class="apkO fo" data-apkv="a|${a.id}|${j}"><span>${esc(o[0])}</span>${cmpHtml(o, o[1], o[2], o[3])}</button>`).join('') : '') + '</div>'; }).join('') : '') + '</div>';
     h += '</div>'; }
   return h || '<p class="hint" style="padding:12px">没有找到</p>'; }
+// ---- 找活动：一个框搜全部（活动报价 / 常规景点 / 常用 / 自己写过的），同义词和票务库一样 ----
+const FSTOP = /^(的|和|跟|去|要|想|在|有|玩|看|坐|做|一个|活动|项目|行程|安排|推荐|一下|那个|这个)$/;
+let FTERMS = null;
+function fParse(q) { const SY = D.syn || { g: [], kid: [], soft: [] };
+  if (!FTERMS) { FTERMS = []; SY.g.forEach((g, gi) => g.forEach(t => { t = low(t); if (t) FTERMS.push([t, gi]); })); FTERMS.sort((a, b) => b[0].length - a[0].length); }
+  let rest = ' ' + low(q) + ' '; const req = [], soft = []; let kid = false;
+  for (const [t, gi] of FTERMS) if (rest.includes(t)) { if (!req.includes(gi)) req.push(gi); rest = rest.split(t).join(' '); }
+  for (const k of SY.kid) if (rest.includes(low(k))) { kid = true; rest = rest.split(low(k)).join(' '); }
+  for (const k of SY.soft) if (rest.includes(low(k))) { soft.push(low(k)); rest = rest.split(low(k)).join(' '); }
+  return { req, soft, kid, lit: rest.split(/[\s,，、。;；/]+/).filter(x => x && !FSTOP.test(x)) }; }
+function fItems() { const L = [];
+  D.acts.forEach(a => L.push({ k: 'a', a, pl: a.pl, nm: low((a.code || '') + ' ' + a.n), hay: low((a.code || '') + ' ' + a.n + ' ' + a.o.map(o => o[0]).join(' ') + ' ' + (P[a.pl] ? P[a.pl].n : '')) }));
+  Object.keys(P).forEach(pk => (P[pk].sights || []).forEach((x, i) => L.push({ k: 's', pk, i, x, pl: pk, nm: low(x.n), hay: low(x.n + ' ' + (x.d || '') + ' ' + P[pk].n + ' 景点') })));
+  fvLoad().forEach((f, i) => { const a = f.a; L.push({ k: 'f', f, i, pl: f.pl || '', nm: low(gN(a) + ' ' + a.n), hay: low(gN(a) + ' ' + a.n + ' ' + (a.code || '') + ' ' + (a.sub || '') + ' ' + (P[f.pl] ? P[f.pl].n : '') + ' 常用') }); });
+  ALIB.forEach((m, i) => { if ((m.n || '').trim()) L.push({ k: 'm', m, i, pl: m.k || '', nm: low(m.n), hay: low(m.n + ' ' + (P[m.k] ? P[m.k].n : '')) }); });
+  return L; }
+function fSearch(d, q) { const Q = fParse(q), SY = D.syn || { g: [] }, ks = dayPlaces(d), code = (q.trim().match(/^Y[YBX][\w\-]*$/i) || [''])[0].toLowerCase();
+  const qp = Object.keys(P).filter(k => Q.req.some(gi => SY.g[gi].some(t => low(t) && low(P[k].n).includes(low(t)))));  // 搜索里写了地名：那个地方的排前面，不按当天地点
+  const run = lit => fItems().map(it => { let sc = 0;
+    if (code) { const c = it.k === 'a' ? low(it.a.code) : it.k === 'f' ? low(it.f.a.code) : ''; if (!c || !c.startsWith(code)) return null; return [it, c === code ? 50 : 30]; }
+    for (const gi of Q.req) { const g = SY.g[gi].map(low); if (g.some(t => it.nm.includes(t))) sc += 3; else if (g.some(t => it.hay.includes(t))) sc += 1; else return null; }
+    for (const t of lit) { if (it.nm.includes(t)) sc += 3; else if (it.hay.includes(t)) sc += 1; else return null; }
+    if (Q.kid) { if (it.k === 'a' && !it.a.o.some(o => num(o[2]))) return null; sc += 1; }
+    Q.soft.forEach(t => { if (it.hay.includes(t)) sc += 1; });
+    if (qp.length) { if (qp.includes(it.pl)) sc += 5; } else if (ks.includes(it.pl)) sc += 4; if (it.k === 'f') sc += 2;
+    return [it, sc]; }).filter(Boolean).sort((x, y) => y[1] - x[1]);
+  let R = run(Q.lit), loose = false; if (!R.length && Q.lit.length && (Q.req.length || Q.lit.length > 1)) { R = run([]); loose = true; if (!Q.req.length) R = []; }
+  return { R: R.slice(0, 40).map(x => x[0]), loose, lit: Q.lit }; }
+const FBDG = { a: '活动报价', s: '常规景点', f: '⭐ 常用', m: '写过的' };
+function fRow(it, open) { const pl = it.pl && P[it.pl] ? `<span class="fPl">${esc(P[it.pl].n)}</span>` : '', bd = `<span class="fBdg fB${it.k}">${FBDG[it.k]}</span>`;
+  if (it.k === 's') return `<button class="apkO" data-apkv="s|${it.pk}|${it.i}"><span>${bd}${esc(it.x.n)}${pl}</span><em>${it.x.p ? 'NZ$' + (Array.isArray(it.x.p) ? it.x.p.join('–') : it.x.p) : '免费'}</em></button>`;
+  if (it.k === 'm') { const m = it.m; return `<button class="apkO" data-fmi="${it.i}"><span>${bd}${esc(m.n)}${pl}</span><em>${num(m.t) ? '总价 NZ$' + num(m.t) : num(m.a) ? 'NZ$' + num(m.a) + (num(m.c) ? ' / ' + num(m.c) : '') : '价格自己填'}</em></button>`; }
+  if (it.k === 'f') { const a = it.f.a, pr = a.u ? `每单 NZ$${num(a.a)}` : isManual(a) && num(a.t) ? `总价 NZ$${num(a.t)}` : `NZ$${num(a.a)}${num(a.c) ? ' / ' + num(a.c) : ''}`;
+    return `<button class="apkO" data-fvi="${it.i}"><span>${bd}<b>${esc(gN(a))}</b>${pl}${a.sub ? `<small>${esc(String(a.sub).split(' · ')[0])}</small>` : ''}</span><em>${pr}</em></button>`; }
+  const a = it.a, one = a.o.length === 1, po = one || open || apkPr[a.id], ps = a.o.map(o => +o[1]).filter(x => x >= 0), lo = Math.min(...ps), hi = Math.max(...ps);
+  const name = `${bd}${a.code ? `<code>${esc(a.code)}</code> ` : ''}${esc(a.n)}${pl}${HASQ && a.code ? ` <a class="apkD" href="search.html#q=${encodeURIComponent(a.code)}&id=${a.id}" target="nzsearch" title="看详情">详情↗</a>` : ''}`;
+  if (one) return `<div class="apkP"><button class="apkO fo" data-apkv="a|${a.id}|0"><span>${name}<small>${esc(a.o[0][0])}</small></span>${cmpHtml(a.o[0], a.o[0][1], a.o[0][2], a.o[0][3])}</button></div>`;
+  return `<div class="apkP"><button class="apkN apkNb" data-apkp="${a.id}"><span class="apkA">${po ? '▾' : '▸'}</span><span>${name}</span><em>${a.o.length} 个套餐 · NZ$${lo === hi ? lo : lo + '–' + hi}</em></button>`
+    + (po ? a.o.map((o, j) => `<button class="apkO fo" data-apkv="a|${a.id}|${j}"><span>${esc(o[0])}</span>${cmpHtml(o, o[1], o[2], o[3])}</button>`).join('') : '') + '</div>'; }
+function findHtml(d, q) { q = (q || '').trim(); const man = '<button class="fman" data-fman>✏️ 找不到？自己填一个（名称、价格自己写）</button>';
+  if (!q) { const ks = dayPlaces(d), fv = fvLoad();
+    return (fv.length ? '<div class="fSec">⭐ 常用</div>' + fvHtml(d, '') : '') + (ks.length ? '<div class="fSec">当天地点的活动和景点（也可以直接在上面打字搜全部）</div>' + apkHtml(d, '') : '<p class="hint" style="padding:12px">在上面直接打字，搜全部活动；填了当天地点，这里会列出当地的活动。</p>') + man; }
+  const { R, loose, lit } = fSearch(d, q);
+  if (!R.length) return `<p class="hint" style="padding:12px">没找到「${esc(q)}」。换个说法试试（比如「游船」「直升机」「温泉」），或者自己填一个。</p>` + man;
+  const open = R.filter(it => it.k === 'a').length <= 3;
+  return (loose ? `<p class="fNote">「${esc(lit.join(' '))}」没对上，下面是相近的结果</p>` : '') + `<div class="fSec">找到 ${R.length >= 40 ? '40+' : R.length} 个 · 当天地点的排前面 · 价格和活动报价系统一致：票务 · 我们报价 · 官网 · 差价（官网−票务），成人/儿童</div>`
+    + '<div class="apkL">' + R.map(it => fRow(it, open)).join('') + '</div>' + man; }
+function addManual(d, m) { d.acts.push(m ? { n: m.n, a: m.a ?? '', c: m.c ?? '', t: m.t ?? '', na: '', nc: '', u: 0, m: true, inc: true, sub: '' } : { n: '', a: '', c: '', na: '', nc: '', u: 0, m: true, inc: true, sub: '', nSync: true });
+  const di = S.days.indexOf(d); renderAll(); save(); if (!m) { const ls = document.querySelectorAll(`#days .day[data-i="${di}"] .aline`); const g = ls.length && ls[ls.length - 1].querySelector('[data-a=g]'); if (g) g.focus(); } }
 function apkHide() { const p = $('#apkP'); if (p) p.style.display = 'none'; apkDay = -1; apkMode = ''; }
 let apkMode = '';
 function fvHtml(d, q) { q = (q || '').trim().toLowerCase(); const L = fvLoad(); if (!L.length) return '<p class="hint" style="padding:14px;line-height:1.7">还没有常用活动。<br>在任何一天的活动右边点 <b>☆</b>，就会加到这里。</p>';
@@ -1731,31 +1894,93 @@ function fvHtml(d, q) { q = (q || '').trim().toLowerCase(); const L = fvLoad(); 
   if (!order.length) return '<p class="hint" style="padding:12px">没有找到</p>';
   return order.map(k => `<div class="fvG"><div class="fvH">${k && P[k] ? esc(P[k].n) : '其他'}${ks.includes(k) ? '<span class="fvT">当天</span>' : ''}</div>` + grp[k].map(([f, i]) => { const a = f.a, pr = a.u ? `每单 NZ$${num(a.a)}` : isManual(a) && num(a.t) ? `总价 NZ$${num(a.t)}` : `NZ$${num(a.a)}${num(a.c) ? ' / ' + num(a.c) : ''}`;
     return `<div class="fvR"><button class="apkO fvO" data-fvi="${i}"><span><b>${esc(gN(a))}</b>${a.code || gN(a) !== a.n ? `<small>${a.code ? esc(a.code) + ' ' : ''}${esc(a.n)}${a.sub ? ' — ' + esc(String(a.sub).split(' · ')[0]) : ''}</small>` : ''}</span><em>${pr}</em></button><button class="fvDel" data-fvd="${i}" title="从常用里移除" aria-label="从常用里移除">✕</button></div>`; }).join('') + '</div>').join(''); }
-function apkBody() { const b = $('#apkB'); if (b && S.days[apkDay]) b.innerHTML = (apkMode === 'fv' ? fvHtml : apkHtml)(S.days[apkDay], $('#apkQ').value); }
+function apkBody() { const b = $('#apkB'); if (b && S.days[apkDay]) b.innerHTML = (apkMode === 'fv' ? fvHtml : apkMode === 'find' ? findHtml : apkHtml)(S.days[apkDay], $('#apkQ').value); }
 function apkShow(btn, mode = '') { const i = +btn.closest('.day').dataset.i; let p = $('#apkP');
   if (!p) { p = document.createElement('div'); p.id = 'apkP'; document.body.appendChild(p); }
   if (apkDay === i && apkMode === mode && p.style.display === 'block') return apkHide(); apkDay = i; apkMode = mode;
-  p.innerHTML = `<div class="apkT">${mode === 'fv' ? '<b class="fvTi">⭐ 常用活动</b>' : ''}<input id="apkQ" placeholder="${mode === 'fv' ? '搜常用活动' : '搜代码或名称（如 YY110、直升机）'}" aria-label="搜活动">${HASQ ? '<a class="apkS2" href="search.html" target="nzsearch" title="按需求搜活动、看详情；在那边点 ☆ 加进常用">🔍 活动搜索</a>' : ''}<button class="apkX" id="apkX" aria-label="关闭">✕</button></div><div id="apkB"></div>`;
-  p.style.display = 'block'; apkBody(); const r = btn.getBoundingClientRect();
+  p.innerHTML = `<div class="apkT">${mode === 'fv' ? '<b class="fvTi">⭐ 常用活动</b>' : mode === 'find' ? '<b class="fvTi">🔍 找活动</b>' : ''}<input id="apkQ" placeholder="${mode === 'fv' ? '搜常用活动' : mode === 'find' ? '直接打：米佛 游船 / 皇后镇 蹦极 / 亲子 农场 / YY040' : '搜代码或名称（如 YY110、直升机）'}" aria-label="搜活动" autocomplete="off">${HASQ ? '<a class="apkS2" href="search.html" target="nzsearch" title="按需求搜活动、看详情；在那边点 ☆ 加进常用">🔍 活动搜索</a>' : ''}<button class="apkX" id="apkX" aria-label="关闭">✕</button></div><div id="apkB"></div>`;
+  p.classList.toggle('find', mode === 'find'); p.style.display = 'block'; apkBody(); const r = btn.getBoundingClientRect();
   p.style.left = Math.max(8 + scrollX, Math.min(r.left + scrollX, scrollX + innerWidth - p.offsetWidth - 8)) + 'px'; p.style.top = (r.bottom + scrollY + 4) + 'px'; $('#apkQ').focus({ preventScroll: true }); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-apk]'); if (b) { e.preventDefault(); return apkShow(b); }
   const fb = e.target.closest('[data-fvb]'); if (fb) { e.preventDefault(); return apkShow(fb, 'fv'); }
+  const fd0 = e.target.closest('[data-find]'); if (fd0) { e.preventDefault(); return apkShow(fd0, 'find'); }
   const p = $('#apkP'); if (!p || p.style.display !== 'block') return;
   if (!p.contains(e.target)) return apkHide();
   if (e.target.closest('#apkX')) return apkHide();
   const h = e.target.closest('[data-apkk]'); if (h) { apkOpen[h.dataset.apkk] = !apkOpen[h.dataset.apkk]; return apkBody(); }
   const fi = e.target.closest('[data-fvi]'); if (fi && S.days[apkDay]) { const f = fvLoad()[+fi.dataset.fvi]; if (f) fvAdd(S.days[apkDay], f); apkHide(); renderAll(); save(); return; }
   const fd = e.target.closest('[data-fvd]'); if (fd) { const L = fvLoad(), f = L[+fd.dataset.fvd]; if (f && confirm(`从常用里移除「${gN(f.a)}」？`)) { L.splice(+fd.dataset.fvd, 1); fvPut(L); apkBody(); renderAll(); } return; }
+  const fm = e.target.closest('[data-fman]'); if (fm && S.days[apkDay]) { const d = S.days[apkDay]; apkHide(); return addManual(d); }
+  const fmi = e.target.closest('[data-fmi]'); if (fmi && S.days[apkDay]) { const d = S.days[apkDay], m = ALIB[+fmi.dataset.fmi]; apkHide(); if (m) addManual(d, m); return; }
   const pr = e.target.closest('[data-apkp]'); if (pr) { apkPr[pr.dataset.apkp] = !apkPr[pr.dataset.apkp]; return apkBody(); }
   const o = e.target.closest('[data-apkv]'); if (o && S.days[apkDay]) { addPick(S.days[apkDay], o.dataset.apkv); apkHide(); renderAll(); save(); } });
-document.addEventListener('input', e => { if (e.target.id === 'apkQ') apkBody(); });
+document.addEventListener('input', e => { if (e.target.id === 'apkQ') { if (apkMode === 'find') for (const k in apkPr) delete apkPr[k]; apkBody(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') apkHide(); });
+// ---- 原价对比（和活动报价系统同样四栏）：票务 | 我们报价 | 官网 | 差价 ----
+const pf = (a, c, u) => `<b class="v">${num(a) ? num(a).toLocaleString('en') : '—'}${!u && num(c) ? '<small>/' + num(c).toLocaleString('en') + '</small>' : ''}</b>`;
+// 我们报价相对票务 / 官网是什么规则（显示用）
+function qTag(o, qa, qc) { const tA = num(o[8]), fA = num(o[4]); qa = num(qa); if (!qa) return '';
+  if (tA && qa === Math.ceil(tA) && (!num(o[9]) || num(qc) === Math.ceil(num(o[9])))) return '=票务价';
+  if (fA && qa === fA) return '=官网价';
+  if (qa === num(o[1]) && num(qc) === num(o[2])) return '';
+  if (fA && qa < fA && qa % 1 === 0 && Math.round((fA - qa) / fA * 100) % 5 === 0) return `官网−${Math.round((fA - qa) / fA * 100)}%`;
+  return tA ? `票务${qa >= tA ? '+' : '−'}${Math.round(Math.abs(qa - tA) / tA * 100)}%` : '手填'; }
+// ---- ✎ 改报价：页面里的小框（不用浏览器弹窗）----
+function qRule(o, r) { const tA = num(o[8]), tC = num(o[9]), fA = num(o[4]), fC = num(o[5]), cA = Math.ceil(tA), cC = Math.ceil(tC), up = (v, k) => v ? Math.ceil(v * k) : '';
+  if (r.p != null) return [up(tA, 1 + r.p / 100), up(tC, 1 + r.p / 100)];
+  if (r.op != null) { if (!fA) return null; const k = 1 + r.op / 100; return [Math.max(Math.ceil(fA * k), cA), fC ? Math.max(Math.ceil(fC * k), cC) : (tC ? up(tC * fA / tA, 1) : '')]; }
+  return null; }
+function qPop(btn, d, a, o) { let p = $('#qeP'); if (!p) { p = document.createElement('div'); p.id = 'qeP'; document.body.appendChild(p); }
+  const fA = num(o[4]), fC = num(o[5]), kid = !a.u && num(o[9]);
+  const chip = (lb, r) => { const v = qRule(o, r); return v ? `<button type="button" data-qr='${JSON.stringify(v)}'>${lb}<small>${v[0]}${kid && v[1] ? '/' + v[1] : ''}</small></button>` : ''; };
+  p.innerHTML = `<div class="qeH"><b>改我们报价</b><button type="button" class="qeX" data-qx aria-label="关闭">✕</button></div>
+    <div class="qeN">${esc(o[0])}</div>
+    <div class="qeI">票务 <b>${o[8]}${kid ? ' / ' + o[9] : ''}</b> · 官网 <b>${fA ? fA + (fC ? ' / ' + fC : '') : '未核对'}</b> · 自动 <b>${o[1]}${kid && o[2] ? ' / ' + o[2] : ''}</b></div>
+    <div class="qeC">${chip('票务价', { p: 0 })}${chip('票务+10%', { p: 10 })}${chip('票务+15%', { p: 15 })}${chip('票务+20%', { p: 20 })}${chip('官网价', { op: 0 })}${chip('官网-5%', { op: -5 })}${chip('官网-10%', { op: -10 })}</div>
+    <div class="qeF"><label>${a.u ? '每单' : '成人'} NZ$<input id="qeA" type="number" min="0" inputmode="decimal" value="${esc(a.a)}"></label>${kid ? `<label>儿童 NZ$<input id="qeC" type="number" min="0" inputmode="decimal" value="${esc(a.c)}"></label>` : ''}
+      <label>或填<input id="qeR" placeholder="15% / 官网-5%" autocomplete="off"></label></div>
+    <div class="qeE" id="qeE"></div>
+    <div class="qeB"><button type="button" data-qauto>恢复自动</button><button type="button" class="pri" data-qok>确定</button></div>`;
+  p._t = { d, a, o }; p.style.display = 'block'; const r = btn.getBoundingClientRect();
+  p.style.left = Math.max(8 + scrollX, Math.min(r.left + scrollX - 120, scrollX + innerWidth - p.offsetWidth - 8)) + 'px'; p.style.top = (r.bottom + scrollY + 6) + 'px'; $('#qeA').focus(); $('#qeA').select(); }
+function qPopHide() { const p = $('#qeP'); if (p) p.style.display = 'none'; }
+function qPopOk() { const p = $('#qeP'), { a, o } = p._t, err = m => { $('#qeE').textContent = m; };
+  const rv = ($('#qeR').value || '').trim();
+  if (rv) { const om = rv.match(/^官网\s*([+\-−]?\s*\d+(?:\.\d+)?)\s*%?$/), pm = rv.match(/^(\d+(?:\.\d+)?)\s*%$/); let v = null;
+    if (om) { const pv = parseFloat(om[1].replace('−', '-').replace(/\s/g, '')); if (!num(o[4])) return err('这个套餐还没有官网价，不能按官网价百分比报'); if (!(pv >= -90 && pv <= 100)) return err('官网百分比请填 -90% 到 +100%'); v = qRule(o, { op: pv }); }
+    else if (pm) { const pv = parseFloat(pm[1]); if (!(pv >= 0 && pv <= 300)) return err('百分比请填 0%–300%'); v = qRule(o, { p: pv }); }
+    else return err('「或填」请写 15% 或 官网-5% 这样的格式');
+    $('#qeA').value = v[0]; if ($('#qeC')) $('#qeC').value = v[1]; $('#qeR').value = ''; }
+  const av = parseFloat($('#qeA').value), cv = $('#qeC') ? parseFloat($('#qeC').value) || '' : '';
+  if (!(av > 0)) return err('请填价格');
+  if (av < Math.ceil(num(o[8]))) return err(`报价 ${av} 低于票务价 ${o[8]}，请填 ${Math.ceil(num(o[8]))} 或以上`);
+  if (cv && cv < Math.ceil(num(o[9]))) return err(`儿童报价 ${cv} 低于票务儿童价 ${o[9]}`);
+  a.a = av; a.c = a.u ? '' : (cv || (num(o[9]) ? '' : a.c)); qPopHide(); renderAll(); save(); }
+document.addEventListener('click', e => { const p = $('#qeP'); if (!p || p.style.display !== 'block') return;
+  if (!p.contains(e.target)) { if (!e.target.closest('[data-qe], #days .aline .cmp .cQ')) qPopHide(); return; }
+  const c = e.target.closest('[data-qr]'); if (c) { const v = JSON.parse(c.dataset.qr); $('#qeA').value = v[0]; if ($('#qeC')) $('#qeC').value = v[1]; $('#qeR').value = ''; $('#qeE').textContent = ''; return; }
+  if (e.target.closest('[data-qx]')) return qPopHide();
+  if (e.target.closest('[data-qauto]')) { const { a, o } = p._t; a.a = o[1]; a.c = o[2] || ''; qPopHide(); renderAll(); return save(); }
+  if (e.target.closest('[data-qok]')) return qPopOk(); });
+// 点「我们报价」整格都能改（不用点中小笔）
+document.addEventListener('click', e => { const c = e.target.closest && e.target.closest('#days .aline .cmp .cQ'); if (!c || e.target.closest('button')) return;
+  const ln = c.closest('.aline'), d = S.days[+c.closest('.day').dataset.i], a = d && d.acts[+ln.dataset.j], o = a && aSrc(a); if (o) qPop(c, d, a, o); });
+document.addEventListener('keydown', e => { const p = $('#qeP'); if (!p || p.style.display !== 'block') return; if (e.key === 'Escape') qPopHide(); if (e.key === 'Enter' && p.contains(e.target)) { e.preventDefault(); qPopOk(); } });
+function cmpHtml(o, qa, qc, u, ed) { const tA = num(o[8]), fA = num(o[4]), g = fA && tA ? Math.round(fA - tA) : null, pc = g != null && fA ? Math.round(g / fA * 100) : null,
+    hi = (fA && num(qa) > fA) || (num(o[5]) && num(qc) > num(o[5]));
+  return `<span class="cmp${hi ? ' hi' : ''}"><span class="cT"><i>票务</i>${pf(o[8], o[9], u)}</span><span class="cQ"><i>我们报价${ed ? ' <button type="button" class="qe" data-qe title="改我们报价">✎ 改</button>' : ''}</i>${pf(qa, qc, u)}${(() => { const t = qTag(o, qa, qc); return t ? `<em class="qtg">${t}</em>` : ''; })()}${ed ? `<span class="qsrc"><button type="button" data-qs="tb" class="${qTag(o, qa, qc) === '=票务价' ? 'on' : ''}" title="报价 = 票务价（不加价），再点一次恢复自动">票务价</button><button type="button" data-qs="off" class="${qTag(o, qa, qc) === '=官网价' ? 'on' : ''}"${num(o[4]) ? '' : ' disabled title="没有官网价"'} title="报价 = 官网价，再点一次恢复自动">官网价</button></span>` : ''}</span><span class="cO"><i>官网</i>${fA ? pf(o[4], o[5], u) : '<small>未核对</small>'}</span>`
+    + `<span class="cG${g == null ? ' no' : g < 0 ? ' neg' : ''}"><i>差价</i>${g == null ? '—' : (g > 0 ? '+' : '') + g.toLocaleString('en') + `<small>${pc}%</small>`}</span>${hi ? '<b class="cHi">⚠ 报价比官网贵</b>' : ''}</span>`; }
+// 已加的活动找回它在活动报价里的套餐（旧订单也能对比）
+function aSrc(a) { if (!a.aid && !a.code) return null; const nm = a.on || String(a.sub || '').split(' · ')[0];
+  const rs = a.aid ? D.acts.filter(x => x.id === a.aid) : D.acts.filter(x => x.code === a.code);
+  for (const r of rs) { const o = r.o.find(o => o[0] === nm); if (o) return o; } return null; }
+const subShow = s => String(s || '').replace(/ · 官网 [\d/]+/, '').replace(/ · ⚠ 我们报价高于官网（[^）]*）/, '');
 function addAct(d, a, j) { const o = a.o[j];
     const bits = [o[0]];
     if (o[4] && o[4] > o[1]) bits.push(`官网 ${o[4]}${o[5] ? '/' + o[5] : ''}`);
     if (o[6] != null) bits.push(`最晚${o[6] ? '提前 ' + o[6] + ' 天' : '当天'} ${o[7]} 前订`);
     if ((o[4] && o[4] < o[1]) || (o[5] && o[2] && o[5] < o[2])) bits.push(`⚠ 我们报价高于官网（官网 ${o[4] || '-'}/${o[5] || '-'}）`);
-    const na = { n: a.n, code: a.code || '', aid: a.id, a: o[1], c: o[2] || '', u: o[3], inc: true, sub: bits.join(' · ') }; na.g = gInit(na); d.acts.push(na); return na; }
+    const na = { n: a.n, code: a.code || '', aid: a.id, a: o[1], c: o[2] || '', na: '', nc: '', u: o[3], inc: true, sub: bits.join(' · '), on: o[0] }; na.g = gInit(na); d.acts.push(na); return na; }
 // 按代码 / 名称从活动报价单加活动：选下拉里的一项，或只打代码按回车
 let ALBL = null;
 function actLabels() { if (ALBL) return ALBL; ALBL = new Map();
@@ -1797,12 +2022,30 @@ document.addEventListener('click', e => {
   if (b.dataset.act === 'up' && i > 0) { [S.days[i - 1], S.days[i]] = [S.days[i], S.days[i - 1]]; return renderAll(); }
   if (b.dataset.act === 'down' && i < S.days.length - 1) { [S.days[i + 1], S.days[i]] = [S.days[i], S.days[i + 1]]; return renderAll(); }
   if (b.dataset.act === 'intro') { d.text = P[d.to].intro; return renderAll(); }
-  if (b.dataset.add === 'manual') { d.acts.push({ n: '', a: '', c: '', u: 0, m: true, inc: true, sub: '', nSync: true }); const di = S.days.indexOf(d); renderAll(); const ls = document.querySelectorAll(`#days .day[data-i="${di}"] .aline`); const g = ls.length && ls[ls.length - 1].querySelector('[data-a=g]'); if (g) g.focus(); return; }
+  if (b.dataset.add === 'manual') { d.acts.push({ n: '', a: '', c: '', na: '', nc: '', u: 0, m: true, inc: true, sub: '', nSync: true }); const di = S.days.indexOf(d); renderAll(); const ls = document.querySelectorAll(`#days .day[data-i="${di}"] .aline`); const g = ls.length && ls[ls.length - 1].querySelector('[data-a=g]'); if (g) g.focus(); return; }
   if (b.dataset.add === 'sch') { d.sch = d.sch || []; d.sch.push({ t: '', w: '' }); return renderAll(); }
   if (b.dataset.s === 'del') { d.sch.splice(+b.closest('.line').dataset.j, 1); return renderAll(); }
   if (b.dataset.add === 'other') { d.other.push({ label: '', amt: '' }); return renderAll(); }
   const ln = b.closest('.line');
+  if (b.dataset.hxk && d) { d.hx = d.hx || []; const k = b.closest('[data-hx]') ? +b.closest('[data-hx]').dataset.hx : -1, h = d.hx[k];
+    if (b.dataset.hxk === 'add') d.hx.push({ n: '', p: '', r: '', addr: '', tel: '' });
+    else if (b.dataset.hxk === 'del' && h) { d.hx.splice(k, 1); toast('已删除这家酒店'); }
+    else if (b.dataset.hxk === 'ok' && h) { if (!(h.n || '').trim()) { toast('先填酒店名称，再确定'); return; } h.ok = true; }
+    else if (b.dataset.hxk === 'edit' && h) h.ok = false;
+    renderAll(); save(); return; }
+  if (b.dataset.hk && d) { if (b.dataset.hk === 'ok') { if (!(d.hotel.n || '').trim() && i < S.days.length - 1) { toast('先填酒店名称，再确定'); return; } d.hotel.ok = true; }
+    else d.hotel.ok = false; renderAll(); save(); return; }
+  if (b.dataset.a2 && d) { d.acts.forEach(a => aSet(a, b.dataset.a2 === 'open')); return renderAll(); }
+  if (b.dataset.a === 'tg' && ln) { const a = d.acts[+ln.dataset.j]; aSet(a, !aOpen(a)); return renderAll(); }
+  if ((b.dataset.a === 'up' || b.dataset.a === 'dn') && ln) { const j = +ln.dataset.j, k = j + (b.dataset.a === 'up' ? -1 : 1); if (k < 0 || k >= d.acts.length) return;
+    [d.acts[j], d.acts[k]] = [d.acts[k], d.acts[j]]; renderAll(); save(); return; }
   if (b.dataset.a === 'inc') { const a = d.acts[+ln.dataset.j]; a.inc = !a.inc; return renderAll(); }
+  if ((b.dataset.qe != null || b.dataset.qs) && ln) { const a = d.acts[+ln.dataset.j], o = a && aSrc(a); if (!o) return;
+    const tA = Math.ceil(num(o[8])), tC = Math.ceil(num(o[9])), fA = num(o[4]), fC = num(o[5]), auto = () => { a.a = o[1]; a.c = o[2] || ''; };
+    const put = (x, y) => { a.a = x; a.c = a.u ? '' : (y || ''); renderAll(); save(); };
+    if (b.dataset.qs === 'tb') return qTag(o, a.a, a.c) === '=票务价' ? (auto(), renderAll(), save()) : put(tA, tC);
+    if (b.dataset.qs === 'off') { if (!fA) return; return qTag(o, a.a, a.c) === '=官网价' ? (auto(), renderAll(), save()) : put(Math.max(fA, tA), fC ? Math.max(fC, tC) : (tC ? Math.ceil(num(o[9]) * num(o[1]) / num(o[8])) : '')); }
+    return qPop(b, d, a, o); }
   if (b.dataset.a === 'fav') { fvToggle(d.acts[+ln.dataset.j], d); return renderAll(); }
   if (b.dataset.a === 'del') { d.acts.splice(+ln.dataset.j, 1); return renderAll(); }
   if (b.dataset.o === 'del') { d.other.splice(+ln.dataset.j, 1); return renderAll(); }
@@ -2242,7 +2485,7 @@ function renderPreview() {
       ${(d.text || '').trim() ? `<p ${go(i + ':text', '改当天行程')}>${esc(d.text.trim())}</p>` : ''}
       ${sch.length ? `<p class="m" ${go(i + ':sch', '改时间安排')}>${sch.map(x => esc((x.t ? x.t + ' ' : '') + x.w)).join('<br>')}</p>` : ''}
       ${d.acts.length ? `<div class="pacts" ${go(i + ':acts', '改活动')}>${d.acts.map(a => `<p class="prow"><span>🎟 ${esc(gN(a))}</span><em class="${a.inc ? 'inc' : ''}">${esc(actPrice(a))}</em></p>`).join('')}</div>` : ''}
-      ${d.hotel.n ? `<p ${go(i + ':hotel', '改住宿')}>🏨 ${esc(d.hotel.n)}${d.hotel.addr ? `<span class="m">　${esc(d.hotel.addr)}</span>` : ''}</p>` : ''}
+      ${[d.hotel, ...(d.hx || [])].filter(h => (h.n || '').trim()).map(h => `<p ${go(i + ':hotel', '改住宿')}>🏨 ${esc(h.n)}${h.addr ? `<span class="m">　${esc(h.addr)}</span>` : ''}</p>`).join('')}
       ${m.length ? `<div class="miss" ${go(i + ':' + F[m[0]], '去填写')}>⚠ 还没填：${m.join('、')}</div>` : ''}</div>`; }).join('');
   const pct = n ? Math.round(ok / n * 100) : 0;
   box.innerHTML = `<div class="ph1"><h2><span class="pvl">行程预览 · </span><span ${go('#g_name', '改联系人')}>${esc(g.name || '贵宾')}</span> · <span ${go('#routeEd', '改路线')}>${esc(titleOf())}</span></h2><div class="tags">${tags.map(([x, sel]) => `<span ${go(sel)}>${esc(x)}</span>`).join('')}</div></div>
@@ -2259,7 +2502,7 @@ $('#pv').addEventListener('click', e => { const b = e.target.closest('[data-go]'
 function goEdit(k) { let el = null, focus = null;
   const m = k.match(/^(\d+)(?::(\w+))?$/);
   if (m) { const c = document.querySelector(`.day[data-i="${m[1]}"]`); if (!c) return;
-    const q = { from: '[data-f=from]', text: '[data-f=text]', hotel: '[data-h=n]', acts: '[data-add=code]', sch: '[data-add=sch], .sec button' }[m[2]];
+    const q = { from: '[data-f=from]', text: '[data-f=text]', hotel: '[data-h=n]', acts: '[data-find]', sch: '[data-add=sch], .sec button' }[m[2]];
     focus = q ? c.querySelector(q) : null; el = focus ? (focus.closest('.sec, .row2, .grid, label, div') || focus) : c;
     if (!focus) el = c; }
   else { el = document.querySelector(k); if (!el) return;
@@ -2570,7 +2813,7 @@ const bigr = s => { const t = String(s).toLowerCase().replace(/\d+/g, ' ').repla
 const langSc = (h, nm) => { let v = 0; if (/中文/.test(h) && !/英文|日文|韩文/.test(nm)) v += 1; if (/日文|日语|韩文|韩语|德语|法语/.test(h) && !/日文|日语|韩文|韩语|德语|法语/.test(nm)) v -= 3; return v; };
 function matchAct(name, time, keys, pref = []) { const nm = String(name || '').trim(); if (!nm) return null;
   const al = ALIB.find(a => a.n && (nm.includes(a.n) || a.n.includes(nm)) && (!a.k || !keys.length || keys.includes(a.k)));
-  if (al) return { man: { n: al.n, a: al.a || '', c: al.c || '', t: al.t || '', u: 0, m: true, inc: true, sub: '' }, lab: al.n };
+  if (al) return { man: { n: al.n, a: al.a || '', c: al.c || '', na: '', nc: '', t: al.t || '', u: 0, m: true, inc: true, sub: '' }, lab: al.n };
   let core = nm; palList().forEach(([al]) => { if (!ACTKW.some(k => al.includes(k))) core = core.split(al).join(' '); });
   const kws = ACTKW.filter(k => nm.toLowerCase().includes(k.toLowerCase()) && k !== '门票' && k !== '体验');
   const B = bigr(core); if (!B.length) return null; let best = null; const need = Math.min(2, B.length);
