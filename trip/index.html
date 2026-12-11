@@ -1635,21 +1635,34 @@ document.addEventListener('click', async e => { if (e.target.closest('[data-ord]
   if (b.dataset.oa === 'del') { if (!confirm('删除这份正式报价？（只删这台设备里的，本机文件夹里的文件不动）')) return; await ordTx(st => st.delete(k)); const n = (await ordAll(tid)).length;
     const L = trLoad(), r = L.find(x => x.id === tid); if (r) { r.S.g.ord = n ? { ...(r.S.g.ord || {}), n } : null; trPut(L); } if (S && S.id === tid) { S.g.ord = n ? { ...(S.g.ord || {}), n } : null; save(); }
     ordOpen(tid, D_.dataset.nm); if ($('#trips').open) trRender(); } }, true);
-// 正式报价分页：尽量一页（整张缩进一页，不小于 60%）；不行：第 1 页 = 抬头 + 路线地图，其余放第 2 页（第 2 页太长才按空白处再分）
-function qtPages(cv) { const R = cv.width / cv._W, H = cv.height / R, ph = cv._W * 262 / 186, MIN = .6;
-  let segs = [[0, H]];
-  if (ph / H < MIN && cv._map > 0) { const a0 = cv._map; segs = [[0, a0]];
-    if (ph / (H - a0) >= .45) segs.push([a0, H]);
-    else { let st = a0; while (st < H - 1) { let en = Math.min(st + ph / MIN, H); if (en < H) { const b = cv._bk.filter(v => v > st + ph * .4 && v <= en).pop(); if (b) en = b; } segs.push([st, en]); st = en; } } }
-  return segs.map(([a0, a1]) => { const pw = cv.width, phx = Math.round(pw * 262 / 186), c = document.createElement('canvas'); c.width = pw; c.height = phx; const g = c.getContext('2d');
-    g.fillStyle = '#fff'; g.fillRect(0, 0, pw, phx); const sh = (a1 - a0) * R, k = Math.min(1, phx / sh), dw = pw * k; g.drawImage(cv, 0, a0 * R, pw, sh, (pw - dw) / 2, 0, dw, sh * k); return c; }); }
+// 正式报价分页：尽量一页（整张缩进一页，不小于 60%）；不行：第 1 页 = 抬头 + 接送机 + 大地图（填满），后面每页顶上放蓝色抬头；每页页脚居中写公司名
+async function qtPages(cv) { const R = cv.width / cv._W, W = cv._W, H = cv.height / R, ph = W * 262 / 186, MIN = .6, HB = 118, FT = 34;
+  const pw = cv.width, phx = Math.round(ph * R), cn = (coInfo().n || '').trim(), F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif', ft = cn ? FT : 0;
+  const page = () => { const c = document.createElement('canvas'); c.width = pw; c.height = phx; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, pw, phx); return [c, g]; };
+  const foot = g => { if (!cn) return; g.fillStyle = '#e2e8f0'; g.fillRect(36 * R, phx - FT * R, pw - 72 * R, R); g.fillStyle = '#64748b'; g.font = `600 ${13 * R}px ${F}`; g.textAlign = 'center'; g.fillText(cn, pw / 2, phx - 12 * R); g.textAlign = 'left'; };
+  const put = (g, a0, a1, top, avail) => { const sh = (a1 - a0) * R, k = Math.min(1, avail * R / sh), dw = pw * k; g.drawImage(cv, 0, a0 * R, pw, sh, (pw - dw) / 2, top * R, dw, sh * k); };
+  if (ph / H >= MIN || !(cv._map > 0)) { const [c, g] = page(); put(g, 0, H, 0, ph - ft); foot(g); return [c]; }
+  const out = [];
+  { const [c, g] = page(), mt = cv._mapT || HB, mh = ph - mt - ft - 18, mw = W - 72; put(g, 0, mt, 0, mt);
+    let m = null; try { m = (await mapCanvas(mw, mh)).cv; } catch (e) {}
+    if (m) { const X = 36 * R, Y = mt * R, MW = mw * R, MH = mh * R, k = Math.max(MW / m.width, MH / m.height);
+      g.save(); g.beginPath(); g.roundRect(X, Y, MW, MH, 10 * R); g.clip(); g.drawImage(m, X + (MW - m.width * k) / 2, Y + (MH - m.height * k) / 2, m.width * k, m.height * k); g.restore();
+      g.strokeStyle = '#d5e3e6'; g.lineWidth = R; g.beginPath(); g.roundRect(X, Y, MW, MH, 10 * R); g.stroke(); }
+    else put(g, mt, cv._map, mt, ph - mt - ft);
+    foot(g); out.push(c); }
+  const avail = ph - HB - 14 - ft, a0 = cv._map; let segs;
+  if (avail / (H - a0) >= .45) segs = [[a0, H]];
+  else { segs = []; let st = a0; while (st < H - 1) { let en = Math.min(st + avail / MIN, H); if (en < H) { const b = cv._bk.filter(v => v > st + avail * .4 && v <= en).pop(); if (b) en = b; } segs.push([st, en]); st = en; } }
+  segs.forEach(([s0, s1]) => { const [c, g] = page(); g.drawImage(cv, 0, 0, pw, HB * R, 0, 0, pw, HB * R); put(g, s0, s1, HB + 14, avail); foot(g); out.push(c); });
+  return out; }
 let qtMode = 'pg';
-async function qtDraw() { const box = document.getElementById('qtDB'), dl = document.getElementById('qtDlg'); if (!box || !dl.open) return;
+let qtTok = 0;
+async function qtDraw() { const box = document.getElementById('qtDB'), dl = document.getElementById('qtDlg'); if (!box || !dl.open) return; const tk = ++qtTok;
   if (!qtMap) { try { qtMap = (await mapCanvas(900 - 72)).cv; } catch (e) {} if (!dl.open) return; }
   const cv = pvImage(qtMap, 'qt'); cv.onclick = cv.onmousemove = null; box.className = 'qm-' + qtMode; box.replaceChildren();
   dl.querySelectorAll('[data-qm]').forEach(b => b.classList.toggle('on', b.dataset.qm === qtMode));
   if (qtMode === 'one') { cv.style.cssText = 'display:block;height:100%;width:auto;max-width:100%;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,.15)'; box.appendChild(cv); return; }
-  const pages = qtPages(cv);
+  const pages = await qtPages(cv); if (!dl.open || tk !== qtTok) return; box.querySelectorAll("figure").forEach(f => f.remove());
   pages.forEach((pc, i) => { const f = document.createElement('figure'); f.appendChild(pc); const c = document.createElement('figcaption'); c.textContent = `第 ${i + 1} / ${pages.length} 页 · 点击放大`; f.appendChild(c);
     f.onclick = () => { const big = !f.classList.contains('big'); box.querySelectorAll('figure').forEach(x => x.classList.remove('big')); f.classList.toggle('big', big); c.textContent = `第 ${i + 1} / ${pages.length} 页 · ${big ? '点击缩小' : '点击放大'}`; if (big) f.scrollIntoView({ block: 'start' }); };
     box.appendChild(f); });
@@ -1935,7 +1948,7 @@ document.addEventListener('change', async e => { if (e.target.id !== 'ci_f') ret
     cv.getContext('2d').drawImage(bm, 0, 0, cv.width, cv.height); const c = coInfo(); c.logo = cv.toDataURL('image/png'); coSave(c); toast('Logo 已上传'); } catch (er) { toast('这张图片打不开，换一张试试'); } }, true);
 document.addEventListener('click', e => { if (e.target.id !== 'ci_x') return; e.stopPropagation(); const c = coInfo(); delete c.logo; coSave(c); }, true);
 setTimeout(coLoad);
-function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; if (mode === 'qt') { QTF = true; try { return pvImage(mapCv, 'g'); } finally { QTF = false; } } const W = 900, PAD = 36, R = 2, F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; MAPT = 0; if (mode === 'qt') { QTF = true; try { return pvImage(mapCv, 'g'); } finally { QTF = false; } } const W = 900, PAD = 36, R = 2, F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
   const B = '#127f8c', INK = '#10222b', MUT = '#5b6b73', SOFT = '#e7f4f5';
   const t = totals(), g = S.g, di = dateInfo(), n = S.days.length;
   const cv = document.createElement('canvas'), x = cv.getContext('2d'), LK = [], BK = [];
@@ -1969,7 +1982,7 @@ function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; if (mode === 'qt') { Q
     if (draw) { x.fillStyle = 'rgba(255,255,255,.92)'; x.fillText(fitW(tags.length > 70 ? tags.slice(0, 70) + '…' : tags), PAD, y + 15); } y = 140;
     (mode === 'dr' ? [drFl('pk'), ...xCrossLines().map(l => '✈ ' + l.replace(/（收费[^）]*）/, '')), drFl('dp')].map(l => l.replace(/^✈ /, '')) : [xfLine('pk', mode === 'co'), ...xCrossLines(), xfLine('dp', mode === 'co')]).filter(Boolean).forEach(l => text('✈ ' + l, 15, { c: /⚠/.test(l) ? '#b45309' : B, w: 600 }));
     if (mapCv) { y += 8; text('🗺 行程路线', 18, { c: B, w: 700 }); y += 2; const mw = W - PAD * 2, mh = mapCv.height / mapCv.width * mw;
-      if (draw) { x.save(); x.beginPath(); x.roundRect(PAD, y, mw, mh, 10); x.clip(); x.drawImage(mapCv, PAD, y, mw, mh); x.restore(); x.strokeStyle = '#d5e3e6'; x.lineWidth = 1; x.beginPath(); x.roundRect(PAD, y, mw, mh, 10); x.stroke(); }
+      MAPT = y; if (draw) { x.save(); x.beginPath(); x.roundRect(PAD, y, mw, mh, 10); x.clip(); x.drawImage(mapCv, PAD, y, mw, mh); x.restore(); x.strokeStyle = '#d5e3e6'; x.lineWidth = 1; x.beginPath(); x.roundRect(PAD, y, mw, mh, 10); x.stroke(); }
       y += mh + 10; }
     MAPY = y; y += 6; const dl = dual(), seen = new Set(); let last = '';
     S.days.forEach((d, i) => { const is = dl ? (isleOf(d.to) || isleOf(d.from)) : '';
@@ -2026,7 +2039,7 @@ function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; if (mode === 'qt') { Q
     return y + PAD; };
   cv.width = W * R; cv.height = 10; x.scale(R, R); const H = run(false);
   cv.width = W * R; cv.height = Math.ceil(H * R); x.setTransform(R, 0, 0, R, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); run(true);
-  cv._lk = LK; cv._bk = BK; cv._W = W; cv._pay = PAYY; cv._map = MAPY; return cv; }
+  cv._lk = LK; cv._bk = BK; cv._W = W; cv._pay = PAYY; cv._map = MAPY; cv._mapT = MAPT; return cv; }
 $('#imgBtn').onclick = () => { const d = dateInfo().arr, nm = `新西兰行程_${(S.g.name || '').trim() || '贵宾'}${d ? '_' + isoD(d) : ''}${S.g.no ? '_' + S.g.no : ''}`.replace(/[\\/:*?"<>|\s]+/g, '_') + '.png';
   (pvCv ? Promise.resolve(pvCv) : pvFull()).then(cv => cv.toBlob(b => b ? expSave(b, nm) : toast('图片生成失败'), 'image/png')); };
 $('#pdfBtn').onclick = () => { const t0 = document.title, d = dateInfo().arr;
@@ -2754,7 +2767,7 @@ $('#roster').addEventListener('click', e => { const b = e.target.closest('[data-
 // ---- 给客人看哪些价格（S.x.show）：默认只给合计，其余由订单员勾选 ----
 const GIVE = [['tot', '合计'], ['cny', '约合人民币'], ['pp', '人均'], ['br', '费用分项（包车 / 住宿 / 活动 / 其他）'], ['opt', '可选活动单价'], ['pay', '付款信息']];
 const shows = () => (S.x.show = S.x.show || { tot: 1 });
-let QTF = false, PAYY = 0, MAPY = 0;   // 正在出「正式报价单」
+let QTF = false, PAYY = 0, MAPY = 0, MAPT = 0;   // 正在出「正式报价单」
 const showOn = k => QTF ? ['tot', 'cny', 'pp', 'pay'].includes(k) : !!shows()[k];
 // 人民币：正式报价可以手填汇率（S.x.qRate）或直接填人民币金额（S.x.qCny）
 const qRate = () => num(S.x.qRate) || D.rate.rate;
@@ -3016,7 +3029,7 @@ const actPl = a => { const r = (a.aid && D.acts.find(x => x.id === a.aid)) || (a
 const shortN = (t, n = 20) => { t = String(t || '').replace(/【[^】]*】/g, ' ').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n) + '…' : t; };
 // 静态路线地图（OpenStreetMap 瓦片画进 canvas），给长图和 PDF 用；同一份内容只画一次
 let mapCache = { sig: '', cv: null };
-async function mapCanvas(Wl) { const { out, miss } = mapStops(); if (!out.length) return { cv: null, miss };
+async function mapCanvas(Wl, Hl) { const { out, miss } = mapStops(); if (!out.length) return { cv: null, miss };
   // 每晚住哪、每天的活动：住宿和同城活动写在住宿点的卡片里；活动在别的地方（如米尔福德）单独标点
   const stayOf = {}, actAt = {};
   out.forEach(p => { if (!p.via) (stayOf[p.k] = stayOf[p.k] || { h: [], a: [] }); });
@@ -3024,7 +3037,7 @@ async function mapCanvas(Wl) { const { out, miss } = mapStops(); if (!out.length
     (d.acts || []).filter(a => (a.n || '').trim()).forEach(a => { const pl = actPl(a), nm = shortN(gN(a));
       if (pl && GEO[pl] && pl !== d.to && pl !== d.from) { const x = actAt[pl] = actAt[pl] || { a: [], d: [] }; if (!x.a.includes(nm)) x.a.push(nm); x.d.push(i); }
       else if (st && !st.a.includes(nm)) st.a.push(nm); }); });
-  const sig = JSON.stringify([out.map(p => [p.k, p.via, p.d, p.n]), stayOf, actAt, Wl]); if (mapCache.sig === sig) return { cv: mapCache.cv, miss };
+  const sig = JSON.stringify([out.map(p => [p.k, p.via, p.d, p.n]), stayOf, actAt, Wl, Hl]); if (mapCache.sig === sig) return { cv: mapCache.cv, miss };
   // 公路：同一个岛连起来一次取；跨岛（飞机 / 渡轮）用虚线
   const segs = []; let chain = [out[0]];
   for (let j = 1; j < out.length; j++) { if (crossIsle(out[j - 1].k, out[j].k)) { if (chain.length > 1) segs.push({ road: chain.map(p => p.g) }); segs.push({ cross: [out[j - 1].g, out[j].g] }); chain = [out[j]]; } else chain.push(out[j]); }
@@ -3033,11 +3046,11 @@ async function mapCanvas(Wl) { const { out, miss } = mapStops(); if (!out.length
   const R = 2, Wd = Wl * R, T = 256, F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
   const prj = ([la, ln], Z) => { const n = T * 2 ** Z, sn = Math.sin(la * Math.PI / 180); return [(ln + 180) / 360 * n, (0.5 - Math.log((1 + sn) / (1 - sn)) / (4 * Math.PI)) * n]; };
   const allG = [...out.map(p => p.g), ...segs.flatMap(g => g.line || [])];
-  const padL = 70 * R, padR = 210 * R, padV = 70 * R, HMAX = 760 * R; let Z = 13, xs, ys;
+  const padL = 70 * R, padR = 210 * R, padV = 70 * R, HMAX = Hl ? Math.round(Hl * R) : 760 * R; let Z = 13, xs, ys;
   const span = z => { const P = allG.map(g => prj(g, z)); xs = P.map(q => q[0]); ys = P.map(q => q[1]); };
   for (; Z > 5; Z--) { span(Z); if (Math.max(...xs) - Math.min(...xs) <= Wd - padL - padR && Math.max(...ys) - Math.min(...ys) <= HMAX - padV * 2) break; }
   Z = Math.min(Z, 11); span(Z);
-  const Hd = Math.round(Math.min(HMAX, Math.max(380 * R, Math.max(...ys) - Math.min(...ys) + padV * 2)));
+  const Hd = Hl ? HMAX : Math.round(Math.min(HMAX, Math.max(380 * R, Math.max(...ys) - Math.min(...ys) + padV * 2)));
   const x0 = (Math.min(...xs) + Math.max(...xs)) / 2 - (padL + (Wd - padL - padR) / 2), y0 = (Math.min(...ys) + Math.max(...ys)) / 2 - Hd / 2;
   const cv = document.createElement('canvas'); cv.width = Wd; cv.height = Hd; const x = cv.getContext('2d');
   x.fillStyle = '#dfe9ec'; x.fillRect(0, 0, Wd, Hd);
@@ -3562,7 +3575,7 @@ async function verPdf() { const V = VER[verK], cv = verCv, t0 = document.title; 
   toast('正在准备 PDF…'); const box = document.createElement('div'); box.id = 'verP';
   const R = cv.width / cv._W, H = cv.height / R, ph = cv._W * 262 / 186, pages = [];
   let st = 0; while (st < H - 1) { let en = Math.min(st + ph, H); if (en < H) { const b = cv._bk.filter(v => v > st + ph * .45 && v <= en).pop(); if (b) en = b; } pages.push([st, en]); st = en; }
-  const ids = new Set(); if (verK === 'qt') qtPages(cv).forEach((c, n) => { const pg = document.createElement('div'); pg.className = 'vpPg'; pg.id = 'vp' + (n + 1); const im = new Image(); im.src = c.toDataURL('image/jpeg', .92); pg.appendChild(im); box.appendChild(pg); }); else pages.forEach(([a0, a1], n) => { const c = document.createElement('canvas'); c.width = cv.width; c.height = Math.ceil((a1 - a0) * R); c.getContext('2d').drawImage(cv, 0, a0 * R, cv.width, (a1 - a0) * R, 0, 0, cv.width, (a1 - a0) * R);
+  const ids = new Set(); if (verK === 'qt') (await qtPages(cv)).forEach((c, n) => { const pg = document.createElement('div'); pg.className = 'vpPg'; pg.id = 'vp' + (n + 1); const im = new Image(); im.src = c.toDataURL('image/jpeg', .92); pg.appendChild(im); box.appendChild(pg); }); else pages.forEach(([a0, a1], n) => { const c = document.createElement('canvas'); c.width = cv.width; c.height = Math.ceil((a1 - a0) * R); c.getContext('2d').drawImage(cv, 0, a0 * R, cv.width, (a1 - a0) * R, 0, 0, cv.width, (a1 - a0) * R);
     const pg = document.createElement('div'); pg.className = 'vpPg'; pg.id = 'vp' + (n + 1); const im = new Image(); im.src = c.toDataURL('image/jpeg', .92); pg.appendChild(im);
     cv._lk.filter(l => l.y0 >= a0 && l.y0 < a1).forEach(l => { const k = document.createElement('a'); k.href = '#tk-' + l.a.tk[0]; k.className = 'vpLk'; k.title = '看票';
       k.style.top = ((l.y0 - a0) / (a1 - a0) * 100) + '%'; k.style.height = ((Math.min(l.y1, a1) - l.y0) / (a1 - a0) * 100) + '%'; pg.appendChild(k); l.pg = n + 1; });
