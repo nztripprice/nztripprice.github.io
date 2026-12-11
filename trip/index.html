@@ -394,7 +394,31 @@ header.top{margin:8px 8px 0;border-radius:10px}
   html.pub #xfer .xf{grid-template-columns:1fr}html.pub .tot .in{max-width:1280px}}
 /* 手机：标题和「行程单」按钮不挤成两行 */
 @media (max-width:600px){header.top h1{font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}
-  header.top h1 button{white-space:nowrap;padding:2px 8px;font-size:12px;min-height:0}header.top p{font-size:11px}}
+  header.top h1 button{white-space:nowrap;padding:2px 8px;font-size:12px;min-height:0;flex:none!important;width:auto!important}header.top p{font-size:11px}
+  #trips .trh{flex-wrap:wrap;row-gap:8px}#trips .trh>b{white-space:nowrap}#trips .trh .hint{white-space:nowrap}
+  #trips .tra{order:3;flex:1 1 100%;flex-wrap:wrap;gap:6px}#trips .tra .sm{flex:1 1 auto!important;width:auto!important;white-space:nowrap;height:32px;padding:0 10px;font-size:13px}
+  #trips .trh .dX{order:2}}
+@media (max-width:420px){header.top .mini .clrT{display:none}}
+/* 手机：每天摘要卡 + 整屏弹出编辑 */
+#days .day .dh .dDone{display:none}
+@media (max-width:600px){
+  #dayNav .dnb{display:none!important}
+  #days .day.folded{padding:8px 10px!important;margin-bottom:6px}
+  #days .day.folded .dh .tools{display:none!important}
+  #days .day.folded .dfold{padding-left:0;font-size:12px;color:var(--ink)}
+  #days .day.folded .dfold>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html.sheetOn,html.sheetOn body{overflow:hidden!important}
+  #days .day.sheet{position:fixed!important;inset:0!important;z-index:900;margin:0!important;border-radius:0!important;max-width:none!important;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff;padding:0 10px 40px!important;border-left-width:0!important}
+  #days .day.sheet .dh{position:sticky;top:0;z-index:5;background:#fff;margin:0 -10px 6px;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap;row-gap:6px}
+  #days .day.sheet .dh .fold{display:none}
+  #days .day.sheet .dh .dDone{display:inline-flex;align-items:center;order:-1;height:30px;padding:0 12px;border-radius:8px;border:0;background:var(--b);color:#fff;font-weight:700;font-size:14px;margin-right:4px;cursor:pointer}
+  html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn #toast,html.sheetOn .toast{z-index:1000!important}
+  html.sheetOn .tot{display:none}
+  html.sheetOn #apkP,html.sheetOn #qeP{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-height:72vh;overflow:auto;border-radius:14px 14px 0 0!important;box-shadow:0 -8px 30px rgba(15,23,42,.25)!important}
+}
+.afind b{flex:none!important;white-space:nowrap}.afind span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:600px){#days .day .add .afind{flex:1 1 100%!important;order:3;height:34px}}
 #days .day.folded{cursor:pointer}#days .day.folded:hover{box-shadow:0 0 0 2px var(--soft),0 1px 4px rgba(0,0,0,.08)}
 #days .day .dh{cursor:pointer}#days .day .dfold .fx{color:var(--b);font-weight:600}
 /* 客人和车辆：收起 */
@@ -738,7 +762,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
 @media (max-width:760px){html body input:not([type=checkbox]):not([type=radio]),html body select,html body textarea,html body #days .day input:not([type=checkbox]):not([type=radio]),html body #days .day select,html body #days .day textarea{font-size:16px!important}html body #days .day input:not([type=checkbox]):not([type=radio]),html body #days .day select{height:32px!important}}
 </style></head><body>
 <div class="wrap">
-<header class="top"><div class="mini"><button id="clrAll" title="清空整张单，重新开始">🔄 重新填写</button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button></h1><p id="sub">正在载入预设数据…</p></header>
+<header class="top"><div class="mini"><button id="clrAll" title="清空整张单，重新开始" aria-label="重新填写">🔄<span class="clrT"> 重新填写</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button></h1><p id="sub">正在载入预设数据…</p></header>
 <div class="bar">
   <i class="secno" data-no="A"></i><b class="barT">路线和天数</b><div class="isle islW" id="isle" data-no="1"></div>
   <span class="tplbox tpW" id="tplBox" data-no="2"></span>
@@ -1318,12 +1342,19 @@ function aSum(a) { if (a.u) return `每单 <b>${money(num(a.a))}</b>`;
   if (aNeed(a)) return `<b class="aw">⚠ 还没填人数</b><small>${money(num(a.a))}/人</small>`;
   return `${aNA(a)}大${aNC(a) ? ' ' + aNC(a) + '小' : ''} × ${money(num(a.a))}${aNC(a) && num(a.c) ? '/' + num(a.c) : ''} = <b>${money(mtAuto(a))}</b>`; }
 document.addEventListener('click', e => { document.querySelectorAll('details.dmenu[open]').forEach(m => { if (!m.contains(e.target)) m.open = false; }); });
-function renderDays() {
-  $('#days').innerHTML = S.days.map((d, i) => {
+// ---- 手机（≤600px）：每天一张摘要卡，点一天就在当前页面整屏弹出这一天，改完点「完成」回到原位置 ----
+const MOBQ = matchMedia('(max-width:600px)'), isMob = () => MOBQ.matches; let MOPEN = -1;
+MOBQ.addEventListener('change', () => { MOPEN = -1; renderDays(); });
+function dayOpen(i) { if (isMob()) { MOPEN = i; renderDays(); } else { S.days[i].fold = false; renderDays(); save(); } }
+function dayDone() { const i = MOPEN; MOPEN = -1; renderDays(); const c = document.querySelector(`#days .day[data-i="${i}"]`);
+  if (c) { c.scrollIntoView({ block: 'center' }); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1200); } }
+function renderDays() { const mob = isMob(); if (MOPEN >= S.days.length) MOPEN = -1;
+  const old = document.querySelector('#days .day.sheet'), keep = old ? old.scrollTop : 0;
+  $('#days').innerHTML = S.days.map((d, i) => { const fd = mob ? i !== MOPEN : d.fold;
     const c = dayCost(d), dm = dayMin(d), hh = dayHint(d), isLast = i === S.days.length - 1;
     const to = P[d.to];
-    return `<section class="card day${d.fold ? ' folded' : ''}${d.ok ? ' okd' : ''}" data-i="${i}">
-<div class="dh"><button class="fold" data-act="fold" aria-expanded="${!d.fold}" title="${d.fold ? '展开这一天' : '收起这一天'}">${d.fold ? '▸' : '▾'}</button><span class="dn">D${i + 1}</span><span class="dd">${esc(fmtD(dayDate(i)))}</span><span class="dst">${dayStHtml(d, i)}</span>
+    return `<section class="card day${fd ? ' folded' : ''}${mob && i === MOPEN ? ' sheet' : ''}${d.ok ? ' okd' : ''}" data-i="${i}">
+<div class="dh"><button class="fold" data-act="fold" aria-expanded="${!fd}" title="${fd ? '展开这一天' : '收起这一天'}">${fd ? '▸' : '▾'}</button><button type="button" class="dDone" data-act="done">✓ 完成</button><span class="dn">D${i + 1}</span><span class="dd">${esc(fmtD(dayDate(i)))}</span><span class="dst">${dayStHtml(d, i)}</span>
 <span class="tools"><button class="sm okb${d.ok ? ' on' : ''}" data-act="ok" title="${d.ok ? '取消确定' : '这一天定制完了，标记为已确定（会自动收起）'}">${d.ok ? '✓ 已确定' : '确定这天'}</button><button class="sm pvb" data-act="pv" title="看这一天给客人的样子">👀 预览</button><details class="dmenu"><summary class="sm" title="上移 / 下移 / 插一天 / 清空 / 删除">⋯</summary><div class="dmP"><button class="sm" data-act="up"${i ? '' : ' disabled'}>↑ 上移这一天</button><button class="sm" data-act="down"${isLast ? ' disabled' : ''}>↓ 下移这一天</button><button class="sm" data-act="ins">＋ 下面插一天</button><button class="sm" data-clr="day">清空这一天</button><button class="sm dl" data-act="del">删除这一天</button></div></details></span>
 <span class="dsum">${money(c.sum)}</span></div>
 <div class="dfold">${dayFoldHtml(d, i)}</div>
@@ -1375,6 +1406,7 @@ ${d.other.length ? `<div class="sec"><b>其他（餐费、门票、小费等，�
 <details class="more fu"${d.fu ? ' open' : ''}><summary>跟进备注${d.fu ? '' : '<span class="hint">　内部用，不给客人看；写了就算「待跟进」</span>'}</summary><input data-f="fu" value="${esc(d.fu || '')}" placeholder="例如 等酒店回复房价 / 观鲸还没订位 / 客人还在考虑" aria-label="跟进备注"></details>
 </section>`; }).join('');
   renderDayNav();
+  const sh = document.querySelector('#days .day.sheet'); if (sh && keep) sh.scrollTop = keep; document.documentElement.classList.toggle('sheetOn', !!sh);
 }
 function renderTot() { setTimeout(renderSFolds);
   const t = totals(), r = D.rate.rate;
@@ -1697,15 +1729,15 @@ function renderDayNav() { const box = $('#dayNav'); if (!box) return; const n = 
     <div class="dnc">${st.map((x, i) => `<button class="dc ${x.t.length ? 'todo' : x.ok ? 'ok' : 'no'}" data-dj="${i}" title="${esc(x.t.length ? x.t.join('\n') : x.ok ? '已确定' : '还没确定')}">D${i + 1}${x.t.length ? ` <em>${x.t.length}</em>` : x.ok ? ' ✓' : ''}</button>`).join('')}</div>`; }
 $('#dayNav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.dn) { S.days.forEach((d, i) => { d.fold = b.dataset.dn === 'close' ? true : b.dataset.dn === 'open' ? false : !dayTodo(d, i).length; }); renderDays(); return save(); }
-  if (b.dataset.dj != null) { const i = +b.dataset.dj; S.days[i].fold = false; renderDays(); save();
+  if (b.dataset.dj != null) { const i = +b.dataset.dj; if (isMob()) return dayOpen(i); S.days[i].fold = false; renderDays(); save();
     const c = document.querySelector(`#days .day[data-i="${i}"]`); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('#days').addEventListener('input', e => { const c = e.target.closest('.day'); if (c) setTimeout(() => updDayStatus(+c.dataset.i)); });
 // 收起的那一天：点卡片任何地方（按钮除外）就展开；展开时点标题栏空白处也能收起
 $('#days').addEventListener('click', e => { const sm = e.target.closest('.aline .asum, .aline .ano'); if (sm) { const c0 = sm.closest('.day'), d0 = S.days[+c0.dataset.i], a0 = d0 && d0.acts[+sm.closest('.aline').dataset.j]; if (a0) { aSet(a0, !aOpen(a0)); renderAll(); } return; } });
 $('#days').addEventListener('click', e => { const c = e.target.closest('.day'); if (!c || e.target.closest('button,input,select,textarea,a,label,summary,.dmenu,.aline,.cmp')) return;
   const d = S.days[+c.dataset.i]; if (!d) return;
-  if (d.fold) { d.fold = false; renderDays(); save(); }
-  else if (e.target.closest('.dh')) { d.fold = true; renderDays(); save(); } });
+  if (c.classList.contains('folded')) dayOpen(+c.dataset.i);
+  else if (e.target.closest('.dh') && !isMob()) { d.fold = true; renderDays(); save(); } });
 // 「客人和车辆」收起 / 展开：收起时只显示重要信息（类别、联系人、人数、日期、车型和车辆数、要注意的问题）
 function renderGFold() { const sec = $('#gsec'); if (!sec) return; const f = !!S.g.foldB, g = S.g;
   sec.classList.toggle('folded', f); $('#gFold').textContent = f ? '▸' : '▾'; $('#gFold').setAttribute('aria-expanded', !f); $('#gFold').title = f ? '展开' : '收起';
@@ -2014,7 +2046,8 @@ document.addEventListener('click', e => {
     renderAll(); if (nw === '其他') $('#g_catx').focus(); return; }
   if (b.id === 'fitDays') return resizeDays(dateInfo().want);
   if (b.dataset.act === 'pv') return dayPv(i);
-  if (b.dataset.act === 'fold') { d.fold = !d.fold; return renderDays(), save(); }
+  if (b.dataset.act === 'done') return dayDone();
+  if (b.dataset.act === 'fold') { if (isMob()) return MOPEN === i ? dayDone() : dayOpen(i); d.fold = !d.fold; return renderDays(), save(); }
   if (b.dataset.act === 'ok') { d.ok = !d.ok; if (d.ok) d.fold = true; renderDays(); save();
     const t = dayTodo(d, i); if (d.ok && t.length) toast(`D${i + 1} 已确定，但还有 ${t.length} 项待跟进`); return; }
   if (b.dataset.act === 'del') { if (S.days.length > 1) S.days.splice(i, 1); else S.days = [blankDay()]; syncEnd(); return renderAll(); }
@@ -2501,7 +2534,8 @@ let pvT = 0; const schedPreview = () => { cancelAnimationFrame(pvT); pvT = reque
 $('#pv').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; e.stopPropagation(); goEdit(b.dataset.go); });
 function goEdit(k) { let el = null, focus = null;
   const m = k.match(/^(\d+)(?::(\w+))?$/);
-  if (m) { const c = document.querySelector(`.day[data-i="${m[1]}"]`); if (!c) return;
+  if (isMob()) { const dl = $("#pv") && $("#pv").closest("dialog"); if (dl && dl.open) dl.close(); }
+  if (m) { if (isMob() && MOPEN !== +m[1]) { MOPEN = +m[1]; renderDays(); } const c = document.querySelector(`.day[data-i="${m[1]}"]`); if (!c) return;
     const q = { from: '[data-f=from]', text: '[data-f=text]', hotel: '[data-h=n]', acts: '[data-find]', sch: '[data-add=sch], .sec button' }[m[2]];
     focus = q ? c.querySelector(q) : null; el = focus ? (focus.closest('.sec, .row2, .grid, label, div') || focus) : c;
     if (!focus) el = c; }
@@ -2558,6 +2592,7 @@ function trRender() { const q = ($('#trQ').value || '').trim().toLowerCase(), L 
     : `<div class="tre">${L.length ? '没有符合的行程' : '还没有保存的行程<br><small>做好一单点「💾 保存」，或点上面「＋ 新建」「📋 粘贴文字」开始</small>'}</div>`; }
 function trOpen() { tripStore(false); trRender(); $('#trips').showModal(); }
 function useTrip(o) { o.days.forEach(d => { d.sch = d.sch || []; d.acts = d.acts || []; d.other = d.other || []; d.hotel = d.hotel || { n: '', p: '', r: '' }; }); o.g.list = o.g.list || [];
+  if (isMob()) { o.g.foldB = true; o.g.foldX = true; } MOPEN = -1;
   S = o; rosterOpen = !(S.g.list || []).some(x => (x.n || '').trim()); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} renderTpl(); renderAll(); renderRouteEd(); }
 let pvCv = null;
 // ---- 预览 · 地图模式：按每天住的地方画路线（Leaflet + OpenStreetMap 底图，联网时可用）----
@@ -3015,6 +3050,7 @@ $('#copyIn').onclick = () => copy(guestText(true), '内部明细');
   S.days.forEach(d => { d.sch = d.sch || []; d.acts = d.acts || []; d.other = d.other || []; });
   initLib();
   $('#sub').textContent = `预设：${D.places.length} 个地点 · ${D.acts.length} 个活动报价（${D.priceDate}）· 酒店库 ${HLIB.length} 家 · 填写内容自动保存在这台设备`;
+  if (isMob()) { S.g.foldB = true; S.g.foldX = true; }
   renderAll(); loadServerLib(); trSync(trLoad());
 }).catch(() => { $('#sub').textContent = '预设数据没载入，请刷新页面。'; });
 }
