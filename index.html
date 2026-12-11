@@ -254,6 +254,21 @@ summary{min-height:36px;padding:4px 11px;font-size:12.5px;gap:8px}
 .pxr{border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.pxr.off{opacity:.45}
 .pxr select{width:100%;font-size:13px;padding:5px}.pxh{display:flex;gap:6px;align-items:center;font-size:13px}.pxq{font-size:13px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pxq input{width:64px;padding:4px}
 .pxw{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:6px 10px;margin-top:8px;font-size:13px;color:#9a3412}
+
+/* 点开弹出（电脑居中弹窗，手机整屏） */
+.t .shH,#shBg{display:none}
+html.sheetOn,html.sheetOn body{overflow:hidden!important}
+html.sheetOn #shBg{display:block;position:fixed;inset:0;z-index:940;background:rgba(15,23,42,.45)}
+html.sheetOn .cbar{z-index:960}
+.t.sheet{position:fixed!important;z-index:950;display:block!important;margin:0!important;overflow-y:auto;overscroll-behavior:contain;background:var(--card)!important;cursor:default;padding-bottom:90px}
+.t.sheet:hover{background:var(--card)}
+.t.sheet .shH{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5;background:var(--card);padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.t.sheet .shX{height:32px;padding:0 14px;border:0;border-radius:8px;background:var(--lake);color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.t.sheet .pr{display:grid!important;grid-template-columns:1fr 1fr!important}.t.sheet .pr>div{border-left:0!important}.t.sheet .pr .lb{display:block!important}
+.t.sheet .xp{display:none}
+.t.shFl{animation:shFl 1.2s ease}@keyframes shFl{0%{background:#fff4c2}100%{}}
+@media(min-width:641px){.t.sheet{top:4vh;left:0;right:0;bottom:auto;margin:0 auto!important;width:min(780px,96vw);max-height:92vh;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:0 20px 60px rgba(15,23,42,.35)}}
+@media(max-width:640px){.t.sheet{inset:0;border-radius:0!important;border:0!important}}
 </style>
 </head>
 <body data-mode="all">
@@ -374,13 +389,20 @@ function filt(){
 }
 const isF=id=>(S.fav||[]).includes(String(id));
 const EXP=new Set();const isX=r=>!!S.xa!==EXP.has(String(r.id));
+let SHEET='';
+function shOpen(id){SHEET=String(id);const art=document.querySelector(`#list .t[data-id="${CSS.escape(SHEET)}"]`);if(!art)return;art.classList.remove('cl');art.classList.add('sheet');art.scrollTop=0;document.documentElement.classList.add('sheetOn');
+  const d=art.querySelector('details');if(d&&!d.open)d.open=true}
+function shDone(){const id=SHEET;SHEET='';document.documentElement.classList.remove('sheetOn');const art=id&&document.querySelector(`#list .t[data-id="${CSS.escape(id)}"]`);if(!art)return;
+  art.classList.remove('sheet');if(!isX(D.find(x=>String(x.id)===id)||{id}))art.classList.add('cl');art.scrollIntoView({block:'center'});art.classList.remove('shFl');void art.offsetWidth;art.classList.add('shFl');setTimeout(()=>art.classList.remove('shFl'),1200)}
+addEventListener('keydown',e=>{if(e.key!=='Escape'||!SHEET)return;if(document.querySelector('.dlg'))return;e.preventDefault();shDone()},true);
+document.addEventListener('click',e=>{if(e.target.id==='shBg')shDone()});
 function xaSync(){const s=$('#fvSh');if(s)s.hidden=!S.vf;const b=$('#xa');if(b)b.textContent=S.xa?'▴ 全部收起':'▾ 全部展开'}
 function card(r){
   const a=adult(r),c=child(r),g=gap(r),o=r.off;
   const unit=!r.off&&!r.o.some(x=>x[1]);
   const pct=g!=null&&o.a?Math.round(g/o.a*100):null;
   const multi=r.o.length>1;
-  return `<article class="t${isX(r)?'':' cl'}" data-id="${esc(r.id)}">
+  return `<article class="t${SHEET===String(r.id)?' sheet':isX(r)?'':' cl'}" data-id="${esc(r.id)}"><div class="shH"><button type="button" class="shX">✓ 完成</button><span>活动详情</span></div>
   <div class="m"><button type="button" class="fv${isF(r.id)?' on':''}" aria-pressed="${isF(r.id)}" aria-label="加入或移出我的常用" title="加入 / 移出我的常用"></button><button type="button" class="xp" aria-label="展开或收起详情"></button><h3><a class="tk" href="${tk(r)}" target="_blank" rel="noopener">${esc(r.nm)}<span class="tkb">订票 ↗</span></a></h3><div class="meta">${r.code?`<span class="num">${esc(r.code)}</span>`:''}<span class="tag">${esc(place(r))}</span>${(r.bd||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}</span>`).join('')}${cardInfo(r)}${!multi||o?'':`<span>显示最低价</span>`}</div></div>${r.al?`<div class="cal">⚠ ${r.al.map(esc).join('<br>⚠ ')}</div>`:''}
   <div class="pr">
     <div><span class="lb">票务 ${unit?'单价':'成人 / 儿童'}</span><span class="big num">${money(a)}</span> <span class="sm num">${!unit&&c?'/ '+money(c):''}</span>${cny(a,!unit&&c)}</div>
@@ -395,7 +417,7 @@ function render(){if(typeof cBar==='function'&&D&&D.length)setTimeout(cBar,0);
   const L=filt();
   {const n=base().filter(r=>r.bd).length;$('#vnc').textContent=n?n:'';$('#vfc').textContent=(S.fav||[]).length||''}
   $('#cnt').textContent=`共 ${L.length} 个活动`+(S.vo?'':`，其中 ${L.filter(r=>r.off).length} 个已核对官网价`);
-  xaSync();$('#list').innerHTML=L.length?L.slice(0,shown).map(card).join(''):(S.vf&&!(S.fav||[]).length?'<div class="empty">还没有常用活动：在活动右上角点 ☆ 就能加入，以后勾「⭐ 只看我的常用」一下就找到；同事分享的常用名单，点「📥 接收报价单」扫码或粘贴链接收进来</div>':'<div class="empty">没有匹配的活动，换个关键词试试</div>');
+  xaSync();if(SHEET&&!L.slice(0,shown).some(r=>String(r.id)===SHEET)){SHEET='';document.documentElement.classList.remove('sheetOn')}$('#list').innerHTML=L.length?L.slice(0,shown).map(card).join(''):(S.vf&&!(S.fav||[]).length?'<div class="empty">还没有常用活动：在活动右上角点 ☆ 就能加入，以后勾「⭐ 只看我的常用」一下就找到；同事分享的常用名单，点「📥 接收报价单」扫码或粘贴链接收进来</div>':'<div class="empty">没有匹配的活动，换个关键词试试</div>');
   $('#more').hidden=L.length<=shown;$('#more').textContent=`显示更多（还有 ${L.length-shown} 个）`;
   document.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===S.rg)));
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.v)));
@@ -1223,6 +1245,9 @@ function pltApply(){document.querySelector('.top').classList.toggle('po',!!OPEN)
 $('#plts').addEventListener('click',e=>{const b=e.target.closest('.plt');if(!b)return;OPEN=OPEN===b.dataset.g?'':b.dataset.g;pltApply()});
 plhSet();pltRender();
 $('#list').addEventListener('click',e=>{const art=e.target.closest('.t');if(!art)return;
+  if(e.target.closest('.shX'))return shDone();
+  if(art.classList.contains('sheet')){if(e.target.closest('.xp'))shDone();return}
+  if(art.classList.contains('cl')&&!S.xa&&!e.target.closest('a,input,select,textarea,label,.qsb,.qe,.fv')&&(e.target.closest('.xp')||!e.target.closest('button,summary,details'))){if(String(getSelection&&getSelection())!=='')return;return shOpen(art.dataset.id)}
   const xp=e.target.closest('.xp');if(!xp){if(e.target.closest('a,button,input,select,textarea,label,summary,details,.qsb,.qe'))return;
     if(!art.classList.contains('cl')&&!e.target.closest('.m'))return;if(String(getSelection&&getSelection())!=='')return}
   const id=art.dataset.id,open=art.classList.contains('cl');if(EXP.has(id))EXP.delete(id);else EXP.add(id);art.classList.toggle('cl',!open)});
@@ -1261,5 +1286,6 @@ fetch(DURL(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).the
   .catch(()=>{$('#list').innerHTML='<div class="empty">数据加载失败，请刷新重试</div>'});
 }
 </script>
+<div id="shBg"></div>
 </body>
 </html>
