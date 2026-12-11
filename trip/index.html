@@ -227,8 +227,8 @@ header.top h1{padding-right:190px}
 #roster .pr .ph{font-size:11px}
 #roster .gh{padding:3px 6px;margin-top:4px}#roster .gh input{height:24px;padding:1px 4px;font-size:12.5px}
 /* 客人名单紧凑：里面那行「客人名单」标题去掉，导出/收起按钮挪到外面标题行（清除左边） */
-#gsec .gsub[data-sub="r"]{position:relative}
-#gsec .gsub[data-sub="r"] #roster .rh{position:absolute;top:7px;right:52px;gap:4px}
+:is(#gsec,#rsec) .gsub[data-sub="r"]{position:relative}
+:is(#gsec,#rsec) .gsub[data-sub="r"] #roster .rh{position:absolute;top:7px;right:52px;gap:4px}
 #roster .rh b,#roster .rh .hint{display:none}
 #roster .rh .sm{min-height:0;height:20px;padding:0 6px;font-size:11px;border-radius:5px}
 #roster .pr+.pr>.f>small{display:none}#roster .pr+.pr{align-items:center}#roster .multi{margin-top:3px;gap:4px}#roster .multi button,#roster .multi input{min-height:0;height:24px;padding:0 6px;font-size:12px}
@@ -391,8 +391,8 @@ header.top{margin:8px 8px 0;border-radius:10px}
 @media print{#dayNav{display:none!important}}
 /* 网页版（html.pub，同事用）在电脑上铺宽：最宽 1280，「客人和车辆」和「接送机」并排；本地版仍是一页纸宽（860） */
 @media (min-width:1100px){html.pub .wrap{max-width:1280px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
-  html.pub .wrap>*{grid-column:1/-1}html.pub .wrap>#gsec{grid-column:1}html.pub .wrap>#xfer{grid-column:2}
-  html.pub #xfer .xf{grid-template-columns:1fr}html.pub .tot .in{max-width:1280px}}
+  html.pub .wrap>*{grid-column:1/-1}
+  html.pub .tot .in{max-width:1280px}}
 /* 手机：标题和「行程单」按钮不挤成两行 */
 @media (max-width:600px){header.top h1{font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}
   header.top h1 button{white-space:nowrap;padding:2px 8px;font-size:12px;min-height:0;flex:none!important;width:auto!important}header.top p{font-size:11px}
@@ -441,6 +441,18 @@ html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn .toast{z-in
 #gsec .gh2 .fold:hover{background:var(--soft);border-radius:5px}
 #gsec.folded>*:not(.gh2):not(.gfold){display:none!important}
 #gsec .gfold{display:none}
+/* 分页：顶部 5 个按钮，每次只显示一页；底部黑色金额栏每页都在 */
+.pgs{position:sticky;top:0;z-index:7;display:flex;gap:4px;margin:0 0 8px;padding:6px 0;background:var(--bg,#f4f7f8)}
+.pgs button{flex:1 1 0;min-width:0;min-height:0;height:36px;padding:0 4px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgs button small{font-weight:500;color:var(--mut);margin-left:3px;font-size:11.5px}
+.pgs button.on{background:var(--b);border-color:var(--b);color:#fff}.pgs button.on small{color:#e0f2f1}
+@media (max-width:640px){.pgs{gap:3px}.pgs button{font-size:12px;height:34px;padding:0 2px}.pgs button small{display:none}}
+body[data-p="1"] .wrap>[data-pg]:not([data-pg~="1"]),body[data-p="2"] .wrap>[data-pg]:not([data-pg~="2"]),body[data-p="3"] .wrap>[data-pg]:not([data-pg~="3"]),body[data-p="4"] .wrap>[data-pg]:not([data-pg~="4"]),body[data-p="5"] .wrap>[data-pg]:not([data-pg~="5"]){display:none!important}
+body[data-p="3"] #routeEd{position:sticky;top:48px;z-index:6;max-height:42vh;overflow:auto;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+@media print{.pgs{display:none!important}body .wrap>#pv{display:block!important}}
+
+#gsec #xfer{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;margin:0;padding:6px 0 4px;background:none}#gsec #xfer.folded{padding:6px 0 4px!important}#gsec #xfer.folded:hover{box-shadow:none}
+#gsec #xfer .xh2 h2{font-size:13.5px;color:var(--ink);margin:0}#gsec #xfer .xh2 .fold{width:auto;height:auto;font-size:12px;padding:0 2px}#gsec #xfer .rhd{margin-bottom:2px}#gsec #xfer .rhd .gclr{margin-left:auto}
 #gsec.folded .gfold{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;color:var(--ink);margin-top:2px;padding-left:28px}
 #gsec.folded{cursor:pointer;padding-top:8px!important;padding-bottom:8px!important}#gsec.folded:hover{box-shadow:0 0 0 2px var(--soft),0 1px 4px rgba(0,0,0,.08)}
 #gsec.folded .gh2{margin-bottom:0}
@@ -464,7 +476,7 @@ html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn .toast{z-in
 .sfo.folded .sfold{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:12px;color:var(--ink);margin-top:2px;padding-left:28px}
 .sfo.folded{cursor:pointer;padding-top:8px!important;padding-bottom:8px!important}.sfo.folded:hover{box-shadow:0 0 0 2px var(--soft),0 1px 4px rgba(0,0,0,.08)}
 .sfo.folded .fh{margin-bottom:0}.sfo .sfold .w{color:#b45309;font-weight:600}
-#routeEd .rj{font-weight:700;color:var(--ink)}
+#routeEd .rj{font-weight:700;color:var(--ink)}#routeEd .rj .rdt{font-weight:600;color:var(--b);font-size:11px;margin-left:3px}
 /* 南北岛 */
 .vmode{display:flex;align-items:center;gap:6px;margin:2px 0 6px;font-size:12px}.vmode[hidden]{display:none!important}.vmode label{margin:0;font-size:12px}.vmode select{width:auto;height:28px;padding:2px 6px;font-size:12px}
 .visle{align-self:flex-end;font-size:12px;color:var(--b);background:var(--soft);border-radius:5px;padding:4px 7px;line-height:20px}
@@ -511,11 +523,11 @@ html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn .toast{z-in
 #days details.more[open]{padding-bottom:4px}#days details.fu{border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}
 #days details.fu input{width:100%;margin-top:4px}
 #days .addbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}#days .addbar:empty{display:none}#days .addbar .sm{color:var(--mut);border-style:dashed}
-#gsec .gsub{border-top:1px solid var(--line);padding:6px 0 4px}#gsec .gsub:first-of-type{border-top:0}
-#gsec .gsh{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;padding:4px 0}#gsec .gsh b{font-size:13.5px;color:var(--ink);flex:none}
-#gsec .gsh .sf{border:0;background:none;color:var(--b);font-size:12px;padding:0 2px;min-height:0;cursor:pointer}
-#gsec .gss{font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#gsec .gss.bad{color:#b45309}
-#gsec .gsub.sfd .gsb{display:none}#gsec .gsub.sfd{padding-bottom:2px}
+:is(#gsec,#rsec) .gsub{border-top:1px solid var(--line);padding:6px 0 4px}:is(#gsec,#rsec) .gsub:first-of-type{border-top:0}
+:is(#gsec,#rsec) .gsh{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;padding:4px 0}:is(#gsec,#rsec) .gsh b{font-size:13.5px;color:var(--ink);flex:none}
+:is(#gsec,#rsec) .gsh .sf{border:0;background:none;color:var(--b);font-size:12px;padding:0 2px;min-height:0;cursor:pointer}
+:is(#gsec,#rsec) .gss{font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}:is(#gsec,#rsec) .gss.bad{color:#b45309}
+:is(#gsec,#rsec) .gsub.sfd .gsb{display:none}:is(#gsec,#rsec) .gsub.sfd{padding-bottom:2px}
 #days .gdsame{display:flex;gap:6px;align-items:center;font-size:13px;margin:4px 0 6px;cursor:pointer}#days .gdl input:disabled{opacity:.5}
 #days .gdck{display:inline-flex;align-items:center;gap:4px;font-size:13px;cursor:pointer;color:var(--ink);white-space:nowrap}#days .gdck input{width:16px!important;height:16px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--b)}
 #days .gdw{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}#days .gdt{font-size:13px;font-weight:600;color:var(--ink)}
@@ -606,7 +618,7 @@ html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn .toast{z-in
 #gsec .gsub[data-sub="o"] .pm{font-size:11px}
 .gclr{margin-left:auto;flex:none;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:6px;font-size:11.5px;padding:1px 8px;min-height:0;height:22px;cursor:pointer}
 .gclr:hover,.day [data-clr="day"]:hover{color:#b91c1c;border-color:#fca5a5}
-#gsec .gsh .gss{flex:1}.rhd .gclr{margin-left:8px}
+:is(#gsec,#rsec) .gsh .gss{flex:1}.rhd .gclr{margin-left:8px}
 .tot .clrAll{margin-left:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:7px 12px;font-size:13px}
 .tot .clrAll:hover{border-color:#fca5a5;color:#fecaca}.tot .clrAll+.outW{margin-left:0}
 #bin{width:min(640px,94vw);max-height:86vh;padding:14px 16px;border:0;border-radius:12px}#bin #binL{max-height:60vh;overflow:auto}
@@ -805,7 +817,8 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
 </style></head><body>
 <div class="wrap">
 <header class="top"><div class="mini"><button id="clrAll" title="清空整张单，重新开始" aria-label="重新填写">🔄<span class="clrT"> 重新填写</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button></h1><p id="sub">正在载入预设数据…</p></header>
-<div class="bar">
+<nav class="pgs" id="pgs" aria-label="分页"><button data-p="1">① 行程信息</button><button data-p="2">② 客人名单<small id="pgN2"></small></button><button data-p="3">③ 每天行程<small id="pgN3"></small></button><button data-p="4">④ 费用</button><button data-p="5">⑤ 预览</button></nav>
+<div class="bar" data-pg="1">
   <i class="secno" data-no="A"></i><b class="barT">路线和天数</b><div class="isle islW" id="isle" data-no="1"></div>
   <span class="tplbox tpW" id="tplBox" data-no="2"></span>
   <span class="tpW srW" id="srBox"><button id="selfRt" class="selfRt" aria-haspopup="true">✏️ 自选路线 ▾</button><div class="tpM" id="srM" hidden></div></span>
@@ -813,11 +826,21 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
   <button id="addDay">＋ 加一天</button>
 </div>
 
-<section class="card" id="routeEd" aria-label="路线" hidden></section>
-<section class="card" id="gsec">
-  <h2 data-no="B" class="gh2"><button class="fold" id="gFold" aria-expanded="true" title="收起">▾</button>客人和车辆</h2>
+<section class="card" id="routeEd" data-pg="1 3" aria-label="路线" hidden></section>
+<section class="card" id="gsec" data-pg="1">
+  <h2 data-no="B" class="gh2"><button class="fold" id="gFold" aria-expanded="true" title="收起">▾</button>行程信息</h2>
   <div class="gfold" id="gFoldSum"></div>
-  <div class="gsub" data-sub="o"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>订单信息</b><span class="gss" id="ss_o"></span><button class="gclr" data-clr="o">清除</button></div><div class="gsb">
+  <div class="gsub" data-sub="d"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>日期</b><span class="gss" id="ss_d"></span><button class="gclr" data-clr="d">清除</button></div><div class="gsb">
+  <div class="grid g4 dates g5">
+    <div><label for="g_dep" data-no="7" title="离开出发地的日期">出发</label><input id="g_dep" data-g="depart" type="date"></div>
+    <div><label for="g_land" data-no="8" title="不填 = 同 D1">落地新西兰 <small>不填=同D1</small></label><input id="g_land" data-g="land" type="date"></div>
+    <div><label for="g_start" data-no="9">D1 开始用车</label><input id="g_start" data-g="start" type="date"></div>
+    <div><label for="g_end" data-no="10" title="最后一天用车">结束用车</label><input id="g_end" data-g="end" type="date"></div>
+    <div><label for="g_leave" data-no="11" title="不填 = 同结束日">离境 <small>不填=同结束</small></label><input id="g_leave" data-g="leave" type="date"></div>
+  </div>
+  <p class="hint" id="dateHint"></p><p class="hint dwarn" id="dayWarn" hidden></p>
+  </div></div>
+  <div class="gsub" data-sub="o"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>行程类别</b><span class="gss" id="ss_o"></span><button class="gclr" data-clr="o">清除</button></div><div class="gsb">
   <div class="cat"><div class="catrow"><div><label data-no="1">行程类别</label><div class="cats" id="cats" role="radiogroup" aria-label="行程类别"></div></div>
     <div class="tripf"><label for="g_trip" data-no="2">出行类型</label><input id="g_trip" data-g="trip" list="tripTypes" placeholder="选或直接写，如 家庭出游"><datalist id="tripTypes"><option value="家庭出游"><option value="亲子游"><option value="朋友结伴"><option value="情侣 / 蜜月"><option value="长辈出游（慢节奏）"><option value="休闲度假"><option value="摄影 / 观星"><option value="户外 / 徒步"><option value="滑雪"><option value="美食酒庄"><option value="公司团建 / 奖励旅游"><option value="商务考察"><option value="其他"></datalist></div>
     <div class="tripf cof"><label for="g_co">公司名</label><input id="g_co" data-g="co" placeholder="没有就留空"></div>
@@ -833,17 +856,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
     <div><label for="g_ch" data-no="5">儿童 <span class="pm" id="pmC"></span></label><input id="g_ch" data-g="children" type="number" min="0" max="50" inputmode="numeric"></div>
   </div>
   </div></div>
-  <div class="gsub" data-sub="r"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>客人名单</b><span class="gss" id="ss_r"></span><button class="gclr" data-clr="r">清除</button></div><div class="gsb"><div class="roster" id="roster"></div></div></div>
-  <div class="gsub" data-sub="d"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>日期</b><span class="gss" id="ss_d"></span><button class="gclr" data-clr="d">清除</button></div><div class="gsb">
-  <div class="grid g4 dates g5">
-    <div><label for="g_dep" data-no="7" title="离开出发地的日期">出发</label><input id="g_dep" data-g="depart" type="date"></div>
-    <div><label for="g_land" data-no="8" title="不填 = 同 D1">落地新西兰 <small>不填=同D1</small></label><input id="g_land" data-g="land" type="date"></div>
-    <div><label for="g_start" data-no="9">D1 开始用车</label><input id="g_start" data-g="start" type="date"></div>
-    <div><label for="g_end" data-no="10" title="最后一天用车">结束用车</label><input id="g_end" data-g="end" type="date"></div>
-    <div><label for="g_leave" data-no="11" title="不填 = 同结束日">离境 <small>不填=同结束</small></label><input id="g_leave" data-g="leave" type="date"></div>
-  </div>
-  <p class="hint" id="dateHint"></p><p class="hint dwarn" id="dayWarn" hidden></p>
-  </div></div>
+  <section id="xfer" class="gx" aria-label="接送机"></section>
   <div class="gsub" data-sub="v"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>车辆</b><span class="gss" id="ss_v"></span><button class="gclr" data-clr="v">清除</button></div><div class="gsb">
   <div class="vmode" id="vMode" hidden><label for="g_cmode">南北岛用车</label><select id="g_cmode" data-g="carMode"><option value="">两岛各用一台车（各自司机）</option><option value="ferry">同一台车坐渡轮过去</option></select></div>
   <div class="vrow" id="vrowS">
@@ -866,13 +879,15 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
   </div></div>
 </section>
 
-<section class="card" id="xfer" aria-label="接送机"></section>
 
 
-<div id="dayNav" class="card"></div>
-<div id="days"></div>
+<section class="card" id="rsec" data-pg="2" aria-label="客人名单">
+  <div class="gsub" data-sub="r"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>客人名单</b><span class="gss" id="ss_r"></span><button class="gclr" data-clr="r">清除</button></div><div class="gsb"><div class="roster" id="roster"></div></div></div>
+</section>
+<div id="dayNav" class="card" data-pg="3"></div>
+<div id="days" data-pg="3"></div>
 
-<section class="card sfo" id="osec" data-fk="foldO">
+<section class="card sfo" id="osec" data-pg="4" data-fk="foldO">
   <h2 class="fh"><button class="fold" aria-expanded="true" title="收起">▾</button>其他费用</h2>
   <div class="sfold"></div>
   <div class="grid">
@@ -887,7 +902,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
   </div>
 </section>
 
-<section class="card sfo" id="bsec" data-fk="foldBr">
+<section class="card sfo" id="bsec" data-pg="4" data-fk="foldBr">
   <div class="rhd fh"><h2><button class="fold" aria-expanded="true" title="收起">▾</button>费用查看规则</h2><span class="hint">内部用，默认不展开</span><button class="sm tg" id="brTg" aria-expanded="false">显示明细</button></div>
   <div class="sfold"></div>
   <div id="brBox" hidden><table class="br" id="br"></table>
@@ -900,7 +915,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
     <div class="vers"><span><b>🎫 票夹</b><span class="hint" id="tkSum">订好的票放这里，公司版、司导版 PDF 点活动就能看票</span></span><button class="sm" data-tko>打开票夹</button></div></div>
 </section>
 
-<section class="card pv" id="pv" aria-label="行程预览"></section>
+<section class="card pv" id="pv" data-pg="5" aria-label="行程预览"></section>
 </div>
 
 <div class="tot"><div class="in">
@@ -1010,9 +1025,9 @@ function renderGsub() { if (!S || !$('#ss_o')) return; const f = subF(), g = S.g
     r: ri.n ? `${ri.n} 人（成人 ${ri.ad}${ri.ch ? '，儿童 ' + ri.ch : ''}）` + ((g.list || []).some(x => (x.n || '').trim() && !(x.dob && x.pp)) ? ' · 有人资料不全' : '') : '还没填名单',
     d: di.arr ? `${fmtD(di.arr)} → ${fmtD(di.end)} · ${S.days.length} 天${di.landSet ? ' · 提前落地 ' + fmtD(di.land) : ''}${di.lvSet && di.lv - di.end ? ' · 离境 ' + fmtD(di.lv) : ''}${di.bad.length ? ' · ⚠ ' + di.bad.join('、') : ''}` : '日期未填',
     v: carTxt() + (num(g.carPrice) ? ` · NZ$${num(g.carPrice)}/天` : '') };
-  document.querySelectorAll('#gsec .gsub').forEach(el => { const k = el.dataset.sub; el.classList.toggle('sfd', !!f[k]); el.querySelector('.sf').textContent = f[k] ? '▸' : '▾';
+  document.querySelectorAll('#gsec .gsub, #rsec .gsub').forEach(el => { const k = el.dataset.sub; el.classList.toggle('sfd', !!f[k]); el.querySelector('.sf').textContent = f[k] ? '▸' : '▾';
     const ss = el.querySelector('.gss'); ss.textContent = f[k] ? sum[k] : ''; ss.classList.toggle('bad', k === 'd' && !!di.bad.length); }); }
-document.addEventListener('click', e => { const h = e.target.closest('#gsec .gsh'); if (!h) return; e.stopPropagation(); const k = h.parentElement.dataset.sub, f = subF(); f[k] = !f[k]; renderGsub(); save(); });
+document.addEventListener('click', e => { const h = e.target.closest('#gsec .gsh, #rsec .gsh'); if (!h) return; e.stopPropagation(); const k = h.parentElement.dataset.sub, f = subF(); f[k] = !f[k]; renderGsub(); save(); });
 // 司导房：三选一（不需要 / 司客同住 / 另住酒店）；旧数据按内容推断
 function gdM(G) { G = G || {}; return G.m != null ? G.m : G.same ? 'same' : ((G.n || '').trim() || num(G.p) || (G.addr || '').trim()) ? 'own' : ''; }
 // 住宿确定后：一行看清（酒店、房价、间数、地址电话、司导房），点「重新编辑」才能改
@@ -1518,8 +1533,18 @@ function fixUnit() { S.days.forEach(d => (d.acts || []).forEach(a => { const nm_
   if (!a.u || !a.code || a.uFix || (PERUNIT.test(nm_) && !PERPERSON.test(nm_))) return;
   a.u = 0; a.uFix = 2; if (a.c === '' || a.c == null) a.c = a.a;
   if (a.na === '' || a.na == null) a.na = String(num(S.g.adults)); if (a.nc === '' || a.nc == null) a.nc = String(num(S.g.children)); })); }
-function renderAll() { fixUnit(); setTimeout(gFitAll); autoIsle(); setTimeout(dayWarn); syncXferText(); syncViaText(); renderG(); renderDays(); renderTot(); renderTotDays(); renderRouteEd(); renderTpl(); renderGive(); renderXfer(); schedPreview(); save(); }
-const soft = () => { renderG(); renderTot(); if (!document.activeElement || !document.activeElement.closest('#xfer')) renderXfer(); schedPreview(); save(); };
+let PG = localStorage.getItem('nzq-pg') || '1';
+function setPg(p, top = true) { PG = String(p); localStorage.setItem('nzq-pg', PG); document.body.dataset.p = PG;
+  document.querySelectorAll('#pgs [data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === PG)); if (top) window.scrollTo(0, 0); }
+function pgFor(el) { const sec = el && el.closest && el.closest('.wrap>[data-pg]'); if (sec && !sec.dataset.pg.split(' ').includes(PG)) setPg(sec.dataset.pg.split(' ')[0], false); }
+{ const siv = Element.prototype.scrollIntoView, fo = HTMLElement.prototype.focus;
+  Element.prototype.scrollIntoView = function (...a) { pgFor(this); return siv.apply(this, a); };
+  HTMLElement.prototype.focus = function (...a) { pgFor(this); return fo.apply(this, a); }; }
+function pgBadge() { const L = ((S.g || {}).list || []).filter(x => (x.n || '').trim()).length, P = num(S.g.adults) + num(S.g.children);
+  const a = document.getElementById('pgN2'), b = document.getElementById('pgN3'); if (a) a.textContent = P ? `${L}/${P}` : ''; if (b) b.textContent = S.days.length ? `${S.days.length} 天` : ''; }
+document.addEventListener('click', e => { const b = e.target.closest('#pgs [data-p]'); if (b) setPg(b.dataset.p); });
+function renderAll() { setTimeout(pgBadge); fixUnit(); setTimeout(gFitAll); autoIsle(); setTimeout(dayWarn); syncXferText(); syncViaText(); renderG(); renderDays(); renderTot(); renderTotDays(); renderRouteEd(); renderTpl(); renderGive(); renderXfer(); schedPreview(); save(); }
+const soft = () => { setTimeout(pgBadge); renderG(); renderTot(); if (!document.activeElement || !document.activeElement.closest('#xfer')) renderXfer(); schedPreview(); save(); };
 
 // ---- 套用路线 ----
 function applyRoute(r, meta) {
@@ -2431,11 +2456,13 @@ function updRouteLive() { const R = routeStats(); setTimeout(dayWarn);
   document.querySelectorAll('#routeEd .rs').forEach(r => { const t = r.querySelector('.dtag'); if (t) t.textContent = R.lab[+r.dataset.r] || ''; });
   const p = document.querySelector('#routeEd .rsum2'); if (p && R.total) p.innerHTML = routeSumHtml(R);
   const h = document.querySelector('#routeEd .rdays'); if (h) h.innerHTML = R.total ? `· ${R.total} 天${R.diff > 0 ? ` <span class="todo">超出 ${R.diff} 天</span>` : ''}` : ''; }
+const dShort = n => { const d = dayDate(n - 1); return d ? `${d.getMonth() + 1}/${d.getDate()}` : `D${n}`; };
+const rtDate = lab => { const m = String(lab || '').match(/D(\d+)(?:–D(\d+))?/); return m ? dShort(+m[1]) + (m[2] ? '–' + dShort(+m[2]) : '') : ''; };
 function renderRouteEd() {
   const box = $('#routeEd'); if (!box) return;
   const R = S.route = S.route || { n: '', stops: [] }, st = R.stops; box.hidden = !st.length && !routeOpen;
   const RS = routeStats(), prev = RS.total;
-  const head = `<div class="rhd"><h2>路线</h2>${st.some(x => x.k) && !rtKnown(st) ? '<button class="rtSv" id="rtSave">💾 保存路线</button>' : ''}${st.length ? '<button class="gclr" data-clr="rt">清除</button>' : ''}<span class="hint">${st.length ? st.map((x, j) => (j && crossIsle(st[j - 1].k, x.k) ? (x.by === 'ferry' ? '⛴ ' : '✈ ') : '') + `<span class="rj" data-rj="${j}">${esc(pname(x.k) || '？')}</span>`).join(' → ') : '先在最上面「套用经典路线」，或者直接加地点自己排'} <b class="rdays">${prev ? `· ${prev} 天${RS.diff > 0 ? ` <span class="todo">超出 ${RS.diff} 天</span>` : ''}` : ''}</b> <button class="sm tg rtTg" id="rtTg" aria-expanded="${routeOpen}">${routeOpen ? '收起路线' : '编辑路线'}</button></span></div>`;
+  const head = `<div class="rhd"><h2>路线</h2>${st.some(x => x.k) && !rtKnown(st) ? '<button class="rtSv" id="rtSave">💾 保存路线</button>' : ''}${st.length ? '<button class="gclr" data-clr="rt">清除</button>' : ''}<span class="hint">${st.length ? st.map((x, j) => (j && crossIsle(st[j - 1].k, x.k) ? (x.by === 'ferry' ? '⛴ ' : '✈ ') : '') + `<span class="rj" data-rj="${j}">${esc(pname(x.k) || '？')}${RS.lab[j] ? `<small class="rdt">${esc(rtDate(RS.lab[j]))}</small>` : ''}</span>`).join(' → ') : '先在最上面「套用经典路线」，或者直接加地点自己排'} <b class="rdays">${prev ? `· ${prev} 天${RS.diff > 0 ? ` <span class="todo">超出 ${RS.diff} 天</span>` : ''}` : ''}</b> <button class="sm tg rtTg" id="rtTg" aria-expanded="${routeOpen}">${routeOpen ? '收起路线' : '编辑路线'}</button></span></div>`;
   if (!routeOpen) { box.innerHTML = head; return; }
   const pm = j => { let b = j - 1; while (b > 0 && st[b].rt) b--; return b; };
   const row = (x, j) => { const pj = j ? pm(j) : 0, lg = j ? driveMin(st[pj].k, x.k) : null;
@@ -2581,7 +2608,7 @@ function renderXfer() { const box = $('#xfer'); if (!box) return; const di = dat
         <input data-xx="t1" type="time" value="${esc(x.t1 || '')}" aria-label="出发时间" title="出发时间"><span class="hint">→</span><input data-xx="t2" type="time" value="${esc(x.t2 || '')}" aria-label="到达时间" title="到达时间"></div>
       <p class="note">${fe ? (two() ? '两岛各用一台车，渡轮两头司机交接' : '同一台车坐渡轮过去') : two() ? (isleOf(d.from) + '司机送到机场，' + isleOf(d.to) + '司机接机，都含在各自包车里') : '跨岛航班'}　票价在 D${i + 1} 卡片里填</p></div>`; }).join('');
   box.classList.toggle('folded', !!S.g.foldX);
-  box.innerHTML = `<div class="rhd xh2"><h2 data-no="C"><button class="fold" id="xFold" aria-expanded="${!S.g.foldX}" title="${S.g.foldX ? '展开' : '收起'}">${S.g.foldX ? '▸' : '▾'}</button>接送机</h2><span class="hint">D1 当天接、最后一天当天送 = 包含；其他日子按车型收费</span><button class="gclr" data-clr="x">清除</button></div><div class="xfold">${xFoldHtml()}</div><div class="xf${mid ? ' xf3' : ''}">${blk('pk')}${mid}${blk('dp')}</div>`;
+  box.innerHTML = `<div class="rhd xh2"><h2><button class="fold" id="xFold" aria-expanded="${!S.g.foldX}" title="${S.g.foldX ? '展开' : '收起'}">${S.g.foldX ? '▸' : '▾'}</button>接送机</h2><span class="hint">D1 当天接、最后一天当天送 = 包含；其他日子按车型收费</span><button class="gclr" data-clr="x">清除</button></div><div class="xfold">${xFoldHtml()}</div><div class="xf${mid ? ' xf3' : ''}">${blk('pk')}${mid}${blk('dp')}</div>`;
 }
 $('#xfer').addEventListener('change', e => { const c = e.target.closest('[data-xcn]'); if (!c) return; e.stopPropagation(); xf(c.closest('.xb').dataset.k).cn = c.checked; renderAll(); save(); }, true);
 $('#xfer').addEventListener('input', e => { const el = e.target; if (!el.dataset.xx) return; e.stopPropagation(); const d = S.days[+el.closest('[data-xd]').dataset.xd]; d.x = d.x || { by: 'fly' }; d.x[el.dataset.xx] = el.value; save(); clearTimeout(xxT); xxT = setTimeout(() => { if (!el.matches(':focus')) renderAll(); }, 0); }, true);
@@ -3113,7 +3140,7 @@ function impBuild(J, asNew) { const W = [], base = asNew ? fresh() : JSON.parse(
   base.t = base.t || {};
   if (J.pk) base.t.pk = Object.assign({}, base.t.pk, { when: g.land && g.start && g.land < g.start ? 'early' : 'd1', fl: J.pk.fl || '', tm: J.pk.tm || '' }, J.pk.how ? { how: J.pk.how } : {});
   if (J.dp) base.t.dp = Object.assign({}, base.t.dp, { when: 'end', fl: J.dp.fl || '', tm: J.dp.tm || '' }, J.dp.how ? { how: J.dp.how } : {});
-  if (!g.start) W.push('没认出 D1 日期，请在「客人和车辆」里填'); if (!(J.days || []).length && !(J.stops || []).length) W.push('没认出每天的行程');
+  if (!g.start) W.push('没认出 D1 日期，请在「日期」里填'); if (!(J.days || []).length && !(J.stops || []).length) W.push('没认出每天的行程');
 
   return { S: base, W: [...(J.warn || []), ...W] }; }
 let IMP = null;
@@ -3373,4 +3400,5 @@ $('#verPdfB').onclick = () => { if (!verCv) return toast('预览还在生成，�
   window.addEventListener('resize',hide);
 })();
 </script>
+<script>document.body.dataset.p = localStorage.getItem('nzq-pg') || '1'; document.querySelectorAll('#pgs [data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === document.body.dataset.p));</script>
 </body></html>
