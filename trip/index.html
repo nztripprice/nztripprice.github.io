@@ -291,6 +291,7 @@ header.top h1{padding-right:190px}
 #roster .mct{position:absolute;right:auto;left:var(--mcx,8px);bottom:4px;font-style:normal;font-size:10px;line-height:1;padding:3px 5px;border-radius:999px;background:#e7f4f5;color:var(--b);pointer-events:none;white-space:nowrap}
 /* D1 之前每一项的序号：大块 A B C D，块里 1 2 3 */
 [data-no]::before{content:attr(data-no);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:14px;height:14px;padding:0 3px;margin-right:4px;border-radius:999px;border:1px solid var(--b);color:var(--b);background:#fff;font-size:9.5px;font-weight:700;line-height:1;vertical-align:1px;font-style:normal;flex:none;-webkit-text-stroke:0}
+.gsh b[data-no]::before,.dnh b[data-no]::before{min-width:18px;height:18px;font-size:11px;background:var(--b);color:#fff;font-weight:700}
 h2[data-no]::before,.secno::before{min-width:18px;height:18px;font-size:11px;background:var(--b);color:#fff;vertical-align:2px}
 .secno{display:inline-flex;align-items:center;font-style:normal}.secno::before{margin-right:0}
 .cats[data-no]::before,.tplbox[data-no]::before{align-self:center}
@@ -441,6 +442,8 @@ html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn .toast{z-in
 #gsec .gh2 .fold:hover{background:var(--soft);border-radius:5px}
 #gsec.folded>*:not(.gh2):not(.gfold){display:none!important}
 #gsec .gfold{display:none}
+.xsl{display:flex;align-items:center;justify-content:space-between;gap:8px}.xsl label{margin:0}.xsw{display:inline-flex!important;align-items:center;gap:4px;font-size:12px!important;color:var(--mut);cursor:pointer;white-space:nowrap}.xsw input{width:15px!important;height:15px;min-height:0;margin:0;accent-color:var(--b)}
+#cosec h2{margin:0 0 4px}
 #gsec .gh2 .gAll{margin-left:auto;min-height:0;height:26px;padding:0 12px;font-size:12.5px;font-weight:600;border-radius:7px;background:#fff;color:var(--b);border:1px solid var(--b);cursor:pointer}#gsec .gh2 .gAll:hover{background:var(--soft)}
 /* 分页：顶部 5 个按钮，每次只显示一页；底部黑色金额栏每页都在 */
 .pgs{position:sticky;top:0;z-index:7;display:flex;gap:4px;margin:0 0 8px;padding:6px 0;background:var(--bg,#f4f7f8)}
@@ -463,6 +466,8 @@ header.top .pgs button.on{background:#fff;color:var(--b)}header.top .pgs button 
 @media (max-width:640px){header.top .pgs{margin-top:6px}header.top .pgs button{height:32px;font-size:11.5px;padding:0 8px 0 14px;margin-left:-6px}header.top .pgs button:first-child{padding-left:6px}header.top .pgs button{padding:0 4px 0 12px}header.top .pgs i{display:none}}
 header.top .pgs i{font-style:normal;margin-right:4px}
 body[data-p="3"] #routeEd{top:var(--pgH,48px)!important}
+@media screen{#pv .psum{display:none!important}}
+body[data-p="5"] #bsec{position:sticky;top:var(--pgH,48px);z-index:6;max-height:45vh;overflow:auto;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 @media print{.pgs{display:none!important}body .wrap>#pv{display:block!important}}
 
 #gsec #xfer{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;margin:0;padding:6px 0 4px;background:none}#gsec #xfer.folded{padding:6px 0 4px!important}#gsec #xfer.folded:hover{box-shadow:none}
@@ -841,7 +846,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
 
 <section class="card" id="routeEd" data-pg="1 3" aria-label="路线" hidden></section>
 <section class="card" id="csec" data-pg="1" aria-label="行程类别">
-  <div class="gsub" data-sub="o"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>行程类别</b><span class="gss" id="ss_o"></span><button class="gclr" data-clr="o">清除</button></div><div class="gsb">
+  <div class="gsub" data-sub="o"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b data-no="B">行程类别</b><span class="gss" id="ss_o"></span><button class="gclr" data-clr="o">清除</button></div><div class="gsb">
   <div class="cat"><div class="catrow"><div><label data-no="1">行程类别</label><div class="cats" id="cats" role="radiogroup" aria-label="行程类别"></div></div>
     <div class="tripf"><label for="g_trip" data-no="2">出行类型</label><input id="g_trip" data-g="trip" list="tripTypes" placeholder="选或直接写，如 家庭出游"><datalist id="tripTypes"><option value="家庭出游"><option value="亲子游"><option value="朋友结伴"><option value="情侣 / 蜜月"><option value="长辈出游（慢节奏）"><option value="休闲度假"><option value="摄影 / 观星"><option value="户外 / 徒步"><option value="滑雪"><option value="美食酒庄"><option value="公司团建 / 奖励旅游"><option value="商务考察"><option value="其他"></datalist></div>
     <div class="tripf cof"><label for="g_co">公司名</label><input id="g_co" data-g="co" placeholder="没有就留空"></div>
@@ -859,7 +864,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
   </div></div>
 </section>
 <section class="card" id="gsec" data-pg="1">
-  <h2 data-no="B" class="gh2"><button class="fold" id="gFold" aria-expanded="true" title="收起">▾</button>行程时间与车辆信息<button class="sm gAll" id="gAll" type="button">全部展开</button></h2>
+  <h2 data-no="C" class="gh2"><button class="fold" id="gFold" aria-expanded="true" title="收起">▾</button>行程时间与车辆信息<button class="sm gAll" id="gAll" type="button">全部展开</button></h2>
   <div class="gfold" id="gFoldSum"></div>
   <div class="gsub" data-sub="d"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>日期</b><span class="gss" id="ss_d"></span><button class="gclr" data-clr="d">清除</button></div><div class="gsb">
   <div class="grid g4 dates g5">
@@ -897,13 +902,13 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
 
 
 <section class="card" id="rsec" data-pg="2" aria-label="客人名单">
-  <div class="gsub" data-sub="r"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>客人名单</b><span class="gss" id="ss_r"></span><button class="gclr" data-clr="r">清除</button></div><div class="gsb"><div class="roster" id="roster"></div></div></div>
+  <div class="gsub" data-sub="r"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b data-no="D">客人名单</b><span class="gss" id="ss_r"></span><button class="gclr" data-clr="r">清除</button></div><div class="gsb"><div class="roster" id="roster"></div></div></div>
 </section>
 <div id="dayNav" class="card" data-pg="3"></div>
 <div id="days" data-pg="3"></div>
 
 <section class="card sfo" id="osec" data-pg="4" data-fk="foldO">
-  <h2 class="fh"><button class="fold" aria-expanded="true" title="收起">▾</button>其他费用</h2>
+  <h2 class="fh" data-no="F"><button class="fold" aria-expanded="true" title="收起">▾</button>其他费用</h2>
   <div class="sfold"></div>
   <div class="grid">
     <div><label for="x_dead">空驶费 NZ$</label><input id="x_dead" data-x="deadhead" type="number" min="0" inputmode="decimal"></div>
@@ -912,13 +917,15 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
   </div>
   <p class="hint" id="xHint"></p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:10px">
-    <div><label for="x_inc">费用包含</label><textarea id="x_inc" data-x="inc" rows="4"></textarea></div>
-    <div><label for="x_exc">费用不含</label><textarea id="x_exc" data-x="exc" rows="4"></textarea></div>
+    <div><div class="xsl"><label for="x_inc">费用包含</label><label class="xsw"><input type="checkbox" data-xs="sInc">给客人显示</label></div><textarea id="x_inc" data-x="inc" rows="4"></textarea></div>
+    <div><div class="xsl"><label for="x_exc">费用不含</label><label class="xsw"><input type="checkbox" data-xs="sExc">给客人显示</label></div><textarea id="x_exc" data-x="exc" rows="4"></textarea></div>
   </div>
 </section>
+<section class="card" id="cosec" data-pg="4" aria-label="公司费用"><h2 data-no="G">公司费用</h2><p class="hint">以后再用：这里会放公司内部的费用工具（成本、利润、给同事核算用），不会出现在客人版本里。</p></section>
 
-<section class="card sfo" id="bsec" data-pg="4" data-fk="foldBr">
-  <div class="rhd fh"><h2><button class="fold" aria-expanded="true" title="收起">▾</button>费用查看规则</h2><span class="hint">内部用，默认不展开</span><button class="sm tg" id="brTg" aria-expanded="false">显示明细</button></div>
+
+<section class="card sfo" id="bsec" data-pg="5" data-fk="foldBr">
+  <div class="rhd fh"><h2 data-no="H"><button class="fold" aria-expanded="true" title="收起">▾</button>费用查看规则</h2><span class="hint">内部用，默认不展开</span><button class="sm tg" id="brTg" aria-expanded="false">显示明细</button></div>
   <div class="sfold"></div>
   <div id="brBox" hidden><table class="br" id="br"></table>
   <p class="hint" id="priceHint"></p></div>
@@ -929,7 +936,6 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}
     <div class="vers"><span><b>📱 司导网页</b><span class="hint">每单一个链接 + 专用密码，司导手机上看行程和票、划掉做完的活动</span></span><button class="sm" data-drv>发布 / 查看</button></div>
     <div class="vers"><span><b>🎫 票夹</b><span class="hint" id="tkSum">订好的票放这里，公司版、司导版 PDF 点活动就能看票</span></span><button class="sm" data-tko>打开票夹</button></div></div>
 </section>
-
 <section class="card pv" id="pv" data-pg="5" aria-label="行程预览"></section>
 </div>
 
@@ -1362,6 +1368,7 @@ function renderG() { setTimeout(renderGFold);
   if ($('#g_no')) $('#g_no').textContent = S.g.no || '填了内容自动生成';
   renderGsub();
   document.querySelectorAll('[data-x]').forEach(el => { if (document.activeElement !== el) el.value = S.x[el.dataset.x] ?? ''; });
+  document.querySelectorAll('[data-xs]').forEach(c => c.checked = S.x[c.dataset.xs] !== 0);
   $('#vmBox').hidden = veh().id !== 'vt';
   $('#g_car').placeholder = veh().p ? '自动 ' + autoCar() : '请填写';
   $('#g_cars').placeholder = '自动 ' + autoCars();
@@ -1549,7 +1556,7 @@ function fixUnit() { S.days.forEach(d => (d.acts || []).forEach(a => { const nm_
   a.u = 0; a.uFix = 2; if (a.c === '' || a.c == null) a.c = a.a;
   if (a.na === '' || a.na == null) a.na = String(num(S.g.adults)); if (a.nc === '' || a.nc == null) a.nc = String(num(S.g.children)); })); }
 let PG = localStorage.getItem('nzq-pg') || '1';
-function setPg(p, top = true) { PG = String(p); localStorage.setItem('nzq-pg', PG); document.body.dataset.p = PG;
+function setPg(p, top = true) { const was = PG; PG = String(p); if (PG === '5' && was !== '5') { const b = document.getElementById('bsec'); if (b && !b.classList.contains('folded')) b.querySelector('.fh .fold')?.click(); } localStorage.setItem('nzq-pg', PG); document.body.dataset.p = PG;
   document.querySelectorAll('#pgs [data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === PG)); if (top) window.scrollTo(0, 0); setTimeout(() => window.dispatchEvent(new Event('resize'))); }
 function pgFor(el) { const sec = el && el.closest && el.closest('.wrap>[data-pg]'); if (sec && !sec.dataset.pg.split(' ').includes(PG)) setPg(sec.dataset.pg.split(' ')[0], false); }
 { const siv = Element.prototype.scrollIntoView, fo = HTMLElement.prototype.focus;
@@ -1656,8 +1663,8 @@ function guestText(internal) {
   else if (showOn('cny')) L.push(`合计：${cny}`);
   if (t.pp && (internal || showOn('pp'))) L.push(`人均：${money(t.pp)}`);
   if (!internal && !['tot', 'cny', 'pp', 'br'].some(showOn)) L.push('费用：另行报价');
-  if (S.x.inc) L.push('', '费用包含：', ...S.x.inc.split('\n').filter(Boolean).map(x => '· ' + x));
-  if (S.x.exc) L.push('', '费用不含：', ...S.x.exc.split('\n').filter(Boolean).map(x => '· ' + x));
+  if (internal ? S.x.inc : incOn()) L.push('', '费用包含：', ...S.x.inc.split('\n').filter(Boolean).map(x => '· ' + x));
+  if (internal ? S.x.exc : excOn()) L.push('', '费用不含：', ...S.x.exc.split('\n').filter(Boolean).map(x => '· ' + x));
   L.push('', `* ${D.note}。价格为纽币，人民币按当日汇率估算。`);
   return L.join('\n');
 }
@@ -1771,7 +1778,7 @@ function pvImage(mapCv, mode = 'g') { const W = 900, PAD = 36, R = 2, F = '-appl
   const cv = document.createElement('canvas'), x = cv.getContext('2d'), LK = [], BK = [];
   const run = draw => { let y = 0; const font = (sz, w) => { x.font = `${w || 400} ${sz}px ${F}`; };
     const wrap = (txt, maxW) => { const out = []; String(txt).split('\n').forEach(par => { let line = ''; for (const ch of par) { if (x.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; } out.push(line); }); return out; };
-    const text = (txt, sz, o = {}) => { font(sz, o.w); const L = wrap(txt, W - PAD * 2 - (o.indent || 0)), lh = Math.round(sz * 1.55);
+    const text = (txt, sz, o = {}) => { font(sz, o.w); const L = wrap(txt, o.mw || (W - PAD * 2 - (o.indent || 0))), lh = Math.round(sz * 1.55);
       L.forEach(l => { if (draw) { x.fillStyle = o.c || INK; x.fillText(l, PAD + (o.indent || 0), y + sz); } y += lh; }); };
     const row = (l, r, sz, o = {}) => { font(sz, o.w); const rw = x.measureText(r).width, L = wrap(l, W - PAD * 2 - (o.indent || 0) - rw - 24), lh = Math.round(sz * 1.6);
       L.forEach((s_, j) => { if (draw) { x.fillStyle = o.c || INK; x.textAlign = 'left'; x.fillText(s_, PAD + (o.indent || 0), y + sz);
@@ -1824,8 +1831,11 @@ function pvImage(mapCv, mode = 'g') { const W = 900, PAD = 36, R = 2, F = '-appl
     if (draw) { x.fillStyle = B; x.fillRect(PAD, y, W - PAD * 2, 1); } y += 12;
     if (!PR.length) text('费用：另行报价', 15, { c: MUT });
     PR.forEach(([l, r, k]) => k === 'tot' ? row(l, r, 22, { w: 700, rc: B }) : k === 'pp' ? row(l, r, 16, { w: 600 }) : row(l, r, 14, { c: MUT }));
-    if (S.x.inc) { y += 6; text('费用包含', 15, { w: 700 }); S.x.inc.split('\n').filter(Boolean).forEach(l => text('· ' + l, 14, { c: MUT })); }
-    if (S.x.exc) { y += 6; text('费用不含', 15, { w: 700 }); S.x.exc.split('\n').filter(Boolean).forEach(l => text('· ' + l, 14, { c: MUT })); }
+    const IE = [incOn() && ['费用包含', S.x.inc], excOn() && ['费用不含', S.x.exc]].filter(Boolean);
+    if (IE.length === 2) { y += 6; const y0 = y, cw = (W - PAD * 2 - 20) / 2; let yE = y0;
+      IE.forEach(([h, t], k) => { y = y0; const o = { indent: k ? cw + 20 : 0, mw: cw }; text(h, 15, { ...o, w: 700 }); t.split('\n').filter(Boolean).forEach(l => text('· ' + l, 14, { ...o, c: MUT })); yE = Math.max(yE, y); });
+      if (draw) { x.fillStyle = '#e2e8f0'; x.fillRect(PAD + cw + 10, y0 + 2, 1, yE - y0 - 6); } y = yE; }
+    else IE.forEach(([h, t]) => { y += 6; text(h, 15, { w: 700 }); t.split('\n').filter(Boolean).forEach(l => text('· ' + l, 14, { c: MUT })); });
     y += 8; text(`* ${D.note}。价格为纽币，人民币按当日汇率估算。`, 12, { c: MUT }); }
     return y + PAD; };
   cv.width = W * R; cv.height = 10; x.scale(R, R); const H = run(false);
@@ -1896,7 +1906,7 @@ function updDayStatus(i) { const c = document.querySelector(`#days .day[data-i="
   c.querySelector('.dst').innerHTML = dayStHtml(d, i); c.querySelector('.dfold').innerHTML = dayFoldHtml(d, i); renderDayNav(); }
 function renderDayNav() { const box = $('#dayNav'); if (!box) return; const n = S.days.length;
   const st = S.days.map((d, i) => ({ ok: !!d.ok, t: dayTodo(d, i) })), okN = st.filter(x => x.ok && !x.t.length).length, todoN = st.filter(x => x.t.length).length;
-  box.innerHTML = `<div class="dnh"><b>每天进度</b><span class="hint" title="已确定 ${okN} / ${n} 天${todoN ? '，待跟进 ' + todoN + ' 天' : ''}">✓ <b class="g">${okN}</b>/${n}${todoN ? ` · ⚠ <b class="a">${todoN}</b>` : ''}</span>
+  box.innerHTML = `<div class="dnh"><b data-no="E">每天进度</b><span class="hint" title="已确定 ${okN} / ${n} 天${todoN ? '，待跟进 ' + todoN + ' 天' : ''}">✓ <b class="g">${okN}</b>/${n}${todoN ? ` · ⚠ <b class="a">${todoN}</b>` : ''}</span>
     <span class="dnb">${popM() ? `<button class="sm" data-dpop="0" title="不用弹窗，每天直接在页面上展开编辑（只影响这台设备）">改成页面展开</button>` : `<button class="sm" data-dn="open" title="全部展开">全展开</button><button class="sm" data-dn="close" title="全部收起">全收起</button><button class="sm" data-dn="todo"${todoN ? '' : ' disabled'} title="只展开待跟进的天">只看待跟进</button><button class="sm" data-dpop="1" title="每天只显示摘要，点一下弹出编辑（只影响这台设备）">改成弹窗编辑</button>`}</span></div>
     <div class="dnc">${st.map((x, i) => `<button class="dc ${x.t.length ? 'todo' : x.ok ? 'ok' : 'no'}" data-dj="${i}" title="${esc(x.t.length ? x.t.join('\n') : x.ok ? '已确定' : '还没确定')}">D${i + 1}${x.t.length ? ` <em>${x.t.length}</em>` : x.ok ? ' ✓' : ''}</button>`).join('')}</div>`; }
 $('#dayNav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
@@ -2559,10 +2569,15 @@ $('#roster').addEventListener('click', e => { const b = e.target.closest('[data-
 const GIVE = [['tot', '合计'], ['cny', '约合人民币'], ['pp', '人均'], ['br', '费用分项（包车 / 住宿 / 活动 / 其他）'], ['opt', '可选活动单价']];
 const shows = () => (S.x.show = S.x.show || { tot: 1 });
 const showOn = k => !!shows()[k];
+const incOn = () => !!S.x.inc && S.x.sInc !== 0, excOn = () => !!S.x.exc && S.x.sExc !== 0;
+document.addEventListener('change', e => { const c = e.target.closest('[data-xs]'); if (!c) return; e.stopPropagation(); S.x[c.dataset.xs] = c.checked ? 1 : 0; save(); schedPreview(); renderAll(); renderGive(); }, true);
 function renderGive() { const g = $('#give'); if (!g) return; setTimeout(renderSFolds);
-  g.innerHTML = GIVE.map(([k, n]) => `<button data-give="${k}" aria-pressed="${showOn(k)}">${showOn(k) ? '✓ ' : ''}${n}</button>`).join(''); }
+  g.innerHTML = GIVE.map(([k, n]) => `<button data-give="${k}" aria-pressed="${showOn(k)}">${showOn(k) ? '✓ ' : ''}${n}</button>`).join('')
+    + [['sInc', '费用包含', 'inc'], ['sExc', '费用不含', 'exc']].map(([k, n, f]) => { const on = S.x[k] !== 0; return `<button data-gx="${k}" aria-pressed="${on}" title="${S.x[f] ? '' : '还没填，在「④ 费用」里填'}">${on ? '✓ ' : ''}${n}${S.x[f] ? '' : '（未填）'}</button>`; }).join(''); }
 let brOpen = false;
-$('#give').addEventListener('click', e => { const b = e.target.closest('[data-give]'); if (!b) return; e.stopPropagation();
+$('#give').addEventListener('click', e => { const x_ = e.target.closest('[data-gx]'); if (x_) { e.stopPropagation(); const k = x_.dataset.gx; S.x[k] = S.x[k] !== 0 ? 0 : 1;
+    document.querySelectorAll('[data-xs="' + k + '"]').forEach(c => c.checked = S.x[k] !== 0); renderGive(); schedPreview(); return save(); }
+  const b = e.target.closest('[data-give]'); if (!b) return; e.stopPropagation();
   shows()[b.dataset.give] = showOn(b.dataset.give) ? 0 : 1; renderGive(); schedPreview(); save(); });
 $('#brTg').addEventListener('click', e => { e.stopPropagation(); brOpen = !brOpen; $('#brBox').hidden = !brOpen;
   e.target.textContent = brOpen ? '收起明细' : '显示明细'; e.target.setAttribute('aria-expanded', brOpen); });
