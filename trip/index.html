@@ -1501,7 +1501,13 @@ addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && 
 addEventListener('resize', () => requestAnimationFrame(gFitAll));
 let gFitQ = 0; new MutationObserver(() => { if (!gFitQ) gFitQ = requestAnimationFrame(() => { gFitQ = 0; gFitAll(); }); }).observe(document.documentElement, { childList: true, subtree: true });
 addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-a=tg],[data-a2],[data-dn],.fold')) setTimeout(gFitAll); }, true);
-function renderAll() { setTimeout(gFitAll); autoIsle(); setTimeout(dayWarn); syncXferText(); syncViaText(); renderG(); renderDays(); renderTot(); renderTotDays(); renderRouteEd(); renderTpl(); renderGive(); renderXfer(); schedPreview(); save(); }
+const PERUNIT = /包船|包机|包车|包场|包团|整船|整架|整车|私人团|私享|专属团|每单|每车|每架|每艘|每辆|每组|每团|private|charter|exclusive/i;
+const PERPERSON = /单人价|每人|\/人|人起订|人起/;
+function fixUnit() { S.days.forEach(d => (d.acts || []).forEach(a => { const nm_ = (a.on || '') + ' ' + String(a.sub || '').split(' · ')[0]; if (a.uFix === 1 && (a.na === '' || a.na == null)) { a.uFix = 2; a.na = String(num(S.g.adults)); if (a.nc === '' || a.nc == null) a.nc = String(num(S.g.children)); return; }
+  if (!a.u || !a.code || a.uFix || (PERUNIT.test(nm_) && !PERPERSON.test(nm_))) return;
+  a.u = 0; a.uFix = 2; if (a.c === '' || a.c == null) a.c = a.a;
+  if (a.na === '' || a.na == null) a.na = String(num(S.g.adults)); if (a.nc === '' || a.nc == null) a.nc = String(num(S.g.children)); })); }
+function renderAll() { fixUnit(); setTimeout(gFitAll); autoIsle(); setTimeout(dayWarn); syncXferText(); syncViaText(); renderG(); renderDays(); renderTot(); renderTotDays(); renderRouteEd(); renderTpl(); renderGive(); renderXfer(); schedPreview(); save(); }
 const soft = () => { renderG(); renderTot(); if (!document.activeElement || !document.activeElement.closest('#xfer')) renderXfer(); schedPreview(); save(); };
 
 // ---- 套用路线 ----
