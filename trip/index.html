@@ -544,6 +544,7 @@ html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn .toast{z-in
 #verDlg .exph{display:flex;align-items:center;justify-content:space-between;gap:8px}#verDlg .exph b{font-size:16px}#verDlg .hint{margin:6px 0 12px;font-size:12.5px}
 #verDlg .verB{display:flex;gap:8px}#verDlg .verB button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:15px;cursor:pointer}#verDlg .verB button.pri{background:var(--b);border-color:var(--b);color:#fff}
 #verP{display:none}
+#br tr.nx td{color:#94a3b8;font-size:12px}
 #tkDlg{border:0;border-radius:14px;padding:14px 16px;width:min(720px,96vw);max-height:92vh;box-shadow:0 18px 48px rgba(0,0,0,.25)}#tkDlg[open]{display:flex;flex-direction:column}#tkDlg::backdrop{background:rgba(15,23,42,.45)}
 #tkDlg .exph{display:flex;align-items:center;gap:8px}#tkDlg .exph b{font-size:16px}#tkDlg .exph .hint{flex:1;margin:0}#tkDlg .tkOnly{font-size:12.5px;white-space:nowrap;display:inline-flex!important;align-items:center;gap:4px;margin:0;width:auto!important}#tkDlg .tkOnly input{width:auto!important;margin:0}#tkDlg>.hint{margin:6px 0 8px;font-size:12px}
 #tkDlg .tkBody{flex:1;min-height:0;overflow:auto}.tkD{font-weight:700;color:var(--b);font-size:13px;margin:10px 0 4px;padding:3px 8px;background:#e7f4f5;border-radius:6px}
@@ -1205,25 +1206,25 @@ function dayCost(d) {
   const rooms = d.hotel.r === '' ? defRooms() : num(d.hotel.r);
   let hotel = num(d.hotel.p) * rooms + (d.hx || []).reduce((s, h) => s + hxCost(h), 0);
   const acts = d.acts.filter(a => a.inc).reduce((s, a) => s + actCost(a), 0);
-  const other = d.other.reduce((s, o) => s + num(o.amt), 0), cross = crossCost(d), G = d.gd || {};
+  const other = d.other.filter(o => !isMeal(o)).reduce((s, o) => s + num(o.amt), 0) + crossCar(d), meal = d.other.filter(isMeal).reduce((s, o) => s + num(o.amt), 0), cross = crossPax(d), G = d.gd || {};
   const gm = gdM(G); let gdc = 0;
   if (gm === 'own') gdc = num(G.p) * ((G.r ?? '') === '' ? defGd(d) : num(G.r));
   else if (gm === 'same' && G.s === 'ded') { gdc = Math.min(num(G.dp), hotel); hotel -= gdc; }
   const gd = gdIn() ? 0 : gdc;   // gd = 加进报价的司导房；gdc = 司导房实际成本（给核算看）
-  return { hotel, acts, other, cross, gd, gdc, sum: hotel + acts + other + cross + gd };
+  return { hotel, acts, other, cross, meal, gd, gdc, sum: hotel + acts + other + gd };   // cross 机票船票、meal 餐费：只记录，不算进
 }
 function totals() {
   const n = S.days.length, cp = carPrice(), cars = carsN();
   const tw = two(), dS = tw ? daysS() : n, dN = tw ? daysN() : 0, cpN = carPriceN(), carsN2 = carsNN();
   const carS = dS * cp * cars, carN = tw ? dN * cpN * carsN2 : 0, car = carS + carN;
-  let hotel = 0, acts = 0, other = 0, nights = 0, tix = 0, gd = 0, gdN = 0, gdc = 0, gdcN = 0;
-  S.days.forEach(d => { const c = dayCost(d); hotel += c.hotel; acts += c.acts; other += c.other; tix += c.cross; gd += c.gd; if (c.gd) gdN++; gdc += c.gdc; if (c.gdc) gdcN++; if (c.hotel) nights++; });
+  let hotel = 0, acts = 0, other = 0, nights = 0, tix = 0, meal = 0, gd = 0, gdN = 0, gdc = 0, gdcN = 0;
+  S.days.forEach(d => { const c = dayCost(d); hotel += c.hotel; acts += c.acts; other += c.other; tix += c.cross; meal += c.meal; gd += c.gd; if (c.gd) gdN++; gdc += c.gdc; if (c.gdc) gdcN++; if (c.hotel) nights++; });
   const extra = num(S.x.deadhead) + xferFee('pk') + xferFee('dp') + num(S.x.other);
-  const auto = car + hotel + acts + other + extra + tix + gd;
+  const auto = car + hotel + acts + other + extra + gd;   // 跨岛机票 / 船票、餐费不算进合计
   const manual = (S.g.cat === '其他' && num(S.g.manual) > 0) ? num(S.g.manual) : 0;
   const total = manual || auto;
   const r = num(S.x.round) || 1, pp = pax() ? Math.ceil(total / pax() / r) * r : 0;
-  return { n, cp, cars, car, hotel, acts, other, extra, auto, manual, total, pp, nights, tw, dS, dN, cpN, carsN2, carS, carN, tix, gd, gdN, gdc, gdcN };
+  return { n, cp, cars, car, hotel, acts, other, extra, auto, manual, total, pp, nights, tw, dS, dN, cpN, carsN2, carS, carN, tix, meal, gd, gdN, gdc, gdcN };
 }
 
 // ---- 画页面 ----
@@ -1449,11 +1450,11 @@ ${d.hotel.ok ? hotelDone(d, c) : ` <div class="line h"><input data-h="n" value="
   ${a.code ? `<div class="sub tk">🎫 ${qLink(a) ? `<a href="${qLink(a)}" target="nzsearch" title="打开活动详情（包含什么、须知、全部套餐）">${esc(a.code)} ${esc(a.n)} ↗</a>` : esc(a.code) + ' ' + esc(a.n)}</div>` : ''}${(() => { const o = a.u && aSrc(a); return o ? `<div class="sub acmp">${cmpHtml(o, a.a, a.c, a.u, 1)}</div>` : ''; })()}${subShow(a.sub) ? `<div class="sub${/⚠/.test(subShow(a.sub)) ? ' warn' : ''}">${esc(subShow(a.sub))}</div>` : ''}</div>`).join('')}
  <div class="add"><button type="button" class="sm aadd" data-add="manual" title="报价库里没有的活动，自己填名称和价格">✏️ 手动加活动</button><button type="button" class="sm aadd fvB" data-fvb title="从常用活动里加">⭐ 常用</button><button class="afind" data-find aria-label="找活动"><b>🔍 找活动</b><span>直接打中文，如「米佛 游船」「皇后镇 蹦极」「霍比特」，或代码 YY040</span></button></div>
 </div>
-${d.other.length ? `<div class="sec"><b>其他（餐费、门票、小费等，填合计）</b>
+${d.other.length ? `<div class="sec"><b>其他（门票、小费等，填合计；餐费只记录，不算进合计）</b>
  ${d.other.map((o, j) => `<div class="line o" data-j="${j}"><input data-o="label" value="${esc(o.label)}" placeholder="项目" aria-label="项目"><input data-o="amt" type="number" inputmode="decimal" value="${esc(o.amt)}" placeholder="NZ$ 合计" aria-label="金额"><button class="x" data-o="del" aria-label="删除">×</button></div>`).join('')}
  <div class="add"><button class="sm" data-add="other">＋ 其他费用</button></div>
 </div>` : ''}
-<div class="addbar">${(d.sch || []).length ? '' : '<button class="sm" data-add="sch">＋ 时间安排</button>'}${d.other.length ? '' : '<button class="sm" data-add="other">＋ 其他费用（餐费、小费…）</button>'}</div>
+<div class="addbar">${(d.sch || []).length ? '' : '<button class="sm" data-add="sch">＋ 时间安排</button>'}${d.other.length ? '' : '<button class="sm" data-add="other">＋ 其他费用（门票、小费…）</button>'}</div>
 <details class="more fu"${d.fu ? ' open' : ''}><summary>跟进备注${d.fu ? '' : '<span class="hint">　内部用，不给客人看；写了就算「待跟进」</span>'}</summary><input data-f="fu" value="${esc(d.fu || '')}" placeholder="例如 等酒店回复房价 / 观鲸还没订位 / 客人还在考虑" aria-label="跟进备注"></details>
 </section>`; }).join('');
   renderDayNav();
@@ -1465,9 +1466,10 @@ function renderTot() { setTimeout(renderSFolds);
   $('#tCny').textContent = `≈ ¥${Math.round(t.total * r).toLocaleString('en')}`;
   $('#tPer').textContent = t.pp ? money(t.pp) : '—';
   const rows = [...(t.tw ? [[`包车 南岛 ${carNm('s', 1)} ${t.dS} 天 × ${money(t.cp)}${t.cars > 1 ? ' × ' + t.cars + ' 辆' : ''}`, t.carS], [`包车 北岛 ${carNm('n', 1)} ${t.dN} 天 × ${money(t.cpN)}${t.carsN2 > 1 ? ' × ' + t.carsN2 + ' 辆' : ''}`, t.carN]]
-    : [[`包车 ${veh().n} ${t.n} 天 × ${money(t.cp)}${t.cars > 1 ? ' × ' + t.cars + ' 辆' : ''}`, t.car]]), ['跨岛机票 / 船票', t.tix], [`住宿 ${t.nights} 晚`, t.hotel], [`司导住宿 ${t.gdN} 晚`, t.gd], ['已含活动', t.acts], ['其他（每天）', t.other], ['空驶 / 接送机 / 服务费', t.extra]];
+    : [[`包车 ${veh().n} ${t.n} 天 × ${money(t.cp)}${t.cars > 1 ? ' × ' + t.cars + ' 辆' : ''}`, t.car]]), [`住宿 ${t.nights} 晚`, t.hotel], [`司导住宿 ${t.gdN} 晚`, t.gd], ['已含活动', t.acts], ['其他（每天）', t.other], ['空驶 / 接送机 / 服务费', t.extra]];
   $('#br').innerHTML = rows.filter(x => x[1]).map(x => `<tr><td>${esc(x[0])}</td><td>${money(x[1])}</td></tr>`).join('')
     + (t.manual ? `<tr><td>自动算出的合计（仅供参考）</td><td>${money(t.auto)}</td></tr>` : '')
+    + [['跨岛机票 / 船票', t.tix], ['餐费', t.meal]].filter(x => x[1]).map(x => `<tr class="nx"><td>${x[0]}（不含，不算进合计）</td><td>${money(x[1])}</td></tr>`).join('')
     + `<tr class="t"><td>合计（${pax()} 人）${t.manual ? '· 手动报价' : ''}</td><td>${money(t.total)}</td></tr>` + (t.pp ? `<tr><td>人均${num(S.x.round) > 1 ? '（已取整）' : ''}</td><td>${money(t.pp)}</td></tr>` : '')
     + (gdIn() && t.gdc ? `<tr class="cst"><td>核算：司导房成本 ${t.gdcN} 晚（包车已含，不在合计里）</td><td>${money(t.gdc)}</td></tr><tr class="cst"><td>核算：包车扣掉司导房后</td><td>${money(t.car - t.gdc)}</td></tr>` : '');
   $('#priceHint').textContent = `活动价 = 报价系统「我们报价」（${D.rule}，${D.priceDate} 价格），可直接改。人民币按 ${D.rate.date} 汇率 1 NZD ≈ ${r} 元估算。`;
@@ -1579,22 +1581,24 @@ function guestText(internal) {
       const gm = gdM(G), gp = gm === 'same' ? num(G.p) || num(d.hotel.p) : num(G.p);
       if (gm === 'same') L.push(`　司导房：司客同住${d.hotel.n ? '（' + d.hotel.n + '）' : ''}　${G.s === 'ded' ? (num(G.dp) ? `抵扣房费，司导分摊 ${money(num(G.dp))}（客人房费已减去）` : '抵扣房费，分摊金额未填') : '不另收费'}`);
       else if (gm === 'own') L.push(`　司导房：${(G.n || '').trim() || '酒店未填'}${G.addr ? '（' + G.addr + '）' : ''}${G.tel ? ' ☎ ' + G.tel : ''}${gp ? `　${gr} 间 × ${money(gp)} = ${money(gp * gr)}` : '　房价未填'}`); }
-    if (internal) { const c = dayCost(d); L.push(`　〔住宿 ${money(c.hotel)}${c.gd ? '　司导房 ' + money(c.gd) : c.gdc ? '　司导房成本 ' + money(c.gdc) + '（包车已含）' : ''}　已含活动 ${money(c.acts)}　其他 ${money(c.other)}　小计 ${money(c.sum)}〕`); }
+    if (internal) { const c = dayCost(d); L.push(`　〔住宿 ${money(c.hotel)}${c.cross ? '　机票/船票 ' + money(c.cross) + '（不含）' : ''}${c.meal ? '　餐费 ' + money(c.meal) + '（不含）' : ''}${c.gd ? '　司导房 ' + money(c.gd) : c.gdc ? '　司导房成本 ' + money(c.gdc) + '（包车已含）' : ''}　已含活动 ${money(c.acts)}　其他 ${money(c.other)}　小计 ${money(c.sum)}〕`); }
     L.push('');
   });
   L.push('【费用】');
   if (internal) {
     if (t.tw) { const cl = [`包车（南岛 ${carNm('s', 1)}）：${t.dS} 天 × ${money(t.cp)}${t.cars > 1 ? ' × ' + t.cars : ''} = ${money(t.carS)}`, `包车（北岛 ${carNm('n', 1)}）：${t.dN} 天 × ${money(t.cpN)}${t.carsN2 > 1 ? ' × ' + t.carsN2 : ''} = ${money(t.carN)}`]; if (firstIsle() === '北岛') cl.reverse(); L.push(...cl); }
     else L.push(`包车：${t.n} 天 × ${money(t.cp)}${t.cars > 1 ? ' × ' + t.cars : ''} = ${money(t.car)}`);
-    if (t.tix) L.push(`跨岛机票 / 船票：${money(t.tix)}`);
+
     L.push(`住宿：${money(t.hotel)}`); if (t.gd) L.push(`司导住宿：${t.gdN} 晚 = ${money(t.gd)}`); if (gdIn() && t.gdc) L.push(`司导房成本（包车已含，不在合计里）：${t.gdcN} 晚 = ${money(t.gdc)}；包车扣掉司导房后 ${money(t.car - t.gdc)}`); L.push(`已含活动：${money(t.acts)}`);
     if (t.other) L.push(`其他：${money(t.other)}`);
     if (t.extra) L.push(`空驶 / 接送机 / 服务费：${money(t.extra)}`);
     if (xferFee('pk') + xferFee('dp')) L.push(`（其中接送机 ${money(xferFee('pk') + xferFee('dp'))}）`);
+    if (t.tix) L.push(`跨岛机票 / 船票：${money(t.tix)}（不含，不算进合计）`);
+    if (t.meal) L.push(`餐费：${money(t.meal)}（不含，不算进合计）`);
   }
   if (internal && t.manual) L.push(`自动算出的合计：${money(t.auto)}（本单用手动报价）`);
   const cny = `约 ¥${Math.round(t.total * D.rate.rate).toLocaleString('en')}`;
-  if (!internal && showOn('br')) { L.push(`包车：${money(t.car)}`); if (t.tix) L.push(`跨岛机票 / 船票：${money(t.tix)}`); if (t.hotel) L.push(`住宿：${money(t.hotel)}`); if (t.acts) L.push(`已含活动：${money(t.acts)}`); if (t.other + t.extra + t.gd) L.push(`其他：${money(t.other + t.extra + t.gd)}`); }
+  if (!internal && showOn('br')) { L.push(`包车：${money(t.car)}`); if (t.hotel) L.push(`住宿：${money(t.hotel)}`); if (t.acts) L.push(`已含活动：${money(t.acts)}`); if (t.other + t.extra + t.gd) L.push(`其他：${money(t.other + t.extra + t.gd)}`); }
   if (internal || showOn('tot')) L.push(`合计：${money(t.total)}${internal || showOn('cny') ? `（${cny}）` : ''}`);
   else if (showOn('cny')) L.push(`合计：${cny}`);
   if (t.pp && (internal || showOn('pp'))) L.push(`人均：${money(t.pp)}`);
@@ -1701,7 +1705,7 @@ $('#expCopy').onclick = () => { const { head, rows } = expRows(), T = expTitle()
 // 下载 PDF：只打印给客人看的行程预览（打印窗口里选「存储为 PDF」），文件名用 联系人_日期
 // 下载图片：和右边预览一样的客人版内容（不含成本、待补提示），画成 900 宽的长图，2 倍清晰度
 function priceRows() { const t = totals(), R = [], cny = '≈ ¥' + Math.round(t.total * D.rate.rate).toLocaleString('en');
-  if (showOn('br')) [['包车', t.car], ['机票 / 船票', t.tix], ['住宿', t.hotel], ['活动', t.acts], ['其他', t.other + t.extra + t.gd]].forEach(([a, v]) => { if (v) R.push([a, money(v), 'br']); });
+  if (showOn('br')) [['包车', t.car], ['住宿', t.hotel], ['活动', t.acts], ['其他', t.other + t.extra + t.gd]].forEach(([a, v]) => { if (v) R.push([a, money(v), 'br']); });
   if (showOn('tot')) R.push(['合计', money(t.total), 'tot']);
   if (showOn('cny')) R.push([showOn('tot') ? '约合人民币' : '合计（约合人民币）', cny, 'cny']);
   if (showOn('pp') && t.pp) R.push(['人均', money(t.pp), 'pp']);
@@ -1757,7 +1761,7 @@ function pvImage(mapCv, mode = 'g') { const W = 900, PAD = 36, R = 2, F = '-appl
         const G = d.gd || {}, gm = gdM(G), gr = (G.r ?? '') === '' ? defGd(d) : num(G.r), gp = num(G.p);
         const gl = gm === 'same' ? '🛏 司导房：司客同住' + (d.hotel.n ? '（' + d.hotel.n + '）' : '') : gm === 'own' ? `🛏 司导房：另住 ${(G.n || '').trim() || '酒店未填'}${G.addr ? '   ' + G.addr : ''}${G.tel ? '  ☎ ' + G.tel : ''}${gr ? '   ' + gr + ' 间' : ''}${mode === 'co' && gp ? '   ' + money(gp * gr) : ''}` : i < n - 1 ? '🛏 司导房：⚠ 未安排' : '';
         if (gl) text(gl, 14, { indent: 12, w: 600, c: /⚠/.test(gl) ? '#b45309' : '#7c3aed' });
-        if (mode === 'co') { const c = dayCost(d); text(`住宿 ${money(c.hotel)}${c.gd ? '   司导房 ' + money(c.gd) : c.gdc ? '   司导房成本 ' + money(c.gdc) + '（包车已含）' : ''}   已含活动 ${money(c.acts)}   其他 ${money(c.other)}   小计 ${money(c.sum)}`, 13, { indent: 12, w: 600, c: '#334155' }); } }
+        if (mode === 'co') { const c = dayCost(d); text(`住宿 ${money(c.hotel)}${c.gd ? '   司导房 ' + money(c.gd) : c.gdc ? '   司导房成本 ' + money(c.gdc) + '（包车已含）' : ''}   已含活动 ${money(c.acts)}   其他 ${money(c.other)}   小计 ${money(c.sum)}${c.cross ? '   （机票/船票 ' + money(c.cross) + ' 不含）' : ''}${c.meal ? '   （餐费 ' + money(c.meal) + ' 不含）' : ''}`, 13, { indent: 12, w: 600, c: '#334155' }); } }
       if (draw) { x.fillStyle = B; x.fillRect(PAD, top, 3, y - top); } });
     // 价格（按「给客人看的价格」勾选）
     if (mode === 'dr') y += 4;
@@ -2217,7 +2221,10 @@ const two = () => dual() && S.g.carMode !== 'ferry';
 const isX = d => !!d.x || crossIsle(d.from, d.to);
 // 司导房默认间数 = 当天那个岛的车辆数（一车一位司导）
 const defGd = d => two() && dIsles(d).has('北岛') && !dIsles(d).has('南岛') ? carsNN() : carsN();
-const crossCost = d => d.x ? num(d.x.p) * ((d.x.n ?? '') === '' ? pax() : num(d.x.n)) + (d.x.by === 'ferry' && S.g.carMode === 'ferry' ? num(d.x.car) : 0) : 0;
+const crossPax = d => d.x ? num(d.x.p) * ((d.x.n ?? '') === '' ? pax() : num(d.x.n)) : 0, crossCar = d => d.x && d.x.by === 'ferry' && S.g.carMode === 'ferry' ? num(d.x.car) : 0;
+const crossCost = d => crossPax(d) + crossCar(d);
+// 餐费：记下来但不算进合计（所有报价都不含大交通和餐饮）
+const MEAL = /餐|饭|早茶|meal|lunch|dinner|breakfast/i, isMeal = o => MEAL.test(o.label || '');
 const firstIsle = () => { const d = S.days[0] || {}; return isleOf(d.from) || isleOf(d.to) || (['北岛', '北南岛'].includes(isleSel()) ? '北岛' : '南岛'); };
 // 北岛的车：车型 / 日价 / 辆数，规则和南岛（原来那一行）一样
 const vehN = () => D.vehicles.find(v => v.id === S.g.nVehicle) || veh();
@@ -2244,7 +2251,7 @@ function crossSec(d) { const x = d.x = d.x || { by: 'fly' }, fe = x.by === 'ferr
  <input data-xc="n" type="number" min="0" inputmode="numeric" value="${esc(x.n ?? '')}" placeholder="${pax()} 人" aria-label="买几张">
  ${cf ? `<input data-xc="car" type="number" min="0" inputmode="decimal" value="${esc(x.car ?? '')}" placeholder="车辆船票" aria-label="车辆船票 NZ$">` : ''}
  <span class="hint xct">${c ? money(c) : ''}</span></div>
- <p class="hint">${cf ? '同一台车跟着上渡轮，车辆船票填在后面。' : fe ? '两岛各用一台车：这边司机送到码头，对岸司机在码头接。' : '这边司机送到机场，对岸司机在机场接。'}填了票价就算进合计${/国内机票/.test(S.x.exc || '') && c ? '，<b class="warnx">「费用不含」里还写着国内机票，记得改掉</b>' : '；客人自己买票就不填'}。</p></div>`; }
+ <p class="hint">${cf ? '同一台车跟着上渡轮，车辆船票填在后面。' : fe ? '两岛各用一台车：这边司机送到码头，对岸司机在码头接。' : '这边司机送到机场，对岸司机在机场接。'}机票 / 船票只记录${cf ? '，车辆船票算进包车成本' : ''}，<b>不算进合计</b>（报价不含大交通）。</p></div>`; }
 function routeFromEd() {
   const all = ((S.route && S.route.stops) || []).map((x, o) => Object.assign({}, x, { o })).filter(x => x.k), st = [], trips = [];
   all.forEach(x => { if (x.rt && st.length) { const b = st.length - 1; (trips[b] = trips[b] || []).push({ k: x.k, o: x.o }); } else st.push(x); });
