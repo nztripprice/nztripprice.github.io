@@ -416,7 +416,7 @@ html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn .toast{z-in
   html.sheetOn #apkP,html.sheetOn #qeP{position:fixed!important;top:8vh!important;left:0!important;right:0!important;bottom:auto!important;margin:0 auto!important;max-height:84vh!important;overflow:auto;box-shadow:0 20px 60px rgba(15,23,42,.4)!important}
 }
 @media (max-width:600px){
-  #dayNav .dnb{display:none!important}
+  #dayNav .dnb{flex-wrap:wrap;margin-left:0}
   #days .day.folded{padding:8px 10px!important;margin-bottom:6px}
   #days .day.folded .dh .tools,#days .day.folded .dh>.okb{display:none!important}
   #days .day.folded .dfold{padding-left:0;font-size:12px;color:var(--ink)}
@@ -467,7 +467,7 @@ header.top .pgs button:hover{background:rgba(255,255,255,.28)}
 header.top .pgs button.on{background:#fff;color:var(--b)}header.top .pgs button small{color:rgba(255,255,255,.8)}header.top .pgs button.on small{color:var(--b);opacity:.75}
 @media (max-width:640px){header.top .pgs{margin-top:6px}header.top .pgs button{height:32px;font-size:11.5px;padding:0 8px 0 14px;margin-left:-6px}header.top .pgs button:first-child{padding-left:6px}header.top .pgs button{padding:0 4px 0 12px}header.top .pgs i{display:none}}
 header.top .pgs i{font-style:normal;margin-right:4px}
-body[data-p="3"] #routeEd{top:var(--pgH,48px)!important}
+body[data-p="3"] #routeEd{top:var(--pgH,48px)!important}.dgrip{cursor:grab;touch-action:none;user-select:none;color:#9aa9ae;font-size:15px;line-height:1;padding:2px 3px;border-radius:5px}.dgrip:hover{background:#e6f0f2;color:var(--b)}#routeEd .rj,#dayNav [data-dj],#routeEd .rs .no{touch-action:none;user-select:none;-webkit-user-select:none}#routeEd .rs .no{cursor:grab}body.sorting,body.sorting *{cursor:grabbing!important;user-select:none!important}.dragging{opacity:.45}#days .day.dropB{box-shadow:0 -4px 0 0 var(--b)!important}#days .day.dropA{box-shadow:0 4px 0 0 var(--b)!important}#routeEd .rs.dropB{box-shadow:inset 0 3px 0 0 var(--b)}#routeEd .rs.dropA{box-shadow:inset 0 -3px 0 0 var(--b)}.rj.dropB,[data-dj].dropB{box-shadow:-3px 0 0 0 var(--b)}.rj.dropA,[data-dj].dropA{box-shadow:3px 0 0 0 var(--b)}#toast:has(#dragUndo){display:flex;align-items:center;gap:10px;white-space:nowrap;max-width:94vw}#toast #dragUndo{pointer-events:auto;background:#fff!important;color:#1d1d1f!important;border:0!important;font-weight:700;padding:4px 10px!important;border-radius:6px;flex:none}#routeEd .rj{display:inline-flex!important;flex-direction:column;align-items:center;vertical-align:top;line-height:1.2;margin:1px 0}#routeEd .rj .rdt{margin:1px 0 0!important;font-size:10.5px!important;white-space:nowrap;line-height:1.1}#hisU:disabled,#hisR:disabled,#dayNav .hisB:disabled{opacity:.45;cursor:default}#dayNav .dnb{flex-wrap:wrap;align-items:center}#dayNav .dnb{flex-basis:100%;justify-content:flex-start}#rjMenu{position:fixed;z-index:1200;width:220px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(15,23,42,.22);padding:6px}#rjMenu[hidden]{display:none}#rjMenu .rjmH{font-weight:700;font-size:13px;padding:4px 8px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}#rjMenu .rjmH small{display:block;font-weight:500;color:var(--mute);font-size:11px}#rjMenu button{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;color:#c0392b;font-size:13px;padding:7px 8px;border-radius:6px;cursor:pointer;text-align:left;min-height:0;height:auto}#rjMenu button:hover{background:#fdecec}.dh .dops{display:inline-flex;gap:4px;align-items:center}.dh .dops .sm{display:inline-flex;align-items:center;gap:3px}.dh .dops .ric{width:13px;height:13px}.dh .dops .dIc{padding:0 5px}.dh .dDel{display:inline-flex;align-items:center;gap:3px;color:#c0392b;border-color:#e5a3a3;background:#fff}.dh .dDel:hover{background:#c0392b;color:#fff;border-color:#c0392b}.dh .dDel .ric{width:13px;height:13px}#days .day.sheet .dh .dDone{order:0!important;margin-left:auto!important;margin-right:0!important}#days .day.sheet .dh .dDone~.dsum{margin-left:8px!important}#viaSug{position:fixed;z-index:1300;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(15,23,42,.2);padding:8px}#viaSug[hidden]{display:none}#viaSug .vsH{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}#viaSug .vsH span{font-weight:400;color:var(--mute);font-size:11px}#viaSug .vsL{display:flex;flex-wrap:wrap;gap:5px}#viaSug .vsL button{border:1px solid #cfe0e4;background:#f4f9fa;color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12.5px;cursor:pointer;min-height:0;height:auto;display:inline-flex;gap:4px;align-items:baseline}#viaSug .vsL button:hover{background:var(--b);color:#fff;border-color:var(--b)}#viaSug .vsL small{font-size:10.5px;color:#0e7490}#viaSug .vsL button:hover small{color:#e0f2f1}#routeEd .rj.rjv{font-weight:500!important;font-size:11.5px;color:var(--mute)!important;background:#eef4f6;border-radius:999px;padding:1px 8px;align-self:center;vertical-align:middle}#days .day .dh{gap:5px!important;align-items:center}#days .day .dh .sm{height:22px;min-height:0;padding:0 7px;font-size:11.5px;line-height:20px;border-radius:6px}#days .day .dh .dops{gap:3px}#days .day .dh .dops .dIc{padding:0 4px}#days .day .dh .ric{width:12px!important;height:12px!important}#days .day .dh .st{font-size:11px;padding:1px 6px;line-height:16px}#days .day .dh .dn{font-size:11.5px;padding:1px 6px}#days .day .dh .dd{font-size:12px}#days .day .dh .dgrip{font-size:13px;padding:1px 2px}#days .day .dh .dops>.okb{flex:none;margin-left:2px}#days .day .dh .pvb{padding:0 5px}#days .day .dh .dsum{margin-left:auto!important;font-size:13.5px}#days .day .dh .st.hw{background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5}#days .day.sheet .dh .dDone{height:26px;font-size:13px;padding:0 10px}#days .day.sheet .dh .dDone{margin-left:auto}#days .day.sheet .dh .dDone~.dsum{margin-left:8px!important}#days .day.sheet .dh .dDone~.dsum{margin-left:8px!important}#pv .dnote{margin:10px 2px 0;font-size:12px}#routeEd .rhd .rtHis{display:inline-flex;gap:6px;margin-left:10px;padding-left:10px;border-left:1px solid var(--line)}#routeEd .rhd .rtHis .rtSv{margin-left:0!important}#routeEd .rhd .rtSv:disabled{opacity:.4;cursor:default;background:#fff!important;color:var(--b)!important}body[data-p="3"] #days .day{scroll-margin-top:calc(var(--pgH,48px) + var(--rtH,0px) + var(--dnH,0px) + 6px)}body[data-p="3"] #dayNav{position:sticky;top:calc(var(--pgH,48px) + var(--rtH,0px) - 4px);z-index:6;box-shadow:0 -12px 0 0 #e9eff1,0 6px 0 0 #e9eff1,0 10px 12px rgba(0,0,0,.08)}body[data-p="3"] #routeEd{box-shadow:0 -12px 0 0 #e9eff1,0 6px 0 0 #e9eff1!important}
 @media screen{#pv .psum{display:none!important}}
 
 @media print{.pgs{display:none!important}body .wrap>#pv{display:block!important}}
@@ -581,6 +581,10 @@ body[data-p="3"] #routeEd{top:var(--pgH,48px)!important}
 .qhd{display:flex;align-items:center;gap:10px}.qhd h2{flex:1;margin:0}.qhd #qtPvB{padding:8px 16px;font-weight:600}
 .qtd{width:min(1180px,96vw)!important;max-width:96vw!important;height:94vh;max-height:94vh;padding:0;border:0;border-radius:12px;background:#eef2f5;overflow:hidden}.qtd[open]{display:flex;flex-direction:column}.qtd::backdrop{background:rgba(15,23,42,.55)}
 .qth{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}.qth b{font-size:15px}
+.pvPop{width:min(980px,96vw)!important;max-width:96vw!important;height:94vh;max-height:94vh;padding:0;border:0;border-radius:12px;overflow:hidden;background:#fff}.pvPop[open]{display:flex;flex-direction:column}.pvPop::backdrop{background:rgba(15,23,42,.55)}
+.pvPopH{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fff}.pvPopH b{font-size:15px}
+#pvPopB{flex:1;min-height:0;overflow:auto;padding:0 12px 14px}#pvPopB #pv{margin:0;box-shadow:none;border:0;display:block!important;overflow:visible!important}#pvPopB #pv .ph1{position:sticky;top:0;z-index:5}#pvPopB.one #pv .ph1{position:static}#pvPopB.one #pv .pb{column-count:2;column-gap:16px}#pvPopB.one #pv .pd1{break-after:avoid;break-inside:avoid}#pvPopB.one #pv .pc{break-inside:avoid}#pvPopB.one #pv .xl{column-span:all}
+@media (max-width:700px){#pvPopB.one #pv .pb{column-count:1}}.qtd[data-kind=g] .qtOnly,.qtd:not([data-kind=g]) .gOnly{display:none}
 .qseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:10px}.qseg button{border:0;border-radius:0;background:#fff;padding:5px 12px;font-size:13px;min-height:0}.qseg button.on{background:var(--b);color:#fff}
 #qtDB{flex:1;min-height:0;overflow:auto;padding:14px}
 #qtDB.qm-pg{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-content:flex-start}
@@ -702,7 +706,7 @@ dialog .exph{display:flex!important;align-items:center;gap:8px;min-height:34px;m
 /* 标题后面的「行程单」 */
 header.top h1{display:flex;align-items:center;gap:10px}
 header.top h1 .h1L{font-size:12.5px;font-weight:600;padding:3px 12px;min-height:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5);cursor:pointer;line-height:1.5}
-header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}header.top h1 #coBtn,header.top h1 #pvBtn{margin-left:-4px}header.top h1 #coBtn.on,header.top h1 #pvBtn.on{background:#fff;color:var(--b)}
+header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}header.top h1 #coBtn{margin-left:-4px}header.top h1 #coBtn.on{background:#fff;color:var(--b)}header.top .mini #pvBtn.on{background:#fff;color:var(--b)}
 .tot .clrAll#tSave:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.12)}
 /* 自选路线下拉 */
 .srW .tpM .srI{display:flex;align-items:center;gap:2px}
@@ -715,6 +719,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}header.top h1 #coBtn,h
 .srW .tpM .srNew:hover{background:var(--soft)}
 .rhd .rtSv{margin-left:8px;flex:none;border:1px solid var(--b);background:#fff;color:var(--b);border-radius:6px;font-size:12px;font-weight:600;padding:1px 10px;height:24px;min-height:0;cursor:pointer}
 .rhd .rtSv:hover{background:var(--b);color:#fff}
+#routeEd .rhd .rtSv{margin-left:8px;flex:none;border:1px solid var(--b);background:#fff;color:var(--b);border-radius:6px;font-size:12px;font-weight:600;padding:1px 10px;height:24px;min-height:0;line-height:20px;cursor:pointer;vertical-align:middle}#routeEd .rhd .rtSv:hover{background:var(--b);color:#fff}#routeEd .rhd .rtSv+.rtSv{margin-left:6px}#routeEd .rhd .rtSv{display:inline-flex;align-items:center;gap:4px}.ric{width:14px;height:14px;flex:none}#routeEd .rhd .rtDel{border-color:#e5a3a3;color:#c0392b}#routeEd .rhd .rtDel:hover{background:#c0392b;color:#fff;border-color:#c0392b}
 #trips .trnm{border:1px dashed #cbd5e1;background:#f8fafc;color:#64748b;border-radius:7px;padding:1px 10px;font-size:14px;font-weight:600;min-height:0;height:26px;cursor:pointer}
 #trips .trnm:hover{border-color:var(--b);color:var(--b);background:#fff}
 .srW .tpM{min-width:330px}
@@ -850,9 +855,22 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}header.top h1 #coBtn,h
 #apkP .fvDel{flex:none;border:0;background:none;color:#cbd5e1;cursor:pointer;min-height:0;padding:4px 6px;font-size:13px}
 #apkP .fvDel:hover{color:#dc2626}
 @media (max-width:760px){html body input:not([type=checkbox]):not([type=radio]),html body select,html body textarea,html body #days .day input:not([type=checkbox]):not([type=radio]),html body #days .day select,html body #days .day textarea{font-size:16px!important}html body #days .day input:not([type=checkbox]):not([type=radio]),html body #days .day select{height:32px!important}}
+
+/* 每天标题：按键、标签、价格永远一排，空间不够就自动紧缩 */
+#days .day{container-type:inline-size}
+#days .day .dh{flex-wrap:nowrap!important;gap:4px!important;min-width:0;white-space:nowrap;row-gap:0!important}
+#days .day .dh>*{flex-shrink:0}
+#days .day .dh .dst{flex:0 1 auto!important;min-width:0;overflow:hidden;display:flex;gap:3px}
+#days .day .dh .dst .st{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#days .day .dh .tools,#days .day .dh .dops{flex-wrap:nowrap!important;flex-shrink:0}
+#days .day .dh .dsum{margin-left:auto!important}
+#days .day.sheet .dh .dDone{margin-left:auto!important}#days .day.sheet .dh .dDone~.dsum{margin-left:6px!important}
+@container (max-width:720px){#days .day .dh .bt{display:none}#days .day .dh .sm{padding:0 5px}}
+@container (max-width:640px){#days .day .dh .st{font-size:10px;padding:1px 4px}#days .day .dh .dd{font-size:11px}#days .day .dh .dsum{font-size:12px}#days .day .dh .sm{font-size:10.5px;padding:0 4px;height:20px;line-height:18px}#days .day .dh .dgrip{padding:0}#days .day.sheet .dh .dDone{height:22px;font-size:11.5px;padding:0 7px}}
+.dh .bt3{display:none}@container (max-width:460px){#days .day .dh .dd{display:none}#days .day .dh .dIc{display:none}#days .day .dh .bt2{display:none}#days .day .dh .bt3{display:inline}#days .day .dh .bt4{display:none}#days .day .dh .dst .st{flex-shrink:0;padding:1px 3px}#days .day .dh .pvb,#days .day .dh [data-clr="day"]{display:none}#days .day .dh{gap:3px!important}}
 </style></head><body>
 <div class="wrap">
-<header class="top"><div class="mini"><button id="clrAll" title="清空整张单，重新开始" aria-label="重新填写">🔄<span class="clrT"> 重新填写</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质">🏢 公司信息</button><button class="h1L" id="pvBtn" data-p="8" title="整张行程单预览，点哪里改哪里">👀 行程预览</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程信息</button><button data-p="2"><i>②</i>客人名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天行程<small id="pgN3"></small></button><button data-p="4"><i>④</i>费用设置</button><button data-p="5"><i>⑤</i>预览设置</button><button data-p="6"><i>⑥</i>报价单设置</button></nav></header>
+<header class="top"><div class="mini"><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里">👀 行程预览</button><button id="clrAll" title="清空整张单，重新开始" aria-label="重新填写">🔄<span class="clrT"> 重新填写</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质">🏢 公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程信息</button><button data-p="2"><i>②</i>客人名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天行程<small id="pgN3"></small></button><button data-p="4"><i>④</i>费用设置</button><button data-p="5"><i>⑤</i>预览设置</button><button data-p="6"><i>⑥</i>报价单设置</button></nav></header>
 <div class="bar" data-pg="1">
   <i class="secno" data-no="A"></i><b class="barT">路线和天数</b><div class="isle islW" id="isle" data-no="1"></div>
   <span class="tplbox tpW" id="tplBox" data-no="2"></span>
@@ -958,7 +976,8 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}header.top h1 #coBtn,h
     <div class="vOut"><button id="outBtn" class="pri">👀 预览 / 导出</button></div></div>
 </section>
 <section class="card pv" id="pv" data-pg="8" aria-label="行程预览"></section>
-<dialog id="qtDlg" class="qtd" aria-label="报价单预览"><div class="qth"><b>报价单预览</b><span class="qseg"><button type="button" data-qm="pg">按页（和 PDF 一样）</button><button type="button" data-qm="one">整张长图</button></span><span style="flex:1"></span><button class="sm" type="button" data-ord>📁 存入行程订单</button><button class="sm pri" type="button" data-ver="qt">导出图片 / PDF</button><button class="sm" type="button" id="qtDX" aria-label="关闭">✕</button></div><div id="qtDB"></div></dialog>
+<dialog id="pvPop" class="pvPop" aria-label="行程预览"><div class="pvPopH"><b>👀 行程预览</b><span class="hint">点哪里就去改哪里</span><span class="qseg"><button type="button" data-pvm="one">一页看全</button><button type="button" data-pvm="full">正常大小</button></span><span style="flex:1"></span><button class="sm" type="button" id="pvPopX" aria-label="关闭">✕</button></div><div id="pvPopB"></div></dialog>
+<dialog id="qtDlg" class="qtd" aria-label="报价单预览"><div class="qth"><b id="qtDT">报价单预览</b><span class="qseg"><button type="button" data-qm="pg">按页（和 PDF 一样）</button><button type="button" data-qm="one">整张长图</button></span><span style="flex:1"></span><button class="sm qtOnly" type="button" data-ord>📁 存入行程订单</button><button class="sm pri qtOnly" type="button" data-ver="qt">导出图片 / PDF</button><button class="sm pri gOnly" type="button" data-pvexp>导出图片 / PDF</button><button class="sm" type="button" id="qtDX" aria-label="关闭">✕</button></div><div id="qtDB"></div></dialog>
 <section class="card" id="qsec" data-pg="6" aria-label="正式报价单"><div class="qhd"><h2 data-no="J">报价单设置</h2><button type="button" data-ctmk title="用公司信息里的合同模板，自动填上这单的客人和价格">📝 生成合同</button><button id="qtOrdB" type="button" data-ord title="确定的正式报价存进 📁 行程单 里这一单">📁 存入行程订单</button><button class="pri" id="qtPvB" type="button">👀 报价单预览</button></div>
     <p class="hint">给客人的正式报价：行程 + 合计、约合人民币、人均、费用包含与不含、付款规则、公司收款信息、公司资质。填好下面的内容，点「👀 报价单预览」看和导出图片 / PDF；报价确定后点「📁 存入行程订单」，存进 📁 行程单 里这一单。</p>
     <div class="qtr"><label>汇率 1 NZD =<input id="q_rate" data-x="qRate" type="number" min="0" step="0.0001" inputmode="decimal"> 元</label><span class="hint">或</span><label>直接填人民币金额 ¥<input id="q_cny" data-x="qCny" type="number" min="0" inputmode="decimal" placeholder="不填按汇率算"></label><b class="qtv" id="qtV"></b></div>
@@ -1151,10 +1170,26 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-clr]
     return openDlg(`清空 D${i + 1}？`, '这一天的行程文字、时间安排、住宿、司导房、活动、其他费用、跟进备注会清空（地点保留），清空后找不回。', '', () => {
       Object.assign(d, { text: '', sch: [], acts: [], other: [], fu: '', gd: {}, hotel: { n: '', p: '', r: '' }, hx: [], ok: false }); renderAll(); save(); toast(`D${i + 1} 已清空`); }, false); }
   const c = CLR[k]; if (!c) return;
-  openDlg(`清除「${c[0]}」？`, c[1] + '清除后找不回。', '', () => { c[2](); renderAll(); renderRouteEd(); save(); toast(`「${c[0]}」已清除`); }, false); }, true);
+  openDlg(`清除「${c[0]}」？`, c[1] + '按错了可以点「↶ 返回」找回。', '', () => { c[2](); renderAll(); renderRouteEd(); save(); toast(`「${c[0]}」已清除`); }, false); }, true);
 $('#clrAll').onclick = () => openDlg('重新填写？', '页面上所有内容都会清空，重新开始一张空白单。' + (hasContent(S) ? '\n这单会放进「🗑 回收站」，点错了可以去那里恢复。' : ''), '', () => {
   if (hasContent(S)) toBin(S); S = fresh(); rosterOpen = true; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} renderTpl(); renderAll(); renderRouteEd(); toast('已清空'); }, false);
-function save() { ensureNo(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} clearTimeout(save.t); save.t = setTimeout(() => tripStore(false), 1500); }
+function save() { ensureNo(); hisPush(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} clearTimeout(save.t); save.t = setTimeout(() => tripStore(false), 1500); }
+// ===== 返回 / 还原（每一步改动都记，连续打字算一步，换一单就重新记） =====
+const HIS = { u: [], r: [], last: '', t: 0, id: undefined, skip: false };
+function hisBtn() { const a = document.getElementById('hisU'), b = document.getElementById('hisR'); if (a) a.disabled = !HIS.u.length; if (b) b.disabled = !HIS.r.length;
+  document.querySelectorAll('[data-his]').forEach(x => { x.disabled = x.dataset.his === 'r' ? !HIS.r.length : !HIS.u.length; }); }
+function hisReset() { if (!HIS.u.length) return toast('还没有改动'); const j0 = HIS.u[0]; HIS.u.push(HIS.last); HIS.r = []; HIS.skip = true;
+  try { S = JSON.parse(j0); HIS.last = j0; HIS.t = 0; renderTpl(); renderAll(); } finally { HIS.skip = false; } hisBtn(); toast('已回到最初的样子，点「↶ 返回」可以撤回'); }
+function hisPush() { if (HIS.skip || !S) return; const j = JSON.stringify(S);
+  if (S.id !== HIS.id) { HIS.id = S.id; HIS.u = []; HIS.r = []; HIS.last = j; HIS.t = 0; return hisBtn(); }
+  if (j === HIS.last) return; const now = Date.now(); if (now - HIS.t > 900 || !HIS.u.length) { HIS.u.push(HIS.last); if (HIS.u.length > 80) HIS.u.shift(); }
+  HIS.t = now; HIS.last = j; HIS.r = []; hisBtn(); }
+function hisGo(back) { const A = back ? HIS.u : HIS.r, B = back ? HIS.r : HIS.u; if (!A.length) return toast(back ? '没有可以返回的了' : '没有可以还原的了');
+  B.push(HIS.last); const j = A.pop(); HIS.skip = true; try { S = JSON.parse(j); HIS.last = j; HIS.t = 0; renderTpl(); renderAll(); } finally { HIS.skip = false; } hisBtn(); toast(back ? '已返回上一步' : '已还原'); }
+document.addEventListener('click', e => { const b = e.target.closest('#hisU, #hisR, [data-his]'); if (!b) return; e.stopPropagation(); if (b.dataset.his === '0') return hisReset(); hisGo(b.id === 'hisU' || b.dataset.his === 'u'); }, true);
+document.addEventListener('keydown', e => { if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z' || e.altKey) return; const t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return; if (document.querySelector('dialog[open]')) return;
+  e.preventDefault(); hisGo(!e.shiftKey); });
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
 
 // ---- 日期和淡旺季 ----
@@ -1197,13 +1232,29 @@ const pax = () => num(S.g.adults) + num(S.g.children);
 const pname = k => (P[k] && P[k].n) || k || '';
 const driveMin = (a, b) => a && b && a !== b && P[a] && P[b] ? ((D.drive[a] || {})[b] ?? null) : null;
 // 当天车程：从 → 途经 → 到，一段段加起来；回到同一个地方（基督城→凯库拉→基督城）就是去回两段
-function dayLegs(d) { const ch = [d.from, ...String(d.via || '').split(/[,，、;；]+/).map(placeKey).filter(k => P[k]), d.to].filter(Boolean).filter((k, i, a) => !i || k !== a[i - 1]);
-  const L = []; for (let i = 1; i < ch.length; i++) L.push([ch[i - 1], ch[i], driveMin(ch[i - 1], ch[i])]); return L; }
+// 每段车程：有车程表用车程表；途经的小镇（没有车程表）按经纬度估：直线公里 × 1.3 ÷ 80 公里/小时，取整到 10 分钟
+// 每段公里数（估算）：有车程表的按车程 × 72 公里/小时；途经小镇按直线 × 1.3；取整到 5 公里
+const legKm = (a, b) => { if (!a || !b || a === b) return null; const m = driveMin(a, b); if (m != null) return Math.max(5, Math.round(m * 1.2 / 5) * 5);
+  const g1 = typeof GEO !== 'undefined' && GEO[a], g2 = typeof GEO !== 'undefined' && GEO[b]; return g1 && g2 ? Math.max(5, Math.round(geoKm(g1, g2) * 1.3 / 5) * 5) : null; };
+const legMin = (a, b) => { const m = driveMin(a, b); if (m != null) return m; const g1 = typeof GEO !== 'undefined' && GEO[a], g2 = typeof GEO !== 'undefined' && GEO[b];
+  if (!g1 || !g2 || a === b) return null; return Math.max(10, Math.round(geoKm(g1, g2) * 1.3 / 80 * 60 / 10) * 10); };
+// 这一段是不是坐航班 / 飞机过去的：当天有活动名同时写了两头的地名，又带「航班 / 飞机 / 直升机」→ 不算车程，返回航班分钟（名字里写了「45分钟」就用它）
+const plTok = k => { const p = P[k]; return p ? [p.n, p.n.slice(0, 2), ...(PALIAS[k] || []), (p.en || '').split(/[\s/(]/)[0].toLowerCase()].filter(x => x && x.length >= 2) : [String(k)]; };
+const flyLeg = (d, a, b) => { for (const x of d.acts || []) { const nm = (gN(x) + ' ' + (x.n || '')).toLowerCase();
+    if (!/航班|飞机|飞回|飞往|直升机|小飞机|flight|fly/.test(nm)) continue;
+    if (plTok(a).some(t => nm.includes(t.toLowerCase())) && plTok(b).some(t => nm.includes(t.toLowerCase()))) { const m = nm.match(/(\d+)\s*分钟/); return m ? +m[1] : -1; } }
+  return 0; };
+function dayLegs(d) { const ch = [d.from, ...String(d.via || '').split(/[,，、;；]+/).map(x => placeKey(x.trim())).filter(k => k && (P[k] || (typeof GEO !== 'undefined' && GEO[k]))), d.to].filter(Boolean).filter((k, i, a) => !i || k !== a[i - 1]);
+  const L = []; for (let i = 1; i < ch.length; i++) { const a = ch[i - 1], b = ch[i], f = flyLeg(d, a, b); L.push(f ? [a, b, 0, f] : [a, b, legMin(a, b)]); } return L; }
+// 车程后面的备注：哪一段坐航班
+const dayKm = d => { const L = dayLegs(d).filter(x => !x[3]); if (!L.length) return null; let t = 0; for (const x of L) { const k = legKm(x[0], x[1]); if (k == null) return null; t += k; } return t; };
+const kmTxt = d => { const k = dayKm(d); return k ? ` · 约 ${k} 公里` : ''; };
+const flyNote = d => { const F = dayLegs(d).filter(x => x[3]); return F.length ? '（' + F.map(x => `${pname(x[0])}→${pname(x[1])} 坐航班${x[3] > 0 ? ' 约 ' + x[3] + ' 分钟' : ''}`).join('，') + '）' : ''; };
 const fmtRange = m => { m = num(m); if (!m) return '';
   if (m < 50) { const lo = Math.max(5, Math.round(m / 5) * 5); return `${lo}-${lo + 15} 分钟`; }
   const lo = Math.max(60, Math.round(m / 30) * 30), hi = lo + (lo >= 180 ? 60 : 30), h = x => String(x / 60);
   return `${h(lo)}-${h(hi)} 小时`; };
-const legLines = d => { const L = dayLegs(d); return L.length > 1 ? L.map(x => `${pname(x[0])}→${pname(x[1])}${x[2] == null ? '' : ' ' + fmtMin(x[2])}`) : []; };
+const legLines = d => { const L = dayLegs(d); return L.length > 1 ? L.map(x => `${pname(x[0])}→${pname(x[1])}${x[3] ? ' ✈ 航班' + (x[3] > 0 ? ' ' + x[3] + '分钟' : '') : x[2] == null ? '' : ' ' + fmtMin(x[2]) + (legKm(x[0], x[1]) ? ' ' + legKm(x[0], x[1]) + '公里' : '')}`) : []; };
 function dayMin(d) { const L = dayLegs(d); if (!L.length || L.some(x => x[2] == null)) return null; return L.reduce((t, x) => t + x[2], 0); }
 // 活动人数：新加的活动要自己填（a.na 成人 / a.nc 儿童，空=0）；旧订单的活动没有 na 字段，仍按订单人数
 const aNA = a => a.na === undefined ? num(S.g.adults) : num(a.na), aNC = a => a.na === undefined ? num(S.g.children) : num(a.nc);
@@ -1298,7 +1349,16 @@ function fvAdd(d, f) { const a = JSON.parse(JSON.stringify(f.a)); a.inc = true;
 const viaList = d => String(d.via || '').split(/[,，、;；]+/).map(x => x.trim()).filter(Boolean);
 const routeOf = d => { const a = [pname(d.from), ...viaList(d), pname(d.to)].filter(Boolean); return a.filter((x, i) => x !== a[i - 1]).join(' → '); };
 const fmtMin = m => m == null || m === '' ? '' : (m >= 60 ? `${Math.floor(m / 60)}小时${m % 60 ? (m % 60) + '分' : ''}` : `${m}分钟`);
-const placeKey = t => { t = String(t || '').trim(); const p = D.places.find(p => p.n === t || p.en.toLowerCase() === t.toLowerCase() || p.k === t); return p ? p.k : t; };
+// 地名别称：同一个地方常见的几种写法都认（米尔福德湾 = 米尔福德峡湾 等）
+const PALIAS = { mil: ['米尔福德湾', '米尔福德', '米佛峡湾', '米佛', '米福峡湾', '米尔福峡湾'], tek: ['特卡波', '特卡波湖', '蒂卡波'], mtc: ['库克山村', '库克山国家公园', '奥拉基'],
+  zqn: ['昆斯敦', '皇后镇市区'], tea: ['特阿瑙', '蒂阿瑙湖', '蒂阿瑙镇'], wan: ['瓦那卡', '瓦纳卡湖', '万纳卡'], dun: ['达尼丁'], twz: ['特威泽'], fra: ['弗朗兹约瑟夫', '弗朗茨约瑟夫', '冰川镇'],
+  fox: ['福克斯'], ivc: ['因弗卡吉尔市', '因佛卡吉尔'], gry: ['格雷茅斯市'], art: ['亚瑟山口', '亚瑟隘口国家公园'], kai: ['凯库拉镇'], aka: ['阿卡罗瓦'], oam: ['奥玛鲁'],
+  moe: ['摩拉基', '大圆石', '摩拉基圆石'], pun: ['千层岩', '普纳凯基千层岩'], hob: ['霍比屯', '哈比村', '哈比屯', '马塔马塔'], rot: ['罗托鲁瓦', '罗托鲁阿市'], tau: ['陶波湖'], wtm: ['怀托摩萤火虫洞', '萤火虫洞'] };
+const placeKey = t => { t = String(t || '').trim(); if (!t) return t; const lc = t.toLowerCase();
+  let p = D.places.find(p => p.n === t || p.en.toLowerCase() === lc || p.k === t); if (p) return p.k;
+  for (const k in PALIAS) if (PALIAS[k].includes(t) && D.places.some(p => p.k === k)) return k;
+  // 模糊：写的名字包含地点名，或地点名包含写的名字（至少 3 个字，避免误配）
+  p = t.length >= 3 && D.places.find(p => t.includes(p.n) || p.n.includes(t)); return p ? p.k : t; };
 
 // ---- 计算 ----
 const gdIn = () => !S || !S.g || S.g.gdIn !== false;   // 包车价已含司导住宿（默认是）
@@ -1473,7 +1533,7 @@ function dayHint(d) {
   const dm = dayMin(d), dr = d.drive === '' ? dm : num(d.drive), long = dr != null && dr > 300;
   const r = routeOf(d), L = dayLegs(d), rt = d.from && d.from === d.to && L.length > 1;
   let top = r && r.includes('→') ? '路线：' + r : '';
-  if (dr) top += `${top ? '　' : ''}${L.length > 1 ? '共 ' : '车程约 '}${fmtMin(dr)}${dr === dm ? `（${rt ? '往返，' : ''}自动算，可改）` : '（手填）'}　给客人写：约 ${fmtRange(dr)}`;
+  if (dr) top += `${top ? '　' : ''}${L.length > 1 ? '共 ' : '车程约 '}${fmtMin(dr)}${dr === dm ? `（${rt ? '往返，' : ''}自动算，可改）` : '（手填）'}　给客人写：约 ${fmtRange(dr)}${kmTxt(d)}${flyNote(d)}（参考时间，视路况而定）`;
   else if (crossIsle(d.from, d.to)) top += `${top ? '　' : ''}跨岛（${(d.x || {}).by === 'ferry' ? '渡轮' : '飞机'}）：车程只算两头去${(d.x || {}).by === 'ferry' ? '码头' : '机场'}的路，需要就手填`;
   else if (d.from && d.to && d.from !== d.to) top += `${top ? '　' : ''}没有预设车程，请手填`;
   else if (!top && (d.from || d.to)) top = '当地游览';
@@ -1507,13 +1567,13 @@ function renderDays() { const mob = popM(); if (!$('#shBg')) document.body.inser
     const c = dayCost(d), dm = dayMin(d), hh = dayHint(d), isLast = i === S.days.length - 1;
     const to = P[d.to];
     return `<section class="card day${fd ? ' folded' : ''}${mob && i === MOPEN ? ' sheet' : ''}${d.ok ? ' okd' : ''}" data-i="${i}">
-<div class="dh"><button class="fold" data-act="fold" aria-expanded="${!fd}" title="${fd ? '展开这一天' : '收起这一天'}">${fd ? '▸' : '▾'}</button><button type="button" class="dDone" data-act="done">✓ 完成</button><span class="dn">D${i + 1}</span><span class="dd">${esc(fmtD(dayDate(i)))}</span><span class="dst">${dayStHtml(d, i)}</span>
-<span class="tools"><button class="sm pvb" data-act="pv" title="看这一天给客人的样子">👀 预览</button><details class="dmenu"><summary class="sm" title="上移 / 下移 / 插一天 / 清空 / 删除">⋯</summary><div class="dmP"><button class="sm" data-act="up"${i ? '' : ' disabled'}>↑ 上移这一天</button><button class="sm" data-act="down"${isLast ? ' disabled' : ''}>↓ 下移这一天</button><button class="sm" data-act="ins">＋ 下面插一天</button><button class="sm" data-clr="day">清空这一天</button><button class="sm dl" data-act="del">删除这一天</button></div></details></span>
-<span class="dsum">${money(c.sum)}</span><button class="sm okb${d.ok ? ' on' : ''}" data-act="ok" title="${d.ok ? '取消确定' : '这一天定制完了，标记为已确定（会自动收起）'}">${d.ok ? '✓ 已确定' : '确定这天'}</button></div>
+<div class="dh"><button class="fold" data-act="fold" aria-expanded="${!fd}" title="${fd ? '展开这一天' : '收起这一天'}">${fd ? '▸' : '▾'}</button><span class="dgrip" title="按住拖动，调整这一天的顺序（路线会跟着变）" aria-label="拖动排序">⠿</span><span class="dn">D${i + 1}</span><span class="dd">${esc(fmtD(dayDate(i)))}</span><span class="dst">${dayStHtml(d, i)}</span>
+<span class="tools"><button class="sm pvb" data-act="pv" title="看这一天给客人的样子" aria-label="预览这一天">👀</button><span class="dops"><button class="sm dIc" data-act="up"${i ? '' : ' disabled'} title="上移这一天" aria-label="上移 D${i + 1}">${RIC.up}</button><button class="sm dIc" data-act="down"${isLast ? ' disabled' : ''} title="下移这一天" aria-label="下移 D${i + 1}">${RIC.dn}</button><button class="sm" data-act="ins" title="在这一天下面插一天">${RIC.ins}<span class="bt">插一天</span></button><button class="sm" data-clr="day" title="清空这一天的内容（地点保留，会先确认）">${RIC.clr}<span class="bt">清空</span></button><button class="sm dDel" data-act="del" title="删除这一天（会先确认）" aria-label="删除 D${i + 1}">${RIC.del}<span class="bt">删除</span></button><button class="sm okb${d.ok ? ' on' : ''}" data-act="ok" title="${d.ok ? '取消确定' : '这一天定制完了，标记为已确定（会自动收起）'}" aria-label="${d.ok ? '已确定' : '确定这天'}">${d.ok ? '✓<span class="bt2"> 已确定</span>' : '<span class="bt3">✓</span><span class="bt2">确定这天</span>'}</button></span></span>
+<button type="button" class="dDone" data-act="done">✓ 完成</button><span class="dsum">${money(c.sum)}</span></div>
 <div class="dfold">${dayFoldHtml(d, i)}</div>
 <div class="row2">
  <div><label>从</label><input data-f="from" list="plist" value="${esc(pname(d.from))}" placeholder="选或直接输入地点"></div>
- <div><label>途经（可不填）</label><input data-f="via" value="${esc(d.via)}" placeholder="多个用逗号分开"></div>
+ <div><label>途经（可不填）</label><input data-f="via" value="${esc(d.via)}" placeholder="点选常用途经，或直接输入，多个用逗号分开" autocomplete="off"></div>
  <div><label>到（当晚住）</label><input data-f="to" list="plist" value="${esc(pname(d.to))}" placeholder="选或直接输入地点"></div>
  <div class="dr"><label>车程（分钟）</label><input data-f="drive" type="number" min="0" inputmode="numeric" value="${esc(d.drive)}" placeholder="${dm ?? ''}"></div>
 </div>
@@ -1662,10 +1722,28 @@ async function qtPages(cv) { const R = cv.width / cv._W, W = cv._W, H = cv.heigh
   segs.forEach(([s0, s1]) => { const [c, g] = page(); g.drawImage(cv, 0, 0, pw, HB * R, 0, 0, pw, HB * R); put(g, s0, s1, HB + 14, avail); foot(g); out.push(c); });
   return out; }
 let qtMode = 'pg';
+// ---- 行程预览弹窗 ----
+let pvHome = null;
+function pvPopOpen() { const pv = document.getElementById('pv'), d = document.getElementById('pvPop'); if (!pv || d.open) return;
+  if (!pvHome) { pvHome = document.createComment('pv'); pv.before(pvHome); } document.getElementById('pvPopB').appendChild(pv); schedPreview(); d.showModal(); document.getElementById('pvPopB').scrollTop = 0;
+  pvMO = new MutationObserver(pvFitLater); pvMO.observe(pv, { childList: true }); pvFit(); setTimeout(pvFit, 400); setTimeout(pvFit, 1200); }
+let pvMode = localStorage.getItem('nzq-pvm') || 'one', pvMO = null, pvFT = 0;
+// 一页看全：分两栏排，再整体缩小到正好一屏
+function pvFit() { const B = document.getElementById('pvPopB'), pv = document.getElementById('pv'), d = document.getElementById('pvPop'); if (!d.open || !pv) return;
+  B.classList.toggle('one', pvMode === 'one'); d.querySelectorAll('[data-pvm]').forEach(b => b.classList.toggle('on', b.dataset.pvm === pvMode));
+  pv.style.zoom = 1; if (pvMode !== 'one') return; const av = B.clientHeight - 16, h = pv.scrollHeight; pv.style.zoom = h > av ? Math.max(.45, av / h) : 1; }
+const pvFitLater = () => { clearTimeout(pvFT); pvFT = setTimeout(pvFit, 120); };
+function pvPopBack() { if (pvMO) { pvMO.disconnect(); pvMO = null; } const pv0 = document.getElementById('pv'); if (pv0) pv0.style.zoom = ''; const pv = document.getElementById('pv'); if (pvHome && pv && pv.parentElement && pv.parentElement.id === 'pvPopB') pvHome.after(pv); }
+document.getElementById('pvPop').addEventListener('close', pvPopBack);
+document.addEventListener('click', e => { if (e.target.closest('#pvBtn')) { e.stopPropagation(); return pvPopOpen(); }
+  const d = document.getElementById('pvPop'); if (!d.open) return;
+  if (e.target.closest('#pvPopX') || e.target === d) { e.stopPropagation(); return d.close(); }
+  const m = e.target.closest('#pvPop [data-pvm]'); if (m) { e.stopPropagation(); pvMode = m.dataset.pvm; localStorage.setItem('nzq-pvm', pvMode); document.getElementById('pvPopB').scrollTop = 0; return pvFit(); }
+  if (e.target.closest('#pv [data-go], #pv button, #pv a')) d.close(); }, true);
 let qtTok = 0;
 async function qtDraw() { const box = document.getElementById('qtDB'), dl = document.getElementById('qtDlg'); if (!box || !dl.open) return; const tk = ++qtTok;
   if (!qtMap) { try { qtMap = (await mapCanvas(900 - 72)).cv; } catch (e) {} if (!dl.open) return; }
-  const cv = pvImage(qtMap, 'qt'); cv.onclick = cv.onmousemove = null; box.className = 'qm-' + qtMode; box.replaceChildren();
+  const cv = pvImage(qtMap, dl.dataset.kind || 'qt'); cv.onclick = cv.onmousemove = null; box.className = 'qm-' + qtMode; box.replaceChildren();
   dl.querySelectorAll('[data-qm]').forEach(b => b.classList.toggle('on', b.dataset.qm === qtMode));
   if (qtMode === 'one') { cv.style.cssText = 'display:block;height:100%;width:auto;max-width:100%;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,.15)'; box.appendChild(cv); return; }
   const pages = await qtPages(cv); if (!dl.open || tk !== qtTok) return; box.querySelectorAll("figure").forEach(f => f.remove());
@@ -1675,22 +1753,25 @@ async function qtDraw() { const box = document.getElementById('qtDB'), dl = docu
   // 尽量所有页并排一屏看全；太小就按屏幕高度一页一页排
   const n = pages.length, aw = box.clientWidth - 28, ah = box.clientHeight - 54, fitH = Math.min(ah, (aw - 16 * (n - 1)) / n * 297 / 210);
   box.querySelectorAll('figure canvas').forEach(c => { c.style.height = (fitH >= 360 ? fitH : ah) + 'px'; }); }
-document.addEventListener('click', e => { if (e.target.closest('#qtPvB')) { e.stopPropagation(); const d = document.getElementById('qtDlg'); document.getElementById('qtDB').innerHTML = '<p class="hint" style="padding:30px;text-align:center">正在生成报价单（画路线地图）…</p>'; d.showModal(); qtMap = null; qtDraw(); return; }
+document.addEventListener('click', e => { const ob = e.target.closest('#qtPvB'); if (ob) { e.stopPropagation(); const d = document.getElementById('qtDlg'), g = ob.id === 'pvBtn'; d.dataset.kind = g ? 'g' : 'qt'; document.getElementById('qtDT').textContent = g ? '行程预览（客人版）' : '报价单预览'; document.getElementById('qtDB').innerHTML = '<p class="hint" style="padding:30px;text-align:center">正在生成报价单（画路线地图）…</p>'; d.showModal(); qtMap = null; qtDraw(); return; }
+  if (e.target.closest('#qtDlg [data-pvexp]')) { document.getElementById('qtDlg').close(); return $('#outBtn').click(); }
   const m = e.target.closest('#qtDlg [data-qm]'); if (m) { qtMode = m.dataset.qm; qtDraw(); return; }
   if (e.target.closest('#qtDX') || e.target.id === 'qtDlg') document.getElementById('qtDlg').close(); });
 function setPg(p, top = true) { const was = PG; PG = String(p); if (PG === '6') { qtMap = null; renderGive(); }  localStorage.setItem('nzq-pg', PG); document.body.dataset.p = PG;
-  document.querySelectorAll('#pgs [data-p], #coBtn, #pvBtn').forEach(b => b.classList.toggle('on', b.dataset.p === PG)); if (top) window.scrollTo(0, 0); setTimeout(() => window.dispatchEvent(new Event('resize'))); }
+  document.querySelectorAll('#pgs [data-p], #coBtn').forEach(b => b.classList.toggle('on', b.dataset.p === PG)); if (top) window.scrollTo(0, 0); setTimeout(() => window.dispatchEvent(new Event('resize'))); }
 function pgFor(el) { const sec = el && el.closest && el.closest('.wrap>[data-pg]'); if (sec && !sec.dataset.pg.split(' ').includes(PG)) setPg(sec.dataset.pg.split(' ')[0], false); }
 { const siv = Element.prototype.scrollIntoView, fo = HTMLElement.prototype.focus;
   Element.prototype.scrollIntoView = function (...a) { pgFor(this); return siv.apply(this, a); };
   HTMLElement.prototype.focus = function (...a) { pgFor(this); return fo.apply(this, a); }; }
 function pgStick() { const h = document.querySelector('header.top'), n = document.getElementById('pgs'); if (!h || !n) return;
   const nb = n.getBoundingClientRect(), hb = h.getBoundingClientRect(), keep = hb.bottom - nb.top + 6;
-  h.style.top = Math.min(0, keep - hb.height) + 'px'; document.documentElement.style.setProperty('--pgH', (keep + 4) + 'px'); }
+  h.style.top = '0px'; document.documentElement.style.setProperty('--pgH', (hb.height + 4) + 'px');
+  const re = document.getElementById('routeEd'); document.documentElement.style.setProperty('--rtH', (re && document.body.dataset.p === '3' ? re.offsetHeight + 8 : 0) + 'px');
+  const dn = document.getElementById('dayNav'); document.documentElement.style.setProperty('--dnH', (dn && document.body.dataset.p === '3' ? dn.offsetHeight + 4 : 0) + 'px'); }
 addEventListener('resize', pgStick); addEventListener('load', pgStick); setTimeout(pgStick, 300);
-function pgBadge() { pgStick(); const L = ((S.g || {}).list || []).filter(x => (x.n || '').trim()).length, P = num(S.g.adults) + num(S.g.children);
+function pgBadge() { pgStick(); dnAlign(); const L = ((S.g || {}).list || []).filter(x => (x.n || '').trim()).length, P = num(S.g.adults) + num(S.g.children);
   const a = document.getElementById('pgN2'), b = document.getElementById('pgN3'); if (a) a.textContent = P ? `${L}/${P}` : ''; if (b) b.textContent = S.days.length ? `${S.days.length} 天` : ''; }
-document.addEventListener('click', e => { const b = e.target.closest('#pgs [data-p], #coBtn, #pvBtn'); if (b) setPg(b.dataset.p); });
+document.addEventListener('click', e => { const b = e.target.closest('#pgs [data-p], #coBtn'); if (b) setPg(b.dataset.p); });
 function renderAll() { setTimeout(pgBadge); fixUnit(); setTimeout(gFitAll); autoIsle(); setTimeout(dayWarn); syncXferText(); syncViaText(); renderG(); renderDays(); renderTot(); renderTotDays(); renderRouteEd(); renderTpl(); renderGive(); renderXfer(); schedPreview(); save(); }
 const soft = () => { setTimeout(pgBadge); renderG(); renderTot(); if (!document.activeElement || !document.activeElement.closest('#xfer')) renderXfer(); schedPreview(); save(); };
 
@@ -1752,7 +1833,7 @@ function guestText(internal) {
     const dr = d.drive === '' ? dayMin(d) : num(d.drive);
     const route = routeOf(d), isG = dlG ? (isleOf(d.to) || isleOf(d.from)) : '';
     if (isG && isG !== lastG) { L.push(seenG.has(isG) ? `【回到${isG}】` : `【${isG}篇】`); lastG = isG; seenG.add(isG); }
-    L.push(`D${i + 1}　${fmtD(dayDate(i))}　${route}${dr ? `（车程约 ${fmtRange(dr)}）` : ''}`);
+    L.push(`D${i + 1}　${fmtD(dayDate(i))}　${route}${dr ? `（车程约 ${fmtRange(dr)}${kmTxt(d)}${flyNote(d)}）` : ''}`);
     if (isX(d)) L.push('　' + crossLine(d));
     if (legLines(d).length) L.push('　🚗 ' + legLines(d).join('　|　'));
     if (d.text) L.push(...d.text.split('\n').filter(Boolean).map(x => '　' + x));
@@ -1766,6 +1847,7 @@ function guestText(internal) {
     if (internal) { const c = dayCost(d); L.push(`　〔住宿 ${money(c.hotel)}${c.cross ? '　机票/船票 ' + money(c.cross) + '（不含）' : ''}${c.meal ? '　餐费 ' + money(c.meal) + '（不含）' : ''}${c.gd ? '　司导房 ' + money(c.gd) : c.gdc ? '　司导房成本 ' + money(c.gdc) + '（包车已含）' : ''}　已含活动 ${money(c.acts)}　其他 ${money(c.other)}　小计 ${money(c.sum)}〕`); }
     L.push('');
   });
+  if (hasDrive()) L.push('※ ' + DRNOTE, '');
   L.push('【费用】');
   if (internal) {
     if (t.tw) { const cl = [`包车（南岛 ${carNm('s', 1)}）：${t.dS} 天 × ${money(t.cp)}${t.cars > 1 ? ' × ' + t.cars : ''} = ${money(t.carS)}`, `包车（北岛 ${carNm('n', 1)}）：${t.dN} 天 × ${money(t.cpN)}${t.carsN2 > 1 ? ' × ' + t.carsN2 : ''} = ${money(t.carN)}`]; if (firstIsle() === '北岛') cl.reverse(); L.push(...cl); }
@@ -1815,7 +1897,7 @@ function driverText() {
   L.push(fl('pk'), ...xCrossLines().map(l => '✈ ' + l.replace(/（收费[^）]*）/, '')), fl('dp'), '', '【每天】');
   S.days.forEach((d, i) => {
     const dr = d.drive === '' ? dayMin(d) : num(d.drive);
-    L.push(`D${i + 1}　${fmtD(dayDate(i))}　${routeOf(d)}${dr ? `（车程 ${fmtRange(dr)}）` : ''}`);
+    L.push(`D${i + 1}　${fmtD(dayDate(i))}　${routeOf(d)}${dr ? `（车程 ${fmtRange(dr)}${kmTxt(d)}${flyNote(d)}）` : ''}`);
     if (isX(d)) L.push('　✈ ' + crossLine(d));
     const T = [...(d.sch || []).filter(x => x.w || x.t).map(x => ({ t: x.t || '', w: x.w || '' })),
       ...d.acts.map(a => ({ t: stOf(a), w: gN(a) + (a.inc ? '' : '（可选）') }))]
@@ -2042,7 +2124,7 @@ function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; MAPT = 0; if (mode ===
       if (draw) { x.fillStyle = SOFT; x.fillRect(PAD, y, W - PAD * 2, h0); x.fillStyle = B; x.fillText(`D${i + 1}  ${fmtD(dayDate(i)) || ''}`, PAD + 12, y + 23); }
       y += h0 + 8;
       const dr = d.drive === '' ? dayMin(d) : num(d.drive);
-      text((routeOf(d) || '') + (dr ? `   车程约 ${fmtRange(dr)}` : ''), 16, { w: 600, indent: 12 });
+      text((routeOf(d) || '') + (dr ? `   车程约 ${fmtRange(dr)}${kmTxt(d)}${flyNote(d)}` : ''), 16, { w: 600, indent: 12 });
       if (isX(d)) text(crossLine(d), 15, { c: B, w: 600, indent: 12 });
       if (legLines(d).length) text('🚗 ' + legLines(d).join('   '), 13, { c: MUT, indent: 12 });
       if ((d.text || '').trim()) text(d.text.trim(), 15, { indent: 12 });
@@ -2056,6 +2138,7 @@ function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; MAPT = 0; if (mode ===
         if (gl) text(gl, 14, { indent: 12, w: 600, c: /⚠/.test(gl) ? '#b45309' : '#7c3aed' });
         if (mode === 'co') { const c = dayCost(d); text(`住宿 ${money(c.hotel)}${c.gd ? '   司导房 ' + money(c.gd) : c.gdc ? '   司导房成本 ' + money(c.gdc) + '（包车已含）' : ''}   已含活动 ${money(c.acts)}   其他 ${money(c.other)}   小计 ${money(c.sum)}${c.cross ? '   （机票/船票 ' + money(c.cross) + ' 不含）' : ''}${c.meal ? '   （餐费 ' + money(c.meal) + ' 不含）' : ''}`, 13, { indent: 12, w: 600, c: '#334155' }); } }
       if (draw) { x.fillStyle = B; x.fillRect(PAD, top, 3, y - top); } });
+    if (hasDrive()) { y += 8; text('※ ' + DRNOTE, 13, { c: MUT, indent: 12 }); }
     // 价格（按「给客人看的价格」勾选）
     if (mode === 'dr') y += 4;
     else if (mode === 'co') { y += 14; if (draw) { x.fillStyle = '#334155'; x.fillRect(PAD, y, W - PAD * 2, 1); } y += 12;
@@ -2147,7 +2230,9 @@ function dayTodo(d, i) { const last = i === S.days.length - 1, t = [];
   return t; }
 function dayStHtml(d, i) { const t = dayTodo(d, i);
   const nt = d.acts.filter(a => a.inc && !a.nt && !(a.tk || []).length).length;
-  return (d.ok ? '<i class="st ok">✓ 已确定</i>' : '') + (nt ? `<i class="st tkw" data-tko-d="${i}" title="已选定的活动还没放票，点开票夹">🎫 未出票 ${nt}</i>` : '') + (t.length ? `<i class="st todo" title="${esc(t.join('\n'))}">⚠ 待跟进 ${t.length}</i>` : d.ok ? '' : '<i class="st no">未确定</i>'); }
+  // 房间没确定（最后一天不住）：主酒店没填 / 没点「确定（已订好）」，或者第 2 家起有没确定的
+  const hs = [d.hotel, ...(d.hx || []).filter(h => (h.n || '').trim())], hn = i < S.days.length - 1 ? hs.filter(h => !h.ok).length : 0;
+  return (d.ok ? '<i class="st ok">✓ 已确定</i>' : '') + (hn ? `<i class="st hw" title="${(d.hotel.n || '').trim() ? '酒店还没点「确定（已订好）」' : '住宿还没填'}">🏨<span class="bt4"> 房间未确定</span>${hn > 1 ? ' ' + hn : ''}</i>` : '') + (nt ? `<i class="st tkw" data-tko-d="${i}" title="已选定的活动还没放票，点开票夹">🎫<span class="bt4"> 未出票</span> ${nt}</i>` : '') + (t.length ? `<i class="st todo" title="${esc(t.join('\n'))}">⚠<span class="bt4"> 待跟进</span> ${t.length}</i>` : d.ok ? '' : '<i class="st no">未确定</i>'); }
 function dayFoldHtml(d, i) { const t = dayTodo(d, i), r = routeOf(d) || '地点未填';
   const acts = d.acts.filter(a => (a.n || '').trim()).map(a => gN(a).trim().slice(0, 14));
   return `<span>${esc(r)}</span>${isX(d) ? `<span>${esc(crossLine(d))}</span>` : ''}${(d.hotel.n || '').trim() ? `<span>🏨 ${esc([d.hotel.n.trim() + (d.hotel.ok ? ' ✓' : ''), ...(d.hx || []).filter(h => (h.n || '').trim()).map(h => h.n.trim() + (h.ok ? ' ✓' : ''))].join('、'))}</span>` : ''}${acts.length ? `<span>🎟 ${esc(acts.join('、'))}</span>` : ''}`
@@ -2157,11 +2242,15 @@ function updDayStatus(i) { const c = document.querySelector(`#days .day[data-i="
 function renderDayNav() { const box = $('#dayNav'); if (!box) return; const n = S.days.length;
   const st = S.days.map((d, i) => ({ ok: !!d.ok, t: dayTodo(d, i) })), okN = st.filter(x => x.ok && !x.t.length).length, todoN = st.filter(x => x.t.length).length;
   box.innerHTML = `<div class="dnh"><b data-no="E">每天进度</b><span class="hint" title="已确定 ${okN} / ${n} 天${todoN ? '，待跟进 ' + todoN + ' 天' : ''}">✓ <b class="g">${okN}</b>/${n}${todoN ? ` · ⚠ <b class="a">${todoN}</b>` : ''}</span>
-    <span class="dnb">${popM() ? `<button class="sm" data-dpop="0" title="不用弹窗，每天直接在页面上展开编辑（只影响这台设备）">改成页面展开</button>` : `<button class="sm" data-dn="open" title="全部展开">全展开</button><button class="sm" data-dn="close" title="全部收起">全收起</button><button class="sm" data-dn="todo"${todoN ? '' : ' disabled'} title="只展开待跟进的天">只看待跟进</button><button class="sm" data-dpop="1" title="每天只显示摘要，点一下弹出编辑（只影响这台设备）">改成弹窗编辑</button>`}</span></div>
-    <div class="dnc">${st.map((x, i) => `<button class="dc ${x.t.length ? 'todo' : x.ok ? 'ok' : 'no'}" data-dj="${i}" title="${esc(x.t.length ? x.t.join('\n') : x.ok ? '已确定' : '还没确定')}">D${i + 1}${x.t.length ? ` <em>${x.t.length}</em>` : x.ok ? ' ✓' : ''}</button>`).join('')}</div>`; }
+    <span class="dnb"><button class="sm" data-dn="open" title="全部展开">全展开</button><button class="sm" data-dn="close" title="全部收起">全收起</button><button class="sm" data-dn="todo"${todoN ? '' : ' disabled'} title="只展开待跟进的天">只看待跟进</button>${popM() ? `<button class="sm" data-dpop="0" title="不用弹窗，每天直接在页面上展开编辑（只影响这台设备）">改成页面展开</button>` : `<button class="sm" data-dpop="1" title="每天只显示摘要，点一下弹出编辑（只影响这台设备）">改成弹窗编辑</button>`}</span></div>
+    <div class="dnc">${st.map((x, i) => `<button class="dc ${x.t.length ? 'todo' : x.ok ? 'ok' : 'no'}" data-dj="${i}" title="${esc(x.t.length ? x.t.join('\n') : x.ok ? '已确定' : '还没确定')}">D${i + 1}${x.t.length ? ` <em>${x.t.length}</em>` : x.ok ? ' ✓' : ''}</button>`).join('')}</div>`; dnAlign(); }
+// 全展开那排按钮：另起一行，左边和 D1 对齐
+function dnAlign() { const box = document.getElementById('dayNav'), b = box && box.querySelector('.dnb'), c = box && box.querySelector('[data-dj]'); if (!b || !c || !box.offsetWidth) return;
+  b.style.marginLeft = '0px'; const off = c.getBoundingClientRect().left - b.getBoundingClientRect().left; b.style.marginLeft = Math.max(0, Math.round(off)) + 'px'; }
+addEventListener('resize', () => setTimeout(dnAlign, 50));
 $('#dayNav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.dpop) { localStorage.setItem(POPK, b.dataset.dpop); MOPEN = -1; renderDays(); return toast(b.dataset.dpop === '1' ? '已改成弹窗编辑：点哪一天就弹出那一天' : '已改成页面展开编辑'); }
-  if (b.dataset.dn) { S.days.forEach((d, i) => { d.fold = b.dataset.dn === 'close' ? true : b.dataset.dn === 'open' ? false : !dayTodo(d, i).length; }); renderDays(); return save(); }
+  if (b.dataset.dn) { if (popM()) { localStorage.setItem(POPK, '0'); MOPEN = -1; } S.days.forEach((d, i) => { d.fold = b.dataset.dn === 'close' ? true : b.dataset.dn === 'open' ? false : !dayTodo(d, i).length; }); renderDays(); return save(); }
   if (b.dataset.dj != null) { const i = +b.dataset.dj; if (popM()) return dayOpen(i); S.days[i].fold = false; renderDays(); save();
     const c = document.querySelector(`#days .day[data-i="${i}"]`); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('#days').addEventListener('input', e => { const c = e.target.closest('.day'); if (c) setTimeout(() => updDayStatus(+c.dataset.i)); });
@@ -2274,7 +2363,8 @@ document.addEventListener('change', e => {
   { const card = el.closest && el.closest('.day'); const d = card && S.days[+card.dataset.i];
     if (d && el.dataset.h && ['n', 'addr', 'tel'].includes(el.dataset.h)) hotelSave(d);
     if (d && el.dataset.a && ['n', 'g', 'a', 'c', 't'].includes(el.dataset.a)) { const ln = el.closest('.line'); if (ln) actSave(d, d.acts[+ln.dataset.j]); } }
-  if (el.dataset.f === 'via') { S.days[+el.closest('.day').dataset.i].drive = ''; return renderAll(); }
+  if (el.dataset.f === 'via') { const dv = S.days[+el.closest('.day').dataset.i]; dv.drive = ''; dv.via = viaList(dv).join('，');
+    if (S.days.some(x => x.to || x.from)) { const R = S.route = S.route || { n: '', stops: [] }; R.stops = routeFromDays(); } return renderAll(); }
   if (el.dataset.f === 'from' || el.dataset.f === 'to') { S.days[+el.closest('.day').dataset.i].drive = ''; return renderAll(); }
   if (el.dataset.add !== 'act' || !el.value) return;
   addPick(S.days[+el.closest('.day').dataset.i], el.value); el.value = ''; renderAll(); });
@@ -2489,10 +2579,10 @@ document.addEventListener('click', e => {
   if (b.dataset.act === 'fold') { if (popM()) return MOPEN === i ? dayDone() : dayOpen(i); d.fold = !d.fold; return renderDays(), save(); }
   if (b.dataset.act === 'ok') { d.ok = !d.ok; if (d.ok) d.fold = true; renderDays(); save();
     const t = dayTodo(d, i); if (d.ok && t.length) toast(`D${i + 1} 已确定，但还有 ${t.length} 项待跟进`); return; }
-  if (b.dataset.act === 'del') { if (S.days.length > 1) S.days.splice(i, 1); else S.days = [blankDay()]; syncEnd(); return renderAll(); }
-  if (b.dataset.act === 'ins') { const n = blankDay(); n.from = d.to || d.from; n.to = n.from; S.days.splice(i + 1, 0, n); syncEnd(); return renderAll(); }
-  if (b.dataset.act === 'up' && i > 0) { [S.days[i - 1], S.days[i]] = [S.days[i], S.days[i - 1]]; return renderAll(); }
-  if (b.dataset.act === 'down' && i < S.days.length - 1) { [S.days[i + 1], S.days[i]] = [S.days[i], S.days[i + 1]]; return renderAll(); }
+  if (b.dataset.act === 'del') { const dm = b.closest('details'); if (dm) dm.open = false; return delDay(i); }
+  if (b.dataset.act === 'ins') { const n = blankDay(); n.from = d.to || d.from; n.to = n.from; S.days.splice(i + 1, 0, n); if (S.days.some(x => x.to || x.from)) { const R = S.route = S.route || { n: '', stops: [] }; R.stops = routeFromDays(); } syncEnd(); renderAll(); return toast(`已在 D${i + 1} 下面插了一天，路线跟着更新`); }
+  if (b.dataset.act === 'up' && i > 0) return moveDay(i, i - 1);
+  if (b.dataset.act === 'down' && i < S.days.length - 1) return moveDay(i, i + 1);
   if (b.dataset.act === 'intro') { d.text = P[d.to].intro; return renderAll(); }
   if (b.dataset.add === 'manual') { d.acts.push({ n: '', a: '', c: '', na: '', nc: '', u: 0, m: true, inc: true, sub: '', nSync: true }); const di = S.days.indexOf(d); renderAll(); const ls = document.querySelectorAll(`#days .day[data-i="${di}"] .aline`); const g = ls.length && ls[ls.length - 1].querySelector('[data-a=g]'); if (g) g.focus(); return; }
   if (b.dataset.add === 'sch') { d.sch = d.sch || []; d.sch.push({ t: '', w: '' }); return renderAll(); }
@@ -2736,18 +2826,34 @@ function routeStats() {
     : `<span class="done">✓ 正好等于日期的 ${tgt} 天</span>`;
   return { lab, total, tgt, diff, cmp };
 }
-function routeSumHtml(R) { return `按这条路线排成 <b>${R.total} 天 ${Math.max(0, R.total - 1)} 晚</b>　${R.cmp}<br><span class="m">第一站 = 落地城市；最后一站住 0 晚 = 当天送机</span>`; }
+function routeSumHtml(R) { return `按这条路线排成 <b>${R.total} 天 ${Math.max(0, R.total - 1)} 晚</b>　${R.cmp}<br><span class="m">车程都是正常路况下的参考时间，实际视路况而定。第一站 = 落地城市；最后一站住 0 晚 = 当天送机</span>`; }
 function updRouteLive() { const R = routeStats(); setTimeout(dayWarn);
-  document.querySelectorAll('#routeEd .rs').forEach(r => { const t = r.querySelector('.dtag'); if (t) t.textContent = R.lab[+r.dataset.r] || ''; });
+  document.querySelectorAll('#routeEd .rs').forEach(r => { const t = r.querySelector('.dtag'); if (t) t.textContent = labW(R.lab[+r.dataset.r]); });
   const p = document.querySelector('#routeEd .rsum2'); if (p && R.total) p.innerHTML = routeSumHtml(R);
   const h = document.querySelector('#routeEd .rdays'); if (h) h.innerHTML = R.total ? `· ${R.total} 天${R.diff > 0 ? ` <span class="todo">超出 ${R.diff} 天</span>` : ''}` : ''; }
 const dShort = n => { const d = dayDate(n - 1); return d ? `${d.getMonth() + 1}/${d.getDate()}` : `D${n}`; };
+const wkOf = n => { const d = dayDate(n - 1); return d ? '周' + '日一二三四五六'[d.getDay()] : ''; };
+const rtDateW = lab => { const m = String(lab || '').match(/D(\d+)(?:–D(\d+))?/); if (!m) return ''; const a = +m[1], b = m[2] ? +m[2] : 0, wa = wkOf(a), wb = b ? wkOf(b) : '';
+  return dShort(a) + (b ? '–' + dShort(b) : '') + (wa ? ' ' + wa + (b && wb ? '–' + wb : '') : ''); };
+const labW = lab => { const w = rtDateW(lab); return lab ? lab + (w && /\d+\/\d+/.test(w) ? '　' + w : '') : ''; };
 const rtDate = lab => { const m = String(lab || '').match(/D(\d+)(?:–D(\d+))?/); return m ? dShort(+m[1]) + (m[2] ? '–' + dShort(+m[2]) : '') : ''; };
+// 路线按键的线条图标（跟着按键文字颜色变）
+const RIC = (() => { const sv = d => `<svg class="ric" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  return { save: sv('<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="5" rx="1"/>'),
+    edit: sv('<path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M14 6l4 4"/>'),
+    up: sv('<path d="M6 15l6-6 6 6"/>'), ins: sv('<path d="M12 5v14M5 12h14"/>'), clr: sv('<path d="M20 20H9L4 15a2 2 0 0 1 0-3l8-8a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-7 8"/><path d="M8 11l6 6"/>'), dn: sv('<path d="M6 9l6 6 6-6"/>'),
+    del: sv('<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>'),
+    undo: sv('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),
+    redo: sv('<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>'),
+    reset: sv('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>') }; })();
 function renderRouteEd() {
   const box = $('#routeEd'); if (!box) return;
   const R = S.route = S.route || { n: '', stops: [] }, st = R.stops; box.hidden = !st.length && !routeOpen;
   const RS = routeStats(), prev = RS.total;
-  const head = `<div class="rhd"><h2>路线</h2>${st.some(x => x.k) && !rtKnown(st) ? '<button class="rtSv" id="rtSave">💾 保存路线</button>' : ''}${st.length ? '<button class="gclr" data-clr="rt">清除</button>' : ''}<span class="hint">${st.length ? st.map((x, j) => (j && crossIsle(st[j - 1].k, x.k) ? (x.by === 'ferry' ? '⛴ ' : '✈ ') : '') + `<span class="rj" data-rj="${j}">${esc(pname(x.k) || '？')}${RS.lab[j] ? `<small class="rdt">${esc(rtDate(RS.lab[j]))}</small>` : ''}</span>`).join(' → ') : '先在最上面「套用经典路线」，或者直接加地点自己排'} <b class="rdays">${prev ? `· ${prev} 天${RS.diff > 0 ? ` <span class="todo">超出 ${RS.diff} 天</span>` : ''}` : ''}</b> <button class="sm tg rtTg" id="rtTg" aria-expanded="${routeOpen}">${routeOpen ? '收起路线' : '编辑路线'}</button></span></div>`;
+  const head = `<div class="rhd"><h2>路线</h2>${st.some(x => x.k) && !rtKnown(st) ? '<button class="rtSv" id="rtSave">' + RIC.save + '保存路线</button>' : ''}<button class="rtSv tg rtTg" id="rtTg" aria-expanded="${routeOpen}">${routeOpen ? RIC.up + '收起路线' : RIC.edit + '编辑路线'}</button>${st.length ? '<button class="rtSv rtDel" data-clr="rt">' + RIC.del + '清除</button>' : ''}<span class="rtHis"><button class="rtSv" data-his="u" title="返回上一步（⌘Z）"${HIS.u.length ? '' : ' disabled'}>${RIC.undo}返回</button><button class="rtSv" data-his="r" title="还原刚才返回的那一步（⇧⌘Z）"${HIS.r.length ? '' : ' disabled'}>${RIC.redo}还原</button><button class="rtSv" data-his="0" title="回到这次打开这一单时的路线和每天顺序；点「返回」可以撤回"${HIS.u.length ? '' : ' disabled'}>${RIC.reset}回到最初</button></span><span class="hint">${st.length ? (() => { // 只显示住宿目的地：途经 / 当天往返不显示（每天行程里照样有）
+      const keep = st.map((x, j) => j).filter(j => { const x = st[j]; return !(x.rt || (j && j < st.length - 1 && !(+x.nt > 0))); }); let pk = null;
+      return keep.map(j => { const x = st[j], cr = pk != null && crossIsle(st[pk].k, x.k) ? (x.by === 'ferry' ? '⛴ ' : '✈ ') : ''; pk = j;
+        return cr + `<span class="rj" data-rj="${j}">${esc(pname(x.k) || '？')}${RS.lab[j] ? `<small class="rdt">${esc(rtDateW(RS.lab[j]))}</small>` : ''}</span>`; }).join(' → '); })() : '先在最上面「套用经典路线」，或者直接加地点自己排'} <b class="rdays">${prev ? `· ${prev} 天${RS.diff > 0 ? ` <span class="todo">超出 ${RS.diff} 天</span>` : ''}` : ''}</b></span></div>`;
   if (!routeOpen) { box.innerHTML = head; return; }
   const pm = j => { let b = j - 1; while (b > 0 && st[b].rt) b--; return b; };
   const row = (x, j) => { const pj = j ? pm(j) : 0, lg = j ? driveMin(st[pj].k, x.k) : null;
@@ -2756,11 +2862,11 @@ function renderRouteEd() {
     <span class="nt"><select data-rm aria-label="这一站怎么走"><option value="stay"${!x.rt && +x.nt > 0 ? ' selected' : ''}>住宿</option><option value="via"${!x.rt && !(+x.nt > 0) ? ' selected' : ''}>${j === st.length - 1 ? '送机' : '途经'}</option>${j ? `<option value="rt"${x.rt ? ' selected' : ''}>当天往返</option>` : ''}</select>
       ${!x.rt && +x.nt > 0 ? `<input data-rn type="number" min="1" max="30" inputmode="numeric" value="${esc(x.nt)}" aria-label="住几晚">晚` : ''}</span>
     <span class="ops"><button class="sm" data-ra="up" aria-label="上移"${j ? '' : ' disabled'}>↑</button><button class="sm" data-ra="down" aria-label="下移"${j < st.length - 1 ? '' : ' disabled'}>↓</button><button class="sm" data-ra="ins" aria-label="下面插一站">＋</button><button class="sm" data-ra="del" aria-label="删除这一站">×</button></span>
-    ${j ? '' : `<span class="lg"><b class="dtag">${RS.lab[j]}</b></span>`}
-    ${j && !x.rt && crossIsle(st[pj].k, x.k) ? `<span class="lg"><b class="dtag">${RS.lab[j]}</b>　${x.by === 'ferry' ? '⛴' : '✈'} 跨岛：${esc(isleOf(st[pj].k))} → ${esc(isleOf(x.k))}，<select data-rby aria-label="怎么过去"><option value="fly">坐飞机</option><option value="ferry"${x.by === 'ferry' ? ' selected' : ''}>坐渡轮（惠灵顿 ⇄ 皮克顿）</option></select>（班次和票价在那天填）${+x.nt ? '' : ' · 住 0 晚 = 落地后继续走'}</span>` : ''}
+    ${j ? '' : `<span class="lg"><b class="dtag">${esc(labW(RS.lab[j]))}</b></span>`}
+    ${j && !x.rt && crossIsle(st[pj].k, x.k) ? `<span class="lg"><b class="dtag">${esc(labW(RS.lab[j]))}</b>　${x.by === 'ferry' ? '⛴' : '✈'} 跨岛：${esc(isleOf(st[pj].k))} → ${esc(isleOf(x.k))}，<select data-rby aria-label="怎么过去"><option value="fly">坐飞机</option><option value="ferry"${x.by === 'ferry' ? ' selected' : ''}>坐渡轮（惠灵顿 ⇄ 皮克顿）</option></select>（班次和票价在那天填）${+x.nt ? '' : ' · 住 0 晚 = 落地后继续走'}</span>` : ''}
     ${j && x.rt ? (() => { let b = j - 1; while (b > 0 && st[b].rt) b--; const m = driveMin(st[b].k, x.k);
-      return `<span class="lg"><b class="dtag">${RS.lab[j]}</b>　从${esc(pname(st[b].k))}出发一天来回${m ? '，来回车程约 ' + esc(fmtMin(m * 2)) : ''}；当晚回${esc(pname(st[b].k))}住（用${esc(pname(st[b].k))}的一晚，不够就多加一天）</span>`; })() : ''}
-    ${j && !x.rt && !crossIsle(st[pj].k, x.k) ? `<span class="lg"><b class="dtag">${RS.lab[j]}</b>　${lg != null ? `从${esc(pname(st[pj].k))}约 ${Math.floor(lg / 60) ? Math.floor(lg / 60) + ' 小时 ' : ''}${lg % 60 ? lg % 60 + ' 分' : ''}` : '车程未知，重排后在那天手填'}</span>` : ''}</div>`; };
+      return `<span class="lg"><b class="dtag">${esc(labW(RS.lab[j]))}</b>　从${esc(pname(st[b].k))}出发一天来回${m ? '，来回车程约 ' + esc(fmtMin(m * 2)) : ''}；当晚回${esc(pname(st[b].k))}住（用${esc(pname(st[b].k))}的一晚，不够就多加一天）</span>`; })() : ''}
+    ${j && !x.rt && !crossIsle(st[pj].k, x.k) ? `<span class="lg"><b class="dtag">${esc(labW(RS.lab[j]))}</b>　${lg != null ? `从${esc(pname(st[pj].k))}约 ${Math.floor(lg / 60) ? Math.floor(lg / 60) + ' 小时 ' : ''}${lg % 60 ? lg % 60 + ' 分' : ''}` : '车程未知，重排后在那天手填'}</span>` : ''}</div>`; };
   box.innerHTML = head + st.map(row).join('')
     + `<p class="rsum2">${st.length > 1 ? routeSumHtml(RS) : '至少要两站（起点和终点，可以是同一个城市）'}</p>
     <div class="add join"><label for="rtSeg" class="ml">加一段经典路线</label><select id="rtSeg" aria-label="选要加的路线段"><option value="">选路线…</option>${routeOptions(isleSel())}</select>
@@ -2779,6 +2885,135 @@ function rebuildFromRoute() {
   lost ? openDlg('按路线重排？', `原来有 ${lost} 天填了内容，但新路线里没有同样的起点和终点，这几天的内容会丢掉（可以先「复制存档」）。地点相同的天会保留原来的内容。`, '', go, false) : go();
 }
 // 点路线上的地点（或每站的 D 几标签）→ 跳到对应那一天
+// ===== 拖拽排序：每天行程 ⇄ 路线（行程信息、每天行程两页的路线是同一个） =====
+const DRNOTE = '车程为正常路况下的参考时间，实际视当天路况而定';
+const hasDrive = () => S.days.some(d => (d.drive === '' ? dayMin(d) : num(d.drive)));
+const DAYAUTO = t => !t || D1RE.test(t) || ENDRE.test(t) || /行程结束，送机。$|乘机飞往|乘渡轮跨越|当天往返.+晚上回.+住。$/.test(t);
+const dayFilled = d => !DAYAUTO(stripVia(d)) || (d.hotel && d.hotel.n) || (d.acts || []).length || (d.sch || []).length || (d.other || []).length;
+const kOfName = n => { n = String(n || '').trim(); if (!n) return ''; if (P[n]) return n; return Object.keys(P).find(k => pname(k) === n) || ''; };
+let dragUndo = null;
+function dragSnap() { dragUndo = JSON.stringify({ days: S.days, route: S.route }); }
+function dragToast(t) { const el = $('#toast'); el.innerHTML = `${esc(t)} <button type="button" class="sm" id="dragUndo">↶ 返回</button>`; el.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 6000); }
+document.addEventListener('click', e => { if (!e.target.closest('#dragUndo') || !dragUndo) return; e.stopPropagation();
+  dragUndo = null; hisGo(true); }, true);
+// 路线里的地点换位置：这一站的每一天（酒店、活动、文字）跟着一起搬
+function stopRegroup(change) { const st = S.route.stops; const m0 = { day: [], via: {} }; applyRoute(routeFromEd(), m0); const G = new Map();
+  m0.day.forEach((m, d) => { const x = st[m.o]; if (!x || d >= S.days.length) return; if (!G.has(x)) G.set(x, []); G.get(x).push(S.days[d]); });
+  change(st, G); padFlights(st);
+  const m1 = { day: [], via: {} }, nd = applyRoute(routeFromEd(), m1), used = new Set();
+  const olds = m1.day.map(m => { const q = G.get(st[m.o]); const o = q && q.shift(); if (o) used.add(o); return o; });
+  const lost = S.days.filter(o => !used.has(o) && dayFilled(o)).length;
+  S.days = (nd.length ? nd : [blankDay()]).map((d, i) => { const o = olds[i]; if (!o) return d; const au = DAYAUTO(stripVia(o));
+    const r = Object.assign({}, o, { from: d.from, to: d.to, via: d.via, drive: d.drive, text: au ? d.text : o.text, viaT: au ? '' : o.viaT });
+    if (d.x) r.x = Object.assign({}, o.x || {}, d.x); else if (o.x && o.x.by) { r.x = Object.assign({}, o.x); delete r.x.by; } return r; });
+  syncEnd(); renderAll(); return lost; }
+// 路线里删一个地点：这一站的那几天一起删掉，下面每天跟着重排
+function removeStop(j) { const st = (S.route && S.route.stops) || [], x = st[j]; if (!x) return; const nm = pname(x.k) || '这一站';
+  let gone = 0; stopRegroup((st2, G) => { gone = (G.get(x) || []).length; G.delete(x); st2.splice(j, 1); });
+  toast(`已删除「${nm}」${gone ? `和它的 ${gone} 天` : ''}，下面每天已跟着重排；按错了点「返回」`); }
+function moveStop(a, b) { const st = (S.route && S.route.stops) || []; if (a === b || !st[a] || b < 0 || b >= st.length) return; dragSnap();
+  const lost = stopRegroup(st2 => { st2.splice(b, 0, st2.splice(a, 1)[0]); });
+  dragToast(`已把「${pname(S.route.stops[b].k)}」移到第 ${b + 1} 站，下面每天已跟着重排${lost ? `（有 ${lost} 天对不上，请检查）` : ''}`); }
+// 删一天：后一天的起点接上前一天，路线跟着变
+function delDay(i) { const D = S.days; if (!D[i]) return;
+  openDlg(`删除 D${i + 1}？`, `这一天（${routeOf(D[i]) || '地点未填'}）的行程、住宿、活动都会删掉，后面的天往前挪，上面路线跟着更新。按错了可以点路线里的「↶ 返回」。`, '', () => {
+    if (D.length > 1) D.splice(i, 1); else S.days = [blankDay()];
+    S.days.forEach((d, k) => { if (!k) return; const p = S.days[k - 1].to || S.days[k - 1].from; if (p && d.from !== p) { d.from = p; d.drive = ''; } });
+    if (S.days.some(d => d.to || d.from)) { const R = S.route = S.route || { n: '', stops: [] }; R.stops = routeFromDays(); }
+    syncEnd(); renderAll(); toast(`D${i + 1} 已删除`); }, false); }
+// 路线地点右键菜单
+document.addEventListener('contextmenu', e => { const rj = e.target.closest('#routeEd .rj, #routeEd .rs'); if (!rj) return; e.preventDefault();
+  const j = +(rj.dataset.rj ?? rj.dataset.r), x = (S.route.stops || [])[j]; if (!x) return; const lab = routeStats().lab[j] || '';
+  let m = document.getElementById('rjMenu'); if (!m) { m = document.createElement('div'); m.id = 'rjMenu'; m.setAttribute('role', 'menu'); document.body.appendChild(m); }
+  m.innerHTML = `<div class="rjmH">${esc(pname(x.k) || '这一站')}${lab ? `<small>${esc(labW(lab))}</small>` : ''}</div><button type="button" role="menuitem" data-rjdel="${j}">${RIC.del}删除这个地点${/D\d/.test(lab) && !/途经/.test(lab) ? '（连同这几天）' : ''}</button>`;
+  m.hidden = false; const w = 220; m.style.left = Math.min(e.clientX, innerWidth - w - 8) + 'px'; m.style.top = Math.min(e.clientY, innerHeight - 90) + 'px'; });
+const rjClose = () => { const m = document.getElementById('rjMenu'); if (m) m.hidden = true; };
+document.addEventListener('click', e => { const b = e.target.closest('[data-rjdel]'); if (b) { e.stopPropagation(); rjClose(); return removeStop(+b.dataset.rjdel); } if (!e.target.closest('#rjMenu')) rjClose(); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') rjClose(); }); addEventListener('scroll', rjClose, { passive: true });
+// ===== 途经：常用途经地点建议（按顺路程度排），点一下加进去；手打照样有效 =====
+// 常用途经小镇 / 景点（不在主地点表里的），带经纬度：用来算顺不顺路，也能画进地图
+const VIA_TOWNS = [['杰拉尔丁','Geraldine',-44.09,171.24,'s'],['费尔利','Fairlie',-44.10,170.83,'s'],['阿什伯顿','Ashburton',-43.90,171.75,'s'],['蒂马鲁','Timaru',-44.40,171.25,'s'],
+  ['普卡基湖','Lake Pukaki',-44.18,170.15,'s'],['奥马拉马','Omarama',-44.49,169.97,'s'],['克伦威尔','Cromwell',-45.04,169.20,'s'],['卡德罗纳','Cardrona',-44.87,169.00,'s'],
+  ['箭镇','Arrowtown',-44.94,168.83,'s'],['格林诺基','Glenorchy',-44.85,168.39,'s'],['卡瓦劳蹦极桥','Kawarau Bridge',-45.01,168.91,'s'],['亚历山德拉','Alexandra',-45.25,169.39,'s'],
+  ['帕默斯顿','Palmerston',-45.48,170.72,'s'],['莫斯本','Mossburn',-45.67,168.24,'s'],['镜湖','Mirror Lakes',-44.98,168.01,'s'],['霍默隧道','Homer Tunnel',-44.76,167.98,'s'],
+  ['马瑟森湖','Lake Matheson',-43.44,169.96,'s'],['汉默温泉','Hanmer Springs',-42.52,172.83,'s'],['城堡山','Castle Hill',-43.22,171.72,'s'],['斯普林菲尔德','Springfield',-43.34,171.93,'s'],
+  ['布伦海姆','Blenheim',-41.51,173.95,'s'],['皮克顿','Picton',-41.29,174.00,'s'],['尼尔森','Nelson',-41.27,173.28,'s'],['莫图伊卡','Motueka',-41.11,173.01,'s'],['西港','Westport',-41.75,171.60,'s'],
+  ['汉密尔顿','Hamilton',-37.79,175.28,'n'],['剑桥','Cambridge',-37.88,175.47,'n'],['马塔马塔','Matamata',-37.81,175.77,'n'],['胡卡瀑布','Huka Falls',-38.65,176.09,'n'],
+  ['怀奥塔普','Wai-O-Tapu',-38.36,176.37,'n'],['汤加里罗','Tongariro',-39.18,175.40,'n'],['纳皮尔','Napier',-39.49,176.91,'n'],['陶朗加','Tauranga',-37.69,176.17,'n'],
+  ['怀希','Waihi',-37.39,175.84,'n'],['科罗曼德','Coromandel',-36.76,175.50,'n'],['教堂湾','Cathedral Cove',-36.83,175.79,'n'],['法伦格雷','Whangarei',-35.73,174.32,'n'],
+  ['帕默斯顿北','Palmerston North',-40.35,175.61,'n'],['惠灵顿','Wellington',-41.29,174.78,'n']].map(([n, en, la, ln, i]) => ({ n, en, g: [la, ln], isle: i === 'n' ? '北岛' : '南岛' }));
+const geoKm = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b[1] - a[1]) * r, x = Math.sin(dl / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
+function viaSugList(d, q, have) { const f = d.from, t = d.to, base = f && t && f !== t ? driveMin(f, t) : null, isle = isleOf(f) || isleOf(t), gf = GEO[f], gt = GEO[t];
+  const used = {}; S.days.forEach(x => viaList(x).forEach(n => { used[n] = (used[n] || 0) + 1; }));
+  // 顺路程度：有车程表用车程，没有就按直线距离估（绕路公里 × 1.3 ÷ 80 公里/小时）
+  const geoDet = g => gf && gt && g && f !== t ? Math.max(0, Math.round((geoKm(gf, g) + geoKm(g, gt) - geoKm(gf, gt)) * 1.3 / 80 * 60 / 10) * 10) : null;
+  const L = D.places.filter(p => p.k !== f && p.k !== t && !have.has(p.n) && (!isle || isleOf(p.k) === isle)).map(p => {
+    const a = driveMin(f, p.k), b = driveMin(p.k, t), det = base != null && a != null && b != null ? a + b - base : geoDet(GEO[p.k]);
+    return { n: p.n, en: p.en || '', det, sc: (det != null ? det : 600) - (VIAONLY.has(p.k) ? 25 : 0) - (used[p.n] || 0) * 15 }; });
+  VIA_TOWNS.forEach(v => { if (have.has(v.n) || (isle && v.isle !== isle) || D.places.some(p => p.n === v.n)) return; const det = geoDet(v.g); L.push({ n: v.n, en: v.en, det, sc: (det != null ? det : 650) - (used[v.n] || 0) * 15 }); });
+  Object.keys(used).forEach(n => { if (!have.has(n) && !D.places.some(p => p.n === n) && !VIA_TOWNS.some(v => v.n === n) && n !== pname(f) && n !== pname(t)) L.push({ n, en: '', det: null, sc: 200 - used[n] * 15, mine: true }); });
+  const qq = q.toLowerCase(); return L.filter(x => !q || x.n.includes(q) || x.en.toLowerCase().startsWith(qq)).sort((a, b) => a.sc - b.sc).slice(0, 14); }
+function viaSugShow(inp) { const c = inp.closest('.day'); if (!c) return; const d = S.days[+c.dataset.i]; if (!d) return;
+  const parts = inp.value.split(/[,，、;；]/), q = parts[parts.length - 1].trim(), have = new Set(parts.slice(0, -1).map(x => x.trim()).filter(Boolean));
+  const L = viaSugList(d, q, have); let box = document.getElementById('viaSug');
+  if (!box) { box = document.createElement('div'); box.id = 'viaSug'; document.body.appendChild(box); }
+  if (!L.length) { box.hidden = true; return; }
+  box.innerHTML = `<div class="vsH">${q ? `含「${esc(q)}」的地点` : (d.from && d.to && d.from !== d.to ? `${esc(pname(d.from))} → ${esc(pname(d.to))} 常用途经（越前面越顺路）` : '常用途经地点')}<span>点一下加入，也可以直接打字</span></div><div class="vsL">${L.map(x => `<button type="button" data-vs="${esc(x.n)}">${esc(x.n)}${x.det != null ? `<small>${x.det <= 10 ? '顺路' : '+' + fmtMin(x.det)}</small>` : x.mine ? '<small>用过</small>' : ''}</button>`).join('')}</div>`;
+  const r = inp.getBoundingClientRect(), w = Math.max(r.width, 320); box.hidden = false; box.style.width = w + 'px';
+  box.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px'; const below = innerHeight - r.bottom > 200; box.style.top = (below ? r.bottom + 4 : Math.max(8, r.top - box.offsetHeight - 4)) + 'px'; box._inp = inp; }
+const viaSugHide = () => { const b = document.getElementById('viaSug'); if (b) b.hidden = true; };
+document.addEventListener('focusin', e => { const i = e.target.closest && e.target.closest('input[data-f="via"]'); if (!i) return; i._v0 = i.value; viaSugShow(i); });
+document.addEventListener('input', e => { if (e.target.matches && e.target.matches('input[data-f="via"]')) viaSugShow(e.target); });
+document.addEventListener('focusout', e => { const i = e.target.closest && e.target.closest('input[data-f="via"]'); if (!i) return; setTimeout(() => { if (document.activeElement === i) return; viaSugHide();
+  const v = i.value.replace(/[,，、;；\s]+$/, ''); if (v !== i.value) { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); }
+  if (i._fromSug && i._v0 !== i.value) { i._fromSug = false; i.dispatchEvent(new Event('change', { bubbles: true })); } }, 120); });
+document.addEventListener('mousedown', e => { const b = e.target.closest('#viaSug [data-vs]'); if (!b) { if (e.target.closest('#viaSug')) e.preventDefault(); return; } e.preventDefault();
+  const box = document.getElementById('viaSug'), i = box._inp; if (!i) return; const parts = i.value.split(/[,，、;；]/); parts[parts.length - 1] = b.dataset.vs;
+  i.value = parts.map(x => x.trim()).filter(Boolean).join('，') + '，'; i._fromSug = true; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); viaSugShow(i); });
+addEventListener('scroll', () => { const b = document.getElementById('viaSug'); if (b && !b.hidden && b._inp) viaSugShow(b._inp); }, true);
+// 由每天行程反推路线
+function routeFromDays() { const D = S.days, st = []; if (!D.length) return st; const base = () => { for (let j = st.length - 1; j >= 0; j--) if (!st[j].rt) return st[j]; return st[0]; };
+  D.forEach((d, i) => { const to = d.to || d.from, vs = viaList(d).map(n => kOfName(n) || n).filter(k => k && k !== to && k !== d.from);
+    if (!i) st.push({ k: d.from || to, nt: 0 });
+    if (!to) return;
+    if ((d.from || to) === to) { const B = base(); if (B.k !== to) st.push({ k: to, nt: 1 }); else B.nt = num(B.nt) + 1; vs.forEach(k => st.push({ k, nt: 0, rt: true })); return; }
+    if (i && base().k !== d.from) st.push({ k: d.from, nt: 0 });
+    vs.forEach(k => st.push({ k, nt: 0 }));
+    const x = { k: to, nt: 1 }; if (d.x && d.x.by === 'ferry') x.by = 'ferry'; st.push(x); });
+  const B = base(); B.nt = Math.max(0, num(B.nt) - 1); return st; }
+// 每天换顺序：每天的终点和内容不变，起点 = 前一天的终点；路线跟着变
+function moveDay(a, b) { const D = S.days; if (a === b || !D[a] || b < 0 || b >= D.length) return; dragSnap();
+  D.splice(b, 0, D.splice(a, 1)[0]);
+  D.forEach((d, i) => { if (!i) return; const p = D[i - 1].to || D[i - 1].from; if (p && d.from !== p) { if (d.from === d.to && !d.via) d.to = d.to || p; d.from = p; d.drive = ''; } });
+  const R = S.route = S.route || { n: '', stops: [] }; R.stops = routeFromDays();
+  const nd = applyRoute(routeFromEd());
+  D.forEach((d, i) => { const k = nd[i]; if (k && DAYAUTO(stripVia(d)) && k.from === d.from && k.to === d.to && (k.via || '') === (d.via || '')) { d.text = k.text; d.viaT = ''; } else if (DAYAUTO(stripVia(d)) && (D1RE.test(stripVia(d)) || ENDRE.test(stripVia(d)))) { d.text = ''; d.viaT = ''; } });
+  syncEnd(); renderAll(); dragToast(`已把这一天移到 D${b + 1}，上面路线已跟着更新`); }
+// 通用拖动排序（鼠标、手指都能用）
+let sortEat = false;
+document.addEventListener('click', e => { if (sortEat) { sortEat = false; e.stopPropagation(); e.preventDefault(); } }, true);
+function sortable(root, itemSel, handleSel, flow, onDrop) { if (!root) return;
+  root.addEventListener('pointerdown', e => { const h = e.target.closest(handleSel); if (!h || !root.contains(h) || e.button) return; const it = h.closest(itemSel); if (!it || !root.contains(it)) return;
+    const items = () => [...root.querySelectorAll(itemSel)], from = items().indexOf(it); if (from < 0) return;
+    let drag = false, ins = from, lastY = e.clientY, tm = 0; const sx = e.clientX, sy = e.clientY;
+    const clr = () => root.querySelectorAll('.dropB,.dropA').forEach(x => x.classList.remove('dropB', 'dropA'));
+    const mv = ev => { lastY = ev.clientY; if (!drag) { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return; drag = true; it.classList.add('dragging'); document.body.classList.add('sorting');
+        try { h.setPointerCapture(ev.pointerId); } catch (_) {} if (!flow) tm = setInterval(() => { const top = (document.getElementById('dayNav') || document.body).getBoundingClientRect().bottom;
+          if (lastY < top + 50) scrollBy(0, -14); else if (lastY > innerHeight - 70) scrollBy(0, 14); }, 30); }
+      ev.preventDefault(); const L = items(); let bk = -1, bd = 1e9, bf = true;
+      L.forEach((el, k) => { const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const dd = flow ? Math.abs(ev.clientY - cy) * 4 + Math.abs(ev.clientX - cx) : Math.abs(ev.clientY - cy); if (dd < bd) { bd = dd; bk = k; bf = flow ? ev.clientX < cx : ev.clientY < cy; } });
+      clr(); if (bk < 0) return; ins = bf ? bk : bk + 1; if (L[bk] !== it) L[bk].classList.add(bf ? 'dropB' : 'dropA'); };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); clearInterval(tm); clr();
+      it.classList.remove('dragging'); document.body.classList.remove('sorting'); if (!drag) return; sortEat = true; setTimeout(() => { sortEat = false; }, 50);
+      const t = ins > from ? ins - 1 : ins; if (t !== from) onDrop(from, t); };
+    addEventListener('pointermove', mv, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+}
+sortable(document.getElementById('days'), '.day', '.dgrip', false, moveDay);
+sortable(document.getElementById('dayNav'), '[data-dj]', '[data-dj]', true, moveDay);
+sortable(document.getElementById('routeEd'), '.rj', '.rj', true, moveStop);
+sortable(document.getElementById('routeEd'), '.rs', '.rs .no', false, moveStop);
 function routeJump(j) { const x = (S.route.stops || [])[j]; if (!x) return; const m = String(routeStats().lab[j] || '').match(/D(\d+)/);
   let i = m ? +m[1] - 1 : S.days.findIndex(d => d.to === x.k || d.from === x.k || viaList(d).includes(pname(x.k)));
   if (i < 0 || i >= S.days.length) return toast(`${pname(x.k)} 还没排进每天的行程`); goEdit(String(i)); }
@@ -2975,7 +3210,7 @@ function renderPreview() {
     const dr = d.drive === '' ? dayMin(d) : num(d.drive);
     const sch = (d.sch || []).filter(x => x.w || x.t).slice().sort((a, b) => (a.t || '99') < (b.t || '99') ? -1 : 1);
     return hd + `<button class="pd1" data-go="${i}" aria-label="跳到第${i + 1}天">D${i + 1}　${esc(fmtD(dayDate(i)))}<small>${m.length ? '<span class="todo">待补</span>' : '<span class="done">✓</span>'}</small></button>
-    <div class="pc"><div class="rt" ${go(i + ':from', '改地点')}>${esc(routeOf(d) || '地点未填')}${dr ? `<span class="m">　车程约 ${esc(fmtRange(dr))}</span>` : ''}</div>
+    <div class="pc"><div class="rt" ${go(i + ':from', '改地点')}>${esc(routeOf(d) || '地点未填')}${dr ? `<span class="m">　车程约 ${esc(fmtRange(dr) + kmTxt(d) + flyNote(d))}</span>` : ''}</div>
       ${isX(d) ? `<p class="xr" ${go(i + ':from', '改跨岛交通')}>${esc(crossLine(d))}</p>` : ''}
       ${legLines(d).length ? `<div class="legs" ${go(i + ':from', '改地点')}>🚗 ${legLines(d).map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
       ${(d.text || '').trim() ? `<p ${go(i + ':text', '改当天行程')}>${esc(d.text.trim())}</p>` : ''}
@@ -2988,7 +3223,7 @@ function renderPreview() {
     <div class="prog">已排好 <b>${ok} / ${n}</b> 天${todo.length ? `　<span class="todo">待补：${todo.slice(0, 6).map(([x, k]) => `<span ${go(k, '去填写')}>${esc(x)}</span>`).join('；')}${todo.length > 6 ? ` 等 ${todo.length} 天` : ''}</span>` : '　<span class="done">每天都排好了</span>'}
       ${di.arr ? '' : `　<span class="todo" ${go('#g_start')}>· D1 日期未填</span>`}<div class="bar2"><i style="width:${pct}%"></i></div></div>
     ${[['pk', xfLine('pk')], ...xCrossLines().map(l => ['pk', l]), ['dp', xfLine('dp')]].filter(x => x[1]).map(([k, l]) => `<div class="xl" ${go('#xfer [data-k=' + k + ']', '改接送机')}>✈ ${esc(l)}</div>`).join('') || `<div class="xl todo" ${go('#xfer')}>✈ 接送机还没定</div>`}
-    <div class="pb">${days}
+    <div class="pb">${days}${hasDrive() ? `<p class="m dnote">※ ${DRNOTE}</p>` : ''}
       <div class="sum psum" ${go('#give', '改给客人看的价格')}>${(() => { const R = priceRows();
         return R.length ? R.map(([l, r, k]) => `<div class="prow p-${k}"><span>${l}</span>${k === 'tot' ? `<b>${r}</b>` : `<em>${r}</em>`}</div>`).join('') : '<span class="m">客人版不带价格（费用：另行报价）</span>'; })()}</div></div>`;
 }
@@ -3063,6 +3298,7 @@ const GEO = { chc: [-43.532, 172.636], tek: [-44.005, 170.477], mtc: [-43.734, 1
   tea: [-45.415, 167.718], mil: [-44.641, 167.897], kai: [-42.401, 173.681], aka: [-43.804, 172.968], oam: [-45.098, 170.971], moe: [-45.345, 170.827], dun: [-45.879, 170.503],
   cat: [-46.45, 169.66], ivc: [-46.413, 168.354], art: [-42.94, 171.563], gry: [-42.45, 171.211], pun: [-42.111, 171.337], hok: [-42.717, 170.967], fra: [-43.388, 170.182],
   fox: [-43.464, 170.017], haa: [-43.88, 169.042], akl: [-36.849, 174.763], hob: [-37.872, 175.683], rot: [-38.137, 176.25], tau: [-38.686, 176.07], wtm: [-38.261, 175.104] };
+VIA_TOWNS.forEach(v => { if (!GEO[v.n]) GEO[v.n] = v.g; });
 function mapStops() { const out = [], miss = new Set();
   const add = (k, i, via, night) => { if (!k) return; const g = GEO[k]; if (!g) { miss.add(pname(k) || k); return; }
     const last = out[out.length - 1]; if (last && last.k === k) { if (!via) { last.d.push(i); last.via = false; if (night) last.n.push(i); } return; }
@@ -3150,9 +3386,10 @@ async function mapCanvas(Wl, Hl) { const { out, miss } = mapStops(); if (!out.le
   const vs = {}; out.forEach(p => { if (p.via && !seen[p.k]) (vs[p.k] = vs[p.k] || { p, d: [] }).d.push(...p.d); });
   const far = []; Object.keys(actAt).forEach(k => { if (seen[k] || vs[k]) return; const [a, b] = xy(GEO[k]);
     if (a < 20 * R || a > Wd - 20 * R || b < 20 * R || b > Hd - 30 * R) far.push(k); else vs[k] = { p: { k, g: GEO[k] }, d: [] }; });
+  const viaD = {}; out.forEach(p => { if (p.via && seen[p.k]) (viaD[p.k] = viaD[p.k] || []).push(...p.d); });
   [...Object.values(seen), ...Object.values(vs)].forEach(({ p }) => { const [a, b] = xy(p.g); placed.push([a - 13 * R, b - 13 * R, a + 13 * R, b + 13 * R]); });
   // 点：途经 / 活动地点（白色小圆点），住宿（编号）
-  Object.entries(vs).forEach(([k, { p }]) => { const [a, b] = xy(p.g); x.beginPath(); x.arc(a, b, 6 * R, 0, 7); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 3 * R; x.strokeStyle = actAt[k] ? '#7c3aed' : '#0e7490'; x.stroke(); });
+  Object.entries(vs).forEach(([k, { p, d }]) => { const [a, b] = xy(p.g); const cc = actAt[k] && !d.length ? '#7c3aed' : '#0e7490'; x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 3 * R; x.beginPath(); x.arc(a, b, 7.5 * R, 0, 7); x.fillStyle = '#fff'; x.fill(); x.shadowBlur = 0; x.lineWidth = 3 * R; x.strokeStyle = cc; x.stroke(); x.beginPath(); x.arc(a, b, 2.8 * R, 0, 7); x.fillStyle = cc; x.fill(); });
   const rr = {};
   Object.entries(seen).forEach(([k, { p, n }]) => { const [a, b] = xy(p.g), end = n.includes(1) || n.includes(stays.length), t = n.join('·');
     x.font = `700 ${12 * R}px ${F}`; const r = rr[k] = Math.max(12 * R, x.measureText(t).width / 2 + 7 * R);
@@ -3160,9 +3397,9 @@ async function mapCanvas(Wl, Hl) { const { out, miss } = mapStops(); if (!out.le
     x.lineWidth = 2.5 * R; x.strokeStyle = '#fff'; x.stroke(); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, a, b + R * .5); x.textAlign = 'left'; x.textBaseline = 'alphabetic'; });
   // 第一轮：地名卡
   Object.entries(seen).forEach(([k, { p, d }]) => { const [a, b] = xy(p.g), st = stayOf[k] || { h: [], a: [] };
-    card(a, b, [{ t: pname(k), s: 14, w: 700, sub: dRange(d) }, ...list(st.h, '🏨', '#334155', 2)], rr[k]); });
+    card(a, b, [{ t: pname(k), s: 14, w: 700, sub: dRange(d) + (viaD[k] ? ' · 途经 ' + dRange(viaD[k]) : '') }, ...list(st.h, '🏨', '#334155', 2)], rr[k]); });
   Object.entries(vs).forEach(([k, { p, d }]) => { const [a, b] = xy(p.g), ac = actAt[k], dd = [...d, ...(ac ? ac.d : [])];
-    card(a, b, [{ t: pname(k), s: 12.5, w: 600, sub: d.length ? '途经 ' + dRange(dd) : dRange(dd) }], 6 * R); });
+    const sub = d.length ? '途经 ' + dRange(dd) : dRange(dd); card(a, b, [{ t: pname(k), s: 12.5, w: 600, sub }], 8 * R) || card(a, b, [{ t: pname(k), s: 11.5, w: 600, sub }], 8 * R, { strict: false }); });
   // 第二轮：活动卡（避开路线和地名卡）
   const AO = { lead: true, strict: true, lc: 'rgba(124,58,237,.6)', bg: 'rgba(245,243,255,.97)', bd: 'rgba(124,58,237,.35)' }, leg = [];
   const actCard = (k, g, arr, rad, d) => { const [a, b] = xy(g); if (card(a, b, list(arr, '🎟', '#5b21b6', 3), rad, AO)) return;
@@ -3513,7 +3750,7 @@ async function drvPayload(prog) { const g = S.g, di = dateInfo(), n = S.days.len
       ...d.acts.map((a, j) => { const key = `${i}-${j}`; acts[key] = { n: gN(a), t: stOf(a), sub: a.sub ? String(a.sub).split(' · ')[0] : '', opt: !a.inc, nt: a.nt === 'free' ? '免费' : a.nt ? '自有' : '', tk: (a.tk || []).slice() }; return { t: stOf(a), a: key }; })]
       .sort((a, b) => (a.t || '99') < (b.t || '99') ? -1 : (a.t || '99') > (b.t || '99') ? 1 : 0);
     const G = d.gd || {}, gm = gdM(G), gr = (G.r ?? '') === '' ? defGd(d) : num(G.r);
-    return { iso: isoD(dayDate(i)), date: fmtD(dayDate(i)) || '', route: routeOf(d) || '', drive: dr ? fmtRange(dr) : '', cross: isX(d) ? crossLine(d) : '', items,
+    return { iso: isoD(dayDate(i)), date: fmtD(dayDate(i)) || '', route: routeOf(d) || '', drive: dr ? fmtRange(dr) + kmTxt(d) + flyNote(d) : '', cross: isX(d) ? crossLine(d) : '', items,
       hotels: [d.hotel, ...(d.hx || [])].filter(h => (h.n || '').trim()).map(h => ({ n: h.n, addr: h.addr || '', tel: h.tel || '' })), last: i === n - 1,
       gd: gm === 'same' ? { t: '司客同住' + (d.hotel.n ? '（' + d.hotel.n + '）' : '') } : gm === 'own' ? { t: `另住 ${(G.n || '').trim() || '酒店未填'}${gr ? '，' + gr + ' 间' : ''}`, n: G.n || '', addr: G.addr || '', tel: G.tel || '' } : i < n - 1 ? { t: '⚠ 未安排，请联系公司' } : null,
       text: (d.text || '').trim() }; });
@@ -3704,5 +3941,5 @@ $('#verPdfB').onclick = () => { if (!verCv) return toast('预览还在生成，�
   window.addEventListener('resize',hide);
 })();
 </script>
-<script>document.body.dataset.p = localStorage.getItem('nzq-pg') || '1'; document.querySelectorAll('#pgs [data-p], #coBtn, #pvBtn').forEach(b => b.classList.toggle('on', b.dataset.p === document.body.dataset.p));</script>
+<script>document.body.dataset.p = localStorage.getItem('nzq-pg') || '1'; document.querySelectorAll('#pgs [data-p], #coBtn').forEach(b => b.classList.toggle('on', b.dataset.p === document.body.dataset.p));</script>
 </body></html>
