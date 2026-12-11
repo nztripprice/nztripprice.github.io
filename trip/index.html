@@ -866,7 +866,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}header.top h1 #coBtn,h
   <div class="gsub" data-sub="o"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b data-no="B">行程类别</b><span class="gss" id="ss_o"></span><button class="gclr" data-clr="o">清除</button></div><div class="gsb">
   <div class="cat"><div class="catrow"><div><label data-no="1">行程类别</label><div class="cats" id="cats" role="radiogroup" aria-label="行程类别"></div></div>
     <div class="tripf"><label for="g_trip" data-no="2">出行类型</label><input id="g_trip" data-g="trip" list="tripTypes" placeholder="选或直接写，如 家庭出游"><datalist id="tripTypes"><option value="家庭出游"><option value="亲子游"><option value="朋友结伴"><option value="情侣 / 蜜月"><option value="长辈出游（慢节奏）"><option value="休闲度假"><option value="摄影 / 观星"><option value="户外 / 徒步"><option value="滑雪"><option value="美食酒庄"><option value="公司团建 / 奖励旅游"><option value="商务考察"><option value="其他"></datalist></div>
-    <div class="tripf cof"><label for="g_co">公司名</label><input id="g_co" data-g="co" placeholder="没有就留空"></div>
+    <div class="tripf cof"><label for="g_co">客户名</label><input id="g_co" data-g="co" placeholder="没有就留空"></div>
     </div>
     <div class="otherbox" id="otherBox" hidden>
       <div><label for="g_catx">类别名称</label><input id="g_catx" data-g="catx" placeholder="例如 接送机、一日游"></div>
@@ -960,7 +960,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}header.top h1 #coBtn,h
 <section class="card pv" id="pv" data-pg="8" aria-label="行程预览"></section>
 <dialog id="qtDlg" class="qtd" aria-label="报价单预览"><div class="qth"><b>报价单预览</b><span class="qseg"><button type="button" data-qm="pg">按页（和 PDF 一样）</button><button type="button" data-qm="one">整张长图</button></span><span style="flex:1"></span><button class="sm" type="button" data-ord>📁 存入行程订单</button><button class="sm pri" type="button" data-ver="qt">导出图片 / PDF</button><button class="sm" type="button" id="qtDX" aria-label="关闭">✕</button></div><div id="qtDB"></div></dialog>
 <section class="card" id="qsec" data-pg="6" aria-label="正式报价单"><div class="qhd"><h2 data-no="J">报价单设置</h2><button type="button" data-ctmk title="用公司信息里的合同模板，自动填上这单的客人和价格">📝 生成合同</button><button id="qtOrdB" type="button" data-ord title="确定的正式报价存进 📁 行程单 里这一单">📁 存入行程订单</button><button class="pri" id="qtPvB" type="button">👀 报价单预览</button></div>
-    <p class="hint">给客人的正式报价：行程 + 合计、约合人民币、人均、费用包含与不含、付款规则、公司收款信息、公司资质。填好下面的内容，点底部黑框里的「📄 正式报价」导出图片 / PDF；报价确定后点「📁 存入行程订单」，存进 📁 行程单 里这一单。</p>
+    <p class="hint">给客人的正式报价：行程 + 合计、约合人民币、人均、费用包含与不含、付款规则、公司收款信息、公司资质。填好下面的内容，点「👀 报价单预览」看和导出图片 / PDF；报价确定后点「📁 存入行程订单」，存进 📁 行程单 里这一单。</p>
     <div class="qtr"><label>汇率 1 NZD =<input id="q_rate" data-x="qRate" type="number" min="0" step="0.0001" inputmode="decimal"> 元</label><span class="hint">或</span><label>直接填人民币金额 ¥<input id="q_cny" data-x="qCny" type="number" min="0" inputmode="decimal" placeholder="不填按汇率算"></label><b class="qtv" id="qtV"></b></div>
     <div class="qpr"><b>报价有效期与付款规则</b>
       <div class="qg">
@@ -998,7 +998,7 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}header.top h1 #coBtn,h
   <div><span id="tCny"></span></div>
   <div><span>人均</span> <b id="tPer">—</b></div>
   <button id="tSave" class="clrAll" title="存进「行程单」">💾 保存</button>
-  <div class="btns outW"><button class="pri" data-ver="qt" title="导出给客人的正式报价单（图片 / PDF）">📄 正式报价</button></div>
+  
 </div></div>
 
 <dialog id="pvd" aria-label="行程预览"><div class="pvdh"><b id="pvdT">给客人看的行程（含路线地图）</b><button class="sm dX" id="pvdX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
@@ -1139,7 +1139,7 @@ document.addEventListener('change', e => { const b = e.target.closest('#days [da
   d.gd = d.gd || {}; d.gd.m = b.checked && b.dataset.gm !== 'none' ? b.dataset.gm : ''; d.gd.same = d.gd.m === 'same'; renderAll(); save(); });
 // 清除：每一块都先确认
 const CLR = {
-  o: ['订单信息', '行程类别、出行类型、公司名、联系人、人数会清空（订单号保留）。', () => { Object.assign(S.g, { cat: '全程定制', catx: '', trip: '', co: '', name: '', adults: 2, children: 0, paxManual: false }); }],
+  o: ['订单信息', '行程类别、出行类型、客户名、联系人、人数会清空（订单号保留）。', () => { Object.assign(S.g, { cat: '全程定制', catx: '', trip: '', co: '', name: '', adults: 2, children: 0, paxManual: false }); }],
   r: ['客人名单', '名单里所有人（含护照、电话等资料）会清空。', () => { S.g.list = []; }],
   d: ['日期', '出发、落地、D1、结束、离境日期会清空。', () => { Object.assign(S.g, { depart: '', land: '', start: '', end: '', leave: '' }); }],
   v: ['车辆', '车型、包车价、车辆数、天数会恢复默认。', () => { Object.assign(S.g, { vehicle: D.vehicles[0].id, carPrice: '', cars: '', sDays: '', nDays: '', vname: '', nVehicle: '', nCarPrice: '', nCars: '', nVname: '', carMode: '' }); }],
