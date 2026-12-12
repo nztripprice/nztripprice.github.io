@@ -1300,7 +1300,12 @@ document.addEventListener('visibilitychange',upChk);setInterval(upChk,600000);
 function hardReload(){location.replace(location.pathname+'?v='+Date.now()+location.hash)}
 document.addEventListener('click',e=>{if(e.target.closest('#upb,#rfb'))hardReload();
   if(e.target.closest('#lob')&&confirm('退出后这台手机要重新输入密码才能打开，确定退出吗？')){Object.keys(localStorage).filter(k=>k.startsWith('nzprice-key-')).forEach(k=>localStorage.removeItem(k));hardReload()}});
+// 扫码登录：登录链接 …/#k=密码（# 后面不发到服务器）。读到后马上从地址栏删掉，解锁成功就记住这台设备
+const LK=(()=>{const m=location.hash.match(/^#k=([^&]+)$/);if(!m)return null;history.replaceState(null,'',location.pathname+location.search);try{return decodeURIComponent(m[1])}catch(_){return null}})();
 fetch(DURL(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async e=>{CUR_IV=e.i;CUR_S=e.s;
+    if(LK){try{const raw=await derive(LK,e),j=await dec(e,raw);
+        localStorage.setItem('nzprice-key-'+e.s,[...raw].map(x=>x.toString(16).padStart(2,'0')).join(''));start(j);setTimeout(()=>toast('✅ 扫码登录成功，这台设备以后不用再登录'),600);return}
+      catch(_){gate(e);$('#gerr').textContent='这个登录二维码已失效，请向同事要新的，或输入密码';return}}
     const kh=localStorage.getItem('nzprice-key-'+e.s);
     if(kh){try{start(await dec(e,hx(kh)));return}catch(_){localStorage.removeItem('nzprice-key-'+e.s)}}
     gate(e)},
