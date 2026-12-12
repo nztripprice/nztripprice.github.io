@@ -98,6 +98,14 @@ body.hascart footer{padding-bottom:90px}
 .qt{background:rgba(37,99,235,.07)}
 .big.rng{font-size:16px;white-space:normal;word-break:keep-all}
 .qe{border:0;background:none;color:var(--lake);font-size:13px;padding:0 2px;cursor:pointer;line-height:1}
+.qkr{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:4px 0 8px}.qkr b{color:var(--ink)}
+.qkl{font-size:13px;font-weight:700;margin:12px 0 6px}
+.qkg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.qkb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;min-height:56px}
+.qkb b{font-size:15px;color:var(--lake)}.qkb span{font-size:12.5px}.qkb small{font-size:10.5px;color:#b45309}
+.qkb.on{background:var(--lake);border-color:var(--lake)}.qkb.on b,.qkb.on span,.qkb.on small{color:#fff}
+.qki{display:flex;gap:8px;align-items:center}.qki input{flex:1;min-width:0;font-size:16px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:transparent;color:inherit}.qki span{font-weight:700}
+#qkV{min-height:1.4em;margin:10px 0 2px}
 .man{font-size:10.5px;font-weight:700;color:#7c3aed;background:#ede9fe;border-radius:4px;padding:0 4px}
 .qs{display:block;font-size:11.5px;font-weight:700;margin-top:2px}.qs.ok{color:#15803d}.qs.bad{color:#dc2626}
 .pfb{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:1px 6px;margin-top:4px;font-size:11px;line-height:1.5;white-space:nowrap}.pfb i{font-style:normal;opacity:.9}.pfb b{font-weight:800;margin:0 2px}.qs small,.og.sv2 small,.og.up small,.pfb small,.og.pf small{font-size:.85em;opacity:.85;margin-left:2px}@media(max-width:640px){.pfb{display:block;white-space:normal;max-width:100%;font-size:10.5px;line-height:1.35;padding:1px 5px}.pfb i:first-child{display:block;white-space:nowrap;letter-spacing:-.02em}.pfb b{margin:0 2px 0 0}.pfb small{display:inline-block;margin-left:0}}.og.pf{background:var(--red);color:#fff}
@@ -455,22 +463,36 @@ function qCell(r){const i=mainIdx(r);const q=i>=0?quote(r,i):{};const qa=q.a||q.
   if(!qa)return '<div class="qt"><span class="lb">我们报价</span><span class="sm">—</span></div>';
   const ta=i>=0?(r.o[i][1]||r.o[i][3]):0,pm=ta?qa-ta:null;
   let sv=pm===0?'<span class="pfb"><i>= 票务价</i></span>':pm!=null?`<span class="pfb"><i>票务 ${pm>=0?'+':'-'}${Math.round(Math.abs(pm)/ta*100)}%</i><b class="num">$${money(Math.round(Math.abs(pm)*100)/100)}</b><small class="num">${rmb(Math.abs(pm))}</small></span>`:'';if(o&&o.a&&o.a===qa){sv+=`<span class="qs ok">= 官网价${o.ah>o.a?'（最低）':''}</span>`}else if(o&&o.a){const d=o.a-qa;sv+=`<span class="qs ${d>=0?'ok':'bad'}">官网 ${d>=0?'-':'+'}${Math.round(Math.abs(d)/o.a*100)}% $${money(Math.abs(d))}${o.ah>o.a&&d>=0?'起':''} <small>${rmb(Math.abs(d))}</small></span>`}
-  return `<div class="qt"><span class="lb"><span class="lbt">我们报价</span> <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button>${q.man?` <span class="man">${q.src?(q.src==='tb'?'=票务价':'=官网价'):q.pct!=null?'+'+q.pct+'%':'手填'}</span>`:''}${qsrcB(r,i,q)}</span><span class="big num">${money(qa)}</span> <span class="sm num">${q.c?'/ '+money(q.c):''}</span>${cny(qa,q.c)}${sv}</div>`}
+  return `<div class="qt"><span class="lb"><span class="lbt">我们报价</span> <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button>${q.man?` <span class="man">${q.src?(q.src==='tb'?'=票务价':'=官网价'):q.op!=null?'官网 '+sg(q.op):q.pct!=null?'+'+q.pct+'%':'手填'}</span>`:''}${qsrcB(r,i,q)}</span><span class="big num">${money(qa)}</span> <span class="sm num">${q.c?'/ '+money(q.c):''}</span>${cny(qa,q.c)}${sv}</div>`}
 function qsrcB(r,i,q){const f=offOf(r,i),ho=!!(f[0]||f[2]);return `<span class="qsrc"><button type="button" class="qsb${q.src==='tb'?' on':''}" data-i="${i}" data-s="tb" title="报价=票务价（不加价）">票务<span class="qx">价</span></button><button type="button" class="qsb${q.src==='off'?' on':''}${ho?'':' na'}" data-i="${i}" data-s="off"${ho?'':' data-na="1"'} title="${ho?'报价=官网价（浮动价取最低）':'没有官网价'}">官网<span class="qx">价</span></button></span>`}
 function qSrc(r,i,src){const k=r.id+'|'+r.o[i][0];S.qm=S.qm||{};if(S.qm[k]&&S.qm[k].src===src)delete S.qm[k];else S.qm[k]={src};render();reopen(r.id)}
-function qEdit(r,i){const o=r.o[i],k=r.id+'|'+o[0],cur=quote(r,i),unit=!o[1];
-  const a=prompt(`我们报价（${unit?'单价':'成人'}，NZD）\n${o[0]}\n票务价 ${money(o[1]||o[3])}，按 ${QP()}% 自动是 ${money(qv(o[1]||o[3]))}\n可填价格（如 120）、票务加价百分比（如 15%），或按官网价百分比（如 官网-5%）\n不能低于票务价 ${money(o[1]||o[3])}；留空 = 恢复自动`,cur.man?(cur.op!=null?'官网'+cur.op+'%':cur.pct!=null?cur.pct+'%':(cur.a||cur.u)):'');
-  if(a===null)return;S.qm=S.qm||{};
-  if(a.trim()===''){delete S.qm[k];render();reopen(r.id);return}
-  const om=a.trim().match(/^官网\s*([+\-−]?\s*\d+(?:\.\d+)?)\s*%?$/);
-  if(om){const pv=parseFloat(om[1].replace('−','-').replace(/\s/g,''));if(!(pv>=-90&&pv<=100)){alert('官网百分比请填 -90% 到 +100%');return}
-    if(!offQ(r,i,pv)){alert('这个选项还没有官网价，不能按官网价百分比报');return}S.qm[k]={op:pv};render();reopen(r.id);return}
-  if(/%\s*$/.test(a.trim())){const pv=parseFloat(a);if(!(pv>=0&&pv<=300)){alert('百分比请填 0%–300%');return}S.qm[k]={p:pv};render();reopen(r.id);return}
-  const av=parseFloat(a);if(!(av>0)){alert('请填数字');return}
-  const tb=o[1]||o[3];if(av<tb){alert(`报价 ${money(av)} 低于票务价 ${money(tb)}，不能这样填。请填 ${money(tb)} 或以上。`);return}
-  let cv=0;if(!unit&&o[2]){const c=prompt(`儿童报价（NZD）\n票务儿童价 ${money(o[2])}，按 ${QP()}% 自动是 ${money(qv(o[2]))}\n不能低于票务儿童价 ${money(o[2])}`,cur.man?cur.c||'':String(qv(o[2])));if(c===null)return;cv=parseFloat(c)||0;
-    if(cv&&cv<o[2]){alert(`儿童报价 ${money(cv)} 低于票务儿童价 ${money(o[2])}，不能这样填。`);return}}
-  S.qm[k]={a:av,c:cv};render();reopen(r.id)}
+// ===== 手填报价：以原价（官网价）为锚点的快速折扣 + 填 % + 填金额 =====
+function qEdit(r,i,back){const o=r.o[i],k=r.id+'|'+o[0],cur=quote(r,i),unit=!o[1],tb=o[1]||o[3],hasO=!!offQ(r,i,0),ff=offOf(r,i),oA=unit?(ff[2]||ff[0]):ff[0];
+  const fin=()=>{back?back():dlgClose()},put=v=>{S.qm=S.qm||{};if(v)S.qm[k]=v;else delete S.qm[k];render();fin()};
+  const pq=p=>{const q=offQ(r,i,p);return q?{v:q.a||q.u,c:q.c,fl:q.fl}:null};
+  const btn=(p,lb)=>{const q=pq(p),on=cur.man&&(p===0?(cur.src==='off'||cur.op===0):cur.op===p);return `<button type="button" class="qkb${on?' on':''}" data-p="${p}"><b>${lb}</b><span class="num">$${money(q.v)}</span>${q.fl?'<small>到底价</small>':''}</button>`};
+  const pv0=cur.man?(cur.op!=null?cur.op:(!hasO&&cur.pct!=null?cur.pct:'')):'',av0=cur.man&&cur.op==null&&cur.pct==null&&!cur.src?(cur.a||cur.u):'';
+  const d=dlg(`<h4>✎ 我们报价</h4><p class="hint">${esc(o[0])}</p>
+  <div class="qkr"><span>票务价 <b class="num">$${money(tb)}</b>${!unit&&o[2]?' / '+money(o[2]):''}</span><span>原价（官网）<b class="num">${hasO?'$'+money(oA)+(!unit&&ff[1]?' / '+money(ff[1]):''):'暂无'}</b></span><span>现在 <b class="num">$${money(cur.a||cur.u)}</b></span></div>
+  ${hasO?`<div class="qkl">快速折扣（以原价为准）</div><div class="qkg">${btn(0,'原价')}${btn(-5,'-5%')}${btn(-10,'-10%')}${btn(-15,'-15%')}${btn(-20,'-20%')}</div>`:'<p class="hint">这个选项没有官网原价，不能按原价打折；可以按票务价加 %，或直接填金额。</p>'}
+  <div class="qkl">${hasO?'按原价 %（如 -12 = 原价打 88 折）':'票务价 + %（如 15）'}</div>
+  <div class="qki"><input id="qkP" type="number" inputmode="decimal" step="1" placeholder="${hasO?'-12':'15'}" value="${pv0}"><span>%</span></div>
+  <div class="qkl">或直接填金额（NZD）</div>
+  <div class="qki"><input id="qkA" type="number" inputmode="decimal" step="1" placeholder="${unit?'单价':'成人'}" value="${av0}">${!unit&&o[2]?`<input id="qkC" type="number" inputmode="decimal" step="1" placeholder="儿童" value="${cur.man&&av0?cur.c||'':''}">`:''}</div>
+  <p class="hint" id="qkV"></p><small class="cy">不能低于票务价；低于票务价的折扣会按票务价（到底价）。</small>
+  <div class="dbtn"><button type="button" id="qkR">恢复自动</button><button type="button" id="qkX">取消</button><button type="button" class="pri" id="qkOk">确定</button></div>`);
+  const P=d.querySelector('#qkP'),A=d.querySelector('#qkA'),C=d.querySelector('#qkC'),V=d.querySelector('#qkV');
+  const view=()=>{const p=P.value.trim();let s='';if(p!==''){const pv=+p;if(hasO){const q=pq(pv);s=q?`按原价 ${pv>0?'+':''}${pv}% → <b>$${money(q.v)}</b>${q.c?' / '+money(q.c):''}${q.fl?'（到底价）':''}`:''}else s=`票务价 +${pv}% → <b>$${money(Math.ceil(tb*(1+pv/100)))}</b>`}else if(A.value)s=`手填 → <b>$${money(+A.value)}</b>${C&&C.value?' / '+money(+C.value):''}`;V.innerHTML=s};
+  P.oninput=()=>{if(P.value)A.value='',C&&(C.value='');view()};[A,C].forEach(x=>x&&(x.oninput=()=>{if(x.value)P.value='';view()}));view();
+  d.querySelectorAll('.qkb').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;put(p===0?{src:'off'}:{op:p});toast('报价 = 原价'+(p?' '+p+'%':''))});
+  d.querySelector('#qkR').onclick=()=>{put(null);toast('已恢复自动报价')};d.querySelector('#qkX').onclick=fin;
+  d.querySelector('#qkOk').onclick=()=>{const p=P.value.trim();
+    if(p!==''){const pv=+p;if(hasO){if(!(pv>=-90&&pv<=100)){alert('原价百分比请填 -90 到 +100');return}put(pv===0?{src:'off'}:{op:pv})}else{if(!(pv>=0&&pv<=300)){alert('票务加价请填 0 到 300');return}put({p:pv})}return}
+    const av=+A.value;if(!A.value){fin();return}if(!(av>0)){alert('请填数字');return}
+    if(av<tb){alert(`报价 ${money(av)} 低于票务价 ${money(tb)}，请填 ${money(tb)} 或以上。`);return}
+    const cv=C?+C.value||0:0;if(cv&&cv<o[2]){alert(`儿童报价 ${money(cv)} 低于票务儿童价 ${money(o[2])}。`);return}
+    put({a:av,c:cv})};
+  setTimeout(()=>(hasO?d.querySelector('.qkb'):P)?.focus?.({preventScroll:true}),50)}
 function reopen(id){const a=document.querySelector(`#list article[data-id="${id}"]`);if(!a)return;}
 // ===== 报价单（加入、清单、生成图片） =====
 S.cart=S.cart||[];
@@ -991,7 +1013,7 @@ function cPr(x,k,full){const f=cFind(x.it);if(!f)return '';const {r,i,o}=f,q=quo
   const ff=offOf(r,i),pp=(x1,x2)=>x1?`NZD ${fmt(x1)}${x2?' / '+fmt(x2):''} <small class="cy">≈${ry(x1)}${x2?' / '+ry(x2):''}</small>`:'';
   const tbS=o[1]?pp(o[1],x.it.ch&&o[2]?o[2]:0):pp(o[3]),ofA=o[1]?ff[0]:(ff[2]||ff[0]),ofS=ofA?pp(ofA,o[1]&&x.it.ch&&ff[1]?ff[1]:0)+((ff[5]||0)>(ff[0]||0)||(ff[7]||0)>(ff[2]||0)?' 起':''):'<span class="cy">暂无官网价</span>';
   const ref=`<div class="cref"><div><span class="crt tb">票务</span>${tbS}</div><div><span class="crt of">官网</span>${ofS}</div>${o[1]&&x.it.ch?'<small class="cy">（成人 / 儿童）</small>':''}</div>`;
-  return `<div class="cri"><div class="cpr" data-k="${k}">${ln}</div>${ref}<div class="cpb" data-k="${k}"><button type="button" class="qe cqe">✎ 填价格或 %</button>${qsrcB(r,i,q)}</div><small class="cy">「填价格或 %」不能低于票务价；票务/官网再点一次 = 恢复自动（${qRule()}）</small></div>`}
+  return `<div class="cri"><div class="cpr" data-k="${k}">${ln}</div>${ref}<div class="cpb" data-k="${k}"><button type="button" class="qe cqe">✎ 改价 / 折扣</button>${qsrcB(r,i,q)}</div><small class="cy">「改价 / 折扣」可按原价 -5%~-20% 一键选，不能低于票务价；票务/官网再点一次 = 恢复自动（${qRule()}）</small></div>`}
 // ===== 活动日期和时间：每项可填出行日期/时间，按日期排序，提前量提醒，印在报价图上 =====
 const dWk=d=>'周'+'日一二三四五六'[new Date(d+'T00:00').getDay()];
 const dCn=d=>{const p=d.split('-');return (+p[1])+'月'+(+p[2])+'日'};
@@ -1048,7 +1070,7 @@ function cList(){const L=cLines();if(!L.length){dlgClose();cBar();return}
   $('#cRule').ontoggle=e=>{cRuleOpen=e.target.open};
   d.querySelectorAll('.ced').forEach(b=>b.onclick=()=>{const kk=cKey(L0[+b.dataset.k].it);cEd.has(kk)?cEd.delete(kk):cEd.add(kk);keepIn();reL()});
   d.querySelectorAll('.cpb').forEach(el=>{const f=cFind(L0[+el.dataset.k].it);if(!f)return;
-    el.querySelector('.cqe').onclick=()=>{keepIn();qEdit(f.r,f.i);reL()};
+    el.querySelector('.cqe').onclick=()=>{keepIn();const keep=$('#dlg .dlgb').scrollTop;qEdit(f.r,f.i,()=>{cBar();cList();$('#dlg .dlgb').scrollTop=keep})};
     el.querySelectorAll('.qsb').forEach(b=>b.onclick=()=>{if(b.dataset.na){toast('这个选项还没有官网价，不能按官网价报');return}keepIn();qSrc(f.r,f.i,b.dataset.s);reL()})});
   d.querySelectorAll('input[name=cqb]').forEach(x=>x.onchange=()=>{S.qb=x.value;save();keepIn();render();qbSync();reL()});
   $('#cQo').onchange=e=>{const v=parseFloat(e.target.value);if(!(v>=-90&&v<=100)){alert('官网百分比请填 -90 到 100');e.target.value=QO();return}S.qo=v;S.qb='off';save();keepIn();render();qbSync();reL()};
@@ -1224,7 +1246,7 @@ $('#list').addEventListener('click',e=>{const b=e.target.closest('.fv');if(!b)re
 $('#more').addEventListener('click',()=>{shown+=60;render()});
 $('#list').addEventListener('click',e=>{const sb=e.target.closest('.qsb');if(sb){e.preventDefault();e.stopPropagation();if(sb.dataset.na){toast('这个选项还没有官网价，不能按官网价报');return}const r=D.find(x=>String(x.id)===sb.closest('.t').dataset.id);qSrc(r,+sb.dataset.i,sb.dataset.s);return}});
 $('#list').addEventListener('click',e=>{const ad=e.target.closest('.add');if(ad){e.preventDefault();e.stopPropagation();const r=D.find(x=>String(x.id)===ad.closest('.t').dataset.id);addDlg(r,+ad.dataset.i);return}});
-$('#list').addEventListener('click',e=>{const b=e.target.closest('.qe');if(!b)return;e.preventDefault();e.stopPropagation();const art=b.closest('.t');const r=D.find(x=>String(x.id)===art.dataset.id);const wasOpen=art.querySelector('details')?.open;qEdit(r,+b.dataset.i);if(wasOpen){const a2=document.querySelector(`#list article[data-id="${r.id}"] details`);if(a2){a2.open=true;a2.dispatchEvent(new Event('toggle'))}}});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.qe');if(!b)return;e.preventDefault();e.stopPropagation();const art=b.closest('.t');const r=D.find(x=>String(x.id)===art.dataset.id);const wasOpen=art.querySelector('details')?.open;qEdit(r,+b.dataset.i,()=>{dlgClose();if(wasOpen){const a2=document.querySelector(`#list article[data-id="${r.id}"] details`);if(a2&&!a2.open){a2.open=true;a2.dispatchEvent(new Event('toggle'))}}})});
 function qbSync(){document.querySelectorAll('input[name=qb]').forEach(x=>x.checked=x.value===QB());$('#qo').value=QO();$('#qp').value=QP()}
 document.querySelectorAll('input[name=qb]').forEach(x=>x.addEventListener('change',()=>{S.qb=x.value;save();render();qbSync()}));
 $('#qo').addEventListener('change',e=>{const v=parseFloat(String(e.target.value).replace('−','-'));if(!(v>=-90&&v<=100)){alert('官网百分比请填 -90 到 100');e.target.value=QO();return}S.qo=v;S.qb='off';save();render();qbSync()});
