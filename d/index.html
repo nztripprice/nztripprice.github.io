@@ -34,11 +34,12 @@ main{padding:10px 10px 80px;max-width:720px;margin:0 auto}
 .it .w{flex:1;min-width:0}.it .w small{display:block;color:var(--mute);font-size:12px}
 .it.done .w,.it.done .tm{opacity:.45}.it.done .w b{text-decoration:line-through}
 .tkb{flex:none;border:1px solid var(--ok);background:#ecfdf3;color:var(--ok);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700}
+.tkb.nt{border-color:var(--line);background:#f1f5f9;color:var(--mute);font-weight:600}
 .tkb.none{border-color:var(--warn);background:#fff7ed;color:var(--warn);font-weight:600}
 .dn2{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 8px;font-size:13px;color:var(--mute)}
 .it.done .dn2{background:var(--ok);border-color:var(--ok);color:#fff}
 .ln{margin:6px 0 0;font-size:14px}.ln .nav{margin-left:6px;font-size:13px;white-space:nowrap}
-.ln.gd{color:#7c3aed;font-weight:600}.ln.w{color:var(--warn);font-weight:600}
+.nt{white-space:pre-wrap;font-size:13px;color:#475569;font-weight:400;background:#f6f9fa;border-radius:6px;padding:4px 6px;margin-top:4px}.ln.gd{color:#7c3aed;font-weight:600}.ln.w{color:var(--warn);font-weight:600}
 .txt{color:var(--mute);font-size:13px;margin-top:6px;white-space:pre-wrap}
 .empty{text-align:center;color:var(--mute);padding:30px 0}
 #tv{position:fixed;inset:0;background:#0b1418;z-index:30;display:none;flex-direction:column}#tv.on{display:flex}
@@ -122,11 +123,11 @@ function render() { const ti = todayISO(); let h = '';
     items.forEach(x => { if (x.a == null) { h += `<div class="it"><span class="tm">${esc(x.t || '—')}</span><div class="w">${esc(x.w)}</div></div>`; return; }
       const A = D.acts[x.a], T = tks(x.a), dn = !!st.done[x.a];
       h += `<div class="it act${dn ? ' done' : ''}"><span class="tm${x.t ? '' : ' no'}">${esc(x.t || '待定')}</span><div class="w"><b>${esc(A.n)}</b>${A.opt ? '<small>客人可选</small>' : ''}${A.sub ? `<small>${esc(A.sub)}</small>` : ''}</div>
-        <button class="tkb${T.length ? '' : ' none'}" data-tk="${esc(x.a)}">${T.length ? '🎫 ' + T.length : '未出票'}</button><button class="dn2" data-dn="${esc(x.a)}">${dn ? '✓ 做完' : '做完'}</button></div>`; });
+        <button class="tkb${T.length ? '' : A.nt ? ' nt' : ' none'}" data-tk="${esc(x.a)}">${T.length ? '🎫 ' + T.length : A.nt ? A.nt + ' · 不用票' : '未出票'}</button><button class="dn2" data-dn="${esc(x.a)}">${dn ? '✓ 做完' : '做完'}</button></div>`; });
     if (F !== 'need') {
-      d.hotels.forEach(ho => h += `<div class="ln">🏨 <b>${esc(ho.n)}</b>${ho.addr ? '<br>' + esc(ho.addr) : ''}${nav(ho.addr || ho.n)}${tel(ho.tel)}</div>`);
+      d.hotels.forEach(ho => h += `<div class="ln">🏨 <b>${esc(ho.n)}</b>${ho.addr ? '<br>' + esc(ho.addr) : ''}${nav(ho.addr || ho.n)}${tel(ho.tel)}${ho.note ? `<div class="nt">📝 ${esc(ho.note)}</div>` : ''}</div>`);
       if (!d.hotels.length && !d.last) h += '<div class="ln w">🏨 ⚠ 住宿未定，请联系公司</div>';
-      if (d.gd) h += `<div class="ln gd">🛏 司导：${esc(d.gd.t)}${d.gd.addr ? '<br>' + esc(d.gd.addr) : ''}${d.gd.addr || d.gd.n ? nav(d.gd.addr || d.gd.n) : ''}${tel(d.gd.tel)}</div>`;
+      if (d.gd) h += `<div class="ln gd">🛏 司导：${esc(d.gd.t)}${d.gd.addr ? '<br>' + esc(d.gd.addr) : ''}${d.gd.addr || d.gd.n ? nav(d.gd.addr || d.gd.n) : ''}${tel(d.gd.tel)}${d.gd.note ? `<div class="nt">📝 ${esc(d.gd.note)}</div>` : ''}</div>`;
       if (d.text) h += `<div class="txt">${esc(d.text)}</div>`; }
     h += '</div>'; });
   if (!n) h += `<div class="empty">${F === 'today' ? '今天不在行程日期里' : F === 'need' ? '都做完了 👍' : '没有内容'}</div>`;
@@ -138,7 +139,7 @@ let cur = null;
 async function tvOpen(key) { cur = key; const A = D.acts[key]; $('#tvT').textContent = `${A.t ? A.t + ' ' : ''}${A.n}`; $('#tvDone').textContent = st.done[key] ? '↩ 改回没做完' : '✓ 这项做完了'; tvRender(); $('#tv').classList.add('on'); }
 function tvRender() { const key = cur, T = tks(key), H_ = (D.acts[key].tk || []).filter(t => st.hide[t]);
   $('#tvB').innerHTML = (T.length ? T.map((x, k) => { const nm = x.src === 'c' ? (D.tk[x.k] || {}).n : '手机里加的照片', imgs = x.src === 'c' ? (D.tk[x.k] || {}).img || [] : [PH.find(p => p.k === x.k)?.url];
-    return `<div class="tk"><div class="tkh"><span>${k + 1}. ${esc(nm || '')}</span><button data-mv="-1" data-k="${esc(x.k)}"${k ? '' : ' disabled'}>↑</button><button data-mv="1" data-k="${esc(x.k)}"${k < T.length - 1 ? '' : ' disabled'}>↓</button><button class="del" data-del="${esc(x.k)}" data-src="${x.src}">删除</button></div>${imgs.filter(Boolean).map(u => `<img src="${u}" alt="">`).join('')}</div>`; }).join('') : '<div class="empty" style="color:#cbd5e1">这项还没有票</div>')
+    return `<div class="tk"><div class="tkh"><span>${k + 1}. ${esc(nm || '')}</span><button data-mv="-1" data-k="${esc(x.k)}"${k ? '' : ' disabled'}>↑</button><button data-mv="1" data-k="${esc(x.k)}"${k < T.length - 1 ? '' : ' disabled'}>↓</button><button class="del" data-del="${esc(x.k)}" data-src="${x.src}">删除</button></div>${imgs.filter(Boolean).map(u => `<img src="${u}" alt="">`).join('')}</div>`; }).join('') : `<div class="empty" style="color:#cbd5e1">${D.acts[key].nt ? D.acts[key].nt + '活动，不用票' : '这项还没有票'}</div>`)
     + (H_.length ? `<div class="hid">已删除 ${H_.length} 张公司发的票　<button id="tvUn">恢复</button></div>` : ''); }
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-tk]'); if (t) return tvOpen(t.dataset.tk);
