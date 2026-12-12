@@ -1032,7 +1032,7 @@ html body #days .day .dtx textarea{min-height:44px}
       <div class="qg">
         <label>报价有效期<span><input data-x="qValid" type="number" min="1" inputmode="numeric" placeholder="7"> 天</span></label>
         <label>订金<span><input data-x="qDep" type="number" min="0" inputmode="decimal" placeholder="例如 30"><select data-x="qDepU"><option value="pct">%</option><option value="nz">NZ$</option></select></span></label>
-        <label>尾款什么时候付<span><input data-x="qBalWhen" placeholder="例如 出发前 30 天付清" style="width:200px"></span></label>
+        <label>尾款<span>出发前 <input data-x="qBalD" type="number" min="0" inputmode="numeric" placeholder="30" style="width:80px"> 天付清</span></label>
       </div>
       <label class="qw">其他付款说明（剩下怎么付、取消规则等，一行一条）<textarea data-x="qPayHow" rows="3" placeholder="例如 尾款可分两次：出发前 30 天付 50%，出发前 7 天付清&#10;确认后取消，订金不退"></textarea></label>
       <p class="qcalc" id="qCalc"></p></div>
@@ -1560,6 +1560,7 @@ function renderG() { setTimeout(renderGFold);
   document.querySelectorAll('[data-g]').forEach(el => { if (document.activeElement !== el) el.value = S.g[el.dataset.g] ?? ''; });
   if ($('#g_no')) $('#g_no').textContent = S.g.no || '填了内容自动生成';
   renderGsub();
+  try { balWhen(); } catch (e) {}
   document.querySelectorAll('[data-x]').forEach(el => { if (document.activeElement !== el) el.value = S.x[el.dataset.x] ?? ''; });
   document.querySelectorAll('[data-xs]').forEach(c => c.checked = S.x[c.dataset.xs] !== 0);
   $('#vmBox').hidden = veh().id !== 'vt';
@@ -2129,7 +2130,7 @@ const CT_KEYS = () => { const g = S.g, L = (g.list || []).filter(x => (x.n || ''
   return { 主要联系人: (g.name || '').trim(), 客人名单: L.map(x => x.n.trim()).join('、'), 客人名单及护照: L.map(x => `${x.n.trim()}${x.pp ? '　护照 ' + x.pp : ''}`).join('\n'),
     客人人数: `${num(g.adults)} 成人${num(g.children) ? ' + ' + num(g.children) + ' 儿童' : ''}`, 成人人数: String(num(g.adults)), 儿童人数: String(num(g.children)), 联系电话: (L.find(x => x.tel) || {}).tel || '',
     订单号: g.no || '', 行程名称: titleOf(), 出发日期: di.arr ? isoD(di.arr) : '', 结束日期: di.end ? isoD(di.end) : '', 天数: `${S.days.length} 天 ${Math.max(S.days.length - 1, 0)} 晚`, 车型: carTxt(),
-    合计纽币: money(t.total), 合计人民币: `¥${cny.toLocaleString('en')}`, 人均纽币: t.pp ? money(t.pp) : '', 订金: P.dep ? money(P.dep) : '', 订金人民币: P.dep ? `¥${Math.round(P.dep * pc).toLocaleString('en')}` : '', 尾款: P.dep ? money(P.bal) : '', 尾款时间: (S.x.qBalWhen || '').trim(),
+    合计纽币: money(t.total), 合计人民币: `¥${cny.toLocaleString('en')}`, 人均纽币: t.pp ? money(t.pp) : '', 订金: P.dep ? money(P.dep) : '', 订金人民币: P.dep ? `¥${Math.round(P.dep * pc).toLocaleString('en')}` : '', 尾款: P.dep ? money(P.bal) : '', 尾款时间: balWhen(),
     报价有效期: P.valid, 费用包含: (S.x.inc || '').trim(), 费用不含: (S.x.exc || '').trim(), 公司名称: (C.n || '').trim(), 签约日期: isoD(now) }; };
 let jszipP = null;
 const loadZip = () => jszipP || (jszipP = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; sc.onload = () => res(window.JSZip); sc.onerror = () => { jszipP = null; rej(new Error('jszip')); }; document.head.appendChild(sc); }));
@@ -3199,10 +3200,11 @@ let QTF = false, PAYY = 0, MAPY = 0, MAPT = 0, MAPS = 0;   // 正在出「正式
 const showOn = k => QTF ? ['tot', 'cny', 'pp', 'pay'].includes(k) : !!shows()[k];
 // 人民币：正式报价可以手填汇率（S.x.qRate）或直接填人民币金额（S.x.qCny）
 const qRate = () => num(S.x.qRate) || D.rate.rate;
+const balWhen = () => { const x = S.x; if (x.qBalD == null && /出发前\s*(\d+)\s*天/.test(x.qBalWhen || '')) x.qBalD = +RegExp.$1; return num(x.qBalD) > 0 ? `出发前 ${num(x.qBalD)} 天付清` : (x.qBalWhen || '').trim(); };
 function payRule(t) { const x = S.x, dv = num(x.qDep), pct = (x.qDepU || 'pct') === 'pct', dep = dv > 0 ? Math.min(t.total, Math.round(pct ? t.total * dv / 100 : dv)) : 0,
     bal = t.total - dep, k = t.total ? cnyAmt(t) / t.total : 0, cn = v => `≈ ¥${Math.round(v * k).toLocaleString('en')}`, vd = Math.max(1, Math.round(num(x.qValid) || 7)), now = new Date(), until = new Date(now.getTime() + vd * 864e5);
   return { dep, bal, vd, until, valid: `${vd} 天（${isoD(now)} 至 ${isoD(until)}）`,
-    lines: [dep ? `订金：${pct ? dv + '%，' : ''}${money(dep)}（${cn(dep)}），确认行程时支付` : '', dep ? `尾款：${money(bal)}（${cn(bal)}）${(x.qBalWhen || '').trim() ? '，' + x.qBalWhen.trim() : ''}` : ((x.qBalWhen || '').trim() ? `付款时间：${x.qBalWhen.trim()}` : ''),
+    lines: [dep ? `订金：${pct ? dv + '%，' : ''}${money(dep)}（${cn(dep)}），确认行程时支付` : '', dep ? `尾款：${money(bal)}（${cn(bal)}）${balWhen() ? '，' + balWhen() : ''}` : (balWhen() ? `付款时间：${balWhen()}` : ''),
       ...(x.qPayHow || '').split('\n').map(l => l.trim()).filter(Boolean)].filter(Boolean) }; }
 const cnyAmt = t => QTF && num(S.x.qCny) > 0 ? num(S.x.qCny) : Math.round(t.total * (QTF ? qRate() : D.rate.rate));
 const incOn = () => !!S.x.inc && (QTF || S.x.sInc !== 0), excOn = () => !!S.x.exc && (QTF || S.x.sExc !== 0);
@@ -3210,7 +3212,7 @@ document.addEventListener('change', e => { const c = e.target.closest('[data-xs]
 function renderGive() { const g = $('#give'); if (!g) return; setTimeout(renderSFolds);
   { const t = totals(), r_ = $('#q_rate'); if (r_) r_.placeholder = D.rate.rate; QTF = true; const c_ = cnyAmt(t); QTF = false; const v = $('#qtV');
     if (v) v.textContent = `合计 ${money(t.total)} ≈ ¥${c_.toLocaleString('en')}${num(S.x.qCny) > 0 ? '（手填金额）' : `（按 ${qRate()}）`}`;
-    QTF = true; const P = payRule(t); QTF = false; const qc = $('#qCalc'); if (qc) qc.textContent = P.dep ? `订金 ${money(P.dep)} · 尾款 ${money(P.bal)}（自动算：合计 − 订金）· 有效期 ${P.valid}` : `还没填订金 · 有效期 ${P.valid}`;
+    QTF = true; const P = payRule(t); QTF = false; const qc = $('#qCalc'); if (qc) qc.textContent = P.dep ? `订金 ${money(P.dep)} · 尾款 ${money(P.bal)}（合计 − 订金${balWhen() ? "，" + balWhen() : ""}）· 有效期 ${P.valid}` : `还没填订金 · 有效期 ${P.valid}`;
     const u = document.querySelector('[data-x="qDepU"]'); if (u && document.activeElement !== u) u.value = S.x.qDepU || 'pct'; qtSched(); }
   g.innerHTML = GIVE.map(([k, n]) => `<button data-give="${k}" aria-pressed="${showOn(k)}">${showOn(k) ? '✓ ' : ''}${n}</button>`).join('')
     + [['sInc', '费用包含', 'inc'], ['sExc', '费用不含', 'exc']].map(([k, n, f]) => { const on = S.x[k] !== 0; return `<button data-gx="${k}" aria-pressed="${on}" title="${S.x[f] ? '' : '还没填，在「④ 费用」里填'}">${on ? '✓ ' : ''}${n}${S.x[f] ? '' : '（未填）'}</button>`; }).join(''); }
