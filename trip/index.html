@@ -955,7 +955,10 @@ html body #days .day .sec .aline:not(.ac){position:relative;grid-template-column
 /* 左右滑动切换目录 */
 html,body{overscroll-behavior-x:none}
 @keyframes swL{from{opacity:.35;transform:translateX(28px)}to{opacity:1;transform:none}}@keyframes swR{from{opacity:.35;transform:translateX(-28px)}to{opacity:1;transform:none}}
-.wrap.swL>[data-pg]:not(#pvDock){animation:swL .25s ease-out}.wrap.swR>[data-pg]:not(#pvDock){animation:swR .25s ease-out}
+.wrap.swL>[data-pg]:not(#pvDock){animation:swL .25s ease-out}
+/* 还没选路线（路线条隐藏）时，「每天进度」不贴在顶部栏下面，留缝、圆角，免得顶边被盖住 */
+body[data-p="3"]:has(#routeEd[hidden]) #dayNav{top:calc(var(--pgH,48px) + 4px);margin-top:8px!important;border-radius:10px!important}
+.wrap.swR>[data-pg]:not(#pvDock){animation:swR .25s ease-out}
 </style><script>
 // 页面配色（只影响这台设备的屏幕显示；发给客人的图片、PDF、打印一律还是白底）
 // 做法：样式表里只写一套浅色，这里按「底色 / 文字 / 边线」分别换算成深色等配色，整段换掉，所以以后改样式不用写两遍。
@@ -1023,7 +1026,7 @@ html,body{overscroll-behavior-x:none}
 })();
 </script></head><body>
 <div class="wrap">
-<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">▭ 居中</option><option value="s4">◧ 分屏 · 预览 40%</option><option value="s5">◫ 分屏 · 预览 50%</option><option value="w">⬌ 铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里">👀 行程预览</button><button id="clrAll" title="清空整张单，重新开始" aria-label="重新填写">🔄<span class="clrT"> 重新填写</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质">🏢 公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
+<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">▭ 居中</option><option value="s4">◧ 分屏 · 预览 40%</option><option value="w">⬌ 铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里">👀 行程预览</button><button id="clrAll" title="清空整张单，重新开始" aria-label="重新填写">🔄<span class="clrT"> 重新填写</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质">🏢 公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
 <div class="bar" data-pg="1">
   <i class="secno" data-no="A"></i><b class="barT">路线和天数</b><div class="isle islW" id="isle" data-no="1"></div>
   <span class="tplbox tpW" id="tplBox" data-no="2"></span>
@@ -2146,7 +2149,8 @@ function pvPopBack() { if (pvMO) { pvMO.disconnect(); pvMO = null; } const pv0 =
 const LAYK = 'nzq-lay'; let pdMode = localStorage.getItem('nzq-pdm') || 'full', pdMO = null, pdFT = 0;
 // 本机版和网页版默认都是一页纸宽、居中（2026-12-14 用户定）；当天早些时候自动换成铺满的，换回来一次，之后自己选的会记住
 if (localStorage.getItem('nzq-lay-w1')) { localStorage.removeItem('nzq-lay-w1'); if (localStorage.getItem(LAYK) === 'w') localStorage.removeItem(LAYK); }
-const layGet = () => localStorage.getItem(LAYK) || 'c';
+// 2026-12-16 用户：去掉「分屏 · 预览 50%」（影响排版）；以前选了 50% 的自动换成 40%
+const layGet = () => { const v = localStorage.getItem(LAYK) || 'c'; return v === 's5' ? 's4' : v; };
 function layApply() { const v = layGet(), wide = innerWidth >= 1100, split = wide && (v === 's4' || v === 's5'), H = document.documentElement;
   H.classList.toggle('split', split); H.classList.toggle('lay50', split && v === 's5'); H.classList.toggle('layW', wide && v === 'w');
   const sel = document.getElementById('layS'); if (sel) sel.value = v;
@@ -2192,7 +2196,7 @@ function setPg(p, top = true) { const was = PG; PG = String(p); if (PG === '6') 
   document.querySelectorAll('#pgs [data-p], #coBtn').forEach(b => b.classList.toggle('on', b.dataset.p === PG)); if (top) window.scrollTo(0, 0); setTimeout(() => window.dispatchEvent(new Event('resize'))); }
 // ---- 左右滑动切换目录（2026-12-16）：手机手指左右划、电脑触控板两指左右划，切到上 / 下一个目录；在输入框、可横向滚动的表格、右边实时预览、弹窗里不触发 ----
 { const order = () => [...document.querySelectorAll('#pgs [data-p]')].map(b => b.dataset.p);
-  const skip = t => !t.closest || !t.closest('.wrap') || t.closest('#pvDock, #pv, dialog, input, textarea, select, [contenteditable], .leaflet-container, canvas, .moreM');
+  const skip = t => !t.closest || (t !== document.documentElement && t !== document.body && !t.closest('.wrap')) || t.closest('#pvDock, #pv, dialog, input, textarea, select, [contenteditable], .leaflet-container, canvas, .moreM');
   const canX = (t, d) => { for (let e = t; e && e !== document.body; e = e.parentElement) { if (e.scrollWidth > e.clientWidth + 2) { const ox = getComputedStyle(e).overflowX; if ((ox === 'auto' || ox === 'scroll') && (d > 0 ? e.scrollLeft + e.clientWidth < e.scrollWidth - 1 : e.scrollLeft > 0)) return true; } } return false; };
   let lock = 0;
   const go = d => { if (document.querySelector('dialog[open]') || Date.now() < lock) return; const o = order(), i = o.indexOf(PG); if (i < 0) return; const j = i + d; if (j < 0 || j >= o.length) { toast(d > 0 ? '已经是最后一个目录' : '已经是第一个目录'); lock = Date.now() + 700; return; }
