@@ -1048,7 +1048,7 @@ html{scroll-padding-top:calc(var(--pgH,48px) + env(safe-area-inset-top,0px) + 8p
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="295677b2e646";window.__VERT__="12-16 01:21";</script></head><body>
+</script><script>window.__VER__="495733793abf";window.__VERT__="12-16 01:24";</script></head><body>
 <div class="wrap">
 <header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">▭ 居中</option><option value="s4">◧ 分屏 · 预览 40%</option><option value="w">⬌ 铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里">👀 行程预览</button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="检查更新">⟳<span class="clrT"> 检查更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质">🏢 公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
 <div class="bar" data-pg="1">
@@ -1592,10 +1592,8 @@ $('#clrAll').onclick = () => openDlg('重新填写？', '页面上所有内容�
   const chk = async force => { if (!cur || location.protocol === 'file:') return nv; if (!force && Date.now() - last < 120e3) return nv; last = Date.now();
     try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.v && j.v !== cur) { nv = j; show(); } } } catch (e) {} return nv; };
   const go = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent((nv && nv.v) || Date.now()) + location.hash); };
-  const ask = async () => { toast('正在检查更新…'); await chk(true); const ok = $('#dlgOk');
-    if (nv) openDlg('更新到最新版本？', '发现新版本' + fmt(nv) + '。\n更新会重新载入页面；已填写的内容自动保存在这台设备，不会丢失。', '', go, false);
-    else openDlg('已是最新版本', (window.__VERT__ ? '当前版本 ' + window.__VERT__ + ' 发布。' : '') + '\n仍可重新载入页面（已填写的内容不会丢失）。', '', go, false);
-    ok.textContent = nv ? '立即更新' : '重新载入'; $('#dlgCancel').textContent = '稍后'; };
+  // 2026-12-16 用户：点了就直接更新，不再弹确认。没有新版本就提示「已是最新版本」
+  const ask = async () => { if (nv) { toast('正在更新…'); return go(); } toast('正在检查更新…'); await chk(true); if (nv) { toast('发现新版本，正在更新…'); return setTimeout(go, 300); } toast('已是最新版本' + (window.__VERT__ ? '（' + window.__VERT__ + ' 发布）' : '')); };
   $('#dlg').addEventListener('close', () => { $('#dlgOk').textContent = '确定'; $('#dlgCancel').textContent = '关闭'; });
   $('#updBtn').onclick = ask; $('#updGo').onclick = ask;
   $('#updX').onclick = () => { $('#updBar').hidden = true; if (nv) hideFor = nv.v; };
@@ -2255,18 +2253,27 @@ function setPg(p, top = true) { const was = PG; PG = String(p); if (PG === '6') 
     const t = e.touches[0], mx = t.clientX - sx, my = t.clientY - sy;
     if (!mode) { if (Math.abs(mx) < 8 && Math.abs(my) < 8) return; if (Math.abs(mx) > Math.abs(my) * 1.2 && !canX(tgt, -mx) && !(getSelection() + '')) { mode = 'x'; W().classList.add('swDrag'); } else { mode = 'y'; ok = false; return; } }
     e.preventDefault(); const o = order(), i = o.indexOf(PG), edge = (mx < 0 && i >= o.length - 1) || (mx > 0 && i <= 0); setX(edge ? mx * .25 : mx); }, { passive: false });
+  // 翻页动画（手机手指、电脑触控板共用）：当前页滑出，新页从另一边滑进
+  const flip = (d, vw) => { const o = order(), j = o.indexOf(PG) + d; lock = Date.now() + 450;
+    endAnim(-d * vw, 170, () => { const w = W(); w.classList.remove('swAnim'); w.style.setProperty('--swx', d * vw * .35 + 'px'); w.classList.add('swDrag'); setPg(o[j]);
+      const b = document.querySelector(`#pgs [data-p="${o[j]}"]`); b && b.scrollIntoView && b.scrollIntoView({ block: 'nearest', inline: 'center' });
+      requestAnimationFrame(() => endAnim(0, 220, clear)); }); };
   const tEnd = () => { if (!ok || mode !== 'x') { ok = false; return; } ok = false; const vw = innerWidth, v = dx / Math.max(1, Date.now() - st), o = order(), i = o.indexOf(PG);
     const d = (dx < -vw / 4 || (v < -.5 && dx < -40)) ? 1 : (dx > vw / 4 || (v > .5 && dx > 40)) ? -1 : 0, j = i + d;
     if (!d || j < 0 || j >= o.length) { if (d) toast(d > 0 ? '已经是最后一个目录' : '已经是第一个目录'); return endAnim(0, 200, clear); }
-    lock = Date.now() + 450;
-    endAnim(-d * vw, 180, () => { const w = W(); w.classList.remove('swAnim'); w.style.setProperty('--swx', d * vw * .35 + 'px'); w.classList.add('swDrag'); setPg(o[j]);
-      const b = document.querySelector(`#pgs [data-p="${o[j]}"]`); b && b.scrollIntoView && b.scrollIntoView({ block: 'nearest', inline: 'center' });
-      requestAnimationFrame(() => endAnim(0, 220, clear)); }); };
+    flip(d, vw); };
   document.addEventListener('touchend', tEnd, { passive: true }); document.addEventListener('touchcancel', () => { if (mode === 'x') endAnim(0, 200, clear); ok = false; }, { passive: true });
-  let acc = 0, wt = 0, used = false;
-  document.addEventListener('wheel', e => { if (e.ctrlKey || skip(e.target)) return; const now = Date.now(); if (now - wt > 250) { acc = 0; used = false; } wt = now;
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.5 || used) { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) acc = 0; return; }
-    if (canX(e.target, e.deltaX)) { acc = 0; return; } e.preventDefault(); acc += e.deltaX; if (Math.abs(acc) > 140) { used = true; go(acc > 0 ? 1 : -1); acc = 0; } }, { passive: false }); }
+  // 电脑触控板（2026-12-16 改成跟手）：两指左右划页面跟着走；划过约 1/5 宽就翻页，没划够松开弹回。同一下手势只翻一页
+  let acc = 0, wt = 0, used = false, wEnd = 0;
+  document.addEventListener('wheel', e => { if (e.ctrlKey || skip(e.target)) return; const now = Date.now(); if (now - wt > 300) { acc = 0; used = false; } wt = now;
+    if (used) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); return; }
+    if (!acc && (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2 || canX(e.target, e.deltaX) || document.querySelector('dialog[open]') || now < lock)) return;
+    e.preventDefault(); acc += e.deltaX; if (!acc) return;
+    const w = W(), vw = Math.min(w.clientWidth || innerWidth, innerWidth), o = order(), d = acc > 0 ? 1 : -1, j = o.indexOf(PG) + d, edge = j < 0 || j >= o.length;
+    if (!w.classList.contains('swDrag')) { w.classList.remove('swAnim'); w.classList.add('swDrag'); } setX(edge ? -acc * .25 : -acc);
+    clearTimeout(wEnd);
+    if (Math.abs(acc) > vw * .2) { used = true; if (edge) { toast(d > 0 ? '已经是最后一个目录' : '已经是第一个目录'); endAnim(0, 200, clear); } else flip(d, vw); return; }
+    wEnd = setTimeout(() => { if (!used && acc) endAnim(0, 200, clear); acc = 0; }, 140); }, { passive: false }); }
 function pgFor(el) { const sec = el && el.closest && el.closest('.wrap>[data-pg]'); if (sec && !sec.dataset.pg.split(' ').includes(PG)) setPg(sec.dataset.pg.split(' ')[0], false); }
 { const siv = Element.prototype.scrollIntoView, fo = HTMLElement.prototype.focus;
   Element.prototype.scrollIntoView = function (...a) { pgFor(this); return siv.apply(this, a); };
