@@ -1051,6 +1051,24 @@ header.top{top:0!important;margin:0!important;border-radius:0 0 14px 14px!import
 header.top .mini{top:calc(env(safe-area-inset-top,0px) + 8px)!important}
 header.top.miniRow .mini{top:auto!important}
 }
+
+/* 手机标题栏重新排（2026-12-16）：第一行 标题 + 右边 4 个方形图标按钮；第二行 行程单 / 公司信息 两个等宽按钮；副标题一行 */
+@media(max-width:700px){
+html body header.top .mini{position:absolute!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;right:12px!important;margin:0!important;gap:6px!important;display:flex!important}
+html body header.top .mini>button,html body header.top .mini .moreW>button,html body header.top .mini>#thS{width:36px!important;height:36px!important;padding:0!important;justify-content:center!important;border-radius:10px!important}
+html body header.top .mini .clrT{display:none!important}
+html body header.top .mini #moreBtn{font-size:0!important;gap:0!important}
+html body header.top .mini #moreBtn svg{display:none}
+html body header.top .mini #moreBtn::before{content:'⋯';font-size:20px;line-height:1}
+html body header.top .mini>#thS{background-position:center,right -20px center!important}
+html body header.top h1{display:flex!important;flex-wrap:wrap!important;gap:8px!important;font-size:18px!important;margin:0 0 6px!important}
+html body header.top h1 .h1T{flex:1 0 100%;min-height:36px;display:flex;align-items:center;padding-right:170px;box-sizing:border-box;white-space:nowrap;overflow:hidden}
+html body header.top h1 .h1L{flex:1 1 0!important;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px!important;margin:0!important;font-size:13.5px!important;border-radius:10px!important;padding:0 8px!important}
+html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* 接送机备注框（2026-12-16） */
+#xfer .xrm{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:32px;padding:6px 9px;font-size:13px;line-height:1.45;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);resize:vertical;font-family:inherit;field-sizing:content}
 </style><script>
 // 页面配色（只影响这台设备的屏幕显示；发给客人的图片、PDF、打印一律还是白底）
 // 做法：样式表里只写一套浅色，这里按「底色 / 文字 / 边线」分别换算成深色等配色，整段换掉，所以以后改样式不用写两遍。
@@ -1117,9 +1135,9 @@ header.top.miniRow .mini{top:auto!important}
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="91f3275fcdcc";window.__VERT__="12-16 01:52";</script></head><body>
+</script><script>window.__VER__="00ecbca46623";window.__VERT__="12-16 11:04";</script></head><body>
 <div class="wrap">
-<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
+<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1><span class="h1T">私人定制行程报价</span><button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
 <div class="bar" data-pg="1">
   <i class="secno" data-no="A"></i><b class="barT">路线和天数</b><div class="isle islW" id="isle" data-no="1"></div>
   <span class="tplbox tpW" id="tplBox" data-no="2"></span>
@@ -2353,6 +2371,7 @@ function pgFor(el) { const sec = el && el.closest && el.closest('.wrap>[data-pg]
   Element.prototype.scrollIntoView = function (...a) { pgFor(this); return siv.apply(this, a); };
   HTMLElement.prototype.focus = function (...a) { pgFor(this); return fo.apply(this, a); }; }
 function miniFit() { const h = document.querySelector('header.top'), m = h && h.querySelector('.mini'), t = h && h.querySelector('h1'); if (!m || !t) return; h.classList.remove('miniRow');
+  if (matchMedia('(max-width:700px)').matches) return;
   if (getComputedStyle(m).position !== 'absolute') return; const ml = m.getBoundingClientRect().left, br = Math.max(...[...t.children].filter(e => e.offsetParent).map(e => e.getBoundingClientRect().right), 0);
   if (br > ml - 8) h.classList.add('miniRow'); }
 function pgStick() { miniFit(); const h = document.querySelector('header.top'), n = document.getElementById('pgs'); if (!h || !n) return;
@@ -2475,10 +2494,10 @@ function guestText(internal) {
 // 司导版本：行程、时间、活动、住宿地址、司导房（类型 + 酒店地址），不含任何价格
 const HW = { app: '（帮客人约 Didi/Uber）', self: '（客人自理）' };
 function drFl(k) { const x = xf(k), h = xfH(k);
-    if (xfCn(k)) return '✈ ' + xfLine(k).replace(/ · [^·]*$/, '') + (HW[h] || '');
+    if (xfCn(k)) return '✈ ' + xfLine0(k).replace(/ · [^·]*$/, '') + (HW[h] || '') + xfRm(k);
     const ap = x.ap || (pname(xfCity(k)) ? pname(xfCity(k)) + '机场' : ''), d = xfDate(k);
     const miss = [x.fl ? '' : '航班号', x.tm ? '' : (k === 'pk' ? '落地时间' : '起飞时间')].filter(Boolean);
-    return `✈ ${k === 'pk' ? '接机' : '送机'} ${d ? fmtD(d) : '日期待定'}${x.tm ? ' ' + x.tm + (k === 'pk' ? ' 落地' : ' 起飞') : ''}${ap ? ' · ' + ap : ''}${x.fl ? ' · ' + x.fl : ''}${HW[h] || ''}${miss.length ? `　⚠ ${miss.join('、')}待补` : ''}`; }
+    return `✈ ${k === 'pk' ? '接机' : '送机'} ${d ? fmtD(d) : '日期待定'}${x.tm ? ' ' + x.tm + (k === 'pk' ? ' 落地' : ' 起飞') : ''}${ap ? ' · ' + ap : ''}${x.fl ? ' · ' + x.fl : ''}${HW[h] || ''}${xfRm(k)}${miss.length ? `　⚠ ${miss.join('、')}待补` : ''}`; }
 function driverText() {
   // 司导版：只放司导要用的重点——接送机、每天去哪、几点做什么、住哪、司导住哪；不含价格和介绍文字
   const g = S.g, L = [], di = dateInfo(), n = S.days.length;
@@ -3742,7 +3761,10 @@ function xfWhenText(k) { const x = xf(k), d = xfDate(k);
   const w = k === 'pk' ? (x.when === 'early' ? '提前落地，D1 之前' : '落地当天，接机后开始行程')
     : (x.when === 'next' ? '行程结束后第二天' : x.when === 'other' ? '另定日期' : '行程结束当天');
   return (d ? fmtDY(d) + '（' + w + '）' : w); }
-function xfLine(k, internal) { const x = xf(k);
+// 接送机备注（2026-12-16）：xf(k).rm，跟在接送机那一行后面（行程、报价、司导版都带）
+const xfRm = k => { const r = (xf(k).rm || '').trim().replace(/\s*\n\s*/g, '；'); return r ? ' · 备注：' + r : ''; };
+function xfLine(k, internal) { const l = xfLine0(k, internal); return l ? l + xfRm(k) : l; }
+function xfLine0(k, internal) { const x = xf(k);
   const h = { inc: '包含在包车内', free: '我们安排（免费）', paid: `我们安排（收费${internal || showOn('br') ? ' ' + money(xferFee(k)) : ''}）`,
     app: `协助预约 Didi / Uber（车费客人自付${num(x.est) ? '，约 NZ$' + num(x.est) : ''}）`, self: '客人自理' }[xfH(k)];
   const ap = x.ap || (pname(xfCity(k)) ? pname(xfCity(k)) + '机场' : '');
@@ -3777,7 +3799,8 @@ function renderXfer() { setTimeout(gAllLbl); const box = $('#xfer'); if (!box) r
         ${hw === 'paid' ? `<input data-xf="fee" type="number" min="0" inputmode="decimal" value="${esc(x.fee ?? '')}" placeholder="${'标准 ' + xfSuggest(k)}" title="按车型：5座80 / 7座100 / 12座150 / 17座220，北岛 120 起，多辆车相乘" aria-label="接送费 NZ$">` : ''}
         ${hw === 'app' ? `<input data-xf="est" type="number" min="0" inputmode="decimal" value="${esc(x.est || '')}" placeholder="预估车费" aria-label="预估车费 NZ$（客人自付）">` : ''}</div>
       ${cn && !pk ? irow : ''}
-      <div class="xr3"><label class="xck"><input type="checkbox" data-xcn${cn ? ' checked' : ''}> ${pk ? '入境后转国内航班' : '先坐国内航班，再转国际航班出境'}</label>${hw === 'inc' && !/ · /.test(note) ? '' : `<p class="note">${note.replace(/^(D1 当天接机|最后一天当天送机)，包含在包车里，不另收费 · /, '')}</p>`}</div></div>`; };
+      <div class="xr3"><label class="xck"><input type="checkbox" data-xcn${cn ? ' checked' : ''}> ${pk ? '入境后转国内航班' : '先坐国内航班，再转国际航班出境'}</label>${hw === 'inc' && !/ · /.test(note) ? '' : `<p class="note">${note.replace(/^(D1 当天接机|最后一天当天送机)，包含在包车里，不另收费 · /, '')}</p>`}</div>
+      <textarea class="xrm" data-xf="rm" rows="1" placeholder="${pk ? '接机备注，如 举牌、行李多、带儿童座椅' : '送机备注，如 提前 3 小时到机场、退税'}" aria-label="${pk ? '接机' : '送机'}备注">${esc(x.rm || '')}</textarea></div>`; };
   const mid = xCrossDays().map(([d, i]) => { const x = d.x = d.x || { by: 'fly' }, fe = x.by === 'ferry';
     return `<div class="xb xm" data-xd="${i}"><div class="xr1"><h3>${fe ? '⛴ 跨岛渡轮' : '✈ 跨岛航班'}</h3><span class="hint">D${i + 1} ${esc(pname(d.from))} → ${esc(pname(d.to))}</span></div>
       <div class="xr2"><input data-xx="no" value="${esc(x.no || '')}" placeholder="${fe ? '船班，如 Interislander' : '国内航班号，如 NZ615'}" autocapitalize="characters" aria-label="跨岛航班号">
