@@ -951,6 +951,11 @@ html body #days .day .sec .aline:not(.ac){position:relative;grid-template-column
 }
 @media (max-width:380px){header.top h1{font-size:15px!important;flex-wrap:nowrap!important;gap:5px!important}header.top h1 .h1L{padding-left:8px!important;padding-right:8px!important;margin-left:0!important;font-size:12px!important}}
 @media (max-width:360px){.tot .in{gap:0 9px}.tot b{font-size:15.5px}}
+
+/* 左右滑动切换目录 */
+html,body{overscroll-behavior-x:none}
+@keyframes swL{from{opacity:.35;transform:translateX(28px)}to{opacity:1;transform:none}}@keyframes swR{from{opacity:.35;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.wrap.swL>[data-pg]:not(#pvDock){animation:swL .25s ease-out}.wrap.swR>[data-pg]:not(#pvDock){animation:swR .25s ease-out}
 </style><script>
 // 页面配色（只影响这台设备的屏幕显示；发给客人的图片、PDF、打印一律还是白底）
 // 做法：样式表里只写一套浅色，这里按「底色 / 文字 / 边线」分别换算成深色等配色，整段换掉，所以以后改样式不用写两遍。
@@ -2185,6 +2190,22 @@ document.addEventListener('click', e => { const ob = e.target.closest('#qtPvB');
   if (e.target.closest('#qtDX') || e.target.id === 'qtDlg') document.getElementById('qtDlg').close(); });
 function setPg(p, top = true) { const was = PG; PG = String(p); if (PG === '6') { qtMap = null; renderGive(); } if (PG === '9') setTimeout(tkRender);  localStorage.setItem('nzq-pg', PG); document.body.dataset.p = PG;
   document.querySelectorAll('#pgs [data-p], #coBtn').forEach(b => b.classList.toggle('on', b.dataset.p === PG)); if (top) window.scrollTo(0, 0); setTimeout(() => window.dispatchEvent(new Event('resize'))); }
+// ---- 左右滑动切换目录（2026-12-16）：手机手指左右划、电脑触控板两指左右划，切到上 / 下一个目录；在输入框、可横向滚动的表格、右边实时预览、弹窗里不触发 ----
+{ const order = () => [...document.querySelectorAll('#pgs [data-p]')].map(b => b.dataset.p);
+  const skip = t => !t.closest || !t.closest('.wrap') || t.closest('#pvDock, #pv, dialog, input, textarea, select, [contenteditable], .leaflet-container, canvas, .moreM');
+  const canX = (t, d) => { for (let e = t; e && e !== document.body; e = e.parentElement) { if (e.scrollWidth > e.clientWidth + 2) { const ox = getComputedStyle(e).overflowX; if ((ox === 'auto' || ox === 'scroll') && (d > 0 ? e.scrollLeft + e.clientWidth < e.scrollWidth - 1 : e.scrollLeft > 0)) return true; } } return false; };
+  let lock = 0;
+  const go = d => { if (document.querySelector('dialog[open]') || Date.now() < lock) return; const o = order(), i = o.indexOf(PG); if (i < 0) return; const j = i + d; if (j < 0 || j >= o.length) { toast(d > 0 ? '已经是最后一个目录' : '已经是第一个目录'); lock = Date.now() + 700; return; }
+    lock = Date.now() + 700; setPg(o[j]); const b = document.querySelector(`#pgs [data-p="${o[j]}"]`); b && b.scrollIntoView && b.scrollIntoView({ block: 'nearest', inline: 'center' });
+    const w = document.querySelector('.wrap'); w.classList.remove('swL', 'swR'); void w.offsetWidth; w.classList.add(d > 0 ? 'swL' : 'swR'); setTimeout(() => w.classList.remove('swL', 'swR'), 300); };
+  let sx = 0, sy = 0, st = 0, ok = false;
+  document.addEventListener('touchstart', e => { const t = e.touches[0]; ok = e.touches.length === 1 && !skip(e.target); sx = t.clientX; sy = t.clientY; st = Date.now(); window.__swT = e.target; }, { passive: true });
+  document.addEventListener('touchend', e => { if (!ok) return; ok = false; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && Date.now() - st < 700 && !canX(window.__swT, -dx) && !(getSelection() + '')) go(dx < 0 ? 1 : -1); }, { passive: true });
+  let acc = 0, wt = 0, used = false;
+  document.addEventListener('wheel', e => { if (e.ctrlKey || skip(e.target)) return; const now = Date.now(); if (now - wt > 250) { acc = 0; used = false; } wt = now;
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.5 || used) { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) acc = 0; return; }
+    if (canX(e.target, e.deltaX)) { acc = 0; return; } e.preventDefault(); acc += e.deltaX; if (Math.abs(acc) > 140) { used = true; go(acc > 0 ? 1 : -1); acc = 0; } }, { passive: false }); }
 function pgFor(el) { const sec = el && el.closest && el.closest('.wrap>[data-pg]'); if (sec && !sec.dataset.pg.split(' ').includes(PG)) setPg(sec.dataset.pg.split(' ')[0], false); }
 { const siv = Element.prototype.scrollIntoView, fo = HTMLElement.prototype.focus;
   Element.prototype.scrollIntoView = function (...a) { pgFor(this); return siv.apply(this, a); };
