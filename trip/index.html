@@ -960,7 +960,7 @@ html,body{overscroll-behavior-x:none}
 body[data-p="3"]:has(#routeEd[hidden]) #dayNav{top:calc(var(--pgH,48px) + 4px);margin-top:8px!important;border-radius:10px!important}
 .wrap.swR>[data-pg]:not(#pvDock){animation:swR .25s ease-out}
 
-/* 新版本提醒（2026-12-16）：顶上「检查更新」按钮；有新版本时变橙色，底部黑条上方出现提示条 */
+/* 新版本提醒（2026-12-16）：顶上「版本更新」按钮；有新版本时变橙色，底部黑条上方出现提示条 */
 header.top .mini #updBtn.new{background:#f59e0b;border-color:#f59e0b;color:#1f1300;font-weight:700;animation:updP 2s ease-in-out 3}
 @keyframes updP{50%{box-shadow:0 0 0 4px rgba(245,158,11,.35)}}
 .tot #clrAll+#tSave{margin-left:8px}
@@ -1004,6 +1004,44 @@ html body header.top .mini #updBtn.new{background-color:#f59e0b;border-color:#f5
 }
 @media (max-width:420px){html body header.top .mini #pvBtn .clrT{display:none}}
 @media (max-width:1099px){html body header.top .mini>#layS{display:none}}
+
+/* 公司信息排版（2026-12-16）：每部分一张卡片；编号圆点 + 标题 + 收起时的摘要 + 已填/未填 + 箭头；两列对齐；上传按钮统一 */
+#cisec .ciHint{margin:0 0 12px;font-size:12.5px;line-height:1.55}
+#cisec .cib{border:1px solid var(--line);border-top:1px solid var(--line);border-radius:12px;background:#f6fafb;padding:0;margin:0 0 10px;overflow:hidden}
+#cisec .cih{gap:10px;padding:11px 14px;min-height:46px}
+#cisec .cih:hover{background:#eef5f6}
+#cisec .cin{flex:none;width:22px;height:22px;border-radius:50%;background:var(--b);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+#cisec .cih b{font-size:14.5px}
+#cisec .cih .gss{text-align:right}
+#cisec .cist{flex:none;margin-left:auto;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#e5eaec;color:#5b6e76}
+#cisec .cist.ok{background:#dcf3e3;color:#1f7a3a}
+#cisec .cih .sf{flex:none;font-size:12px;width:18px;color:var(--mute)}
+#cisec .cibd{padding:2px 14px 14px;border-top:1px solid var(--line);background:#fff}
+#cisec .ciw{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 16px;margin-top:12px}
+#cisec .cif{display:flex;flex-direction:column;min-width:0}
+#cisec .cif label:not(.ciU){display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:5px}
+#cisec .cinote{font-size:11.5px;font-weight:400;color:var(--mute)}
+#cisec .cif input,#cisec .cif textarea{width:100%;box-sizing:border-box;border-radius:8px}
+#cisec .cif textarea{min-height:84px;resize:vertical}
+#cisec .cil{gap:14px;margin-top:12px;flex-wrap:wrap}
+#cisec .cila{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#cisec .ciP{min-width:130px;height:64px;border-radius:10px}
+#cisec .ciP img{max-height:54px}
+#cisec .ciU,#cisec .cqf .sm{display:inline-flex!important;align-items:center;justify-content:center;height:32px;min-height:32px;padding:0 14px;border-radius:8px;font-size:12.5px!important;font-weight:600;box-sizing:border-box;cursor:pointer;margin:0!important}
+#cisec .ciU{border:1px solid var(--b);color:var(--b)!important;background:#fff}
+#cisec .ciU:hover{background:#e7f4f5}
+#cisec .ciQ:empty{display:none}
+#cisec .ciQ{margin:0 0 8px}
+#cisec .cif>.ciU{align-self:flex-start}
+#cisec .ciTile{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;background:#f9fbfc}
+#cisec .cib[data-cb="5"] .ciTile{margin-top:4px}
+#cisec .cqf{gap:8px}
+#cisec .cqn{font-size:12.5px;margin-right:2px}
+#cisec .cqn.m{color:var(--mute)}
+#cisec .cibd>.hint{margin:12px 0 8px;font-size:12.5px;line-height:1.55}
+#cisec .ctk{margin-top:10px}
+#cisec .ciSave{border-top:0;margin-top:4px;padding-top:4px}
+@media(max-width:640px){#cisec .cih{padding:10px 12px}#cisec .cih .gss{display:none}#cisec .cibd{padding:2px 12px 12px}#cisec .ciw{grid-template-columns:1fr}#cisec .cib[data-cb="3"] .cif:nth-child(3){order:2}}
 </style><script>
 // 页面配色（只影响这台设备的屏幕显示；发给客人的图片、PDF、打印一律还是白底）
 // 做法：样式表里只写一套浅色，这里按「底色 / 文字 / 边线」分别换算成深色等配色，整段换掉，所以以后改样式不用写两遍。
@@ -1070,9 +1108,9 @@ html body header.top .mini #updBtn.new{background-color:#f59e0b;border-color:#f5
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="8379433ae188";window.__VERT__="12-16 01:36";</script></head><body>
+</script><script>window.__VER__="11494af6629c";window.__VERT__="12-16 01:45";</script></head><body>
 <div class="wrap">
-<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="检查更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">检查更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
+<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
 <div class="bar" data-pg="1">
   <i class="secno" data-no="A"></i><b class="barT">路线和天数</b><div class="isle islW" id="isle" data-no="1"></div>
   <span class="tplbox tpW" id="tplBox" data-no="2"></span>
@@ -1195,21 +1233,23 @@ html body header.top .mini #updBtn.new{background-color:#f59e0b;border-color:#f5
       <p class="qcalc" id="qCalc"></p></div>
 </section>
 <section class="card" id="cisec" data-pg="7" aria-label="公司信息"><h2>🏢 公司信息</h2>
-  <p class="hint">存在这台设备，所有订单共用（公司资质印在正式报价单上）。名称和 Logo 印在三个版本图片的抬头；名称、信息印在客人版最下面；付款信息要在「客人版本」里点「付款信息」才会给客人看。</p>
-  <div class="cib" data-cb="1"><div class="cih"><button class="sf" type="button" aria-label="收起或展开">▾</button><b>1　我司名称及信息</b><span class="gss"></span></div><div class="cibd"><div class="ciw"><div class="cif"><label for="ci_n">我司名称</label><input id="ci_n" data-ci="n" placeholder="例如 新西兰某某旅行"></div>
-    <div class="cif"><label for="ci_i">公司信息（地址、电话、邮箱、网站等）</label><textarea id="ci_i" data-ci="info" rows="3"></textarea></div></div></div></div>
-  <div class="cib" data-cb="2"><div class="cih"><button class="sf" type="button" aria-label="收起或展开">▾</button><b>2　公司 Logo</b><span class="gss"></span></div><div class="cibd"><div class="cil"><span class="ciP" id="ciP">还没上传</span><label class="sm ciU">上传 Logo<input type="file" id="ci_f" accept="image/*" hidden></label><button class="sm" id="ci_x" hidden>删除</button></div></div></div>
-  <div class="cib" data-cb="3"><div class="cih"><button class="sf" type="button" aria-label="收起或展开">▾</button><b>3　付款信息</b><span class="gss"></span></div><div class="cibd"><div class="ciw">
-    <div class="cif"><label for="ci_cn">① 国内账户信息（户名、开户行、账号）</label><textarea id="ci_cn" data-ci="cn" rows="3"></textarea></div>
-    <div class="cif"><label for="ci_nz">② NZ 账户信息（户名、银行、账号）</label><textarea id="ci_nz" data-ci="nz" rows="3"></textarea><label for="ci_sw" style="margin-top:6px">SWIFT CODE</label><input id="ci_sw" data-ci="swift" placeholder="例如 ANZBNZ22" style="text-transform:uppercase"></div></div>
-    <div class="cif" style="margin-top:8px"><label>③ 二维码付款（微信、支付宝等，可以放几张）</label><div class="ciQ" id="ciQ"></div><label class="sm ciU">＋ 上传二维码<input type="file" id="ci_q" accept="image/*" hidden></label></div></div></div>
-  <div class="cib" data-cb="4"><div class="cih"><button class="sf" type="button" aria-label="收起或展开">▾</button><b>4　公司资质</b><span class="gss"></span></div><div class="cibd"><div class="ciw">
-    <div class="cif"><label>① 营业执照</label><div class="cqf" data-qf="biz"></div></div>
-    <div class="cif"><label>② PLS</label><div class="cqf" data-qf="pls"></div></div></div>
+  <p class="hint ciHint">存在这台设备，所有订单共用。名称和 Logo 印在报价图片抬头，公司信息印在客人版最下面；付款信息要在「客人版本」里点「付款信息」才给客人看。</p>
+  <div class="cib" data-cb="1"><div class="cih"><span class="cin">1</span><b>我司名称及信息</b><span class="gss"></span><span class="cist"></span><button class="sf" type="button" aria-label="收起或展开">▾</button></div><div class="cibd"><div class="ciw">
+    <div class="cif"><label for="ci_n">我司名称</label><input id="ci_n" data-ci="n" placeholder="例如 新西兰某某旅行"></div>
+    <div class="cif"><label for="ci_i">公司信息</label><textarea id="ci_i" data-ci="info" rows="3" placeholder="地址、电话、邮箱、网站等，一行一项"></textarea></div></div></div></div>
+  <div class="cib" data-cb="2"><div class="cih"><span class="cin">2</span><b>公司 Logo</b><span class="gss"></span><span class="cist"></span><button class="sf" type="button" aria-label="收起或展开">▾</button></div><div class="cibd"><div class="cil"><span class="ciP" id="ciP">还没上传</span><div class="cila"><label class="sm ciU">上传 Logo<input type="file" id="ci_f" accept="image/*" hidden></label><button class="sm" id="ci_x" hidden>删除</button><span class="cinote">建议透明底 PNG，横版效果最好</span></div></div></div></div>
+  <div class="cib" data-cb="3"><div class="cih"><span class="cin">3</span><b>付款信息</b><span class="gss"></span><span class="cist"></span><button class="sf" type="button" aria-label="收起或展开">▾</button></div><div class="cibd"><div class="ciw">
+    <div class="cif"><label for="ci_cn">国内账户</label><textarea id="ci_cn" data-ci="cn" rows="3" placeholder="户名、开户行、账号"></textarea></div>
+    <div class="cif"><label for="ci_nz">NZ 账户</label><textarea id="ci_nz" data-ci="nz" rows="3" placeholder="户名、银行、账号"></textarea></div>
+    <div class="cif"><label>二维码付款<span class="cinote">微信、支付宝等，可以放几张</span></label><div class="ciQ" id="ciQ"></div><label class="sm ciU">＋ 上传二维码<input type="file" id="ci_q" accept="image/*" hidden></label></div>
+    <div class="cif"><label for="ci_sw">SWIFT CODE<span class="cinote">NZ 账户收国际汇款用</span></label><input id="ci_sw" data-ci="swift" placeholder="例如 ANZBNZ22" style="text-transform:uppercase"></div></div></div></div>
+  <div class="cib" data-cb="4"><div class="cih"><span class="cin">4</span><b>公司资质</b><span class="gss"></span><span class="cist"></span><button class="sf" type="button" aria-label="收起或展开">▾</button></div><div class="cibd"><div class="ciw">
+    <div class="cif ciTile"><label>营业执照</label><div class="cqf" data-qf="biz"></div></div>
+    <div class="cif ciTile"><label>PLS</label><div class="cqf" data-qf="pls"></div></div></div>
     <input type="file" id="ci_qf" accept="image/*,application/pdf" hidden></div></div>
-  <div class="cib" data-cb="5"><div class="cih"><button class="sf" type="button" aria-label="收起或展开">▾</button><b>5　合同模板</b><span class="gss"></span></div><div class="cibd">
-    <p class="hint">上传 Word 合同（.docx）。合同里写上【客人名单】【主要联系人】【合计纽币】这样的标记，生成合同时自动换成这单的内容。到「⑦ 报价单设置」点「📝 生成合同」。</p>
-    <div class="cqf" data-qf="ct"></div>
+  <div class="cib" data-cb="5"><div class="cih"><span class="cin">5</span><b>合同模板</b><span class="gss"></span><span class="cist"></span><button class="sf" type="button" aria-label="收起或展开">▾</button></div><div class="cibd">
+    <p class="hint">上传 Word 合同（.docx），合同里写【客人名单】【主要联系人】【合计纽币】这样的标记，生成时自动换成这单的内容。在「⑦ 报价单设置」点「生成合同」。</p>
+    <div class="cif ciTile"><label>Word 合同</label><div class="cqf" data-qf="ct"></div></div>
     <details class="ctk"><summary>可以用的标记（点开看，点一下复制）</summary><div id="ctKeys"></div></details>
     <input type="file" id="ci_ct" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></div></div>
   <div class="ciSave"><button class="pri" id="ciSaveB" type="button">💾 保存公司信息</button><span class="hint" id="ciSaved">填写时也会自动保存在这台设备</span></div>
@@ -1606,7 +1646,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-clr]
   openDlg(`清除「${c[0]}」？`, c[1] + '按错了可以点「↶ 返回」找回。', '', () => { c[2](); renderAll(); renderRouteEd(); save(); toast(`「${c[0]}」已清除`); }, false); }, true);
 $('#clrAll').onclick = () => openDlg('重新填写？', '页面上所有内容都会清空，重新开始一张空白单。' + (hasContent(S) ? '\n这单会放进「🗑 回收站」，点错了可以去那里恢复。' : ''), '', () => {
   if (hasContent(S)) toBin(S); S = fresh(); rosterOpen = true; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} renderTpl(); renderAll(); renderRouteEd(); toast('已清空'); }, false);
-// ---- 新版本提醒（2026-12-16）：build.js 每次生成都写 version.json 和页面里的 __VER__；页面定时比对，不一样就提醒。点「检查更新」或「立即更新」先弹确认，确认后存好再重新载入 ----
+// ---- 新版本提醒（2026-12-16）：build.js 每次生成都写 version.json 和页面里的 __VER__；页面定时比对，不一样就提醒。点「版本更新」或「立即更新」先弹确认，确认后存好再重新载入 ----
 { const cur = window.__VER__; let nv = null, last = 0, hideFor = '';
   const fmt = j => j && j.t ? '（' + j.t + ' 发布）' : '';
   const show = () => { const b = $('#updBtn'); b.classList.add('new'); b.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg><span class="clrT">有新版本</span>'; b.title = '有新版本' + fmt(nv) + '，点这里更新';
@@ -1615,7 +1655,7 @@ $('#clrAll').onclick = () => openDlg('重新填写？', '页面上所有内容�
     try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.v && j.v !== cur) { nv = j; show(); } } } catch (e) {} return nv; };
   const go = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent((nv && nv.v) || Date.now()) + location.hash); };
   // 2026-12-16 用户：点了就直接更新，不再弹确认。没有新版本就提示「已是最新版本」
-  const ask = async () => { if (nv) { toast('正在更新…'); return go(); } toast('正在检查更新…'); await chk(true); if (nv) { toast('发现新版本，正在更新…'); return setTimeout(go, 300); } toast('已是最新版本' + (window.__VERT__ ? '（' + window.__VERT__ + ' 发布）' : '')); };
+  const ask = async () => { if (nv) { toast('正在更新…'); return go(); } toast('正在检查新版本…'); await chk(true); if (nv) { toast('发现新版本，正在更新…'); return setTimeout(go, 300); } toast('已是最新版本' + (window.__VERT__ ? '（' + window.__VERT__ + ' 发布）' : '')); };
   $('#dlg').addEventListener('close', () => { $('#dlgOk').textContent = '确定'; $('#dlgCancel').textContent = '关闭'; });
   $('#updBtn').onclick = ask; $('#updGo').onclick = ask;
   $('#updX').onclick = () => { $('#updBar').hidden = true; if (nv) hideFor = nv.v; };
@@ -2613,7 +2653,7 @@ function cifRender() { const c = coInfo(), st = cifSt(), qn = (c.qr || []).lengt
     2: c.logo ? '已上传' : '未上传', 3: [c.cn ? '国内账户 ✓' : '国内账户未填', c.nz ? 'NZ 账户 ✓' : 'NZ 账户未填', c.swift ? 'SWIFT ' + c.swift : '', qn ? `二维码 ${qn} 张` : '二维码未传'].filter(Boolean).join(' · '), 4: Object.keys(QF).map(k => QF[k] + (QFH[k] ? ' ✓' : ' 未传')).join(' · '), 5: QFH.ct ? '已上传' : '未上传' };
   const has = { 1: !!(c.n || c.info), 2: !!c.logo, 3: !!(c.cn || c.nz || c.swift || qn), 4: Object.keys(QF).some(k => QFH[k]), 5: !!QFH.ct };
   document.querySelectorAll('#cisec .cib[data-cb]').forEach(el => { const k = el.dataset.cb, f = st[k] ?? has[k];
-    el.classList.toggle('sfd', !!f); el.querySelector('.sf').textContent = f ? '▸' : '▾'; el.querySelector('.gss').textContent = f ? sum[k] : ''; }); }
+    el.classList.toggle('sfd', !!f); el.querySelector('.sf').textContent = f ? '▸' : '▾'; el.querySelector('.gss').textContent = f && has[k] ? sum[k] : ''; const t = el.querySelector('.cist'); if (t) { t.textContent = has[k] ? '已填' : '未填'; t.classList.toggle('ok', !!has[k]); } }); }
 document.addEventListener('click', e => { const h = e.target.closest('#cisec .cih'); if (!h) return; e.stopPropagation(); const el = h.parentElement, k = el.dataset.cb, st = cifSt();
   st[k] = !el.classList.contains('sfd'); localStorage.setItem('nzq-cif', JSON.stringify(st)); cifRender(); }, true);
 setTimeout(cifRender);
