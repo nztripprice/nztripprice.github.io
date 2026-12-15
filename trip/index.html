@@ -981,8 +981,6 @@ header.top{top:env(safe-area-inset-top,0px)!important}
 html{scroll-padding-top:calc(var(--pgH,48px) + env(safe-area-inset-top,0px) + 8px)}
 #satProbe{position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none}
 /* 跟手滑动 */
-.wrap.swDrag>[data-pg]:not(#pvDock),.wrap.swAnim>[data-pg]:not(#pvDock){transform:translate3d(var(--swx,0px),0,0);will-change:transform}
-.wrap.swAnim>[data-pg]:not(#pvDock){transition:transform .2s cubic-bezier(.2,.7,.3,1),opacity .2s}
 </style><script>
 // 页面配色（只影响这台设备的屏幕显示；发给客人的图片、PDF、打印一律还是白底）
 // 做法：样式表里只写一套浅色，这里按「底色 / 文字 / 边线」分别换算成深色等配色，整段换掉，所以以后改样式不用写两遍。
@@ -1048,7 +1046,7 @@ html{scroll-padding-top:calc(var(--pgH,48px) + env(safe-area-inset-top,0px) + 8p
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="495733793abf";window.__VERT__="12-16 01:24";</script></head><body>
+</script><script>window.__VER__="3c36053c9e2a";window.__VERT__="12-16 01:30";</script></head><body>
 <div class="wrap">
 <header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">▭ 居中</option><option value="s4">◧ 分屏 · 预览 40%</option><option value="w">⬌ 铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里">👀 行程预览</button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="检查更新">⟳<span class="clrT"> 检查更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质">🏢 公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
 <div class="bar" data-pg="1">
@@ -2244,33 +2242,37 @@ function setPg(p, top = true) { const was = PG; PG = String(p); if (PG === '6') 
     lock = Date.now() + 700; setPg(o[j]); const b = document.querySelector(`#pgs [data-p="${o[j]}"]`); b && b.scrollIntoView && b.scrollIntoView({ block: 'nearest', inline: 'center' });
     const w = document.querySelector('.wrap'); w.classList.remove('swL', 'swR'); void w.offsetWidth; w.classList.add(d > 0 ? 'swL' : 'swR'); setTimeout(() => w.classList.remove('swL', 'swR'), 300); };
   // 手机：手指按住左右拖，页面跟着手走；松手过了 1/4 屏或甩得快就翻页，不然弹回。上下滚动照常
-  const W = () => document.querySelector('.wrap'); let sx = 0, sy = 0, st = 0, ok = false, mode = '', dx = 0, raf = 0, tgt = null;
-  const setX = x => { dx = x; if (!raf) raf = requestAnimationFrame(() => { raf = 0; W().style.setProperty('--swx', dx + 'px'); }); };
-  const endAnim = (x, ms, cb) => { const w = W(); w.classList.remove('swDrag'); w.classList.add('swAnim'); requestAnimationFrame(() => { w.style.setProperty('--swx', x + 'px'); setTimeout(cb, ms); }); };
-  const clear = () => { const w = W(); w.classList.remove('swDrag', 'swAnim'); w.style.removeProperty('--swx'); };
-  document.addEventListener('touchstart', e => { const t = e.touches[0]; ok = e.touches.length === 1 && !skip(e.target) && !document.querySelector('dialog[open]') && Date.now() >= lock; mode = ''; sx = t.clientX; sy = t.clientY; st = Date.now(); tgt = e.target; }, { passive: true });
+  // 2026-12-16 第三版（用户：不跟手、票夹以后整页乱滑）：只移动当前页的几块卡片（直接写 transform，不再改整页的变量，省掉每一帧重算整页样式）；
+  // 方向判定更严：手指先动 12px，横向要比竖向大 2 倍才算左右划，免得上下滚、点按钮时页面跟着横移
+  const W = () => document.querySelector('.wrap'); let sx = 0, sy = 0, st = 0, ok = false, mode = '', dx = 0, raf = 0, tgt = null, els = [], drag = false;
+  const grab = () => { els = [...W().children].filter(e => e.matches('[data-pg]') && e.offsetParent !== null); els.forEach(e => { e.style.transition = 'none'; e.style.willChange = 'transform'; }); drag = true; };
+  const paint = x => { for (const e of els) e.style.transform = x ? `translate3d(${x}px,0,0)` : ''; };
+  const setX = x => { dx = x; if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(dx); }); };
+  const endAnim = (x, ms, cb) => { cancelAnimationFrame(raf); raf = 0; for (const e of els) e.style.transition = `transform ${ms}ms cubic-bezier(.2,.7,.3,1)`; requestAnimationFrame(() => { paint(x); setTimeout(cb, ms); }); };
+  const clear = () => { for (const e of els) { e.style.transform = ''; e.style.transition = ''; e.style.willChange = ''; } els = []; drag = false; };
+  document.addEventListener('touchstart', e => { const t = e.touches[0]; ok = e.touches.length === 1 && !drag && !skip(e.target) && !document.querySelector('dialog[open]') && Date.now() >= lock; mode = ''; sx = t.clientX; sy = t.clientY; st = Date.now(); tgt = e.target; }, { passive: true });
   document.addEventListener('touchmove', e => { if (!ok) return; if (e.touches.length !== 1) { ok = false; if (mode === 'x') endAnim(0, 200, clear); return; }
     const t = e.touches[0], mx = t.clientX - sx, my = t.clientY - sy;
-    if (!mode) { if (Math.abs(mx) < 8 && Math.abs(my) < 8) return; if (Math.abs(mx) > Math.abs(my) * 1.2 && !canX(tgt, -mx) && !(getSelection() + '')) { mode = 'x'; W().classList.add('swDrag'); } else { mode = 'y'; ok = false; return; } }
-    e.preventDefault(); const o = order(), i = o.indexOf(PG), edge = (mx < 0 && i >= o.length - 1) || (mx > 0 && i <= 0); setX(edge ? mx * .25 : mx); }, { passive: false });
+    if (!mode) { if (Math.hypot(mx, my) < 12) return;
+      if (Math.abs(mx) > Math.abs(my) * 2 && e.cancelable && !canX(tgt, -mx) && !(getSelection() + '')) { mode = 'x'; grab(); sx = t.clientX - Math.sign(mx) * 2; st = Date.now(); } else { mode = 'y'; ok = false; return; } }
+    e.preventDefault(); const m = t.clientX - sx, o = order(), i = o.indexOf(PG), edge = (m < 0 && i >= o.length - 1) || (m > 0 && i <= 0); setX(edge ? m * .25 : m); }, { passive: false });
   // 翻页动画（手机手指、电脑触控板共用）：当前页滑出，新页从另一边滑进
   const flip = (d, vw) => { const o = order(), j = o.indexOf(PG) + d; lock = Date.now() + 450;
-    endAnim(-d * vw, 170, () => { const w = W(); w.classList.remove('swAnim'); w.style.setProperty('--swx', d * vw * .35 + 'px'); w.classList.add('swDrag'); setPg(o[j]);
-      const b = document.querySelector(`#pgs [data-p="${o[j]}"]`); b && b.scrollIntoView && b.scrollIntoView({ block: 'nearest', inline: 'center' });
-      requestAnimationFrame(() => endAnim(0, 220, clear)); }); };
+    endAnim(-d * vw, 160, () => { clear(); setPg(o[j]); const b = document.querySelector(`#pgs [data-p="${o[j]}"]`); b && b.scrollIntoView && b.scrollIntoView({ block: 'nearest', inline: 'center' });
+      grab(); paint(d * vw * .3); void W().offsetWidth; endAnim(0, 220, clear); }); };
   const tEnd = () => { if (!ok || mode !== 'x') { ok = false; return; } ok = false; const vw = innerWidth, v = dx / Math.max(1, Date.now() - st), o = order(), i = o.indexOf(PG);
-    const d = (dx < -vw / 4 || (v < -.5 && dx < -40)) ? 1 : (dx > vw / 4 || (v > .5 && dx > 40)) ? -1 : 0, j = i + d;
+    const d = (dx < -vw / 4 || (v < -.45 && dx < -36)) ? 1 : (dx > vw / 4 || (v > .45 && dx > 36)) ? -1 : 0, j = i + d;
     if (!d || j < 0 || j >= o.length) { if (d) toast(d > 0 ? '已经是最后一个目录' : '已经是第一个目录'); return endAnim(0, 200, clear); }
     flip(d, vw); };
   document.addEventListener('touchend', tEnd, { passive: true }); document.addEventListener('touchcancel', () => { if (mode === 'x') endAnim(0, 200, clear); ok = false; }, { passive: true });
-  // 电脑触控板（2026-12-16 改成跟手）：两指左右划页面跟着走；划过约 1/5 宽就翻页，没划够松开弹回。同一下手势只翻一页
+  // 电脑触控板：两指左右划页面跟着走；划过约 1/5 宽就翻页，没划够松开弹回。同一下手势只翻一页
   let acc = 0, wt = 0, used = false, wEnd = 0;
   document.addEventListener('wheel', e => { if (e.ctrlKey || skip(e.target)) return; const now = Date.now(); if (now - wt > 300) { acc = 0; used = false; } wt = now;
     if (used) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); return; }
-    if (!acc && (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2 || canX(e.target, e.deltaX) || document.querySelector('dialog[open]') || now < lock)) return;
+    if (!acc && (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.5 || canX(e.target, e.deltaX) || document.querySelector('dialog[open]') || now < lock || drag)) return;
     e.preventDefault(); acc += e.deltaX; if (!acc) return;
     const w = W(), vw = Math.min(w.clientWidth || innerWidth, innerWidth), o = order(), d = acc > 0 ? 1 : -1, j = o.indexOf(PG) + d, edge = j < 0 || j >= o.length;
-    if (!w.classList.contains('swDrag')) { w.classList.remove('swAnim'); w.classList.add('swDrag'); } setX(edge ? -acc * .25 : -acc);
+    if (!drag) grab(); setX(edge ? -acc * .25 : -acc);
     clearTimeout(wEnd);
     if (Math.abs(acc) > vw * .2) { used = true; if (edge) { toast(d > 0 ? '已经是最后一个目录' : '已经是第一个目录'); endAnim(0, 200, clear); } else flip(d, vw); return; }
     wEnd = setTimeout(() => { if (!used && acc) endAnim(0, 200, clear); acc = 0; }, 140); }, { passive: false }); }
