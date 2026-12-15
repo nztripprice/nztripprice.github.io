@@ -959,6 +959,19 @@ html,body{overscroll-behavior-x:none}
 /* 还没选路线（路线条隐藏）时，「每天进度」不贴在顶部栏下面，留缝、圆角，免得顶边被盖住 */
 body[data-p="3"]:has(#routeEd[hidden]) #dayNav{top:calc(var(--pgH,48px) + 4px);margin-top:8px!important;border-radius:10px!important}
 .wrap.swR>[data-pg]:not(#pvDock){animation:swR .25s ease-out}
+
+/* 新版本提醒（2026-12-16）：顶上「检查更新」按钮；有新版本时变橙色，底部黑条上方出现提示条 */
+header.top .mini #updBtn.new{background:#f59e0b;border-color:#f59e0b;color:#1f1300;font-weight:700;animation:updP 2s ease-in-out 3}
+@keyframes updP{50%{box-shadow:0 0 0 4px rgba(245,158,11,.35)}}
+.tot #clrAll+#tSave{margin-left:8px}
+#updBar{position:absolute;right:8px;bottom:calc(100% + 8px);z-index:950;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 20px);padding:7px 8px 7px 14px;border-radius:999px;background:#10222b;color:#fff;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid #f59e0b}
+#updBar[hidden]{display:none}
+/* 顶右工具条放不下（分屏等左边变窄）时自成一行，免得盖住「公司信息」 */
+header.top.miniRow .mini{position:static!important;justify-content:flex-end;margin:-2px -4px 6px}
+#updBar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#updBar button{flex:none;min-height:0;padding:4px 12px;border-radius:999px;font-size:12.5px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff}
+#updBar #updGo{background:#f59e0b;border-color:#f59e0b;color:#1f1300;font-weight:700}
+@media (max-width:420px){.tot .clrT{display:none}.tot #clrAll{padding:7px 9px}.tot #clrAll+#tSave{margin-left:6px}}
 </style><script>
 // 页面配色（只影响这台设备的屏幕显示；发给客人的图片、PDF、打印一律还是白底）
 // 做法：样式表里只写一套浅色，这里按「底色 / 文字 / 边线」分别换算成深色等配色，整段换掉，所以以后改样式不用写两遍。
@@ -1024,9 +1037,9 @@ body[data-p="3"]:has(#routeEd[hidden]) #dayNav{top:calc(var(--pgH,48px) + 4px);m
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script></head><body>
+</script><script>window.__VER__="1bfc6c3881c8";window.__VERT__="12-16 01:13";</script></head><body>
 <div class="wrap">
-<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">▭ 居中</option><option value="s4">◧ 分屏 · 预览 40%</option><option value="w">⬌ 铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里">👀 行程预览</button><button id="clrAll" title="清空整张单，重新开始" aria-label="重新填写">🔄<span class="clrT"> 重新填写</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质">🏢 公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
+<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">▭ 居中</option><option value="s4">◧ 分屏 · 预览 40%</option><option value="w">⬌ 铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里">👀 行程预览</button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="检查更新">⟳<span class="clrT"> 检查更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质">🏢 公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
 <div class="bar" data-pg="1">
   <i class="secno" data-no="A"></i><b class="barT">路线和天数</b><div class="isle islW" id="isle" data-no="1"></div>
   <span class="tplbox tpW" id="tplBox" data-no="2"></span>
@@ -1174,7 +1187,9 @@ body[data-p="3"]:has(#routeEd[hidden]) #dayNav{top:calc(var(--pgH,48px) + 4px);m
   <div><span>合计</span> <b id="tTot">NZ$0</b></div>
   <div><span id="tCny"></span></div>
   <div><span>人均</span> <b id="tPer">—</b></div>
+  <button id="clrAll" class="clrAll" type="button" title="清空整张单，重新开始" aria-label="重新填写">🔄<span class="clrT"> 重新填写</span></button>
   <button id="tSave" class="clrAll" title="存进「行程单」">💾 保存</button>
+</div><div id="updBar" role="status" hidden><span id="updBarT">有新版本</span><button id="updGo" type="button">立即更新</button><button id="updX" type="button">稍后</button>
   
 </div></div>
 
@@ -1558,6 +1573,23 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-clr]
   openDlg(`清除「${c[0]}」？`, c[1] + '按错了可以点「↶ 返回」找回。', '', () => { c[2](); renderAll(); renderRouteEd(); save(); toast(`「${c[0]}」已清除`); }, false); }, true);
 $('#clrAll').onclick = () => openDlg('重新填写？', '页面上所有内容都会清空，重新开始一张空白单。' + (hasContent(S) ? '\n这单会放进「🗑 回收站」，点错了可以去那里恢复。' : ''), '', () => {
   if (hasContent(S)) toBin(S); S = fresh(); rosterOpen = true; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} renderTpl(); renderAll(); renderRouteEd(); toast('已清空'); }, false);
+// ---- 新版本提醒（2026-12-16）：build.js 每次生成都写 version.json 和页面里的 __VER__；页面定时比对，不一样就提醒。点「检查更新」或「立即更新」先弹确认，确认后存好再重新载入 ----
+{ const cur = window.__VER__; let nv = null, last = 0, hideFor = '';
+  const fmt = j => j && j.t ? '（' + j.t + ' 发布）' : '';
+  const show = () => { const b = $('#updBtn'); b.classList.add('new'); b.innerHTML = '🔔<span class="clrT"> 有新版本</span>'; b.title = '有新版本' + fmt(nv) + '，点这里更新';
+    if (hideFor !== nv.v) { $('#updBarT').textContent = '有新版本' + fmt(nv); $('#updBar').hidden = false; } };
+  const chk = async force => { if (!cur || location.protocol === 'file:') return nv; if (!force && Date.now() - last < 120e3) return nv; last = Date.now();
+    try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.v && j.v !== cur) { nv = j; show(); } } } catch (e) {} return nv; };
+  const go = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent((nv && nv.v) || Date.now()) + location.hash); };
+  const ask = async () => { toast('正在检查更新…'); await chk(true); const ok = $('#dlgOk');
+    if (nv) openDlg('更新到最新版本？', '发现新版本' + fmt(nv) + '。\n更新会重新载入页面；已填写的内容自动保存在这台设备，不会丢失。', '', go, false);
+    else openDlg('已是最新版本', (window.__VERT__ ? '当前版本 ' + window.__VERT__ + ' 发布。' : '') + '\n仍可重新载入页面（已填写的内容不会丢失）。', '', go, false);
+    ok.textContent = nv ? '立即更新' : '重新载入'; $('#dlgCancel').textContent = '稍后'; };
+  $('#dlg').addEventListener('close', () => { $('#dlgOk').textContent = '确定'; $('#dlgCancel').textContent = '关闭'; });
+  $('#updBtn').onclick = ask; $('#updGo').onclick = ask;
+  $('#updX').onclick = () => { $('#updBar').hidden = true; if (nv) hideFor = nv.v; };
+  setTimeout(() => chk(true), 20e3); setInterval(() => chk(true), 10 * 60e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(false); }); addEventListener('focus', () => chk(false)); }
 // ---- 最初顺序（S.base）：每天有自己的编号 uid；第一次排好每天地点时自动记下，也可以点「📌 记住顺序」重记 ----
 const BASEF = ['from', 'to', 'via', 'drive', 'viaT'];
 const dayUid = d => d.uid || (d.uid = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
@@ -2214,7 +2246,10 @@ function pgFor(el) { const sec = el && el.closest && el.closest('.wrap>[data-pg]
 { const siv = Element.prototype.scrollIntoView, fo = HTMLElement.prototype.focus;
   Element.prototype.scrollIntoView = function (...a) { pgFor(this); return siv.apply(this, a); };
   HTMLElement.prototype.focus = function (...a) { pgFor(this); return fo.apply(this, a); }; }
-function pgStick() { const h = document.querySelector('header.top'), n = document.getElementById('pgs'); if (!h || !n) return;
+function miniFit() { const h = document.querySelector('header.top'), m = h && h.querySelector('.mini'), t = h && h.querySelector('h1'); if (!m || !t) return; h.classList.remove('miniRow');
+  if (getComputedStyle(m).position !== 'absolute') return; const ml = m.getBoundingClientRect().left, br = Math.max(...[...t.children].filter(e => e.offsetParent).map(e => e.getBoundingClientRect().right), 0);
+  if (br > ml - 8) h.classList.add('miniRow'); }
+function pgStick() { miniFit(); const h = document.querySelector('header.top'), n = document.getElementById('pgs'); if (!h || !n) return;
   const nb = n.getBoundingClientRect(), hb = h.getBoundingClientRect(), keep = hb.bottom - nb.top + 6;
   h.style.top = '0px'; document.documentElement.style.setProperty('--pgH', (hb.height + 4) + 'px');
   const re = document.getElementById('routeEd'); document.documentElement.style.setProperty('--rtH', (re && document.body.dataset.p === '3' ? re.offsetHeight : 0) + 'px');
