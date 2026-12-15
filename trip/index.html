@@ -981,13 +981,37 @@ header.top{top:env(safe-area-inset-top,0px)!important}
 html{scroll-padding-top:calc(var(--pgH,48px) + env(safe-area-inset-top,0px) + 8px)}
 #satProbe{position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none}
 /* 跟手滑动 */
+
+/* ===== 顶部按钮统一（2026-12-16）：同高 30、同圆角 8、同边框和底色、单色线条图标 ===== */
+header.top .ico{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body header.top h1 .h1L,html body header.top .mini>button,html body header.top .mini .moreW>button,html body header.top .mini>:is(#thS,#layS){
+  height:30px;min-height:0;box-sizing:border-box;margin:0;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.38);background-color:rgba(255,255,255,.1);
+  color:#fff;font-size:13px;font-weight:600;line-height:1;display:inline-flex;align-items:center;gap:6px;letter-spacing:0;vertical-align:middle;cursor:pointer;box-shadow:none}
+html body header.top h1 .h1L:hover,html body header.top .mini>button:hover,html body header.top .mini .moreW>button:hover,html body header.top .mini>:is(#thS,#layS):hover{background-color:rgba(255,255,255,.2);border-color:rgba(255,255,255,.6)}
+html body header.top h1 .h1L{margin-left:6px}
+html body header.top .mini{gap:6px;align-items:center}
+html body header.top .mini #moreBtn{padding:0 8px 0 12px;gap:3px}
+html body header.top .mini>:is(#thS,#layS){-webkit-appearance:none;appearance:none;width:auto;padding:0 26px 0 30px;background-repeat:no-repeat,no-repeat;background-size:15px 15px,12px 12px;background-position:10px center,right 8px center}
+html body header.top .mini>#thS{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22/%3E%3Cpath%20d%3D%22M12%203.5v17a8.5%208.5%200%200%200%200-17z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m7%2010%205%205%205-5%22/%3E%3C/svg%3E")}
+html body header.top .mini>#layS{width:52px;padding:0;color:transparent;background-position:9px center,right 8px center;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224.5%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M13.5%204.5v15%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m7%2010%205%205%205-5%22/%3E%3C/svg%3E")}
+html body header.top .mini #pvBtn.on{background-color:#fff;color:var(--b);border-color:#fff}
+html body header.top .mini #updBtn.new{background-color:#f59e0b;border-color:#f59e0b;color:#1f1300}
+@media (max-width:640px){
+  html body header.top h1 .h1L,html body header.top .mini>button,html body header.top .mini .moreW>button,html body header.top .mini>:is(#thS,#layS){height:30px;padding:0 10px;font-size:12.5px}
+  html body header.top h1 .h1L{padding:0 9px!important;margin-left:4px!important}
+  html body header.top .mini>#thS{width:34px;padding:0;color:transparent;background-position:center,right -20px center;letter-spacing:0}
+  html body header.top .mini #updBtn,html body header.top .mini #pvBtn{padding:0 9px}
+}
+@media (max-width:420px){html body header.top .mini #pvBtn .clrT{display:none}}
+@media (max-width:1099px){html body header.top .mini>#layS{display:none}}
 </style><script>
 // 页面配色（只影响这台设备的屏幕显示；发给客人的图片、PDF、打印一律还是白底）
 // 做法：样式表里只写一套浅色，这里按「底色 / 文字 / 边线」分别换算成深色等配色，整段换掉，所以以后改样式不用写两遍。
 // build.js 把这段放进 index.html / 网页版 / 活动搜索；driver.html 里的同一段也由 build.js 同步。默认配色写在 <html data-thd="...">。
 (() => {
   const K = 'nzq-th', H = document.documentElement, MQ = matchMedia('(prefers-color-scheme:dark)');
-  const NAMES = { dark: '🌙 深色', soft: '🌫 柔和灰', warm: '🍵 米色', light: '☀️ 浅色', auto: '🖥 跟随系统' };
+  // 2026-12-16：顶部按钮统一成线条图标，下拉框里不再放表情符号
+  const NAMES = { dark: '深色', soft: '柔和灰', warm: '米色', light: '浅色', auto: '跟随系统' };
   const PAGE = /^(#e9eff1|#eef4f5|#f4f7f8)$/;  // 整页底色
   const parse = c => { c = c.toLowerCase(); if (c === 'white') c = '#fff'; if (c === 'black') c = '#000'; let r, g, b, a = 1, m;
     if (c[0] === '#') { let h = c.slice(1); if (h.length < 5) h = h.replace(/./g, '$&$&'); if (h.length !== 6 && h.length !== 8) return null;
@@ -1046,9 +1070,9 @@ html{scroll-padding-top:calc(var(--pgH,48px) + env(safe-area-inset-top,0px) + 8p
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="3c36053c9e2a";window.__VERT__="12-16 01:30";</script></head><body>
+</script><script>window.__VER__="8379433ae188";window.__VERT__="12-16 01:36";</script></head><body>
 <div class="wrap">
-<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">▭ 居中</option><option value="s4">◧ 分屏 · 预览 40%</option><option value="w">⬌ 铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里">👀 行程预览</button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="检查更新">⟳<span class="clrT"> 检查更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多 ▾</button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L">📁 行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质">🏢 公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
+<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="检查更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">检查更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1>私人定制行程报价<button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
 <div class="bar" data-pg="1">
   <i class="secno" data-no="A"></i><b class="barT">路线和天数</b><div class="isle islW" id="isle" data-no="1"></div>
   <span class="tplbox tpW" id="tplBox" data-no="2"></span>
@@ -1585,7 +1609,7 @@ $('#clrAll').onclick = () => openDlg('重新填写？', '页面上所有内容�
 // ---- 新版本提醒（2026-12-16）：build.js 每次生成都写 version.json 和页面里的 __VER__；页面定时比对，不一样就提醒。点「检查更新」或「立即更新」先弹确认，确认后存好再重新载入 ----
 { const cur = window.__VER__; let nv = null, last = 0, hideFor = '';
   const fmt = j => j && j.t ? '（' + j.t + ' 发布）' : '';
-  const show = () => { const b = $('#updBtn'); b.classList.add('new'); b.innerHTML = '🔔<span class="clrT"> 有新版本</span>'; b.title = '有新版本' + fmt(nv) + '，点这里更新';
+  const show = () => { const b = $('#updBtn'); b.classList.add('new'); b.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg><span class="clrT">有新版本</span>'; b.title = '有新版本' + fmt(nv) + '，点这里更新';
     if (hideFor !== nv.v) { $('#updBarT').textContent = '有新版本' + fmt(nv); $('#updBar').hidden = false; } };
   const chk = async force => { if (!cur || location.protocol === 'file:') return nv; if (!force && Date.now() - last < 120e3) return nv; last = Date.now();
     try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.v && j.v !== cur) { nv = j; show(); } } } catch (e) {} return nv; };
@@ -2247,19 +2271,19 @@ function setPg(p, top = true) { const was = PG; PG = String(p); if (PG === '6') 
   const W = () => document.querySelector('.wrap'); let sx = 0, sy = 0, st = 0, ok = false, mode = '', dx = 0, raf = 0, tgt = null, els = [], drag = false;
   const grab = () => { els = [...W().children].filter(e => e.matches('[data-pg]') && e.offsetParent !== null); els.forEach(e => { e.style.transition = 'none'; e.style.willChange = 'transform'; }); drag = true; };
   const paint = x => { for (const e of els) e.style.transform = x ? `translate3d(${x}px,0,0)` : ''; };
-  const setX = x => { dx = x; if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(dx); }); };
+  const setX = x => { dx = x; paint(x); }; // 第四版：手指每动一下马上移动，不等下一帧
   const endAnim = (x, ms, cb) => { cancelAnimationFrame(raf); raf = 0; for (const e of els) e.style.transition = `transform ${ms}ms cubic-bezier(.2,.7,.3,1)`; requestAnimationFrame(() => { paint(x); setTimeout(cb, ms); }); };
   const clear = () => { for (const e of els) { e.style.transform = ''; e.style.transition = ''; e.style.willChange = ''; } els = []; drag = false; };
   document.addEventListener('touchstart', e => { const t = e.touches[0]; ok = e.touches.length === 1 && !drag && !skip(e.target) && !document.querySelector('dialog[open]') && Date.now() >= lock; mode = ''; sx = t.clientX; sy = t.clientY; st = Date.now(); tgt = e.target; }, { passive: true });
   document.addEventListener('touchmove', e => { if (!ok) return; if (e.touches.length !== 1) { ok = false; if (mode === 'x') endAnim(0, 200, clear); return; }
     const t = e.touches[0], mx = t.clientX - sx, my = t.clientY - sy;
-    if (!mode) { if (Math.hypot(mx, my) < 12) return;
-      if (Math.abs(mx) > Math.abs(my) * 2 && e.cancelable && !canX(tgt, -mx) && !(getSelection() + '')) { mode = 'x'; grab(); sx = t.clientX - Math.sign(mx) * 2; st = Date.now(); } else { mode = 'y'; ok = false; return; } }
+    if (!mode) { if (Math.hypot(mx, my) < 10) return;
+      if (Math.abs(mx) > Math.abs(my) * 2 && e.cancelable && !canX(tgt, -mx) && !(getSelection() + '')) { mode = 'x'; grab(); st = Date.now(); } else { mode = 'y'; ok = false; return; } }
     e.preventDefault(); const m = t.clientX - sx, o = order(), i = o.indexOf(PG), edge = (m < 0 && i >= o.length - 1) || (m > 0 && i <= 0); setX(edge ? m * .25 : m); }, { passive: false });
   // 翻页动画（手机手指、电脑触控板共用）：当前页滑出，新页从另一边滑进
   const flip = (d, vw) => { const o = order(), j = o.indexOf(PG) + d; lock = Date.now() + 450;
-    endAnim(-d * vw, 160, () => { clear(); setPg(o[j]); const b = document.querySelector(`#pgs [data-p="${o[j]}"]`); b && b.scrollIntoView && b.scrollIntoView({ block: 'nearest', inline: 'center' });
-      grab(); paint(d * vw * .3); void W().offsetWidth; endAnim(0, 220, clear); }); };
+    endAnim(-d * vw, 130, () => { clear(); setPg(o[j]); const b = document.querySelector(`#pgs [data-p="${o[j]}"]`); b && b.scrollIntoView && b.scrollIntoView({ block: 'nearest', inline: 'center' });
+      grab(); paint(d * vw * .25); void W().offsetWidth; endAnim(0, 180, clear); }); };
   const tEnd = () => { if (!ok || mode !== 'x') { ok = false; return; } ok = false; const vw = innerWidth, v = dx / Math.max(1, Date.now() - st), o = order(), i = o.indexOf(PG);
     const d = (dx < -vw / 4 || (v < -.45 && dx < -36)) ? 1 : (dx > vw / 4 || (v > .45 && dx > 36)) ? -1 : 0, j = i + d;
     if (!d || j < 0 || j >= o.length) { if (d) toast(d > 0 ? '已经是最后一个目录' : '已经是第一个目录'); return endAnim(0, 200, clear); }
