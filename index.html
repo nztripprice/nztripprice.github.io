@@ -149,7 +149,7 @@ summary a{color:var(--lake)}summary a:first-of-type{margin-left:auto}
 .ol small.en{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;font-family:"Inter Tight",sans-serif}
 .ol small.on{display:block;font-size:12px;opacity:.65;margin-top:2px}
 .vary{font-weight:700;color:#b45309;background:#fef3c7;border-radius:4px;padding:0 4px;margin-left:4px;font-size:.92em}
-.og{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px;margin-top:3px}.og.up{background:var(--redb);color:#fff}.og.dn{background:var(--line);color:var(--ink)}
+.og{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px;margin-top:3px}.og.up{background:var(--redb);color:#fff}.og.dn{background:var(--line);color:var(--ink)}.og.gd{text-align:center;line-height:1.3;padding:2px 8px}.og.gd b{display:block;font-size:13px;font-weight:800}.og.gd small{display:block;font-size:11px;font-weight:600;opacity:.9;margin:0;white-space:nowrap}
 .more{display:block;margin:16px auto;padding:12px 26px;border:1.5px solid var(--lake);background:none;color:var(--lake);border-radius:10px;font:16px inherit;font-family:inherit;cursor:pointer;min-height:44px}
 .empty{padding:40px 0;text-align:center;color:var(--mut)}
 footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 30px}
@@ -319,7 +319,7 @@ const paint=()=>{const v=pick(),r=v==='auto'?(MQ.matches?'dark':'light'):v;H.dat
 paint();document.addEventListener('DOMContentLoaded',paint);document.addEventListener('change',e=>{if(e.target.id!=='thS')return;cur=e.target.value;try{localStorage.setItem(K,cur)}catch(_){}paint()});
 addEventListener('storage',()=>{cur=null;paint()});if(MQ.addEventListener)MQ.addEventListener('change',paint)})();
 </script>
-<script>window.__VER__="f5d953063857";window.__VERT__="12-16 15:31";</script></head>
+<script>window.__VER__="df0a477fddc2";window.__VERT__="12-16 15:37";</script></head>
 <body data-mode="all">
 <header class="top">
   <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><select id="thS" aria-label="页面配色" title="页面配色：只影响这台设备的屏幕，报价图片照旧白底"></select><button type="button" id="upd" class="hdb" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="hdt">版本更新</span></button><p class="login" id="lgw" hidden><a class="lg" target="_blank" rel="noopener">登录票务系统 ↗</a><span>先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
@@ -1487,7 +1487,7 @@ function cardInfo(r){if(!r.ok)return '';const xs=r.ok;
 function px(a,c,u,ah,ch,uh){return (a?'成人 '+mr(a,ah)+' <small>'+rmb(a)+(ah>a?'起':'')+'</small>':'')+(c?(a?'<br>':'')+'儿童 '+mr(c,ch)+' <small>'+rmb(c)+(ch>c?'起':'')+'</small>':'')+(!a&&!c&&u?'单价 '+mr(u,uh)+' <small>'+rmb(u)+(uh>u?'起':'')+'</small>':'')}
 function opts(r){const any=r.o.some(o=>o[4]);
   return '<tr class="oh"><td class="n">票务</td><td class="n">我们报价</td><td class="n">官网</td></tr>'+r.o.map((o,i)=>{const f0=offOf(r,i),f=(f0[0]||f0[2])?f0:null,en=(r.oe||[])[i];let d='';
-    if(f){const g=f[0]&&o[1]?f[0]-o[1]:(f[2]&&(o[3]||o[1])?f[2]-(o[3]||o[1]):null);if(g!=null)d=`<br><span class="og ${g>0?'up':'dn'}">${g>0?'+':''}${money(g)}${f[0]&&f[5]>f[0]&&o[1]?'~'+(f[5]-o[1]>0?'+':'')+money(f[5]-o[1]):''}</span>`}
+    if(f){const g=f[0]&&o[1]?f[0]-o[1]:(f[2]&&(o[3]||o[1])?f[2]-(o[3]||o[1]):null);if(g!=null){const ob=f[0]&&o[1]?f[0]:f[2],gp=ob?Math.round(g/ob*100):null;/* 和主卡片「差价」一样：金额 + % + ¥ */d=`<br><span class="og gd ${g>0?'up':'dn'}"><b class="num">${g>0?'+':''}${money(g)}${f[0]&&f[5]>f[0]&&o[1]?'~'+(f[5]-o[1]>0?'+':'')+money(f[5]-o[1]):''}</b><small class="num">${gp!=null?gp+'% · ':''}${rmb(Math.abs(g))}</small></span>`}}
     const ob=((r.ob||{})[i]||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}${b[2]?' <s>'+money(b[2])+'</s>':''}</span>`).join('');
     const q=quote(r,i),qa=q.a||q.u,tb=o[1]||o[3];let qs=qa&&tb&&qa===tb?'<br><span class="og pf">= 票务价</span>':qa&&tb?`<br><span class="og pf">票务 ${qa-tb>=0?'+':'-'}${Math.round(Math.abs(qa-tb)/tb*100)}% $${money(Math.round(Math.abs(qa-tb)*100)/100)} <small>${rmb(Math.abs(qa-tb))}</small></span>`:'';
     if(f&&qa){const oa=f[0]||f[2];if(oa&&oa===qa)qs+='<br><span class="og sv2">= 官网价</span>';else if(oa){const sv=oa-qa;qs+=`<br><span class="og ${sv>=0?'sv2':'up'}">官网 ${sv>=0?'-':'+'}${Math.round(Math.abs(sv)/oa*100)}% $${money(Math.abs(sv))} <small>${rmb(Math.abs(sv))}</small></span>`}}
