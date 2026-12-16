@@ -646,6 +646,7 @@ body[data-p="3"] #routeEd{top:var(--pgH,48px)!important}.dgrip{cursor:grab;touch
 #routeEd .rs input,#routeEd .rs select{padding:2px 6px;min-height:26px;font-size:13px;border-radius:5px}#routeEd .rs .nt input{width:40px}
 #routeEd .rs .ops{gap:2px}#routeEd .rs .ops button{min-height:24px;min-width:24px;padding:0 4px;font-size:12px}}
 /* 客人来源（2026-12-16）：只在本页和公司版本，客人版本不显示 */
+#csec .catrow .srcf{flex:1 1 100%;max-width:none;width:auto}#csec .srcC{margin-top:1px}#g_srcx{margin-top:4px;max-width:260px}
 .srcS{display:inline-flex;align-items:center;gap:3px;margin-left:6px;font-weight:400;color:var(--mute);cursor:pointer}.srcS input{width:13px!important;height:13px!important;margin:0;padding:0}
 /* 订单信息：和客人名单、日期一样紧凑 */
 #csec .gsub[data-sub="o"] .gsb{border:1px solid var(--line);border-radius:7px;padding:4px 8px 6px;margin-top:4px}
@@ -1162,7 +1163,7 @@ html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overf
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="7566afe00df1";window.__VERT__="12-16 15:03";</script></head><body>
+</script><script>window.__VER__="3c539c40529f";window.__VERT__="12-16 15:19";</script></head><body>
 <div class="wrap">
 <header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1><span class="h1T">私人定制行程报价</span><button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
 <div class="bar" data-pg="1">
@@ -1179,7 +1180,7 @@ html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overf
   <div class="cat"><div class="catrow"><div><label data-no="1">行程类别</label><div class="cats" id="cats" role="radiogroup" aria-label="行程类别"></div></div>
     <div class="tripf"><label for="g_trip" data-no="2">出行类型</label><input id="g_trip" data-g="trip" list="tripTypes" placeholder="选或直接写，如 家庭出游"><datalist id="tripTypes"><option value="家庭出游"><option value="亲子游"><option value="朋友结伴"><option value="情侣 / 蜜月"><option value="长辈出游（慢节奏）"><option value="休闲度假"><option value="摄影 / 观星"><option value="户外 / 徒步"><option value="滑雪"><option value="美食酒庄"><option value="公司团建 / 奖励旅游"><option value="商务考察"><option value="其他"></datalist></div>
     <div class="tripf cof"><label for="g_co">客户名</label><input id="g_co" data-g="co" placeholder="没有就留空"></div>
-    <div class="tripf srcf"><label for="g_src">客人来源 <span class="srcS" title="勾上：公司版本显示客人来源；客人版本永远不显示"><input type="checkbox" id="g_srcS"> 公司版显示</span></label><input id="g_src" data-g="src" list="srcTypes" placeholder="选或直接写，如 小红书"><datalist id="srcTypes"><option value="回头客"><option value="朋友介绍"><option value="同行 / 旅行社"><option value="小红书"><option value="抖音"><option value="视频号"><option value="微信朋友圈"><option value="微信群"><option value="公众号"><option value="官网 / 搜索"><option value="Google / 海外"><option value="其他"></datalist></div>
+    <div class="tripf srcf"><label for="g_srcx">客人来源 <span class="srcS" title="勾上：公司版本显示客人来源；客人版本永远不显示"><input type="checkbox" id="g_srcS"> 公司版显示</span></label><div class="cats srcC" id="srcC" role="radiogroup" aria-label="客人来源"></div><input id="g_srcx" placeholder="填写来源，如 某某介绍、展会" hidden></div>
     </div>
     <div class="otherbox" id="otherBox" hidden>
       <div><label for="g_catx">类别名称</label><input id="g_catx" data-g="catx" placeholder="例如 接送机、一日游"></div>
@@ -1685,7 +1686,7 @@ document.addEventListener('change', e => { const b = e.target.closest('#days [da
   d.gd = d.gd || {}; d.gd.m = b.checked && b.dataset.gm !== 'none' ? b.dataset.gm : ''; d.gd.same = d.gd.m === 'same'; renderAll(); save(); });
 // 清除：每一块都先确认
 const CLR = {
-  o: ['订单信息', '行程类别、出行类型、客户名、联系人、人数会清空（订单号保留）。', () => { Object.assign(S.g, { cat: '全程定制', catx: '', trip: '', co: '', src: '', srcS: 1, name: '', adults: 2, children: 0, paxManual: false }); }],
+  o: ['订单信息', '行程类别、出行类型、客户名、联系人、人数会清空（订单号保留）。', () => { Object.assign(S.g, { cat: '全程定制', catx: '', trip: '', co: '', src: '', srcO: 0, srcS: 1, name: '', adults: 2, children: 0, paxManual: false }); }],
   r: ['客人名单', '名单里所有人（含护照、电话等资料）会清空。', () => { S.g.list = []; }],
   d: ['日期', '出发、落地、D1、结束、离境日期会清空。', () => { Object.assign(S.g, { depart: '', land: '', start: '', end: '', leave: '' }); }],
   v: ['车辆', '车型、包车价、车辆数、天数会恢复默认。', () => { Object.assign(S.g, { vehicle: D.vehicles[0].id, carPrice: '', cars: '', sDays: '', nDays: '', vname: '', nVehicle: '', nCarPrice: '', nCars: '', nVname: '', carMode: '' }); }],
@@ -2046,7 +2047,7 @@ function renderG() { setTimeout(renderGFold);
   $('#cats').innerHTML = CATS.map(c => `<button role="radio" data-cat="${c}" aria-checked="${c === cur}">${c}</button>`).join('');
   $('#otherBox').hidden = cur !== '其他';
   document.querySelectorAll('[data-g]').forEach(el => { if (document.activeElement !== el) el.value = S.g[el.dataset.g] ?? ''; });
-  { const cb = $('#g_srcS'); if (cb) cb.checked = S.g.srcS !== 0; }
+  { const cb = $('#g_srcS'); if (cb) cb.checked = S.g.srcS !== 0; renderSrc(); }
   if ($('#g_no')) $('#g_no').textContent = S.g.no || '填了内容自动生成';
   renderGsub();
   try { balWhen(); } catch (e) {}
@@ -2321,6 +2322,15 @@ function pdFit() { const B = document.getElementById('pvDockB'), pv = document.g
   B.classList.toggle('one', pdMode === 'one'); document.querySelectorAll('#pvDock [data-pdm]').forEach(b => b.classList.toggle('on', b.dataset.pdm === pdMode));
   pv.style.zoom = 1; if (pdMode !== 'one') return; const av = B.clientHeight - 16, h = pv.scrollHeight; pv.style.zoom = h > av ? Math.max(.4, av / h) : 1; }
 const pdFitLater = () => { clearTimeout(pdFT); pdFT = setTimeout(pdFit, 120); };
+// 客人来源：预设用按钮点选，再点一次取消；点「其他」出来空白框手填（S.g.src 存文字，S.g.srcO=1 表示选了其他）
+const SRCS = ['回头客', '朋友介绍', '同行 / 旅行社', '小红书', '抖音', '视频号', '微信朋友圈', '微信群', '公众号', '官网 / 搜索', 'Google / 海外', '其他'];
+function renderSrc() { const box = $('#srcC'); if (!box || !S) return; const v = (S.g.src || '').trim(), oth = S.g.srcO || (v && !SRCS.includes(v)) || v === '其他', cur = oth ? '其他' : v;
+  box.innerHTML = SRCS.map(c => `<button type="button" role="radio" data-src="${esc(c)}" aria-checked="${c === cur}">${esc(c)}</button>`).join('');
+  const ip = $('#g_srcx'); ip.hidden = !oth; if (document.activeElement !== ip) ip.value = oth && v !== '其他' ? v : ''; }
+document.addEventListener('click', e => { const b = e.target.closest('#srcC [data-src]'); if (!b) return; const c = b.dataset.src, on = b.getAttribute('aria-checked') === 'true';
+  if (on) { S.g.src = ''; S.g.srcO = 0; } else if (c === '其他') { S.g.srcO = 1; S.g.src = SRCS.includes((S.g.src || '').trim()) ? '' : (S.g.src || ''); } else { S.g.src = c; S.g.srcO = 0; }
+  renderSrc(); renderGsub(); save(); if (!on && c === '其他') $('#g_srcx').focus(); });
+document.addEventListener('input', e => { if (e.target.id !== 'g_srcx') return; e.stopPropagation(); S.g.src = e.target.value; S.g.srcO = 1; renderGsub(); save(); }, true);
 document.addEventListener('change', e => { if (e.target.id !== 'g_srcS') return; S.g.srcS = e.target.checked ? 1 : 0; renderGsub(); save(); toast(e.target.checked ? '公司版本会显示客人来源（客人版本不显示）' : '公司版本不显示客人来源'); });
 document.addEventListener('change', e => { if (e.target.id !== 'layS') return; localStorage.setItem(LAYK, e.target.value); layApply();
   toast({ c: '居中显示', s4: '分屏：右边实时预览（40%）', s5: '分屏：右边实时预览（50%）', w: '铺满整个屏幕' }[e.target.value] + (innerWidth < 1100 && e.target.value !== 'c' ? '（屏幕太窄，放大窗口后生效）' : '')); });
