@@ -645,6 +645,8 @@ body[data-p="3"] #routeEd{top:var(--pgH,48px)!important}.dgrip{cursor:grab;touch
 #routeEd .rs .lg{grid-area:lg;grid-column:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}#routeEd .rs .lg:has(select){white-space:normal}
 #routeEd .rs input,#routeEd .rs select{padding:2px 6px;min-height:26px;font-size:13px;border-radius:5px}#routeEd .rs .nt input{width:40px}
 #routeEd .rs .ops{gap:2px}#routeEd .rs .ops button{min-height:24px;min-width:24px;padding:0 4px;font-size:12px}}
+/* 客人来源（2026-12-16）：只在本页和公司版本，客人版本不显示 */
+.srcS{display:inline-flex;align-items:center;gap:3px;margin-left:6px;font-weight:400;color:var(--mute);cursor:pointer}.srcS input{width:13px!important;height:13px!important;margin:0;padding:0}
 /* 订单信息：和客人名单、日期一样紧凑 */
 #csec .gsub[data-sub="o"] .gsb{border:1px solid var(--line);border-radius:7px;padding:4px 8px 6px;margin-top:4px}
 #csec .gsub[data-sub="o"] label{font-size:11px;margin:0 0 1px;white-space:nowrap}
@@ -1160,7 +1162,7 @@ html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overf
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="10345397d3b1";window.__VERT__="12-16 12:22";</script></head><body>
+</script><script>window.__VER__="7566afe00df1";window.__VERT__="12-16 15:03";</script></head><body>
 <div class="wrap">
 <header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1><span class="h1T">私人定制行程报价</span><button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button><button data-p="6"><i>⑦</i>报价<span class="pgL">单设置</span></button></nav></header>
 <div class="bar" data-pg="1">
@@ -1177,6 +1179,7 @@ html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overf
   <div class="cat"><div class="catrow"><div><label data-no="1">行程类别</label><div class="cats" id="cats" role="radiogroup" aria-label="行程类别"></div></div>
     <div class="tripf"><label for="g_trip" data-no="2">出行类型</label><input id="g_trip" data-g="trip" list="tripTypes" placeholder="选或直接写，如 家庭出游"><datalist id="tripTypes"><option value="家庭出游"><option value="亲子游"><option value="朋友结伴"><option value="情侣 / 蜜月"><option value="长辈出游（慢节奏）"><option value="休闲度假"><option value="摄影 / 观星"><option value="户外 / 徒步"><option value="滑雪"><option value="美食酒庄"><option value="公司团建 / 奖励旅游"><option value="商务考察"><option value="其他"></datalist></div>
     <div class="tripf cof"><label for="g_co">客户名</label><input id="g_co" data-g="co" placeholder="没有就留空"></div>
+    <div class="tripf srcf"><label for="g_src">客人来源 <span class="srcS" title="勾上：公司版本显示客人来源；客人版本永远不显示"><input type="checkbox" id="g_srcS"> 公司版显示</span></label><input id="g_src" data-g="src" list="srcTypes" placeholder="选或直接写，如 小红书"><datalist id="srcTypes"><option value="回头客"><option value="朋友介绍"><option value="同行 / 旅行社"><option value="小红书"><option value="抖音"><option value="视频号"><option value="微信朋友圈"><option value="微信群"><option value="公众号"><option value="官网 / 搜索"><option value="Google / 海外"><option value="其他"></datalist></div>
     </div>
     <div class="otherbox" id="otherBox" hidden>
       <div><label for="g_catx">类别名称</label><input id="g_catx" data-g="catx" placeholder="例如 接送机、一日游"></div>
@@ -1333,7 +1336,7 @@ html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overf
 <dialog id="dpv"><div class="dpvh"><button class="sm" data-dpv="-1" aria-label="前一天">‹</button><b id="dpvT"></b><button class="sm" data-dpv="1" aria-label="后一天">›</button><button class="sm dX dpvx" data-dpv="x" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="pv" id="dpvB"></div><p class="hint">点里面任何一项，会关掉预览并跳到那里去改</p></dialog>
 <dialog id="trips"><div class="exph trh"><b>📁 行程单</b><span class="hint" id="trN"></span>
 <span class="tra"><button class="sm pri" id="trNew">＋ 新建</button><button class="sm" id="tImp">📋 粘贴文字</button><button class="sm" id="trBin">🗑 回收站</button><button class="sm" id="trIn" title="导入同事发来的订单文件（.json），或换电脑时导入备份">📥 导入</button><button class="sm" id="trAll" title="把这台设备上的全部订单导出成一个文件（备份、换电脑用）">⇩ 全部导出</button><input type="file" id="trFile" accept=".json,application/json" multiple hidden></span><button class="sm dX" id="trX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
-<div class="trbar"><label class="trq"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="trQ" placeholder="搜客人、订单号、公司、地点、日期…" aria-label="搜索"></label><span class="trf" id="trF" role="tablist"></span></div>
+<div class="trbar"><label class="trq"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="trQ" placeholder="搜客人、订单号、公司、来源、地点、日期…" aria-label="搜索"></label><span class="trf" id="trF" role="tablist"></span></div>
 <div id="trL"></div><p class="hint trft">存在这台设备的浏览器里，最多 100 单 · 正在做的那单会自动保存 · 本机版同时存成文件：私人定制行程/订单/ · 交给同事或换设备：点那单的「⇩ 导出」发文件，对方点「📥 导入」</p></dialog>
 <dialog id="bin"><div class="exph"><b>🗑 回收站</b><span class="hint" id="binN"></span><button class="sm dX" id="binX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
 <div id="binL"></div><div class="binb"><span class="hint">清空或删除的行程先放在这里，可以恢复到「行程单」。</span><button class="sm" id="binAll">一键清空回收站</button></div></dialog>
@@ -1633,7 +1636,7 @@ function ensureNo(o) { o = o || S; if (o && o.g && !o.g.no && typeof hasContent 
 // 客人和车辆里的四小块：各自收起展开，收起时显示一行摘要（状态存在这张单里 S.g.sub）
 function subF() { const f = S.g.sub = S.g.sub || {}; if (f.r == null) f.r = (S.g.list || []).some(x => (x.n || '').trim()); return f; }
 function renderGsub() { setTimeout(gAllLbl); if (!S || !$('#ss_o')) return; const f = subF(), g = S.g, di = dateInfo(), ri = rosterInfo();
-  const sum = { o: [catName(), (g.trip || '').trim(), (g.co || '').trim(), g.no, (g.name || '').trim() ? '联系人 ' + g.name.trim() : '联系人未填', `${num(g.adults)} 成人${num(g.children) ? ' ' + num(g.children) + ' 儿童' : ''}`].filter(Boolean).join(' · '),
+  const sum = { o: [catName(), (g.trip || '').trim(), (g.co || '').trim(), (g.src || '').trim() ? '来源 ' + g.src.trim() : '', g.no, (g.name || '').trim() ? '联系人 ' + g.name.trim() : '联系人未填', `${num(g.adults)} 成人${num(g.children) ? ' ' + num(g.children) + ' 儿童' : ''}`].filter(Boolean).join(' · '),
     r: ri.n ? `${ri.n} 人（成人 ${ri.ad}${ri.ch ? '，儿童 ' + ri.ch : ''}）` + ((g.list || []).some(x => (x.n || '').trim() && !(x.dob && x.pp)) ? ' · 有人资料不全' : '') : '还没填名单',
     d: di.arr ? `${fmtD(di.arr)} → ${fmtD(di.end)} · ${S.days.length} 天${di.landSet ? ' · 提前落地 ' + fmtD(di.land) : ''}${di.lvSet && di.lv - di.end ? ' · 离境 ' + fmtD(di.lv) : ''}${di.bad.length ? ' · ⚠ ' + di.bad.join('、') : ''}` : '日期未填',
     v: carTxt() + (num(g.carPrice) ? ` · NZ$${num(g.carPrice)}/天` : '') };
@@ -1682,7 +1685,7 @@ document.addEventListener('change', e => { const b = e.target.closest('#days [da
   d.gd = d.gd || {}; d.gd.m = b.checked && b.dataset.gm !== 'none' ? b.dataset.gm : ''; d.gd.same = d.gd.m === 'same'; renderAll(); save(); });
 // 清除：每一块都先确认
 const CLR = {
-  o: ['订单信息', '行程类别、出行类型、客户名、联系人、人数会清空（订单号保留）。', () => { Object.assign(S.g, { cat: '全程定制', catx: '', trip: '', co: '', name: '', adults: 2, children: 0, paxManual: false }); }],
+  o: ['订单信息', '行程类别、出行类型、客户名、联系人、人数会清空（订单号保留）。', () => { Object.assign(S.g, { cat: '全程定制', catx: '', trip: '', co: '', src: '', srcS: 1, name: '', adults: 2, children: 0, paxManual: false }); }],
   r: ['客人名单', '名单里所有人（含护照、电话等资料）会清空。', () => { S.g.list = []; }],
   d: ['日期', '出发、落地、D1、结束、离境日期会清空。', () => { Object.assign(S.g, { depart: '', land: '', start: '', end: '', leave: '' }); }],
   v: ['车辆', '车型、包车价、车辆数、天数会恢复默认。', () => { Object.assign(S.g, { vehicle: D.vehicles[0].id, carPrice: '', cars: '', sDays: '', nDays: '', vname: '', nVehicle: '', nCarPrice: '', nCars: '', nVname: '', carMode: '' }); }],
@@ -2043,6 +2046,7 @@ function renderG() { setTimeout(renderGFold);
   $('#cats').innerHTML = CATS.map(c => `<button role="radio" data-cat="${c}" aria-checked="${c === cur}">${c}</button>`).join('');
   $('#otherBox').hidden = cur !== '其他';
   document.querySelectorAll('[data-g]').forEach(el => { if (document.activeElement !== el) el.value = S.g[el.dataset.g] ?? ''; });
+  { const cb = $('#g_srcS'); if (cb) cb.checked = S.g.srcS !== 0; }
   if ($('#g_no')) $('#g_no').textContent = S.g.no || '填了内容自动生成';
   renderGsub();
   try { balWhen(); } catch (e) {}
@@ -2317,6 +2321,7 @@ function pdFit() { const B = document.getElementById('pvDockB'), pv = document.g
   B.classList.toggle('one', pdMode === 'one'); document.querySelectorAll('#pvDock [data-pdm]').forEach(b => b.classList.toggle('on', b.dataset.pdm === pdMode));
   pv.style.zoom = 1; if (pdMode !== 'one') return; const av = B.clientHeight - 16, h = pv.scrollHeight; pv.style.zoom = h > av ? Math.max(.4, av / h) : 1; }
 const pdFitLater = () => { clearTimeout(pdFT); pdFT = setTimeout(pdFit, 120); };
+document.addEventListener('change', e => { if (e.target.id !== 'g_srcS') return; S.g.srcS = e.target.checked ? 1 : 0; renderGsub(); save(); toast(e.target.checked ? '公司版本会显示客人来源（客人版本不显示）' : '公司版本不显示客人来源'); });
 document.addEventListener('change', e => { if (e.target.id !== 'layS') return; localStorage.setItem(LAYK, e.target.value); layApply();
   toast({ c: '居中显示', s4: '分屏：右边实时预览（40%）', s5: '分屏：右边实时预览（50%）', w: '铺满整个屏幕' }[e.target.value] + (innerWidth < 1100 && e.target.value !== 'c' ? '（屏幕太窄，放大窗口后生效）' : '')); });
 document.addEventListener('click', e => { if (e.target.closest('#pvDockX')) { localStorage.setItem(LAYK, 'c'); return layApply(); }
@@ -2452,6 +2457,7 @@ function guestText(internal) {
   const s0 = dayDate(0), end = dayDate(S.days.length - 1);
   L.push(`【${g.name || '贵宾'} · ${titleOf()}】`);
   if (g.no || (g.co || '').trim()) L.push([g.no ? '订单号：' + g.no : '', (g.co || '').trim() ? '公司：' + g.co.trim() : ''].filter(Boolean).join('　'));
+  if (internal && g.srcS !== 0 && (g.src || '').trim()) L.push('客人来源：' + g.src.trim());
   L.push(`类别：${catName()}${(g.trip || '').trim() ? '　出行类型：' + g.trip.trim() : ''}`);
   const di = dateInfo();
   if (di.dep) L.push(`出发：${fmtDY(di.dep)}`);
@@ -2755,6 +2761,7 @@ function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; MAPT = 0; MAPS = 0; if
     y = 30; font(26, 700); if (draw) { x.fillStyle = '#fff'; x.fillText(fitW(`${QTF ? '正式报价 · ' : mode === 'co' ? '公司版 · ' : mode === 'dr' ? '司导版 · ' : ''}${g.name || '贵宾'} · ${titleOf()}`), PAD, y + 26); } y += 44;
     font(15); const tags = [g.no ? '订单号 ' + g.no : '', (g.co || '').trim(), catName(), (g.trip || '').trim(), carTxt(), di.arr ? `${fmtD(di.arr)} — ${fmtD(di.end)}` : '日期待定', `${n} 天 ${Math.max(n - 1, 0)} 晚`, `${num(g.adults)} 成人${num(g.children) ? ' + ' + num(g.children) + ' 儿童' : ''}`].filter(Boolean).join('  ·  ');
     if (draw) { x.fillStyle = 'rgba(255,255,255,.92)'; x.fillText(fitW(tags.length > 70 ? tags.slice(0, 70) + '…' : tags), PAD, y + 15); } y = 140;
+    if (mode === 'co' && g.srcS !== 0 && (g.src || '').trim()) text('🔖 客人来源：' + g.src.trim(), 15, { c: '#334155', w: 600 });
     (mode === 'dr' ? [drFl('pk'), ...xCrossLines().map(l => '✈ ' + l.replace(/（收费[^）]*）/, '')), drFl('dp')].map(l => l.replace(/^✈ /, '')) : [xfLine('pk', mode === 'co'), ...xCrossLines(), xfLine('dp', mode === 'co')]).filter(Boolean).forEach(l => text('✈ ' + l, 15, { c: /⚠/.test(l) ? '#b45309' : B, w: 600 }));
     if (mapCv) { MAPS = y; y += 8; text('🗺 行程路线', 18, { c: B, w: 700 }); y += 2; const mw = W - PAD * 2, mh = mapCv.height / mapCv.width * mw;
       MAPT = y; if (draw) { x.save(); x.beginPath(); x.roundRect(PAD, y, mw, mh, 10); x.clip(); x.drawImage(mapCv, PAD, y, mw, mh); x.restore(); x.strokeStyle = '#d5e3e6'; x.lineWidth = 1; x.beginPath(); x.roundRect(PAD, y, mw, mh, 10); x.stroke(); }
@@ -3967,14 +3974,14 @@ function trRender() { const q = ($('#trQ').value || '').trim().toLowerCase(), L 
   const cnt = {}; L.forEach(r => { const c = trCat(r); cnt[c] = (cnt[c] || 0) + 1; });
   $('#trF').innerHTML = [['', '全部', L.length], ...TRCAT.map(([k, t]) => [k, t, cnt[k] || 0])].map(([k, t, n]) => `<button role="tab" aria-selected="${trFilter === k}" class="${trFilter === k ? 'on' : ''}" data-trf="${k}">${t}<i>${n}</i></button>`).join('');
   const rows = L.filter(r => !trFilter || trCat(r) === trFilter).filter(r => { if (!q) return true; const m = trSum(r.S);
-    return [m.nm, m.no, m.co, m.d, m.info, m.rt, (r.S.g.trip || ''), ...(r.S.g.list || []).map(x => x.n || '')].join(' ').toLowerCase().includes(q); });
+    return [m.nm, m.no, m.co, m.d, m.info, m.rt, (r.S.g.trip || ''), (r.S.g.src || ''), ...(r.S.g.list || []).map(x => x.n || '')].join(' ').toLowerCase().includes(q); });
   $('#trN').textContent = L.length ? `共 ${L.length} 单` : '';
   const ago = t => { const d = new Date(t), n = new Date(), hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     return d.toDateString() === n.toDateString() ? `今天 ${hm}` : d.toDateString() === new Date(n - 864e5).toDateString() ? `昨天 ${hm}` : `${d.getMonth() + 1}/${d.getDate()} ${hm}`; };
   $('#trL').innerHTML = rows.length ? rows.map(r => { const m = trSum(r.S), cur = S && r.id === S.id, cat = trCat(r), ok = cat === 'done' || cat === 'hist';
     return `<div class="trr${cur ? ' cur' : ''}${ok ? ' ok' : ''}" data-tr="${esc(r.id)}">
       <div class="trm"><div class="tr1">${(r.S.g.name || '').trim() ? `<b>${esc(m.nm)}</b>` : `<button class="trnm" data-tra="nm" title="点一下填名字">未命名 ✎</button>`}${cur ? '<i class="trc" title="页面上现在打开的就是这一单">正在编辑</i>' : ''}<select class="trs c-${cat}" data-trst title="改这单的分类" aria-label="分类">${TRCAT.map(([k, t]) => `<option value="${k}"${k === cat ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
-        <div class="tr2">${m.no ? `<span class="trno">${esc(m.no)}</span>` : ''}${m.co ? `<span>${esc(m.co)}</span>` : ''}<span>📅 ${esc(m.d)}${m.y ? ' ' + m.y : ''}</span><span>${esc(m.info)}</span></div>
+        <div class="tr2">${m.no ? `<span class="trno">${esc(m.no)}</span>` : ''}${m.co ? `<span>${esc(m.co)}</span>` : ''}${(r.S.g.src || '').trim() ? `<span class="trsrc" title="客人来源">🔖 ${esc(r.S.g.src.trim())}</span>` : ''}<span>📅 ${esc(m.d)}${m.y ? ' ' + m.y : ''}</span><span>${esc(m.info)}</span></div>
         ${m.rt ? `<div class="tr3" title="${esc(m.rt)}">${esc(m.rt)}</div>` : ''}</div>
       <div class="tro"><span class="trt">${ago(r.t)}</span><div class="trb">${cur ? '<button class="sm pri" data-tra="edit">继续编辑</button>' : '<button class="sm pri" data-tra="open">打开</button>'}${r.S.g.ord && r.S.g.ord.n ? `<button class="sm trord" data-tra="ord" title="这单存好的正式报价">📄 行程订单 ${r.S.g.ord.n}</button>` : ''}<button class="sm" data-tra="dup">复制一份</button><button class="sm" data-tra="exp" title="导出这单成文件，发给同事或存档">⇩ 导出</button><button class="sm trdel" data-tra="del">删除</button></div></div></div>`; }).join('')
     : `<div class="tre">${L.length ? '没有符合的行程' : '还没有保存的行程<br><small>做好一单点「💾 保存」，或点上面「＋ 新建」「📋 粘贴文字」开始</small>'}</div>`; }
