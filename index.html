@@ -149,7 +149,7 @@ summary a{color:var(--lake)}summary a:first-of-type{margin-left:auto}
 .ol small.en{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;font-family:"Inter Tight",sans-serif}
 .ol small.on{display:block;font-size:12px;opacity:.65;margin-top:2px}
 .vary{font-weight:700;color:#b45309;background:#fef3c7;border-radius:4px;padding:0 4px;margin-left:4px;font-size:.92em}
-.og{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px;margin-top:3px}.og.up{background:var(--redb);color:#fff}.og.dn{background:var(--line);color:var(--ink)}.og.gd{text-align:center;line-height:1.3;padding:2px 8px}.og.gd b{display:block;font-size:13px;font-weight:800}.og.gd small{display:block;font-size:11px;font-weight:600;opacity:.9;margin:0;white-space:nowrap}
+.og{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px;margin-top:3px}.og.up{background:var(--redb);color:#fff}.og.dn{background:var(--line);color:var(--ink)}.cgd{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;white-space:nowrap}.cgd.up{background:var(--redb);color:#fff}.cgd.dn{background:var(--line);color:var(--ink)}.cgd b{font-weight:800;margin:0 1px}.og.gd{text-align:center;line-height:1.3;padding:2px 8px}.og.gd b{display:block;font-size:13px;font-weight:800}.og.gd small{display:block;font-size:11px;font-weight:600;opacity:.9;margin:0;white-space:nowrap}
 .more{display:block;margin:16px auto;padding:12px 26px;border:1.5px solid var(--lake);background:none;color:var(--lake);border-radius:10px;font:16px inherit;font-family:inherit;cursor:pointer;min-height:44px}
 .empty{padding:40px 0;text-align:center;color:var(--mut)}
 footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 30px}
@@ -319,7 +319,7 @@ const paint=()=>{const v=pick(),r=v==='auto'?(MQ.matches?'dark':'light'):v;H.dat
 paint();document.addEventListener('DOMContentLoaded',paint);document.addEventListener('change',e=>{if(e.target.id!=='thS')return;cur=e.target.value;try{localStorage.setItem(K,cur)}catch(_){}paint()});
 addEventListener('storage',()=>{cur=null;paint()});if(MQ.addEventListener)MQ.addEventListener('change',paint)})();
 </script>
-<script>window.__VER__="df0a477fddc2";window.__VERT__="12-16 15:37";</script></head>
+<script>window.__VER__="205b879c2554";window.__VERT__="12-16 15:42";</script></head>
 <body data-mode="all">
 <header class="top">
   <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><select id="thS" aria-label="页面配色" title="页面配色：只影响这台设备的屏幕，报价图片照旧白底"></select><button type="button" id="upd" class="hdb" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="hdt">版本更新</span></button><p class="login" id="lgw" hidden><a class="lg" target="_blank" rel="noopener">登录票务系统 ↗</a><span>先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
@@ -1298,10 +1298,11 @@ function cPr(x,k,full){const f=cFind(x.it);if(!f)return '';const {r,i,o}=f,q=quo
   const pr=o[1]?(fmt(q.a)+(o[2]&&x.it.ch?' / '+fmt(q.c||qv(o[2])):'')):fmt(q.u||qv(o[3]));
   const tg=q.fl?'官网太低，按票务价':q.src==='tb'?'=票务价':q.src==='off'?'=官网价':q.op!=null?(q.man?'':'自动 ')+'官网 '+sg(q.op):q.pct!=null?'+'+q.pct+'%':q.man?'手填':'自动 +'+QP()+'%'+(QB()==='off'?'（无官网价）':'');
   const ln=`<span>我们报价 <b>${pr}</b> <span class="ctg${q.man?' on':''}">${tg}</span></span>`;
-  if(!full)return `<div class="cpv">${ln}</div>`;
-  const ff=offOf(r,i),pp=(x1,x2)=>x1?`NZD ${fmt(x1)}${x2?' / '+fmt(x2):''} <small class="cy">≈${ry(x1)}${x2?' / '+ry(x2):''}</small>`:'';
+  const ff=offOf(r,i),gO=o[1]?ff[0]:(ff[2]||ff[0]),gT=o[1]||o[3],gg=gO&&gT?Math.round((gO-gT)*100)/100:null,gS=gg==null?'':`<span class="cgd ${gg>0?'up':'dn'}">差价 <b>${gg>0?'+':''}${money(gg)}${(o[1]?(ff[5]||0)>(ff[0]||0):(ff[7]||0)>(ff[2]||0))?'起':''}</b> ${Math.round(gg/gO*100)}% · ${rmb(Math.abs(gg))}</span>`;
+  if(!full)return `<div class="cpv">${ln}${gS?' '+gS:''}</div>`;
+  const _u=0,pp=(x1,x2)=>x1?`NZD ${fmt(x1)}${x2?' / '+fmt(x2):''} <small class="cy">≈${ry(x1)}${x2?' / '+ry(x2):''}</small>`:'';
   const tbS=o[1]?pp(o[1],x.it.ch&&o[2]?o[2]:0):pp(o[3]),ofA=o[1]?ff[0]:(ff[2]||ff[0]),ofS=ofA?pp(ofA,o[1]&&x.it.ch&&ff[1]?ff[1]:0)+((ff[5]||0)>(ff[0]||0)||(ff[7]||0)>(ff[2]||0)?' 起':''):'<span class="cy">暂无官网价</span>';
-  const ref=`<div class="cref"><div><span class="crt tb">票务</span>${tbS}</div><div><span class="crt of">官网</span>${ofS}</div>${o[1]&&x.it.ch?'<small class="cy">（成人 / 儿童）</small>':''}</div>`;
+  const ref=`<div class="cref"><div><span class="crt tb">票务</span>${tbS}</div><div><span class="crt of">官网</span>${ofS}</div>${gS?`<div>${gS}</div>`:''}${o[1]&&x.it.ch?'<small class="cy">（成人 / 儿童）</small>':''}</div>`;
   return `<div class="cri"><div class="cpr" data-k="${k}">${ln}</div>${ref}<div class="cpb" data-k="${k}"><button type="button" class="qe cqe">✎ 改价 / 折扣</button>${qsrcB(r,i,q)}</div><small class="cy">「改价 / 折扣」可按原价 -5%~-20% 一键选，不能低于票务价；票务/官网再点一次 = 恢复自动（${qRule()}）</small></div>`}
 // ===== 活动日期和时间：每项可填出行日期/时间，按日期排序，提前量提醒，印在报价图上 =====
 const dWk=d=>'周'+'日一二三四五六'[new Date(d+'T00:00').getDay()];
