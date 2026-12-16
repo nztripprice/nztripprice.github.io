@@ -319,7 +319,7 @@ const paint=()=>{const v=pick(),r=v==='auto'?(MQ.matches?'dark':'light'):v;H.dat
 paint();document.addEventListener('DOMContentLoaded',paint);document.addEventListener('change',e=>{if(e.target.id!=='thS')return;cur=e.target.value;try{localStorage.setItem(K,cur)}catch(_){}paint()});
 addEventListener('storage',()=>{cur=null;paint()});if(MQ.addEventListener)MQ.addEventListener('change',paint)})();
 </script>
-<script>window.__VER__="3203269e7b3f";window.__VERT__="12-16 14:52";</script></head>
+<script>window.__VER__="f5d953063857";window.__VERT__="12-16 15:31";</script></head>
 <body data-mode="all">
 <header class="top">
   <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><select id="thS" aria-label="页面配色" title="页面配色：只影响这台设备的屏幕，报价图片照旧白底"></select><button type="button" id="upd" class="hdb" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="hdt">版本更新</span></button><p class="login" id="lgw" hidden><a class="lg" target="_blank" rel="noopener">登录票务系统 ↗</a><span>先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
@@ -704,7 +704,12 @@ function render(){if(typeof cBar==='function'&&D&&D.length)setTimeout(cBar,0);
   const L=filt();
   {const n=base().filter(r=>r.bd).length;$('#vnc').textContent=n?n:'';$('#vfc').textContent=(S.fav||[]).length||''}
   $('#cnt').textContent=`共 ${L.length} 个活动`+(S.vo?'':`，其中 ${L.filter(r=>r.off).length} 个已核对官网价`);
-  xaSync();if(SHEET&&!L.slice(0,shown).some(r=>String(r.id)===SHEET)){SHEET='';document.documentElement.classList.remove('sheetOn')}$('#list').innerHTML=L.length?L.slice(0,shown).map(card).join(''):(S.vf&&!(S.fav||[]).length?'<div class="empty">还没有常用活动：在活动右上角点 ☆ 就能加入，以后勾「⭐ 只看我的常用」一下就找到；同事分享的常用名单，点「📥 接收报价单」扫码或粘贴链接收进来</div>':'<div class="empty">没有匹配的活动，换个关键词试试</div>');
+  xaSync();if(SHEET&&!L.slice(0,shown).some(r=>String(r.id)===SHEET)){SHEET='';document.documentElement.classList.remove('sheetOn')}
+  const opn=[...document.querySelectorAll('#list .t details[open]')].map(d=>d.closest('.t').dataset.id),shTop=SHEET?(document.querySelector('#list .t.sheet')||{}).scrollTop||0:0;
+  $('#list').innerHTML=L.length?L.slice(0,shown).map(card).join(''):(S.vf&&!(S.fav||[]).length?'<div class="empty">还没有常用活动：在活动右上角点 ☆ 就能加入，以后勾「⭐ 只看我的常用」一下就找到；同事分享的常用名单，点「📥 接收报价单」扫码或粘贴链接收进来</div>':'<div class="empty">没有匹配的活动，换个关键词试试</div>');
+  /* 重画后保住画面：已打开的「全部 N 个选项」照样打开，详情窗照样开着、停在原位置 */
+  opn.forEach(id=>{const d=document.querySelector(`#list .t[data-id="${CSS.escape(id)}"] details`);if(d&&!d.open){d.open=true;d.dispatchEvent(new Event('toggle'))}});
+  if(SHEET){const a=document.querySelector(`#list .t[data-id="${CSS.escape(SHEET)}"]`);if(a){a.classList.remove('cl');a.classList.add('sheet');const d=a.querySelector('details');if(d&&!d.open){d.open=true;d.dispatchEvent(new Event('toggle'))}a.scrollTop=shTop}}
   $('#more').hidden=L.length<=shown;$('#more').textContent=`显示更多（还有 ${L.length-shown} 个）`;
   document.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===S.rg)));
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.v)));
@@ -733,7 +738,7 @@ function offQ(r,i,p){const o=r.o[i],f=offOf(r,i);if(!(f[0]||f[2]))return null;
 function quote(r,i){const o=r.o[i];if(!o)return {};const k=r.id+'|'+o[0],b=(r.sb||{})[i],kb=b&&r.id+'|'+b,m=(S.qm||{})[k]||(META.qm||{})[k]||(kb&&((S.qm||{})[kb]||(META.qm||{})[kb]));
   if(m&&m.src){const f=offOf(r,i);if(m.src==='tb')return {a:o[1]||0,c:o[1]?o[2]||0:0,u:o[1]?0:o[3]||0,man:1,src:'tb'};
     if(f[0]||f[2])return {a:o[1]?Math.max(f[0]||0,o[1]):0,c:o[1]&&o[2]?Math.max(f[1]||qv(o[2]),o[2]):0,u:o[1]?0:Math.max(f[2]||f[0]||0,o[3]||0),man:1,src:'off'}}
-  if(m&&m.op!=null){const q=offQ(r,i,m.op);if(q)return {...q,man:1}}
+  if(m&&m.op!=null){const q=offQ(r,i,m.op);if(q)return {...q,man:1,op:m.op}}
   if(m&&m.p!=null){const f=v=>v?Math.ceil(v*(1+m.p/100)):0;return {a:f(o[1]),c:f(o[2]),u:o[1]?0:f(o[3]),man:1,pct:m.p}}
   if(m)return {a:o[1]?Math.max(m.a,o[1]):0,c:o[1]&&m.c?Math.max(m.c,o[2]||0):0,u:o[1]?0:Math.max(m.a,o[3]||0),man:1};
   if(QB()==='off'){const q=offQ(r,i);if(q)return q}
@@ -775,7 +780,9 @@ function qEdit(r,i,back){const o=r.o[i],k=r.id+'|'+o[0],cur=quote(r,i),unit=!o[1
     const cv=C?+C.value||0:0;if(cv&&cv<o[2]){alert(`儿童报价 ${money(cv)} 低于票务儿童价 ${money(o[2])}。`);return}
     put({a:av,c:cv})};
   setTimeout(()=>(hasO?d.querySelector('.qkb'):P)?.focus?.({preventScroll:true}),50)}
-function reopen(id){const a=document.querySelector(`#list article[data-id="${id}"]`);if(!a)return;}
+function reopen(id){}
+function keepPos(el){/* 重画列表后，把刚按的那个按钮放回屏幕上同一高度（详情窗里就滚详情窗） */const a0=el.closest('.t'),id=a0.dataset.id,sel=el.classList.contains('qe')?`.qe[data-i="${el.dataset.i}"]`:`.qsb[data-i="${el.dataset.i}"][data-s="${el.dataset.s}"]`,n=[...a0.querySelectorAll(sel)].indexOf(el),y0=el.getBoundingClientRect().top;
+  return ()=>{const a=document.querySelector(`#list .t[data-id="${CSS.escape(id)}"]`);if(!a)return;const b=a.querySelectorAll(sel)[n];if(!b||!b.getClientRects().length)return;const d=b.getBoundingClientRect().top-y0;if(!d)return;if(a.classList.contains('sheet'))a.scrollTop+=d;else scrollBy(0,d)}}
 // ===== 报价单（加入、清单、生成图片） =====
 S.cart=S.cart||[];
 const ry=v=>'¥'+Math.round(v*FX).toLocaleString('zh-CN');
@@ -1484,7 +1491,7 @@ function opts(r){const any=r.o.some(o=>o[4]);
     const ob=((r.ob||{})[i]||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}${b[2]?' <s>'+money(b[2])+'</s>':''}</span>`).join('');
     const q=quote(r,i),qa=q.a||q.u,tb=o[1]||o[3];let qs=qa&&tb&&qa===tb?'<br><span class="og pf">= 票务价</span>':qa&&tb?`<br><span class="og pf">票务 ${qa-tb>=0?'+':'-'}${Math.round(Math.abs(qa-tb)/tb*100)}% $${money(Math.round(Math.abs(qa-tb)*100)/100)} <small>${rmb(Math.abs(qa-tb))}</small></span>`:'';
     if(f&&qa){const oa=f[0]||f[2];if(oa&&oa===qa)qs+='<br><span class="og sv2">= 官网价</span>';else if(oa){const sv=oa-qa;qs+=`<br><span class="og ${sv>=0?'sv2':'up'}">官网 ${sv>=0?'-':'+'}${Math.round(Math.abs(sv)/oa*100)}% $${money(Math.abs(sv))} <small>${rmb(Math.abs(sv))}</small></span>`}}
-    return `<tr class="on1"><td colspan="3">${ob?ob+' ':''}${esc(o[0])}${en?`<small class="en">${esc(en)}</small>`:''}${rowInfo(r,i)}${f&&f[3]?`<small class="on">${esc(f[3])}</small>`:''}</td></tr><tr class="pp"><td class="n">${px(o[1],o[2],o[3])}</td><td class="n qtd">${qa?px(q.a,q.c,q.u):'<small>—</small>'}${qa?` <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button><br><button type="button" class="add sm1" data-i="${i}">＋报价单</button>`:''}${q.man?`<br><span class="man">${q.src?(q.src==='tb'?'=票务价':'=官网价'):q.pct!=null?'+'+q.pct+'%':'手填'}</span>`:''}${qa?'<br>'+qsrcB(r,i,q):''}${qs}</td><td class="n">${f?px(f[0],f[1],f[2],f[5],f[6],f[7])+d:'<small>—</small>'}</td></tr>`}).join('')}
+    return `<tr class="on1"><td colspan="3">${ob?ob+' ':''}${esc(o[0])}${en?`<small class="en">${esc(en)}</small>`:''}${rowInfo(r,i)}${f&&f[3]?`<small class="on">${esc(f[3])}</small>`:''}</td></tr><tr class="pp"><td class="n">${px(o[1],o[2],o[3])}</td><td class="n qtd">${qa?px(q.a,q.c,q.u):'<small>—</small>'}${qa?` <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button><br><button type="button" class="add sm1" data-i="${i}">＋报价单</button>`:''}${q.man?`<br><span class="man">${q.src?(q.src==='tb'?'=票务价':'=官网价'):q.op!=null?'官网 '+sg(q.op):q.pct!=null?'+'+q.pct+'%':'手填'}</span>`:''}${qa?'<br>'+qsrcB(r,i,q):''}${qs}</td><td class="n">${f?px(f[0],f[1],f[2],f[5],f[6],f[7])+d:'<small>—</small>'}</td></tr>`}).join('')}
 function figs(){const B=base();
   const off=B.filter(r=>r.off&&gap(r)!=null);
   const pcts=off.map(r=>gap(r)/r.off.a*100).sort((a,b)=>a-b);
@@ -1526,9 +1533,9 @@ $('#list').addEventListener('click',e=>{const b=e.target.closest('.fv');if(!b)re
   const f=(S.fav||[]).filter(x=>x!==id),on=f.length===(S.fav||[]).length;if(on)f.unshift(id);S.fav=f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('#vfc').textContent=f.length||'';save();
   toast(on?'已加入「我的常用」（勾「⭐ 只看我的常用」快速找到）':'已从「我的常用」移出');if(!on&&S.vf)render()},true);
 $('#more').addEventListener('click',()=>{shown+=60;render()});
-$('#list').addEventListener('click',e=>{const sb=e.target.closest('.qsb');if(sb){e.preventDefault();e.stopPropagation();if(sb.dataset.na){toast('这个选项还没有官网价，不能按官网价报');return}const r=D.find(x=>String(x.id)===sb.closest('.t').dataset.id);qSrc(r,+sb.dataset.i,sb.dataset.s);return}});
+$('#list').addEventListener('click',e=>{const sb=e.target.closest('.qsb');if(sb){e.preventDefault();e.stopPropagation();if(sb.dataset.na){toast('这个选项还没有官网价，不能按官网价报');return}const r=D.find(x=>String(x.id)===sb.closest('.t').dataset.id),i=+sb.dataset.i;const back=keepPos(sb);qSrc(r,i,sb.dataset.s);back();const k=r.id+'|'+r.o[i][0];toast(S.qm&&S.qm[k]?'这一项改为按'+(sb.dataset.s==='tb'?'票务价':'官网价')+'报价（只改这一项）':'这一项恢复自动报价');return}});
 $('#list').addEventListener('click',e=>{const ad=e.target.closest('.add');if(ad){e.preventDefault();e.stopPropagation();const r=D.find(x=>String(x.id)===ad.closest('.t').dataset.id);addDlg(r,+ad.dataset.i);return}});
-$('#list').addEventListener('click',e=>{const b=e.target.closest('.qe');if(!b)return;e.preventDefault();e.stopPropagation();const art=b.closest('.t');const r=D.find(x=>String(x.id)===art.dataset.id);const wasOpen=art.querySelector('details')?.open;qEdit(r,+b.dataset.i,()=>{dlgClose();if(wasOpen){const a2=document.querySelector(`#list article[data-id="${r.id}"] details`);if(a2&&!a2.open){a2.open=true;a2.dispatchEvent(new Event('toggle'))}}})});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.qe');if(!b)return;e.preventDefault();e.stopPropagation();const art=b.closest('.t');const r=D.find(x=>String(x.id)===art.dataset.id);const wasOpen=art.querySelector('details')?.open,back=keepPos(b);qEdit(r,+b.dataset.i,()=>{dlgClose();back();if(wasOpen){const a2=document.querySelector(`#list article[data-id="${r.id}"] details`);if(a2&&!a2.open){a2.open=true;a2.dispatchEvent(new Event('toggle'))}}})});
 function qbSync(){document.querySelectorAll('input[name=qb]').forEach(x=>x.checked=x.value===QB());$('#qo').value=QO();$('#qp').value=QP()}
 document.querySelectorAll('input[name=qb]').forEach(x=>x.addEventListener('change',()=>{S.qb=x.value;save();render();qbSync()}));
 $('#qo').addEventListener('change',e=>{const v=parseFloat(String(e.target.value).replace('−','-'));if(!(v>=-90&&v<=100)){alert('官网百分比请填 -90 到 100');e.target.value=QO();return}S.qo=v;S.qb='off';save();render();qbSync()});
