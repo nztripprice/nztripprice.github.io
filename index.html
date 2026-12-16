@@ -295,6 +295,17 @@ html.sheetOn .cbar{z-index:960}
 .bar .fxd{flex:1 1 calc(50% - 3px);border-top:0}.bar .fxd summary{min-height:34px;padding:3px 9px;font-size:12.5px;line-height:1.25;flex-wrap:nowrap;justify-content:space-between;gap:4px}.bar .fxd summary::after{content:"▾";font-size:11px;opacity:.75;flex:none}.bar .fxd[open] summary::after{content:"▴"}.bar .fxd[open] .fxb{padding:8px 2px 4px}
 .bar .acct{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.bar .acct button,.bar .acct #lob{grid-column:span 2;min-width:0;min-height:34px;padding:0 4px;font-size:12.5px;line-height:1.2;display:flex;align-items:center;justify-content:center;gap:4px}.bar .acct #rfb,.bar .acct #lob{grid-column:span 3}
 }
+#ofp{position:fixed;inset:0;z-index:2000;background:rgba(6,14,18,.62);display:flex;align-items:center;justify-content:center}
+#ofp .ofb{background:var(--card);color:var(--ink);width:min(1100px,94vw);height:90vh;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#ofp .ofh{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line)}
+#ofp .oft{flex:1;min-width:0;font-size:14px;line-height:1.35;overflow:hidden}#ofp .oft b{color:var(--lake);margin-right:4px}#ofp .oft small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ofp .ofo{flex:none;border:1px solid var(--lake);color:var(--lake);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+#ofp .ofx{flex:none;width:38px;height:38px;border:0;border-radius:8px;background:var(--ice);color:var(--ink);font-size:18px;cursor:pointer}
+#ofp .ofhint{margin:0;padding:6px 14px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line)}
+#ofp iframe{flex:1;width:100%;border:0;background:#fff}
+#ofp .ofn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}#ofp .ofo.big{font-size:16px;padding:12px 20px;background:var(--lake);color:#fff}
+html.ofOn{overflow:hidden}
+@media(max-width:640px){#ofp .ofb{width:100vw;height:100%;border-radius:0}#ofp .oft{font-size:13px}}
 /* 排版校对 2026-12-15 */
 @media(min-width:900px){#q{flex:1 1 420px}.t.sheet .pr .qt .lb .lbt{display:inline!important}}
 @media(min-width:641px) and (max-width:899px){#q{flex:1 1 calc(100% - 180px)}}
@@ -319,7 +330,7 @@ const paint=()=>{const v=pick(),r=v==='auto'?(MQ.matches?'dark':'light'):v;H.dat
 paint();document.addEventListener('DOMContentLoaded',paint);document.addEventListener('change',e=>{if(e.target.id!=='thS')return;cur=e.target.value;try{localStorage.setItem(K,cur)}catch(_){}paint()});
 addEventListener('storage',()=>{cur=null;paint()});if(MQ.addEventListener)MQ.addEventListener('change',paint)})();
 </script>
-<script>window.__VER__="dcba77fa6acb";window.__VERT__="12-16 15:43";</script></head>
+<script>window.__VER__="12f2c09c697e";window.__VERT__="12-16 15:53";</script></head>
 <body data-mode="all">
 <header class="top">
   <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><select id="thS" aria-label="页面配色" title="页面配色：只影响这台设备的屏幕，报价图片照旧白底"></select><button type="button" id="upd" class="hdb" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="hdt">版本更新</span></button><p class="login" id="lgw" hidden><a class="lg" target="_blank" rel="noopener">登录票务系统 ↗</a><span>先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
@@ -697,7 +708,7 @@ function card(r){
     <div><span class="lb">官网 成人 / 儿童${o&&(o.ah>o.a||o.ch>o.c)?' <b class="vary">随日期变</b>':''}</span>${o?`<span class="big num">${mr(o.a,o.ah)}</span> <span class="sm num">${o.c?'/ '+mr(o.c,o.ch):''}</span>${o.ah>o.a||o.ch>o.c?`<span class="cny">${rmb(o.a)}起${o.c?' / '+rmb(o.c)+'起':''}</span>`:cny(o.a,o.c)}`:`<span class="sm">未核对</span>`}</div>
     <div class="sv ${g==null?'no':''}"><span class="lb">差价</span>${g==null?'<span class="sm">—</span>':`<span class="big num${o.ah>o.a?' rng':''}">${g>0?'+':''}${money(g)}${o.ah>o.a?'<wbr>~'+(o.ah-o.ta>0?'+':'')+money(o.ah-o.ta):''}</span><span class="lb num">${pct}% · ${rmb(Math.abs(g))}</span>`}</div>
   </div>
-  <details><summary>${multi?'全部 '+r.o.length+' 个选项':'详情'}<button type="button" class="add" data-i="${mainIdx(r)}">＋报价单</button><a href="${tk(r)}" target="_blank" rel="noopener">订票 ↗</a>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">官网 ↗</a>`:''}</summary>${o&&(o.note||multi)?`<div class="note">${o.opt&&multi?'对比选项：'+esc(o.opt)+'。':''}${esc(o.note)}</div>`:''}${r.age?`<div class="note">${esc(r.age)}</div>`:''}<table class="ol"></table></details>
+  <details><summary>${multi?'全部 '+r.o.length+' 个选项':'详情'}<button type="button" class="add" data-i="${mainIdx(r)}">＋报价单</button><a href="${tk(r)}" target="_blank" rel="noopener">订票 ↗</a>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener" data-of="${esc(r.nm)}">官网 ↗</a>`:''}</summary>${o&&(o.note||multi)?`<div class="note">${o.opt&&multi?'对比选项：'+esc(o.opt)+'。':''}${esc(o.note)}</div>`:''}${r.age?`<div class="note">${esc(r.age)}</div>`:''}<table class="ol"></table></details>
 </article>`;
 }
 function render(){if(typeof cBar==='function'&&D&&D.length)setTimeout(cBar,0);
@@ -1302,7 +1313,7 @@ function cPr(x,k,full){const f=cFind(x.it);if(!f)return '';const {r,i,o}=f,q=quo
   if(!full)return `<div class="cpv">${ln}${gS?' '+gS:''}</div>`;
   const _u=0,pp=(x1,x2)=>x1?`NZD ${fmt(x1)}${x2?' / '+fmt(x2):''} <small class="cy">≈${ry(x1)}${x2?' / '+ry(x2):''}</small>`:'';
   const tbS=o[1]?pp(o[1],x.it.ch&&o[2]?o[2]:0):pp(o[3]),ofA=o[1]?ff[0]:(ff[2]||ff[0]),ofS=ofA?pp(ofA,o[1]&&x.it.ch&&ff[1]?ff[1]:0)+((ff[5]||0)>(ff[0]||0)||(ff[7]||0)>(ff[2]||0)?' 起':''):'<span class="cy">暂无官网价</span>';
-  const ref=`<div class="cref"><div><span class="crt tb">票务</span>${tbS}</div><div><span class="crt of">官网</span>${ofS}${ofA&&ff[4]?' '+oLink(ff[4],'in'):''}</div>${gS?`<div>${gS}</div>`:''}${o[1]&&x.it.ch?'<small class="cy">（成人 / 儿童）</small>':''}</div>`;
+  const ref=`<div class="cref"><div><span class="crt tb">票务</span>${tbS}</div><div><span class="crt of">官网</span>${ofS}${ofA&&ff[4]?' '+oLink(ff[4],'in',o[0]):''}</div>${gS?`<div>${gS}</div>`:''}${o[1]&&x.it.ch?'<small class="cy">（成人 / 儿童）</small>':''}</div>`;
   return `<div class="cri"><div class="cpr" data-k="${k}">${ln}</div>${ref}<div class="cpb" data-k="${k}"><button type="button" class="qe cqe">✎ 改价 / 折扣</button>${qsrcB(r,i,q)}</div><small class="cy">「改价 / 折扣」可按原价 -5%~-20% 一键选，不能低于票务价；票务/官网再点一次 = 恢复自动（${qRule()}）</small></div>`}
 // ===== 活动日期和时间：每项可填出行日期/时间，按日期排序，提前量提醒，印在报价图上 =====
 const dWk=d=>'周'+'日一二三四五六'[new Date(d+'T00:00').getDay()];
@@ -1487,14 +1498,24 @@ function cardInfo(r){if(!r.ok)return '';const xs=r.ok;
   return (ldTxt?`<span class="ld">${esc(ldTxt)}</span>`:'')+(s?`<span class="sk ${s[0]}">${esc(s[1])}</span>`:'')}
 function px(a,c,u,ah,ch,uh){return (a?'成人 '+mr(a,ah)+' <small>'+rmb(a)+(ah>a?'起':'')+'</small>':'')+(c?(a?'<br>':'')+'儿童 '+mr(c,ch)+' <small>'+rmb(c)+(ch>c?'起':'')+'</small>':'')+(!a&&!c&&u?'单价 '+mr(u,uh)+' <small>'+rmb(u)+(uh>u?'起':'')+'</small>':'')}
 /* 这个选项在官网的页面（抓官网价时记下的地址，常常是具体某一场的预订页） */
-const oLink=(u,cl)=>u&&/^https?:\/\//.test(u)?`<a class="olk${cl?' '+cl:''}" href="${esc(u)}" target="_blank" rel="noopener">官网 ↗</a>`:'';
+const oLink=(u,cl,t)=>u&&/^https?:\/\//.test(u)?`<a class="olk${cl?' '+cl:''}" href="${esc(u)}" target="_blank" rel="noopener" data-of="${esc(t||'')}">官网 ↗</a>`:'';
+/* 点「官网」在本页弹窗里看（只在 nztripprice.github.io / 本机；Claude 页面不允许嵌入别的网站，照旧新页面打开）。
+   官网禁止被嵌入的（META.nofr，见 data/frame_block.json）直接给「新页面打开」。#:~:text= 只有新页面打开时才会自动跳到那一段 */
+const ofCan=()=>/(^|\.)github\.io$|^127\.0\.0\.1$|^localhost$/.test(location.hostname);
+function ofShow(u,t){const host=(()=>{try{return new URL(u).hostname}catch(_){return ''}})(),blk=(META.nofr||[]).includes(host),fr=decodeURIComponent((u.split('#:~:text=')[1]||'')),src=u.split('#:~:')[0];
+  ofHide();const d=document.createElement('div');d.id='ofp';d.innerHTML=`<div class="ofb"><div class="ofh"><div class="oft"><b>官网</b> ${esc(t||'')}<small>${esc(host)}${fr?' · 找：「'+esc(fr)+'」':''}</small></div><a class="ofo" href="${esc(u)}" target="_blank" rel="noopener">新页面打开 ↗</a><button type="button" class="ofx" aria-label="关闭">✕</button></div>
+    ${blk?`<div class="ofn"><p>这个官网不允许在别的网页里显示，请点下面在新页面打开${fr?'，会自动跳到这一项':''}。</p><a class="ofo big" href="${esc(u)}" target="_blank" rel="noopener">在新页面打开官网 ↗</a></div>`:`<p class="ofhint">下面是官网页面${fr?'，往下找「'+esc(fr)+'」':''}；如果一直空白，点右上「新页面打开」${fr?'（会自动跳到这一项）':''}。</p><iframe src="${esc(src)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>`}</div>`;
+  document.body.appendChild(d);document.documentElement.classList.add('ofOn');d.querySelector('.ofx').onclick=ofHide;d.onclick=e=>{if(e.target===d)ofHide()}}
+function ofHide(){const d=document.getElementById('ofp');if(d)d.remove();document.documentElement.classList.remove('ofOn')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-of]');if(!a||!ofCan()||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();e.stopPropagation();ofShow(a.getAttribute('href'),a.dataset.of)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('ofp')){e.preventDefault();e.stopPropagation();ofHide()}},true);
 function opts(r){const any=r.o.some(o=>o[4]);
   return '<tr class="oh"><td class="n">票务</td><td class="n">我们报价</td><td class="n">官网</td></tr>'+r.o.map((o,i)=>{const f0=offOf(r,i),f=(f0[0]||f0[2])?f0:null,en=(r.oe||[])[i];let d='';
     if(f){const g=f[0]&&o[1]?f[0]-o[1]:(f[2]&&(o[3]||o[1])?f[2]-(o[3]||o[1]):null);if(g!=null){const ob=f[0]&&o[1]?f[0]:f[2],gp=ob?Math.round(g/ob*100):null;/* 和主卡片「差价」一样：金额 + % + ¥ */d=`<br><span class="og gd ${g>0?'up':'dn'}"><b class="num">${g>0?'+':''}${money(g)}${f[0]&&f[5]>f[0]&&o[1]?'~'+(f[5]-o[1]>0?'+':'')+money(f[5]-o[1]):''}</b><small class="num">${gp!=null?gp+'% · ':''}${rmb(Math.abs(g))}</small></span>`}}
     const ob=((r.ob||{})[i]||[]).map(b=>`<span class="bd ${b[0]}">${esc(b[1])}${b[2]?' <s>'+money(b[2])+'</s>':''}</span>`).join('');
     const q=quote(r,i),qa=q.a||q.u,tb=o[1]||o[3];let qs=qa&&tb&&qa===tb?'<br><span class="og pf">= 票务价</span>':qa&&tb?`<br><span class="og pf">票务 ${qa-tb>=0?'+':'-'}${Math.round(Math.abs(qa-tb)/tb*100)}% $${money(Math.round(Math.abs(qa-tb)*100)/100)} <small>${rmb(Math.abs(qa-tb))}</small></span>`:'';
     if(f&&qa){const oa=f[0]||f[2];if(oa&&oa===qa)qs+='<br><span class="og sv2">= 官网价</span>';else if(oa){const sv=oa-qa;qs+=`<br><span class="og ${sv>=0?'sv2':'up'}">官网 ${sv>=0?'-':'+'}${Math.round(Math.abs(sv)/oa*100)}% $${money(Math.abs(sv))} <small>${rmb(Math.abs(sv))}</small></span>`}}
-    return `<tr class="on1"><td colspan="3">${ob?ob+' ':''}${esc(o[0])}${en?`<small class="en">${esc(en)}</small>`:''}${rowInfo(r,i)}${f&&f[3]?`<small class="on">${esc(f[3])}</small>`:''}</td></tr><tr class="pp"><td class="n">${px(o[1],o[2],o[3])}</td><td class="n qtd">${qa?px(q.a,q.c,q.u):'<small>—</small>'}${qa?` <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button><br><button type="button" class="add sm1" data-i="${i}">＋报价单</button>`:''}${q.man?`<br><span class="man">${q.src?(q.src==='tb'?'=票务价':'=官网价'):q.op!=null?'官网 '+sg(q.op):q.pct!=null?'+'+q.pct+'%':'手填'}</span>`:''}${qa?'<br>'+qsrcB(r,i,q):''}${qs}</td><td class="n">${f?px(f[0],f[1],f[2],f[5],f[6],f[7])+d+(f[4]?'<br>'+oLink(f[4]):''):'<small>—</small>'}</td></tr>`}).join('')}
+    return `<tr class="on1"><td colspan="3">${ob?ob+' ':''}${esc(o[0])}${en?`<small class="en">${esc(en)}</small>`:''}${rowInfo(r,i)}${f&&f[3]?`<small class="on">${esc(f[3])}</small>`:''}</td></tr><tr class="pp"><td class="n">${px(o[1],o[2],o[3])}</td><td class="n qtd">${qa?px(q.a,q.c,q.u):'<small>—</small>'}${qa?` <button type="button" class="qe" data-i="${i}" aria-label="手填报价">✎</button><br><button type="button" class="add sm1" data-i="${i}">＋报价单</button>`:''}${q.man?`<br><span class="man">${q.src?(q.src==='tb'?'=票务价':'=官网价'):q.op!=null?'官网 '+sg(q.op):q.pct!=null?'+'+q.pct+'%':'手填'}</span>`:''}${qa?'<br>'+qsrcB(r,i,q):''}${qs}</td><td class="n">${f?px(f[0],f[1],f[2],f[5],f[6],f[7])+d+(f[4]?'<br>'+oLink(f[4],'',o[0]):''):'<small>—</small>'}</td></tr>`}).join('')}
 function figs(){const B=base();
   const off=B.filter(r=>r.off&&gap(r)!=null);
   const pcts=off.map(r=>gap(r)/r.off.a*100).sort((a,b)=>a-b);
