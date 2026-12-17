@@ -322,7 +322,7 @@ html.ofOn{overflow:hidden}
 .hdb.new{background:#f59e0b;border-color:#f59e0b;color:#1f1300}
 @media(max-width:700px){.hdb{min-height:34px;height:34px;width:44px;padding:0;justify-content:center}.hdb .hdt{display:none}}
 .nwb{display:none;margin:8px 0 0 6px;border:0;background:#fff;color:#0f6c78;font-weight:800;font-size:14px;border-radius:999px;padding:6px 14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);position:relative;vertical-align:top}.nwb.on{display:inline-block}.nwb b{font-weight:800}.nwb .u{color:#d4301c}.nwb .d{color:#15803d}.nwb .n{color:#6d28d9}.nwb.dot::after{content:"";position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#dc2626;box-shadow:0 0 0 2px #fff}
-.nws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 4px}.nws div{border:1px solid var(--line);border-radius:12px;padding:6px 2px;text-align:center}.nws b{display:block;font-size:12px}.nws strong{display:block;font-size:22px;line-height:1.15}.nws small{color:var(--mut);font-size:12px}
+.nws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 4px}.nws button{border:1px solid var(--line);border-radius:12px;padding:6px 2px;text-align:center;background:none;font:inherit;cursor:pointer;min-height:64px;color:inherit}.nws button.nwu{color:var(--badc)}.nws button.nwd{color:var(--okc)}.nws button.nwn{color:var(--vio)}.nws button.nwr{color:var(--wrn)}.nws button:hover{border-color:currentColor}.nws button.on{border-color:currentColor;border-width:2px;background:color-mix(in srgb,currentColor 12%,transparent)}.nws button small{color:var(--mut)}.nwfl{margin:2px 0 0;font-size:13px;color:var(--mut)}.nwfl button{border:0;background:none;color:var(--lake);font:inherit;font-weight:700;cursor:pointer;padding:4px}.nws b{display:block;font-size:12px}.nws strong{display:block;font-size:22px;line-height:1.15}.nws small{color:var(--mut);font-size:12px}
 .nwu{color:var(--badc)}.nwd{color:var(--okc)}.nwn{color:var(--vio)}.nwr{color:var(--wrn)}
 .nwh{margin:14px 0 2px;font-size:15px;display:flex;justify-content:space-between;gap:8px}.nwh span{color:var(--mut);font-weight:500;font-size:13px}
 .nwl{list-style:none;margin:0;padding:0}.nwl li{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.nwl li:first-child{border-top:0}
@@ -340,7 +340,7 @@ const paint=()=>{const v=pick(),r=v==='auto'?(MQ.matches?'dark':'light'):v;H.dat
 paint();document.addEventListener('DOMContentLoaded',paint);document.addEventListener('change',e=>{if(e.target.id!=='thS')return;cur=e.target.value;try{localStorage.setItem(K,cur)}catch(_){}paint()});
 addEventListener('storage',()=>{cur=null;paint()});if(MQ.addEventListener)MQ.addEventListener('change',paint)})();
 </script>
-<script>window.__VER__="a31f2e903fcd";window.__VERT__="12-17 15:18";</script></head>
+<script>window.__VER__="f53948bd721e";window.__VERT__="12-17 15:20";</script></head>
 <body data-mode="all">
 <header class="top">
   <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><select id="thS" aria-label="页面配色" title="页面配色：只影响这台设备的屏幕，报价图片照旧白底"></select><button type="button" id="upd" class="hdb" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="hdt">版本更新</span></button><p class="login" id="lgw" hidden><a class="lg" target="_blank" rel="noopener">登录票务系统 ↗</a><span>先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
@@ -1609,7 +1609,7 @@ function alShow(force){const A=META.alerts||[];const b=$('#alb');b.classList.tog
 function nwCount(){const N=META.news;if(!N)return null;const all=N.tp.concat(N.op);return {u:all.filter(x=>x[3]>x[2]).length,d:all.filter(x=>x[3]<x[2]).length,n:N.new.length,s:(N.site||[]).length}}
 function nwSync(){const N=META.news,b=$('#nwb');if(!b)return;if(!N){b.classList.remove('on');return}const c=nwCount(),[,m,d]=N.d.split('-').map(Number);
   b.innerHTML=`今日更新 ${m}/${d} · <b class="u">▲${c.u}</b> <b class="d">▼${c.d}</b>${c.n?` <b class="n">NEW ${c.n}</b>`:''}`;b.classList.add('on');b.classList.toggle('dot',S.nwSeen!==N.d)}
-function nwShow(){const N=META.news;if(!N)return;const c=nwCount(),R=id=>D.find(x=>String(x.id)===String(id)),[,m,dd]=N.d.split('-').map(Number);
+function nwShow(F){const N=META.news;if(!N)return;const c=nwCount(),R=id=>D.find(x=>String(x.id)===String(id)),[,m,dd]=N.d.split('-').map(Number);
   const grp=L=>{const g=new Map();L.forEach(x=>{if(R(x[0])){if(!g.has(x[0]))g.set(x[0],[]);g.get(x[0]).push(x)}});return [...g.entries()]};
   const pc=(a,b)=>a?(b-a)/a*100:0,avg=rs=>rs.reduce((s,x)=>s+pc(x[2],x[3]),0)/rs.length;
   const srt=G=>G.sort((A,B)=>{const a=avg(A[1]),b=avg(B[1]);return (a>0)-(b>0)||Math.abs(b)-Math.abs(a)});
@@ -1622,17 +1622,17 @@ function nwShow(){const N=META.news;if(!N)return;const c=nwCount(),R=id=>D.find(
   const nrow=([id,rs])=>{const p=rs.find(x=>!x[1]),sub=p?'新上架活动':(rs.length>1?rs.length+' 个新选项：':'新选项：')+esc(rs[0][1]),lo=Math.min(...rs.map(x=>x[2]||Infinity));
     return `<li><i class="nwg new">NEW</i><div class="nwt" data-id="${esc(id)}"><p>${nm(id)}</p><small>${sub}</small></div><span class="v"><b>${money(lo===Infinity?0:lo)}</b>${rs.length>1?' 起':(rs[0][3]?' / 童 '+money(rs[0][3]):'')}</span><button type="button" class="nwf${isF(id)?' on':''}" data-id="${esc(id)}" aria-label="加入或移出我的常用" aria-pressed="${isF(id)}">${isF(id)?'★':'☆'}</button></li>`};
   const sec=(t,more,rows)=>rows.length?`<h5 class="nwh">${t}<span>${more}</span></h5><ul class="nwl">${rows.join('')}</ul>`:'';
-  const TP=srt(grp(N.tp)),OP=srt(grp(N.op)),site=(N.site||[]);
-  const d=dlg(`<h4>📋 今日更新 · ${m}月${dd}日</h4><p class="hint">票务价每天早上更新；官网价每天轮流核对一部分。点活动名直接跳到它，☆ 加进「我的常用」。</p>
-    <div class="nws"><div><b class="nwu">▲</b><strong class="nwu">${c.u}</strong><small>涨价</small></div><div><b class="nwd">▼</b><strong class="nwd">${c.d}</strong><small>降价</small></div><div><b class="nwn">NEW</b><strong class="nwn">${c.n}</strong><small>上新</small></div><div><b class="nwr">⚑</b><strong class="nwr">${c.s}</strong><small>网页更新</small></div></div>
-    ${sec('上新',`${N.new.filter(x=>!x[1]).length} 个活动 · ${N.new.filter(x=>x[1]).length} 个新选项`,NG.map(nrow))}
+  const flt=G=>F==='u'?G.filter(g=>avg(g[1])>0):F==='d'?G.filter(g=>avg(g[1])<0):(F?[]:G);const TP=flt(srt(grp(N.tp))),OP=flt(srt(grp(N.op))),site=(!F||F==='s')?(N.site||[]):[];
+  const d=dlg(`<h4>📋 今日更新 · ${m}月${dd}日</h4><p class="hint">票务价每天早上更新；官网价每天轮流核对一部分。点上面的格子只看那一类，点活动名直接跳到它，☆ 加进「我的常用」。</p>
+    <div class="nws">${[['u','nwu','▲',c.u,'涨价'],['d','nwd','▼',c.d,'降价'],['n','nwn','NEW',c.n,'上新'],['s','nwr','⚑',c.s,'网页更新']].map(([k,cl,sy,n,t])=>`<button type="button" class="${F===k?'on ':''}${cl}" data-f="${k}" aria-pressed="${F===k}"><b>${sy}</b><strong>${n}</strong><small>${t}</small></button>`).join('')}</div>${F?`<p class="nwfl">只看：${{u:'涨价',d:'降价',n:'上新',s:'网页更新'}[F]} · <button type="button" id="nwAllV">看全部</button></p>`:''}
+    ${(!F||F==='n')?sec('上新',`${N.new.filter(x=>!x[1]).length} 个活动 · ${N.new.filter(x=>x[1]).length} 个新选项`,NG.map(nrow)):''}
     ${sec('票务价变动',TP.length+' 个活动',TP.map(chg))}
     ${sec('官网价变动',OP.length+' 个活动',OP.map(chg))}
     ${sec('网页更新','',site.map(t=>`<li><i class="nwg rl">⚑</i><div class="nwt"><p style="white-space:normal">${esc(t)}</p></div></li>`))}
-    ${!NG.length&&!TP.length&&!OP.length?'<p class="hint">今天价格没有变化。</p>':''}
-    <div class="dbtn col">${newIds.length>1?`<button type="button" id="nwAll">☆ 新上架全部 ${newIds.length} 个加入我的常用</button>`:''}<button type="button" class="pri" id="nwOk">知道了</button></div>`);
+    ${(F?(F==='n'?!NG.length:F==='s'?!site.length:!TP.length&&!OP.length):(!NG.length&&!TP.length&&!OP.length))?'<p class="hint">'+(F?'今天这一类没有更新。':'今天价格没有变化。')+'</p>':''}
+    <div class="dbtn col">${newIds.length>1&&(!F||F==='n')?`<button type="button" id="nwAll">☆ 新上架全部 ${newIds.length} 个加入我的常用</button>`:''}<button type="button" class="pri" id="nwOk">知道了</button></div>`);
   S.nwSeen=N.d;save();nwSync();
-  $('#nwOk').onclick=dlgClose;
+  $('#nwOk').onclick=dlgClose;d.querySelectorAll('.nws button').forEach(b=>b.onclick=()=>{nwShow(F===b.dataset.f?null:b.dataset.f);$('#dlg .dlgb').scrollTop=0});if($('#nwAllV'))$('#nwAllV').onclick=()=>{nwShow();$('#dlg .dlgb').scrollTop=0};
   const favSet=(ids,on)=>{let f=(S.fav||[]).slice();ids.forEach(id=>{id=String(id);f=f.filter(x=>x!==id);if(on)f.unshift(id)});S.fav=f;save();$('#vfc').textContent=f.length||'';
     d.querySelectorAll('.nwf').forEach(b=>{const o=isF(b.dataset.id);b.classList.toggle('on',o);b.textContent=o?'★':'☆';b.setAttribute('aria-pressed',o)});render()};
   d.querySelectorAll('.nwf').forEach(b=>b.onclick=()=>{const on=!isF(b.dataset.id);favSet([b.dataset.id],on);toast(on?'已加入「我的常用」':'已从「我的常用」移出')});
