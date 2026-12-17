@@ -321,6 +321,16 @@ html.ofOn{overflow:hidden}
 .hdb .ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hdb.new{background:#f59e0b;border-color:#f59e0b;color:#1f1300}
 @media(max-width:700px){.hdb{min-height:34px;height:34px;width:44px;padding:0;justify-content:center}.hdb .hdt{display:none}}
+.nwb{display:none;margin:8px 0 0 6px;border:0;background:#fff;color:#0f6c78;font-weight:800;font-size:14px;border-radius:999px;padding:6px 14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);position:relative;vertical-align:top}.nwb.on{display:inline-block}.nwb b{font-weight:800}.nwb .u{color:#d4301c}.nwb .d{color:#15803d}.nwb .n{color:#6d28d9}.nwb.dot::after{content:"";position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#dc2626;box-shadow:0 0 0 2px #fff}
+.nws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 4px}.nws div{border:1px solid var(--line);border-radius:12px;padding:6px 2px;text-align:center}.nws b{display:block;font-size:12px}.nws strong{display:block;font-size:22px;line-height:1.15}.nws small{color:var(--mut);font-size:12px}
+.nwu{color:var(--badc)}.nwd{color:var(--okc)}.nwn{color:var(--vio)}.nwr{color:var(--wrn)}
+.nwh{margin:14px 0 2px;font-size:15px;display:flex;justify-content:space-between;gap:8px}.nwh span{color:var(--mut);font-weight:500;font-size:13px}
+.nwl{list-style:none;margin:0;padding:0}.nwl li{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.nwl li:first-child{border-top:0}
+.nwl .nwt{flex:1;cursor:pointer}.nwl .nwt p{margin:0;font-weight:700;font-size:14px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nwl .nwt small{display:block;color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nwl .v{text-align:right;font-size:12.5px;white-space:nowrap;color:var(--mut)}.nwl .v b{color:var(--ink);font-size:14px}.nwl .v em{display:block;font-style:normal;font-weight:800}
+.nwg{flex:none;font-style:normal;font-weight:800;font-size:11px;border-radius:6px;padding:3px 5px;line-height:1}.nwg.new{background:#6d28d9;color:#fff}.nwg.up{background:color-mix(in srgb,var(--badc) 14%,transparent);color:var(--badc);font-size:13px;padding:4px 6px}.nwg.dn{background:color-mix(in srgb,var(--okc) 14%,transparent);color:var(--okc);font-size:13px;padding:4px 6px}.nwg.rl{background:color-mix(in srgb,var(--wrn) 16%,transparent);color:var(--wrn);font-size:13px;padding:4px 6px}
+.nwf{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--wrn);font-size:19px;line-height:1;cursor:pointer}.nwf.on{background:var(--wrn);color:#fff;border-color:var(--wrn)}
+.alnw{display:block;width:100%;margin:4px 0 0;border:1px solid var(--lake);background:none;color:var(--lake);border-radius:10px;padding:10px;font-weight:700;font-size:14px;cursor:pointer}
 </style>
 <script>
 // 页面配色：只影响这台设备的屏幕，报价图片照旧白底。选择存在 localStorage nzq-th，和定制行程网页共用；没选过默认深色
@@ -330,12 +340,12 @@ const paint=()=>{const v=pick(),r=v==='auto'?(MQ.matches?'dark':'light'):v;H.dat
 paint();document.addEventListener('DOMContentLoaded',paint);document.addEventListener('change',e=>{if(e.target.id!=='thS')return;cur=e.target.value;try{localStorage.setItem(K,cur)}catch(_){}paint()});
 addEventListener('storage',()=>{cur=null;paint()});if(MQ.addEventListener)MQ.addEventListener('change',paint)})();
 </script>
-<script>window.__VER__="4d72ed1c4bbd";window.__VERT__="12-17 15:05";</script></head>
+<script>window.__VER__="a31f2e903fcd";window.__VERT__="12-17 15:18";</script></head>
 <body data-mode="all">
 <header class="top">
   <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><select id="thS" aria-label="页面配色" title="页面配色：只影响这台设备的屏幕，报价图片照旧白底"></select><button type="button" id="upd" class="hdb" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="hdt">版本更新</span></button><p class="login" id="lgw" hidden><a class="lg" target="_blank" rel="noopener">登录票务系统 ↗</a><span>先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
   <p id="sub">票务价 vs 景点官网价 · NZD · 加载中…</p>
-  <button type="button" class="alb" id="alb">⚠ 价格预警</button>
+  <button type="button" class="alb" id="alb">⚠ 价格预警</button><button type="button" class="nwb" id="nwb" aria-label="今日更新详情">今日更新</button>
   <button type="button" class="upb" id="upb" hidden>🔔 有新版本，点这里更新</button>
   <div class="figs" id="figs"></div>
   <div class="vw"><span class="vl">范围</span><nav class="views" id="views" aria-label="选择范围"></nav></div>
@@ -1591,11 +1601,45 @@ $('#list').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAIL
 const footSet=()=>$('#foot').innerHTML='所有价格以新西兰元 NZD 为准，人民币按「汇率」换算，仅供参考（汇率可改，改后会记住）。差价 = 官网成人价 − 票务成人价（单人）。「我们报价」= 票务价 + 加价%（顶部可改，向上取整到 1 纽币），点「✎」可手填单个价格（只存在本机），下面写比票务多多少和比官网省多少，高于官网会标红。「提前X天 HH:MM前」是票务要求的最晚下单时间；库存（有位日期、30天内有位天数、余位）是 '+esc(META.stockAt||'')+' 从票务平台抓的，之后可能变，下单前点「订票 ↗」看实时库存；「需确认位置」表示该选项票务不管库存，要等供应商确认。官网价标“from”的为起价；RealNZ、TSS 蒸汽船等官网价随日期和场次浮动，显示为「最低–最高」并标「随日期变」，差价也按最低~最高显示，以官网下单当天价格为准；未核对的活动请点“官网 ↗”现场查。每天早上自动更新一次。';
 function alShow(force){const A=META.alerts||[];const b=$('#alb');b.classList.toggle('on',!!A.length);b.textContent='⚠ 价格预警 '+A.length;if(!A.length)return;
   const h=JSON.stringify(A).length+'|'+A.map(a=>a.l.join()).join().slice(0,400);if(!force&&S.alSeen===h)return;
-  const d=dlg(`<h4>⚠ 价格预警（订票前请先看）</h4><p class="hint">官网正在做活动、或官网价低于票务价。订票前先去官网确认，避免报价比官网还贵。</p><ul class="alw">${A.map((a,k)=>`<li><span class="aln">${esc(a.nm)}</span>${a.code?` <small style="display:inline">${esc(a.code)}</small>`:''}<button type="button" class="alv" data-k="${k}">查看</button>${a.l.map(t=>`<small>${esc(t)}</small>`).join('')}</li>`).join('')}</ul><div class="dbtn"><button type="button" class="pri" id="alOk">知道了</button></div>`);
-  $('#alOk').onclick=()=>{S.alSeen=h;save();dlgClose()};
+  const d=dlg(`<h4>⚠ 价格预警（订票前请先看）</h4><p class="hint">官网正在做活动、或官网价低于票务价。订票前先去官网确认，避免报价比官网还贵。</p><ul class="alw">${A.map((a,k)=>`<li><span class="aln">${esc(a.nm)}</span>${a.code?` <small style="display:inline">${esc(a.code)}</small>`:''}<button type="button" class="alv" data-k="${k}">查看</button>${a.l.map(t=>`<small>${esc(t)}</small>`).join('')}</li>`).join('')}</ul>${META.news?'<button type="button" class="alnw" id="alNw">📋 查看今日更新详情（上新 · 变价 · 官网变动）</button>':''}<div class="dbtn"><button type="button" class="pri" id="alOk">知道了</button></div>`);
+  $('#alOk').onclick=()=>{S.alSeen=h;save();dlgClose()};if($('#alNw'))$('#alNw').onclick=()=>{S.alSeen=h;save();nwShow()};
   d.querySelectorAll('.alv').forEach(x=>x.onclick=()=>{S.alSeen=h;const a=A[+x.dataset.k];S.q=a.code||a.nm;$('#q').value=S.q;S.v='all';S.rg=null;save();dlgClose();setView('all');render()})}
-function start(j){D=j.items;META=j.meta;lgSync();FX=S.fx||META.rate||4.15;$('#fx').value=FX;$('#qp').value=QP();qbSync();footSet();head();const cd=cartDiff();cBar();setTimeout(async()=>{if(await xfIn())return;if(!cd)alShow()},300)}
-document.addEventListener('click',e=>{if(e.target.id==='alb')alShow(true)});
+
+// ===== 今日更新（META.news：上新 / 票务变价 / 官网变价 / 网页更新）=====
+function nwCount(){const N=META.news;if(!N)return null;const all=N.tp.concat(N.op);return {u:all.filter(x=>x[3]>x[2]).length,d:all.filter(x=>x[3]<x[2]).length,n:N.new.length,s:(N.site||[]).length}}
+function nwSync(){const N=META.news,b=$('#nwb');if(!b)return;if(!N){b.classList.remove('on');return}const c=nwCount(),[,m,d]=N.d.split('-').map(Number);
+  b.innerHTML=`今日更新 ${m}/${d} · <b class="u">▲${c.u}</b> <b class="d">▼${c.d}</b>${c.n?` <b class="n">NEW ${c.n}</b>`:''}`;b.classList.add('on');b.classList.toggle('dot',S.nwSeen!==N.d)}
+function nwShow(){const N=META.news;if(!N)return;const c=nwCount(),R=id=>D.find(x=>String(x.id)===String(id)),[,m,dd]=N.d.split('-').map(Number);
+  const grp=L=>{const g=new Map();L.forEach(x=>{if(R(x[0])){if(!g.has(x[0]))g.set(x[0],[]);g.get(x[0]).push(x)}});return [...g.entries()]};
+  const pc=(a,b)=>a?(b-a)/a*100:0,avg=rs=>rs.reduce((s,x)=>s+pc(x[2],x[3]),0)/rs.length;
+  const srt=G=>G.sort((A,B)=>{const a=avg(A[1]),b=avg(B[1]);return (a>0)-(b>0)||Math.abs(b)-Math.abs(a)});
+  const nm=id=>esc(R(id).nm);
+  const chg=([id,rs])=>{const a=avg(rs),up=a>0,ch=rs[0][4]?'儿童 ':'';let sub,val;
+    if(rs.length===1){sub=esc(rs[0][1]);val=`${ch}${money(rs[0][2])} → <b>${money(rs[0][3])}</b>`}
+    else{const lo=Math.min(...rs.map(x=>x[3])),hi=Math.max(...rs.map(x=>x[3]));sub=rs.length+' 个选项：'+esc(rs[0][1]);val=lo===hi?`<b>${money(lo)}</b>`:`<b>${money(lo)}</b>–<b>${money(hi)}</b>`}
+    return `<li><i class="nwg ${up?'up':'dn'}">${up?'▲':'▼'}</i><div class="nwt" data-id="${esc(id)}"><p>${nm(id)}</p><small>${sub}</small></div><span class="v">${val}<em class="${up?'nwu':'nwd'}">${a>0?'+':''}${a.toFixed(1)}%</em></span></li>`};
+  const NG=grp(N.new),newIds=NG.map(x=>x[0]);
+  const nrow=([id,rs])=>{const p=rs.find(x=>!x[1]),sub=p?'新上架活动':(rs.length>1?rs.length+' 个新选项：':'新选项：')+esc(rs[0][1]),lo=Math.min(...rs.map(x=>x[2]||Infinity));
+    return `<li><i class="nwg new">NEW</i><div class="nwt" data-id="${esc(id)}"><p>${nm(id)}</p><small>${sub}</small></div><span class="v"><b>${money(lo===Infinity?0:lo)}</b>${rs.length>1?' 起':(rs[0][3]?' / 童 '+money(rs[0][3]):'')}</span><button type="button" class="nwf${isF(id)?' on':''}" data-id="${esc(id)}" aria-label="加入或移出我的常用" aria-pressed="${isF(id)}">${isF(id)?'★':'☆'}</button></li>`};
+  const sec=(t,more,rows)=>rows.length?`<h5 class="nwh">${t}<span>${more}</span></h5><ul class="nwl">${rows.join('')}</ul>`:'';
+  const TP=srt(grp(N.tp)),OP=srt(grp(N.op)),site=(N.site||[]);
+  const d=dlg(`<h4>📋 今日更新 · ${m}月${dd}日</h4><p class="hint">票务价每天早上更新；官网价每天轮流核对一部分。点活动名直接跳到它，☆ 加进「我的常用」。</p>
+    <div class="nws"><div><b class="nwu">▲</b><strong class="nwu">${c.u}</strong><small>涨价</small></div><div><b class="nwd">▼</b><strong class="nwd">${c.d}</strong><small>降价</small></div><div><b class="nwn">NEW</b><strong class="nwn">${c.n}</strong><small>上新</small></div><div><b class="nwr">⚑</b><strong class="nwr">${c.s}</strong><small>网页更新</small></div></div>
+    ${sec('上新',`${N.new.filter(x=>!x[1]).length} 个活动 · ${N.new.filter(x=>x[1]).length} 个新选项`,NG.map(nrow))}
+    ${sec('票务价变动',TP.length+' 个活动',TP.map(chg))}
+    ${sec('官网价变动',OP.length+' 个活动',OP.map(chg))}
+    ${sec('网页更新','',site.map(t=>`<li><i class="nwg rl">⚑</i><div class="nwt"><p style="white-space:normal">${esc(t)}</p></div></li>`))}
+    ${!NG.length&&!TP.length&&!OP.length?'<p class="hint">今天价格没有变化。</p>':''}
+    <div class="dbtn col">${newIds.length>1?`<button type="button" id="nwAll">☆ 新上架全部 ${newIds.length} 个加入我的常用</button>`:''}<button type="button" class="pri" id="nwOk">知道了</button></div>`);
+  S.nwSeen=N.d;save();nwSync();
+  $('#nwOk').onclick=dlgClose;
+  const favSet=(ids,on)=>{let f=(S.fav||[]).slice();ids.forEach(id=>{id=String(id);f=f.filter(x=>x!==id);if(on)f.unshift(id)});S.fav=f;save();$('#vfc').textContent=f.length||'';
+    d.querySelectorAll('.nwf').forEach(b=>{const o=isF(b.dataset.id);b.classList.toggle('on',o);b.textContent=o?'★':'☆';b.setAttribute('aria-pressed',o)});render()};
+  d.querySelectorAll('.nwf').forEach(b=>b.onclick=()=>{const on=!isF(b.dataset.id);favSet([b.dataset.id],on);toast(on?'已加入「我的常用」':'已从「我的常用」移出')});
+  if($('#nwAll'))$('#nwAll').onclick=()=>{favSet(newIds,true);toast('新上架 '+newIds.length+' 个已加入「我的常用」')};
+  d.querySelectorAll('.nwt[data-id]').forEach(x=>x.onclick=()=>{const r=R(x.dataset.id);S.q=r.code||r.nm;$('#q').value=S.q;S.v='all';S.rg=null;save();dlgClose();setView('all');render();window.scrollTo({top:$('#list').getBoundingClientRect().top+scrollY-140,behavior:'smooth'})})}
+function start(j){D=j.items;META=j.meta;lgSync();FX=S.fx||META.rate||4.15;$('#fx').value=FX;$('#qp').value=QP();qbSync();footSet();head();nwSync();const cd=cartDiff();cBar();setTimeout(async()=>{if(await xfIn())return;if(!cd)alShow()},300)}
+document.addEventListener('click',e=>{if(e.target.id==='alb')alShow(true);if(e.target.closest&&e.target.closest('#nwb'))nwShow()});
 const hx=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function dec(e,raw){const k=await crypto.subtle.importKey('raw',raw,'AES-CBC',false,['decrypt']);
   const b=Uint8Array.from(atob(e.c),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:hx(e.i)},k,b)))}
