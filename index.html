@@ -331,6 +331,38 @@ html.ofOn{overflow:hidden}
 .nwg{flex:none;font-style:normal;font-weight:800;font-size:11px;border-radius:6px;padding:3px 5px;line-height:1}.nwg.new{background:#6d28d9;color:#fff}.nwg.up{background:color-mix(in srgb,var(--badc) 14%,transparent);color:var(--badc);font-size:13px;padding:4px 6px}.nwg.dn{background:color-mix(in srgb,var(--okc) 14%,transparent);color:var(--okc);font-size:13px;padding:4px 6px}.nwg.rl{background:color-mix(in srgb,var(--wrn) 16%,transparent);color:var(--wrn);font-size:13px;padding:4px 6px}
 .nwf{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--wrn);font-size:19px;line-height:1;cursor:pointer}.nwf.on{background:var(--wrn);color:#fff;border-color:var(--wrn)}
 .alnw{display:block;width:100%;margin:4px 0 0;border:1px solid var(--lake);background:none;color:var(--lake);border-radius:10px;padding:10px;font-weight:700;font-size:14px;cursor:pointer}
+/* 头部压缩（蓝色区控制在一屏 40% 内）+ 汇率三选一 2026-12-17 */
+.srw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px}.srw #sub{margin:0}.srw .alb,.srw .nwb{margin:0;font-size:13px;padding:5px 12px}
+.fxw{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.fxu{flex:none;border:1px solid var(--line);background:none;color:var(--lake);border-radius:8px;padding:0 10px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.fxu.ld{opacity:.5;cursor:wait}
+.fxo{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.fxc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer;text-align:left;font:inherit}
+.fxc b{font-size:14px}.fxc small{font-size:11.5px;color:var(--mut)}.fxc.on{border-color:var(--lake);background:var(--ice)}.fxc.on b{color:var(--lake)}.fxc.on b::before{content:"✓ "}
+#fxs small{font-size:11px;opacity:.75}
+@media(min-width:641px){
+.top{padding-top:12px;padding-bottom:12px}
+.top h1{font-size:clamp(24px,2.6vw,32px)}
+.hrow{flex-wrap:nowrap}.hrow .login{margin-left:auto}.login span{display:none}.lg{min-height:38px;padding:0 14px;font-size:14px;border-radius:999px}
+.top p{font-size:13px}
+.figs{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:8px;max-width:none}.figs>div{display:flex;align-items:baseline;gap:6px}.figs b{display:inline;font-size:22px}.figs span{font-size:12.5px}
+.vpr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:10px}.vpr .vw,.vpr .pl{margin-top:0}
+.views button{min-height:32px;font-size:13px;padding:0 12px}
+.sgrp{margin-top:8px}.srow{align-items:center}.srow+.srow{margin-top:6px}.slab{margin:0 8px 0 0}
+.sgrp .stops{gap:6px;margin:0}
+.sgrp .stop{padding:3px 10px;min-height:30px;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;display:inline-flex;align-items:baseline;gap:4px}
+.sgrp .stop::before,.sgrp .stop::after{display:none}
+.sgrp .stop b{font-size:13px}.sgrp .stop small{font-size:11px}.sgrp .stop:hover{background:rgba(255,255,255,.14)}
+.sgrp .stop[aria-pressed=true]{background:#fff;color:var(--lake);border-color:#fff}.sgrp .stop[aria-pressed=true] b{text-decoration:none}
+.stops:not(.sgrp .stops){margin-top:6px}.stops:not(.sgrp .stops) .stop{padding-top:20px}
+.bar .fxd summary{min-height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px;gap:6px}.bar .fxd summary::after{content:"▾";font-size:11px;opacity:.7}.bar .fxd[open] summary::after{content:"▴"}.bar .fxd .pk{display:none}
+.fxw:has(.fxd[open]){flex-basis:100%}
+.acct button{padding:7px 9px}.sgrp .stops{gap:5px}
+.sgrp{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.sgrp .srow,.sgrp .srow .stops{display:contents}.sgrp .slab{margin:0 2px 0 0}.sgrp .srow+.srow .slab{margin-left:10px}
+}
+@media(max-width:640px){
+.bar .fxw{flex:1 1 calc(50% - 3px);gap:4px}.bar .fxw .fxd{flex:1 1 auto;min-width:0}.bar .fxw:has(.fxd[open]){flex-basis:100%}
+.fxu{min-height:34px;padding:0 9px}.fxut{display:none}#fxs .vs{white-space:nowrap}
+}
 </style>
 <script>
 // 页面配色：只影响这台设备的屏幕，报价图片照旧白底。选择存在 localStorage nzq-th，和定制行程网页共用；没选过默认深色
@@ -340,16 +372,16 @@ const paint=()=>{const v=pick(),r=v==='auto'?(MQ.matches?'dark':'light'):v;H.dat
 paint();document.addEventListener('DOMContentLoaded',paint);document.addEventListener('change',e=>{if(e.target.id!=='thS')return;cur=e.target.value;try{localStorage.setItem(K,cur)}catch(_){}paint()});
 addEventListener('storage',()=>{cur=null;paint()});if(MQ.addEventListener)MQ.addEventListener('change',paint)})();
 </script>
-<script>window.__VER__="f0e45239b461";window.__VERT__="12-17 15:33";</script></head>
+<script>window.__VER__="1c39360ea5c5";window.__VERT__="12-17 15:50";</script></head>
 <body data-mode="all">
 <header class="top">
-  <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><select id="thS" aria-label="页面配色" title="页面配色：只影响这台设备的屏幕，报价图片照旧白底"></select><button type="button" id="upd" class="hdb" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="hdt">版本更新</span></button><p class="login" id="lgw" hidden><a class="lg" target="_blank" rel="noopener">登录票务系统 ↗</a><span>先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
-  <p id="sub">票务价 vs 景点官网价 · NZD · 加载中…</p>
-  <button type="button" class="alb" id="alb">⚠ 价格预警</button><button type="button" class="nwb" id="nwb" aria-label="今日更新详情">今日更新</button>
+  <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><select id="thS" aria-label="页面配色" title="页面配色：只影响这台设备的屏幕，报价图片照旧白底"></select><button type="button" id="upd" class="hdb" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="hdt">版本更新</span></button><p class="login" id="lgw" hidden><a class="lg" target="_blank" rel="noopener" title="先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）">登录票务系统 ↗</a><span>先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
+  <div class="srw"><p id="sub">票务价 vs 景点官网价 · NZD · 加载中…</p>
+  <button type="button" class="alb" id="alb">⚠ 价格预警</button><button type="button" class="nwb" id="nwb" aria-label="今日更新详情">今日更新</button></div>
   <button type="button" class="upb" id="upb" hidden>🔔 有新版本，点这里更新</button>
   <div class="figs" id="figs"></div>
-  <div class="vw"><span class="vl">范围</span><nav class="views" id="views" aria-label="选择范围"></nav></div>
-  <div class="pl"><span class="vl">地点</span><span class="plh" id="plh">点一下只看该地，再点取消</span><span class="plts" id="plts"></span></div>
+  <div class="vpr"><div class="vw"><span class="vl">范围</span><nav class="views" id="views" aria-label="选择范围"></nav></div>
+  <div class="pl"><span class="vl">地点</span><span class="plh" id="plh">点一下只看该地，再点取消</span><span class="plts" id="plts"></span></div></div>
   <nav class="stops" id="stops" aria-label="地点"></nav>
 </header>
 <div class="bar"><div class="r">
@@ -360,7 +392,7 @@ addEventListener('storage',()=>{cur=null;paint()});if(MQ.addEventListener)MQ.add
   <label class="chk"><input type="checkbox" id="vo"><span><span class="vf">只看</span>有官网价</span></label>
   <label class="chk"><input type="checkbox" id="vn"><span><span class="vf">只看新上架</span><span class="vs">上新</span>·变价·优惠<b id="vnc"></b></span></label>
   <label class="chk"><input type="checkbox" id="vf"><span>⭐ <span class="vf">只看</span>我的常用<b id="vfc"></b></span></label>
-  <details class="fxd" id="fxd"><summary id="fxs">汇率</summary><div class="fxb"><label class="rt">1 NZD = ¥<input id="fx" type="number" step="0.0001" min="1" inputmode="decimal" placeholder="填汇率" aria-label="手动填写汇率"></label><span class="rtref" id="rtref"></span></div></details>
+  <div class="fxw"><details class="fxd" id="fxd"><summary id="fxs">汇率</summary><div class="fxb"><div class="fxo" id="fxo"></div><label class="rt">手填 1 NZD = ¥<input id="fx" type="number" step="0.0001" min="1" inputmode="decimal" placeholder="填汇率" aria-label="手动填写汇率"></label><span class="rtref" id="rtref"></span></div></details><button type="button" id="fxu" class="fxu" title="抓最新汇率（市场中间价）" aria-label="更新汇率">↻<span class="fxut"> 更新</span></button></div>
   <details class="fxd" id="qd"><summary id="qsum">我们报价</summary><div class="fxb"><div class="qbs"><label class="qbl"><input type="radio" name="qb" value="tb"> 以票务为基础：票务价 + <input id="qp" type="number" step="1" min="0" max="300" inputmode="decimal" aria-label="报价加价百分比">%</label><label class="qbl"><input type="radio" name="qb" value="off"> 以官网为基础：官网价 <input id="qo" type="number" step="1" min="-90" max="100" inputmode="decimal" aria-label="官网价百分比">%</label><small class="qbh">官网填 -5 = 比官网便宜 5%；不会低于票务价；没有官网价的项目按票务价 + 加价%。</small></div><span class="rtref">向上取整到 1 纽币。单个价格点「✎」可手填（只存在这台手机/电脑）。</span><button type="button" id="qclr" class="qclr">清除我手填的报价</button></div></details>
   <div class="acct"><button type="button" id="rcb">📥 接收报价单</button><button type="button" id="qlb">📁 我的报价单</button><button type="button" id="pxb">📋 粘贴文字</button><button type="button" id="rfb">↻ 刷新到最新</button><button type="button" id="lob">退出登录</button></div>
 </div><div id="und" class="und" hidden></div></div>
@@ -616,6 +648,14 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>v?(Math.round(v*100)/100).toFixed(v%1?2:0):'—';
 let FX=4.15;
+/* 汇率三种：mkt 市场中间价（可点「↻ 更新」抓最新）/ wx 微信·支付宝参考（中行现汇卖出价，每天早上随数据更新）/ man 手填 */
+const MKT=()=>{const m=META.mkt||{rate:META.rate,source:META.rateSrc,date:META.rateDate},l=S.mktL;return l&&l.rate&&String(l.date)>=String(m.date||'')?l:m};
+const WX=()=>META.boc&&META.boc.sell?{rate:META.boc.sell,time:String(META.boc.time||'')}:null;
+const FXN={mkt:'市场中间价',wx:'微信/支付宝',man:'手填'};
+function fxPick(){if(S.fx>1&&!S.fxm)S.fxm='man';if(S.fxm==='man'&&S.fx>1)FX=S.fx;else if(S.fxm==='wx'&&WX())FX=WX().rate;else{S.fxm='mkt';FX=MKT().rate||4.15}}
+function fxSum(){const w=WX(),m=MKT();$('#fxs').innerHTML=`<span class="vf" title="1 NZD 换多少人民币">汇率 ¥${FX} <small>${FXN[S.fxm]}</small>${S.fxm!=='wx'&&w?` · 微信/支付宝 ¥${w.rate}`:''}${S.fxm!=='mkt'?` · 市场 ¥${m.rate}`:''}<span class="pk">（点开修改）</span></span><span class="vs">汇率 ¥${FX} <small>${{mkt:'市场',wx:'微信支付宝',man:'手填'}[S.fxm]}</small></span>`;
+  const o=$('#fxo');if(o)o.innerHTML=[['mkt',FXN.mkt,m.rate,`${m.source||''} ${m.date||''}`],w?['wx',FXN.wx,w.rate,'参考中行现汇卖出价 '+w.time.slice(5,16)+'，实际以付款时为准']:null].filter(Boolean).map(x=>`<button type="button" class="fxc${S.fxm===x[0]?' on':''}" data-m="${x[0]}" aria-pressed="${S.fxm===x[0]}"><b>${x[1]} ¥${x[2]}</b><small>${esc(x[3])}</small></button>`).join('');
+  const i=$('#fx');if(i&&document.activeElement!==i)i.value=S.fxm==='man'?FX:''}
 const rmb=v=>v?'¥'+Math.round(v*FX).toLocaleString('zh-CN'):'';
 const mr=(lo,hi)=>hi&&hi>lo?money(lo)+'–'+money(hi):money(lo);
 const cny=(a,c)=>a?`<span class="cny">${rmb(a)}${c?' / '+rmb(c):''}</span>`:'';
@@ -734,7 +774,7 @@ function render(){if(typeof cBar==='function'&&D&&D.length)setTimeout(cBar,0);
   $('#more').hidden=L.length<=shown;$('#more').textContent=`显示更多（还有 ${L.length-shown} 个）`;
   document.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===S.rg)));
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.v)));
-  $('#fxs').innerHTML=`汇率 1 NZD = ¥${FX}<span class="pk">（点开修改）</span>`;
+  fxSum();
   $('#qsum').innerHTML=`我们报价 = ${qRule()}<span class="pk">（点开修改）</span>`+(Object.keys(S.qm||{}).length?` · 手填 ${Object.keys(S.qm).length} 个`:'');
   save();
 }
@@ -1469,7 +1509,7 @@ function cImg(inn){const L0=cLines(),hasD=L0.some(x=>x.it&&x.it.d),L=hasD?L0.sli
   y+=6;const sv=S.sOff&&offSave(L),dp=depOf(tot),BH=inn?262:182;rr(P,y,cw,BH,10,ice,ln);
   const lx=P+16,rx=W-P-16;
   txt('合计',lx,y+38,F(19,700),ink);txt(L.length+' 项活动',lx,y+62,F(13),mut);
-  txt('NZD '+fmt(tot),rx,y+42,F(30,800),hc,'right');txt('≈ 人民币 '+ry(tot),rx,y+70,F(18,800),hc,'right');txt('汇率 1 NZD = ¥'+FX,rx,y+90,F(12),mut,'right');
+  txt('NZD '+fmt(tot),rx,y+42,F(30,800),hc,'right');txt('≈ 人民币 '+ry(tot),rx,y+70,F(18,800),hc,'right');txt('汇率 1 NZD = ¥'+FX+(S.fxm==='wx'?'（微信/支付宝）':''),rx,y+90,F(12),mut,'right');
   if(sv)txt(`比官网价共优惠 NZD ${fmt(sv.o-sv.u)}（${sv.d}%）≈${ry(sv.o-sv.u)}`,lx,y+90,F(13,700),hc);
   hl(lx,rx,y+106,ln);
   txt(`预付${dp.lab}`,lx,y+138,F(17,700),ink);txt(`NZD ${fmt(dp.v)}  ≈${ry(dp.v)}`,rx,y+138,F(18,800),hc,'right');
@@ -1535,16 +1575,14 @@ function figs(){const B=base();
 function head(){
   $('#sub').innerHTML=`<span class="vf">票务价 vs 景点官网价 · 新西兰元 NZD，下面小字是人民币 ¥ · 票务价格 ${esc(META.updated)} 更新，官网价 ${esc(META.checked)} 核对</span><span class="vs">单位：纽币 NZD · 票务价 ${esc(String(META.updated).slice(5))} 更新 · 官网价 ${esc(String(META.checked).slice(5))} 核对</span>`;
   $('#views').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" aria-pressed="false">${v[2]?`<span class="vf">${v[1]}</span><span class="vs">${v[2]}</span>`:v[1]}</button>`).join('');
-  const m=META.mkt;
-  $('#rtref').innerHTML=(m?`<button type="button" id="usemkt" title="点一下用这个汇率">市场参考 ${m.rate}（${esc(m.source)} ${esc(m.date)}）</button>`:'')+
-    '<a href="https://www.boc.cn/sourcedb/whpj/" target="_blank" rel="noopener">中国银行牌价 ↗</a><a href="https://www.google.com/finance/quote/NZD-CNY" target="_blank" rel="noopener">Google 实时 ↗</a>';
+  $('#rtref').innerHTML='<a href="https://www.boc.cn/sourcedb/whpj/" target="_blank" rel="noopener">中国银行牌价 ↗</a><a href="https://www.google.com/finance/quote/NZD-CNY" target="_blank" rel="noopener">Google 实时 ↗</a>';
   setView(S.v,true);if(typeof pltRender==='function'){plhSet();pltRender()}
 }
 const GEO=['岛屿湾','奥克兰','科罗曼德','汉密尔顿','玛塔玛塔/怀托摩','陶朗加/怀卡托','罗托鲁瓦/陶波','陶波','纳皮尔/霍克斯湾','惠灵顿','北岛综合',
   '马尔堡','但尼丁/尼尔森','凯库拉','汉默温泉','基督城','阿卡罗阿','西海岸冰川','特卡波','库克山/特卡波','特威泽尔','奥马鲁','瓦纳卡','皇后镇','格林诺奇','蒂阿瑙/峡湾','米尔福德','因弗卡吉尔/斯图尔特岛','南岛综合'];
 function geo(a,b){const i=GEO.indexOf(a),j=GEO.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b,'zh')}
 function strip(){
-  const btn=(s,n)=>`<button class="stop" data-s="${esc(s)}" aria-pressed="false"><b>${esc(s)}</b><small>${n} 个</small></button>`;
+  const btn=(s,n)=>`<button class="stop" data-s="${esc(s)}" aria-pressed="false"><b>${esc(s)}</b><small>${n}</small></button>`;
   const B=base();
   if(ROUTE){const ss=stopsOf(S.v);$('#stops').className='stops';
     $('#stops').innerHTML=ss.map(s=>btn(s,B.filter(r=>r.st===s).length)).join('');return ss}
@@ -1575,8 +1613,16 @@ document.querySelectorAll('input[name=qb]').forEach(x=>x.addEventListener('chang
 $('#qo').addEventListener('change',e=>{const v=parseFloat(String(e.target.value).replace('−','-'));if(!(v>=-90&&v<=100)){alert('官网百分比请填 -90 到 100');e.target.value=QO();return}S.qo=v;S.qb='off';save();render();qbSync()});
 $('#qp').addEventListener('change',e=>{const v=parseFloat(e.target.value);S.qp=(v>=0&&v<=300&&v!==META.qpct)?v:null;e.target.value=QP();render()});
 $('#qclr').addEventListener('click',()=>{const n=Object.keys(S.qm||{}).length;if(!n){alert('没有手填的报价');return}if(confirm(`清除这台设备上手填的 ${n} 个报价？`)){S.qm={};render()}});
-$('#fx').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>1&&v<20){FX=v;S.fx=v===META.rate?0:v}else{FX=META.rate;S.fx=0;e.target.value=FX}render()});
-$('#rtref').addEventListener('click',e=>{if(e.target.id!=='usemkt')return;$('#fx').value=META.mkt.rate;$('#fx').dispatchEvent(new Event('change'))});
+$('#fx').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>1&&v<20){S.fx=v;S.fxm='man'}else{S.fx=0;S.fxm='mkt'}fxPick();render()});
+$('#fxo').addEventListener('click',e=>{const b=e.target.closest('.fxc');if(!b)return;S.fxm=b.dataset.m;S.fx=0;fxPick();render();toast('人民币改按「'+FXN[S.fxm]+'」¥'+FX+' 换算')});
+$('#fxu').addEventListener('click',async e=>{const b=e.currentTarget;if(b.disabled)return;b.disabled=true;b.classList.add('ld');
+  const get=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;return r.json()};let L=null;
+  try{const d=await get('https://api.frankfurter.dev/v1/latest?base=NZD&symbols=CNY');L={rate:+d.rates.CNY.toFixed(4),date:d.date,source:'欧洲央行 ECB 中间价'}}catch(_){
+    try{const d=await get('https://open.er-api.com/v6/latest/NZD');L={rate:+d.rates.CNY.toFixed(4),date:new Date(d.time_last_update_unix*1e3).toISOString().slice(0,10),source:'ExchangeRate-API'}}catch(_){}}
+  b.disabled=false;b.classList.remove('ld');
+  if(!L||!(L.rate>2&&L.rate<8)){toast('这里抓不到最新汇率（Claude 里打开的页面不让联网），请用 nztripprice.github.io 打开，或点开汇率手填');return}
+  const old=MKT().rate;S.mktL=L;fxPick();render();
+  toast(`市场中间价 ¥${L.rate}（${L.date}）${L.rate===old?'，和原来一样':'，原来 ¥'+old}${WX()?' · 微信/支付宝参考每天早上随价格更新':''}`)});
 $('#views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rg='';setView(b.dataset.v);plhSet();pltRender()});
 $('#stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;S.rg=S.rg===b.dataset.s?'':b.dataset.s;shown=60;render();plhSet();if(matchMedia('(max-width:640px)').matches&&S.rg){OPEN='';pltApply()}});
 function plhSet(){const m=matchMedia('(max-width:640px)').matches;$('#plh').textContent=S.rg?('已选：'+S.rg+(m?'':'（再点取消）')):(m?'全部地点':'点一下只看该地，再点取消')}
@@ -1638,7 +1684,7 @@ function nwShow(F){const N=META.news;if(!N)return;const c=nwCount(),R=id=>D.find
   d.querySelectorAll('.nwf').forEach(b=>b.onclick=()=>{const on=!isF(b.dataset.id);favSet([b.dataset.id],on);toast(on?'已加入「我的常用」':'已从「我的常用」移出')});
   if($('#nwAll'))$('#nwAll').onclick=()=>{favSet(newIds,true);toast('新上架 '+newIds.length+' 个已加入「我的常用」')};
   d.querySelectorAll('.nwt[data-id]').forEach(x=>x.onclick=()=>{const r=R(x.dataset.id);S.q=r.code||r.nm;$('#q').value=S.q;S.v='all';S.rg=null;save();dlgClose();setView('all');render();window.scrollTo({top:$('#list').getBoundingClientRect().top+scrollY-140,behavior:'smooth'})})}
-function start(j){D=j.items;META=j.meta;lgSync();FX=S.fx||META.rate||4.15;$('#fx').value=FX;$('#qp').value=QP();qbSync();footSet();head();nwSync();const cd=cartDiff();cBar();setTimeout(async()=>{if(await xfIn())return;if(!cd)alShow()},300)}
+function start(j){D=j.items;META=j.meta;lgSync();fxPick();$('#qp').value=QP();qbSync();footSet();head();nwSync();const cd=cartDiff();cBar();setTimeout(async()=>{if(await xfIn())return;if(!cd)alShow()},300)}
 document.addEventListener('click',e=>{if(e.target.id==='alb')alShow(true);if(e.target.closest&&e.target.closest('#nwb'))nwShow()});
 const hx=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function dec(e,raw){const k=await crypto.subtle.importKey('raw',raw,'AES-CBC',false,['decrypt']);
