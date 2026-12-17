@@ -342,7 +342,7 @@ html.ofOn{overflow:hidden}
 @media(min-width:641px){
 .top{padding-top:12px;padding-bottom:12px}
 .top h1{font-size:clamp(24px,2.6vw,32px)}
-.hrow{flex-wrap:nowrap}.hrow .login{margin-left:auto}.login span{display:none}.lg{min-height:38px;padding:0 14px;font-size:14px;border-radius:999px}
+.hrow{flex-wrap:nowrap}.hrow .login{margin-left:4px}.login span{display:none}.lg{min-height:38px;padding:0 14px;font-size:14px;border-radius:999px}
 .top p{font-size:13px}
 .figs{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:8px;max-width:none}.figs>div{display:flex;align-items:baseline;gap:6px}.figs b{display:inline;font-size:22px}.figs span{font-size:12.5px}
 .vpr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:10px}.vpr .vw,.vpr .pl{margin-top:0}
@@ -396,7 +396,7 @@ const paint=()=>{const v=pick(),r=v==='auto'?(MQ.matches?'dark':'light'):v;H.dat
 paint();document.addEventListener('DOMContentLoaded',paint);document.addEventListener('change',e=>{if(e.target.id!=='thS')return;cur=e.target.value;try{localStorage.setItem(K,cur)}catch(_){}paint()});
 addEventListener('storage',()=>{cur=null;paint()});if(MQ.addEventListener)MQ.addEventListener('change',paint)})();
 </script>
-<script>window.__VER__="9675bec78750";window.__VERT__="12-17 16:08";</script></head>
+<script>window.__VER__="4d540bb93c06";window.__VERT__="12-17 16:13";</script></head>
 <body data-mode="all">
 <header class="top">
   <div class="hrow"><h1 id="ttl">新西兰活动报价系统</h1><select id="thS" aria-label="页面配色" title="页面配色：只影响这台设备的屏幕，报价图片照旧白底"></select><button type="button" id="upd" class="hdb" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="hdt">版本更新</span></button><p class="login" id="lgw" hidden><a class="lg" target="_blank" rel="noopener" title="先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）">登录票务系统 ↗</a><span>先登录一次，之后点活动名或「订票 ↗」直接进订票页（同一个浏览器里有效）</span></p></div>
