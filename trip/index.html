@@ -129,6 +129,38 @@ table.br td{padding:6px 0;border-bottom:1px solid var(--line)}table.br td:last-c
 table.br tr.t td{font-weight:700;font-size:16px;border-bottom:0}
 dialog{border:0;border-radius:14px;max-width:640px;width:calc(100% - 24px);padding:16px}
 dialog::backdrop{background:rgba(0,0,0,.4)}
+/* 费用与出票：顶部切换 */
+.feeSeg{padding:6px!important}
+.fTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fTabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;height:auto;min-height:0;padding:10px 14px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.fTabs button b{font-size:16px}.fTabs button em{font-style:normal;font-weight:500;font-size:13px;opacity:.8;margin-left:4px}.fTabs button small{font-size:12px;opacity:.65}
+.fTabs button:hover{background:var(--soft)}.fTabs button.on{background:var(--b);color:#fff;border-color:var(--b)}.fTabs button.on small{opacity:.85}
+.fz .fzh{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:0;border:0;font-size:16px}
+.fz .fzh h2{display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;font-size:16px}.fz .rhd.fzh{justify-content:space-between}
+.fz .fzh small{font-size:12px;font-weight:400;opacity:.6;margin-left:4px}.fz .fzi{font-size:15px}
+.fzSum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fzSum div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.fzSum small{font-size:12px;opacity:.65}.fzSum b{font-size:20px;color:var(--b)}
+#bsec #brBox{margin-top:10px}
+@media(max-width:600px){.fTabs button{padding:8px 10px}.fTabs button small{display:none}.fzSum b{font-size:16px}}
+/* 节假日、撞单 */
+.hol{display:inline-block;font-size:11.5px;line-height:1.5;padding:0 6px;border-radius:6px;white-space:nowrap;font-weight:600}
+.hol.nzN{background:#fee2e2;color:#b91c1c}.hol.nzR{background:#ffedd5;color:#c2410c}.hol.cn{background:#f3e8ff;color:#7e22ce}.hol.bad{background:#dc2626;color:#fff}
+.calWarn{margin:0 0 10px;padding:8px 10px;border-radius:8px;border:1px solid #fdba74;background:#fff7ed;color:#7c2d12;font-size:13px;line-height:1.6}
+.calWarn.bad{border-color:#f87171;background:#fef2f2;color:#7f1d1d}.calWarn b{font-weight:700}
+#calDlg{max-width:980px}
+#calDlg .calH{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#calDlg .calH b{font-size:17px;min-width:110px;text-align:center}
+#calDlg .calX{margin-left:auto}#calDlg .ck{white-space:nowrap;font-size:13px;display:inline-flex;gap:4px;align-items:center}
+.calLg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:8px 0}.calLg span{display:inline-flex;align-items:center;gap:4px}
+.calLg .lg{width:12px;height:12px;border-radius:3px;display:inline-block}.lg.nzN{background:#fca5a5}.lg.nzR{background:#fdba74}.lg.cn{background:#d8b4fe}.lg.bad{background:#dc2626}
+.calW,#calB{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.calW div{text-align:center;font-size:12px;font-weight:600;opacity:.7}
+.cc{min-height:92px;border:1px solid var(--line);border-radius:8px;padding:3px 4px;font-size:11.5px;overflow:hidden;display:flex;flex-direction:column;gap:2px}
+.cc.out{opacity:.35}.cc.today{outline:2px solid var(--b)}.cc.bad{border:2px solid #dc2626;background:rgba(220,38,38,.06)}
+.cc .cn1{font-weight:700;font-size:12.5px}.cc .hol{font-size:10.5px;white-space:normal;padding:0 4px;font-weight:500}
+.cc .ct{border-radius:4px;padding:0 4px;color:#fff;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.6}
+.cc .ct.cur{box-shadow:0 0 0 2px #fff inset}.cc .ct.x{background:#dc2626!important}
+.calList{margin-top:10px;font-size:13px;line-height:1.7}.calList .bad{color:#dc2626;font-weight:700}
+@media(max-width:600px){.cc{min-height:64px;font-size:10px}.cc .ct{font-size:9.5px}.cc .hol{font-size:9px}}
 dialog textarea{min-height:40vh;font-size:14px}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none}
 .toast.on{opacity:1}
@@ -1173,9 +1205,9 @@ html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overf
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="2aef6af68b37";window.__VERT__="12-21 15:03";</script></head><body>
+</script><script>window.__VER__="5a932a8764f2";window.__VERT__="12-21 15:17";</script></head><body>
 <div class="wrap">
-<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1><span class="h1T">私人定制行程报价</span><button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="6"><i>⑥</i>报价<span class="pgL">单设置</span></button><button data-p="5"><i>⑦</i>预览<span class="pgL">设置</span></button></nav></header>
+<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1><span class="h1T">私人定制行程报价</span><button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="calBtn" title="日历：所有行程、撞单、节假日">📅 日历</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">与出票</span> <small id="tkNav"></small></button><button data-p="6"><i>⑤</i>报价<span class="pgL">单设置</span></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button></nav></header>
 <div class="bar" data-pg="1">
   <i class="secno" data-no="A"></i><b class="barT">路线和天数</b><div class="isle islW" id="isle" data-no="1"></div>
   <span class="tplbox tpW" id="tplBox" data-no="2"></span>
@@ -1246,27 +1278,31 @@ html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overf
 <section class="card" id="rsec" data-pg="2" aria-label="客人名单">
   <div class="gsub" data-sub="r"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b data-no="D">客人名单</b><span class="gss" id="ss_r"></span><button class="gclr" data-clr="r">清除</button></div><div class="gsb"><div class="roster" id="roster"></div></div></div>
 </section>
+<div class="calWarn" id="calWarn" data-pg="1 3" hidden></div>
 <div id="dayNav" class="card" data-pg="3"></div>
 <div id="days" data-pg="3"></div>
 
-<section class="card" id="cosec" data-pg="4" aria-label="公司费用"><h2 data-no="F">公司费用</h2><p class="hint">以后再用：这里会放公司内部的费用工具（成本、利润、给同事核算用），不会出现在客人版本里。</p></section>
-<section class="card sfo" id="osec" data-pg="4" data-fk="foldO">
-  <h2 class="fh" data-no="G"><button class="fold" aria-expanded="true" title="收起">▾</button>其他费用</h2>
-  <div class="sfold"></div>
+<div class="card feeSeg" data-pg="4 9"><div class="fTabs"><button data-fs="4"><b>💰 费用</b><small>加收费用 · 费用说明 · 价格汇总</small></button><button data-fs="9"><b>🎫 出票 <em id="tkNav2"></em></b><small>每个活动的票和出票状态</small></button></div></div>
+<section class="card" id="cosec" data-pg="4" aria-label="公司费用" hidden><h2 data-no="F">公司费用</h2><p class="hint">以后再用：这里会放公司内部的费用工具（成本、利润、给同事核算用），不会出现在客人版本里。</p></section>
+<section class="card fz" id="osec" data-pg="4">
+  <h2 class="fzh"><span class="fzi">➕</span>加收费用<small>会加进合计里</small></h2>
   <div class="grid">
     <div><label for="x_dead">空驶费 NZ$</label><input id="x_dead" data-x="deadhead" type="number" min="0" inputmode="decimal"></div>
     <div><label for="x_svc">服务费 / 其他 NZ$</label><input id="x_svc" data-x="other" type="number" inputmode="decimal"></div>
     <div><label for="x_rnd">人均取整到</label><select id="x_rnd" data-x="round"><option value="1">1 纽币</option><option value="10">10 纽币</option><option value="50">50 纽币</option><option value="100">100 纽币</option></select></div>
   </div>
   <p class="hint" id="xHint"></p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:10px">
+</section>
+<section class="card fz" id="isec" data-pg="4">
+  <h2 class="fzh"><span class="fzi">📝</span>费用说明<small>勾上「给客人显示」才会出现在客人版</small></h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
     <div><div class="xsl"><label for="x_inc">费用包含</label><label class="xsw"><input type="checkbox" data-xs="sInc">给客人显示</label></div><textarea id="x_inc" data-x="inc" rows="4"></textarea></div>
     <div><div class="xsl"><label for="x_exc">费用不含</label><label class="xsw"><input type="checkbox" data-xs="sExc">给客人显示</label></div><textarea id="x_exc" data-x="exc" rows="4"></textarea></div>
   </div>
 </section>
-<section class="card sfo" id="bsec" data-pg="4" data-fk="foldBr">
-  <div class="rhd fh"><h2 data-no="H"><button class="fold" aria-expanded="true" title="收起">▾</button>费用查看</h2><span class="hint">内部用，默认不展开</span><button class="sm tg" id="brTg" aria-expanded="false">显示明细</button></div>
-  <div class="sfold"></div>
+<section class="card fz" id="bsec" data-pg="4">
+  <div class="fzh rhd"><h2><span class="fzi">💵</span>价格汇总<small>内部看，不给客人</small></h2><button class="sm tg" id="brTg" aria-expanded="false">显示明细</button></div>
+  <div class="fzSum" id="fzSum"></div>
   <div id="brBox" hidden><table class="br" id="br"></table>
   <p class="hint" id="priceHint"></p></div>
 </section>
@@ -1314,7 +1350,7 @@ html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overf
     <div class="cif ciTile"><label>PLS</label><div class="cqf" data-qf="pls"></div></div></div>
     <input type="file" id="ci_qf" accept="image/*,application/pdf" hidden></div></div>
   <div class="cib" data-cb="5"><div class="cih"><span class="cin">5</span><b>合同模板</b><span class="gss"></span><span class="cist"></span><button class="sf" type="button" aria-label="收起或展开">▾</button></div><div class="cibd">
-    <p class="hint">上传 Word 合同（.docx），合同里写【客人名单】【主要联系人】【合计纽币】这样的标记，生成时自动换成这单的内容。在「⑥ 报价单设置」点「生成合同」。</p>
+    <p class="hint">上传 Word 合同（.docx），合同里写【客人名单】【主要联系人】【合计纽币】这样的标记，生成时自动换成这单的内容。在「⑤ 报价单设置」点「生成合同」。</p>
     <div class="cif ciTile"><label>Word 合同</label><div class="cqf" data-qf="ct"></div></div>
     <details class="ctk"><summary>可以用的标记（点开看，点一下复制）</summary><div id="ctKeys"></div></details>
     <input type="file" id="ci_ct" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></div></div>
@@ -1346,6 +1382,11 @@ html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overf
 <p class="hint" id="expW"></p>
 <div class="expb"><button id="expCopy">复制文字</button><button id="expCsv">导出表格</button><button id="expImgCopy">复制图片</button><button class="pri" id="expOk">导出图片</button></div></dialog>
 <dialog id="dpv"><div class="dpvh"><button class="sm" data-dpv="-1" aria-label="前一天">‹</button><b id="dpvT"></b><button class="sm" data-dpv="1" aria-label="后一天">›</button><button class="sm dX dpvx" data-dpv="x" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="pv" id="dpvB"></div><p class="hint">点里面任何一项，会关掉预览并跳到那里去改</p></dialog>
+<dialog id="calDlg"><div class="exph calH"><button class="sm" id="calPrev" aria-label="上个月">‹</button><b id="calT"></b><button class="sm" id="calNext" aria-label="下个月">›</button><button class="sm" id="calToday">今天</button>
+<label class="ck"><input type="checkbox" id="calHist"> 显示历史订单</label><button class="sm calX" id="calX" aria-label="关闭">✕</button></div>
+<div class="calLg"><span><i class="lg nzN"></i>新西兰全国假日</span><span><i class="lg nzR"></i>地区纪念日</span><span><i class="lg cn"></i>中国假期（约）</span><span><i class="lg bad"></i>撞单（同车型同一天）</span></div>
+<div class="calW" id="calW"></div><div id="calB"></div><div class="calList" id="calL"></div>
+<p class="hint">撞单只按车型判断：同一车型在同一天出现在两张单里就提醒。点行程名字可以打开那张单。地区纪念日按每天所在地点的省份估算；中国假期为大致日期，以国务院每年公布为准。</p></dialog>
 <dialog id="trips"><div class="exph trh"><b>📁 行程单</b><span class="hint" id="trN"></span>
 <span class="tra"><button class="sm pri" id="trNew">＋ 新建</button><button class="sm" id="tImp">📋 粘贴文字</button><button class="sm" id="trBin">🗑 回收站</button><button class="sm" id="trIn" title="导入同事发来的订单文件（.json），或换电脑时导入备份">📥 导入</button><button class="sm" id="trAll" title="把这台设备上的全部订单导出成一个文件（备份、换电脑用）">⇩ 全部导出</button><input type="file" id="trFile" accept=".json,application/json" multiple hidden></span><button class="sm dX" id="trX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
 <div class="trbar"><label class="trq"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="trQ" placeholder="搜客人、订单号、公司、来源、介绍人、地点、日期…" aria-label="搜索"></label><span class="trf" id="trF" role="tablist"></span></div>
@@ -2141,13 +2182,13 @@ MOBQ.addEventListener('change', () => { MOPEN = -1; renderDays(); });
 function dayOpen(i) { if (popM()) { MOPEN = i; renderDays(); } else { S.days[i].fold = false; renderDays(); save(); } }
 function dayDone() { const i = MOPEN; MOPEN = -1; renderDays(); const c = document.querySelector(`#days .day[data-i="${i}"]`);
   if (c) { c.scrollIntoView({ block: 'center' }); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1200); } }
-function renderDays() { const mob = popM(); if (!$('#shBg')) document.body.insertAdjacentHTML('beforeend', '<div id="shBg"></div>'); if (MOPEN >= S.days.length) MOPEN = -1;
+function renderDays() { calWarn(); const mob = popM(); if (!$('#shBg')) document.body.insertAdjacentHTML('beforeend', '<div id="shBg"></div>'); if (MOPEN >= S.days.length) MOPEN = -1;
   const old = document.querySelector('#days .day.sheet'), keep = old ? old.scrollTop : 0;
   $('#days').innerHTML = S.days.map((d, i) => { const fd = mob ? i !== MOPEN : d.fold;
     const c = dayCost(d), dm = dayMin(d), hh = dayHint(d), isLast = i === S.days.length - 1;
     const to = P[d.to];
     return `<section class="card day${fd ? ' folded' : ''}${mob && i === MOPEN ? ' sheet' : ''}${d.ok ? ' okd' : ''}" data-i="${i}">
-<div class="dh"><button class="fold" data-act="fold" aria-expanded="${!fd}" title="${fd ? '展开这一天' : '收起这一天'}">${fd ? '▸' : '▾'}</button><span class="dgrip" title="按住拖动，调整这一天的顺序（路线会跟着变）" aria-label="拖动排序">⠿</span><span class="dn">D${i + 1}</span><span class="dd">${esc(fmtD(dayDate(i)))}</span><span class="dst">${dayStHtml(d, i)}</span>
+<div class="dh"><button class="fold" data-act="fold" aria-expanded="${!fd}" title="${fd ? '展开这一天' : '收起这一天'}">${fd ? '▸' : '▾'}</button><span class="dgrip" title="按住拖动，调整这一天的顺序（路线会跟着变）" aria-label="拖动排序">⠿</span><span class="dn">D${i + 1}</span><span class="dd">${esc(fmtD(dayDate(i)))}</span>${dayHolHtml(d, i)}<span class="dst">${dayStHtml(d, i)}</span>
 <span class="tools"><button class="sm pvb" data-act="pv" title="看这一天给客人的样子" aria-label="预览这一天">👀</button><span class="dops"><button class="sm dIc" data-act="up"${i ? '' : ' disabled'} title="上移这一天" aria-label="上移 D${i + 1}">${RIC.up}</button><button class="sm dIc" data-act="down"${isLast ? ' disabled' : ''} title="下移这一天" aria-label="下移 D${i + 1}">${RIC.dn}</button><button class="sm" data-act="ins" title="在这一天下面插一天">${RIC.ins}<span class="bt">插一天</span></button><button class="sm" data-clr="day" title="清空这一天的内容（地点保留，会先确认）">${RIC.clr}<span class="bt">清空</span></button><button class="sm dDel" data-act="del" title="删除这一天（会先确认）" aria-label="删除 D${i + 1}">${RIC.del}<span class="bt">删除</span></button><button class="sm okb${d.ok ? ' on' : ''}" data-act="ok" title="${d.ok ? '取消确定' : '这一天定制完了，标记为已确定（会自动收起）'}" aria-label="${d.ok ? '已确定' : '确定这天'}">${d.ok ? '✓<span class="bt2"> 已确定</span>' : '<span class="bt3">✓</span><span class="bt2">确定这天</span>'}</button></span></span>
 <button type="button" class="dDone" data-act="done">✓ 完成</button><span class="dsum">${money(c.sum)}</span></div>
 <div class="dfold">${dayFoldHtml(d, i)}</div>
@@ -2207,6 +2248,7 @@ function renderTot() { setTimeout(renderSFolds);
   $('#tTot').textContent = money(t.total);
   $('#tCny').textContent = `≈ ¥${Math.round(t.total * r).toLocaleString('en')}`;
   $('#tPer').textContent = t.pp ? money(t.pp) : '—';
+  { const z = document.getElementById('fzSum'); if (z) z.innerHTML = `<div><small>合计</small><b>${esc(money(t.total))}</b></div><div><small>约合人民币</small><b>${esc($('#tCny').textContent.replace('≈ ', ''))}</b></div><div><small>人均</small><b>${t.pp ? esc(money(t.pp)) : '—'}</b></div>`; }
   const rows = [...(t.tw ? [[`包车 南岛 ${carNm('s', 1)} ${t.dS} 天 × ${money(t.cp)}${t.cars > 1 ? ' × ' + t.cars + ' 辆' : ''}`, t.carS], [`包车 北岛 ${carNm('n', 1)} ${t.dN} 天 × ${money(t.cpN)}${t.carsN2 > 1 ? ' × ' + t.carsN2 + ' 辆' : ''}`, t.carN]]
     : [[`包车 ${veh().n} ${t.n} 天 × ${money(t.cp)}${t.cars > 1 ? ' × ' + t.cars + ' 辆' : ''}`, t.car]]), [`住宿 ${t.nights} 晚`, t.hotel], [`司导住宿 ${t.gdN} 晚`, t.gd], ['已含活动', t.acts], ['其他（每天）', t.other], ['空驶 / 接送机 / 服务费', t.extra]];
   $('#br').innerHTML = rows.filter(x => x[1]).map(x => `<tr><td>${esc(x[0])}</td><td>${money(x[1])}</td></tr>`).join('')
@@ -2411,7 +2453,7 @@ document.addEventListener('click', e => { const ob = e.target.closest('#qtPvB');
   const m = e.target.closest('#qtDlg [data-qm]'); if (m) { qtMode = m.dataset.qm; qtDraw(); return; }
   if (e.target.closest('#qtDX') || e.target.id === 'qtDlg') document.getElementById('qtDlg').close(); });
 function setPg(p, top = true) { const was = PG; PG = String(p); if (PG === '6') { qtMap = null; renderGive(); } if (PG === '9') setTimeout(tkRender);  localStorage.setItem('nzq-pg', PG); document.body.dataset.p = PG;
-  document.querySelectorAll('#pgs [data-p], #coBtn').forEach(b => b.classList.toggle('on', b.dataset.p === PG)); if (top) window.scrollTo(0, 0); setTimeout(() => window.dispatchEvent(new Event('resize'))); }
+  document.querySelectorAll('#pgs [data-p], #coBtn').forEach(b => b.classList.toggle('on', b.dataset.p === PG || (PG === '9' && b.dataset.p === '4'))); feeSegUpd(); if (top) window.scrollTo(0, 0); setTimeout(() => window.dispatchEvent(new Event('resize'))); }
 // ---- 左右滑动切换目录（2026-12-16）：手机手指左右划、电脑触控板两指左右划，切到上 / 下一个目录；在输入框、可横向滚动的表格、右边实时预览、弹窗里不触发 ----
 { const order = () => [...document.querySelectorAll('#pgs [data-p]')].map(b => b.dataset.p);
   const skip = t => !t.closest || (t !== document.documentElement && t !== document.body && !t.closest('.wrap')) || t.closest('#pvDock, #pv, dialog, input, textarea, select, [contenteditable], .leaflet-container, canvas, .moreM');
@@ -2955,7 +2997,7 @@ $('#pinC').addEventListener('input', e => { const el = e.target, k = el.dataset.
   grpList()[+k][el.dataset.pf] = el.value; save();
   const t = document.querySelector(`#roster .gh[data-gi="${k}"] [data-gc="${el.dataset.pf}"]`); if (t) t.value = el.value; schedPreview(); });
 // 天数对不上：总天数 ↔ D1 到结束用车的日期 ↔ 路线按晚数排出来的天数，任何一个不一样就红框 + 红色叹号
-function dayWarn() { const box = $('#dayWarn'); if (!box) return;
+function dayWarn() { calWarn(); const box = $('#dayWarn'); if (!box) return;
   const days = S.days.length, want = dateInfo().want, R = routeStats(), msg = [];
   const badDate = !!(want && days !== want), badRoute = !!(R.total && R.total !== (want || days));
   if (badDate) msg.push(`❗ 总天数 ${days} 天，但 D1 开始用车到结束用车是 ${want} 天，${days > want ? `多了 ${days - want} 天` : `少了 ${want - days} 天`}：请改总天数或日期。`);
@@ -4703,7 +4745,7 @@ const tkGet = id => tkReq('readonly', st => st.get(id)), tkPut = r => tkReq('rea
 const tkAll = () => { const R = []; S.days.forEach((d, i) => d.acts.forEach((a, j) => R.push({ d, i, a, j }))); return R; };
 let tkFocus = null, tkPick = null;
 function tkSumTxt() { const R = tkAll(), n = R.filter(r => (r.a.tk || []).length).length, o = R.filter(r => r.a.nt && !(r.a.tk || []).length).length; return R.length ? `已出票 ${n} / ${R.length - o} 项${o ? '（另有 ' + o + ' 项不用票）' : ''}` : '还没有活动'; }
-function tkNavUpd() { const e = document.getElementById('tkNav'); if (!e || typeof S === 'undefined' || !S) return; const R = tkAll(), n = R.filter(r => (r.a.tk || []).length).length, o = R.filter(r => r.a.nt && !(r.a.tk || []).length).length; e.textContent = R.length ? `${n}/${R.length - o}` : ''; }
+function tkNavUpd() { const e2 = document.getElementById('tkNav2'); if (e2 && typeof S !== 'undefined' && S) { const R = tkAll(), n = R.filter(r => (r.a.tk || []).length).length; e2.textContent = R.length ? `${n}/${R.length}` : ''; } const e = document.getElementById('tkNav'); if (!e || typeof S === 'undefined' || !S) return; const R = tkAll(), n = R.filter(r => (r.a.tk || []).length).length, o = R.filter(r => r.a.nt && !(r.a.tk || []).length).length; e.textContent = R.length ? `${n}/${R.length - o}` : ''; }
 setInterval(tkNavUpd, 2000);
 async function tkRender() { const box = $('#tkB'), only = $('#tkOnly').checked; $('#tkN').textContent = tkSumTxt(); tkNavUpd(); const sm = $('#tkSum'); if (sm) sm.textContent = tkSumTxt() + '，公司版、司导版 PDF 点活动就能看票';
   const meta = {}; await Promise.all(tkAll().flatMap(r => (r.a.tk || []).map(async id => { try { const t = await tkGet(id); meta[id] = t; } catch (e) {} })));
@@ -4722,6 +4764,101 @@ async function tkRender() { const box = $('#tkB'), only = $('#tkOnly').checked; 
   box.innerHTML = h || '<p class="hint" style="padding:16px">没有活动，或者都已出票。</p>';
   const f = box.querySelector('.tkA.fo'); if (f) f.scrollIntoView({ block: 'center' }); }
 function tkOpen(i, j) { tkFocus = i == null ? null : [i, j]; $('#tkOnly').checked = false; document.querySelectorAll('dialog[open]').forEach(d => d.close()); setPg('9'); tkRender(); }
+
+// ---- 日历（2026-12-21）：节假日（新西兰全国 + 地区纪念日 + 中国假期）和撞单（同一车型、同一天出现在两张单里） ----
+const MATARIKI = { 2022: '06-24', 2023: '07-14', 2024: '06-28', 2025: '06-20', 2026: '07-10', 2027: '06-25', 2028: '07-14', 2029: '07-06', 2030: '06-21', 2031: '07-11', 2032: '07-02', 2033: '06-24', 2034: '07-07', 2035: '06-29' };
+// 中国：春节（初一）、端午、中秋按农历（公历日期）；清明按节气
+const CNLNY = { 2025: '01-29', 2026: '02-17', 2027: '02-06', 2028: '01-26', 2029: '02-13', 2030: '02-03', 2031: '01-23', 2032: '02-11' };
+const CNDW = { 2025: '05-31', 2026: '06-19', 2027: '06-09', 2028: '05-28', 2029: '06-16', 2030: '06-05', 2031: '06-24', 2032: '06-12' };
+const CNZQ = { 2025: '10-06', 2026: '09-25', 2027: '09-15', 2028: '10-03', 2029: '09-22', 2030: '09-12', 2031: '10-01', 2032: '09-19' };
+const CNQM = { 2025: '04-04', 2026: '04-05', 2027: '04-05', 2028: '04-04', 2029: '04-04', 2030: '04-05', 2031: '04-05', 2032: '04-04' };
+// 地点 → 地区纪念日（按省份大致划分）
+const REG_OF = { chc: 'cant', aka: 'cant', art: 'cant', kai: 'cant', tek: 'scant', mtc: 'scant', twz: 'scant', wan: 'otago', zqn: 'otago', oam: 'otago', moe: 'otago', dun: 'otago', cat: 'otago', tea: 'sland', mil: 'sland', ivc: 'sland',
+  gry: 'west', pun: 'west', hok: 'west', fra: 'west', fox: 'west', haa: 'west', akl: 'akl', hob: 'akl', rot: 'akl', tau: 'akl', wtm: 'akl', wlg: 'wlg', nsn: 'nel', bhe: 'marl', pic: 'marl', npe: 'hb', npl: 'tara' };
+const REG_N = { akl: '奥克兰周年纪念日', wlg: '惠灵顿周年纪念日', nel: '纳尔逊周年纪念日', tara: '塔拉纳基周年纪念日', otago: '奥塔哥周年纪念日', sland: '南地周年纪念日', scant: '南坎特伯雷纪念日', hb: '霍克斯湾周年纪念日', marl: '马尔堡周年纪念日', cant: '坎特伯雷纪念日（基督城 Show Day）', west: '西海岸周年纪念日' };
+const HOLC = {};
+function holYear(y) { if (HOLC[y]) return HOLC[y]; const H = {}, D_ = (m, d) => new Date(y, m - 1, d), add = (d, t, k, r) => { const k_ = isoD(d); (H[k_] = H[k_] || []).push({ t, k, r }); };
+  const md = s => { const [m, d] = s.split('-').map(Number); return D_(m, d); };
+  const nearMon = d => { const o = (1 - d.getDay() + 7) % 7; return addD(d, o > 3 ? o - 7 : o); };
+  const nthMon = (m, n) => { const f = D_(m, 1); return addD(f, (1 - f.getDay() + 7) % 7 + 7 * (n - 1)); };
+  const nextMonIfWknd = d => d.getDay() === 6 ? addD(d, 2) : d.getDay() === 0 ? addD(d, 1) : null;
+  // 复活节（公历算法）
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d_ = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d_ - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m_ = Math.floor((a + 11 * h + 22 * l) / 451);
+  const easter = D_(Math.floor((h + l - 7 * m_ + 114) / 31), ((h + l - 7 * m_ + 114) % 31) + 1);
+  // 全国：元旦 / 1月2日 / 圣诞 / 节礼日（周末的话顺延到周一、周二）
+  const pair = (d1, d2, n1, n2) => { add(d1, n1, 'nzN'); add(d2, n2, 'nzN'); const w1 = d1.getDay(), w2 = d2.getDay();
+    if (w1 === 6) { add(addD(d1, 2), n1 + '（顺延）', 'nzN'); add(addD(d1, 3), n2 + '（顺延）', 'nzN'); } else if (w1 === 0) add(addD(d1, 2), n1 + '（顺延）', 'nzN'); else if (w2 === 6) add(addD(d2, 2), n2 + '（顺延）', 'nzN'); };
+  pair(D_(1, 1), D_(1, 2), '元旦', '元旦次日'); pair(D_(12, 25), D_(12, 26), '圣诞节', '节礼日');
+  [[D_(2, 6), '怀唐伊日'], [D_(4, 25), '澳新军团日']].forEach(([d, n]) => { add(d, n, 'nzN'); const x = nextMonIfWknd(d); if (x) add(x, n + '（顺延）', 'nzN'); });
+  add(addD(easter, -2), '耶稣受难日', 'nzN'); add(addD(easter, 1), '复活节星期一', 'nzN');
+  add(nthMon(6, 1), '国王生日', 'nzN'); add(nthMon(10, 4), '劳动节', 'nzN'); if (MATARIKI[y]) add(md(MATARIKI[y]), 'Matariki 毛利新年', 'nzN');
+  // 地区纪念日
+  const lab = nthMon(10, 4), nov1 = D_(11, 1), tue1 = addD(nov1, (2 - nov1.getDay() + 7) % 7);
+  [['akl', nearMon(D_(1, 29))], ['wlg', nearMon(D_(1, 22))], ['nel', nearMon(D_(2, 1))], ['tara', nthMon(3, 2)], ['otago', nearMon(D_(3, 23))], ['sland', addD(easter, 2)],
+   ['scant', nthMon(9, 4)], ['hb', addD(lab, -3)], ['marl', addD(lab, 7)], ['cant', addD(tue1, 3 + 7)], ['west', nearMon(D_(12, 1))]].forEach(([r, d]) => add(d, REG_N[r], 'nzR', r));
+  // 中国假期（大致日期，调休以国务院公布为准）
+  const span = (d0, n, t) => { for (let j = 0; j < n; j++) add(addD(d0, j), t, 'cn'); };
+  if (CNLNY[y]) span(addD(md(CNLNY[y]), -1), 8, '春节'); if (CNLNY[y + 1] && md(CNLNY[y + 1]).getFullYear() === y) {}
+  if (CNQM[y]) span(addD(md(CNQM[y]), -1), 3, '清明'); span(D_(5, 1), 5, '五一'); if (CNDW[y]) span(addD(md(CNDW[y]), 0), 3, '端午');
+  if (CNZQ[y]) span(md(CNZQ[y]), 3, '中秋'); span(D_(10, 1), 7, '国庆'); span(D_(1, 1), 1, '元旦');
+  return (HOLC[y] = H); }
+// 某天的节假日；reg 给了就只留那个地区的纪念日（没给就全部地区都留）
+function holOn(d, reg) { if (!d) return []; const L = (holYear(d.getFullYear())[isoD(d)] || []); const seen = new Set();
+  return L.filter(h => (h.k !== 'nzR' || !reg || reg === h.r) && !seen.has(h.k + h.t) && seen.add(h.k + h.t)); }
+const dayReg = d => REG_OF[d.to] || REG_OF[d.from] || '';
+// 一张单每天用的车型（南北岛分开的单：北岛那几天用北岛的车）
+function tripCars(o) { const g = o.g || {}, st = parseD(g.start); if (!st) return [];
+  const vk = (id, nm) => id === 'vt' ? 'vt:' + (nm || '').trim() : id, vn = (id, nm) => { const v = D.vehicles.find(x => x.id === id); return id === 'vt' ? ((nm || '').trim() || '专车') : (v ? (v.n || v.model) : ''); };
+  const S_ = g.vehicle || (D.vehicles[0] || {}).id, N_ = g.nVehicle || S_, dual = isDual(g.isle) && g.carMode !== 'ferry';
+  return (o.days || []).map((d, i) => { const north = dual && isleOf(d.to || d.from) === '北岛', id = north ? N_ : S_, nm = north ? g.nVname : g.vname;
+    return { date: isoD(addD(st, i)), i, car: vk(id, nm), cn: vn(id, nm) }; }); }
+// 所有单（行程单里的 + 正在改的这张），去掉删掉的
+function calTrips(hist) { const L = trLoad(), out = [], seen = new Set();
+  if (S && hasContent(S)) { out.push({ id: S.id || '_cur', S, cur: true, cat: 'doing' }); seen.add(S.id); }
+  L.forEach(r => { if (seen.has(r.id) || !r.S || TRDEL.has(r.id)) return; const c = trCat(r); if (c === 'hist' && !hist) return; out.push({ id: r.id, S: r.S, cat: c }); });
+  return out.filter(t => parseD((t.S.g || {}).start)); }
+// 撞单：{ 日期: { 车: [单...] } } 里，一个车型同一天 2 张以上
+function calClash(T) { const M = {}; T.forEach(t => tripCars(t.S).forEach(x => { if (!x.car) return; const k = x.date + '|' + x.car; (M[k] = M[k] || { date: x.date, cn: x.cn, T: [] }).T.push(t); }));
+  return Object.values(M).filter(v => v.T.length > 1); }
+function dayHolHtml(d, i) { const dt = dayDate(i); if (!dt) return ''; const H = holOn(dt, dayReg(d)), cl = (calWarn.cl || {})[isoD(dt)];
+  return H.map(h => `<span class="hol ${h.k}" title="${h.k === 'cn' ? '中国假期（大致日期）：中国客人多，酒店和活动紧张' : '新西兰假日：部分商店、餐厅休息或加收假日附加费'}">${h.k === 'cn' ? '🇨🇳' : '🎌'} ${esc(h.t)}</span>`).join('')
+    + (cl ? `<span class="hol bad" title="同一车型这一天还有别的单">⚠️ 撞单：${esc(cl)}</span>` : ''); }
+// 每天行程上方：列出这单碰到的节假日和撞单
+function calWarn() { const box = document.getElementById('calWarn'); if (!box || !S) return; const st = parseD(S.g.start); calWarn.cl = {};
+  if (!st) { box.hidden = true; return; }
+  const H = [], C = [], me = S.id || '_cur', T = calTrips(true);
+  S.days.forEach((d, i) => { const dt = addD(st, i); holOn(dt, dayReg(d)).forEach(h => { if (h.k !== 'cn' || !H.some(x => x.t === h.t)) H.push({ i, dt, t: h.t, k: h.k }); }); });
+  calClash(T).forEach(c => { if (!c.T.some(t => t.id === me || t.cur)) return; const oth = c.T.filter(t => !(t.id === me || t.cur)); if (!oth.length) return;
+    const nm = oth.map(t => trSum(t.S).nm + (t.S.g.no ? '（' + t.S.g.no + '）' : '')).join('、'); calWarn.cl[c.date] = `${c.cn} 和 ${nm}`; C.push({ date: c.date, cn: c.cn, nm }); });
+  const msg = [];
+  if (C.length) msg.push(`<b>⚠️ 撞单 ${C.length} 天：</b>` + C.map(c => `${fmtD(parseD(c.date))} ${esc(c.cn)} 也排给了 ${esc(c.nm)}`).join('；'));
+  if (H.length) msg.push(`<b>📅 节假日：</b>` + H.map(h => `D${h.i + 1} ${fmtD(h.dt)} ${h.k === 'cn' ? '🇨🇳' : '🎌'}${esc(h.t)}`).join('；'));
+  box.innerHTML = msg.join('<br>') + (msg.length ? ' <button class="sm" data-calopen>📅 看日历</button>' : ''); box.hidden = !msg.length; box.classList.toggle('bad', !!C.length); }
+// 日历弹窗
+let calM = null; const CALCOL = ['#2563eb', '#059669', '#d97706', '#7c3aed', '#0891b2', '#db2777', '#65a30d', '#9333ea', '#0d9488', '#ea580c'];
+function calRender() { const m = calM, y = m.getFullYear(), mo = m.getMonth(); $('#calT').textContent = `${y} 年 ${mo + 1} 月`;
+  $('#calW').innerHTML = ['一', '二', '三', '四', '五', '六', '日'].map(x => `<div>${x}</div>`).join('');
+  const T = calTrips($('#calHist').checked), clash = calClash(T), bad = {}; clash.forEach(c => { bad[c.date] = bad[c.date] || new Set(); c.T.forEach(t => bad[c.date].add(t.id)); });
+  const byDate = {}; T.forEach((t, j) => { t.col = CALCOL[j % CALCOL.length]; tripCars(t.S).forEach(x => (byDate[x.date] = byDate[x.date] || []).push({ t, x })); });
+  const f = new Date(y, mo, 1), s0 = addD(f, -((f.getDay() + 6) % 7)), today = isoD(new Date()); let h = '';
+  for (let j = 0; j < 42; j++) { const d = addD(s0, j), k = isoD(d), B = bad[k]; if (j >= 28 && j % 7 === 0 && d.getMonth() !== mo) break;
+    h += `<div class="cc${d.getMonth() !== mo ? ' out' : ''}${k === today ? ' today' : ''}${B ? ' bad' : ''}"><span class="cn1">${d.getDate()}</span>`
+      + holOn(d).map(x => `<span class="hol ${x.k}">${esc(x.t.replace('周年纪念日', '纪念日'))}</span>`).join('')
+      + (byDate[k] || []).map(({ t, x }) => `<span class="ct${t.cur ? ' cur' : ''}${B && B.has(t.id) ? ' x' : ''}" style="background:${t.col}" data-calt="${esc(t.id)}" title="${esc(trSum(t.S).nm)} · D${x.i + 1} · ${esc(x.cn)}">${esc(trSum(t.S).nm)} · ${esc(x.cn)}</span>`).join('') + '</div>'; }
+  $('#calB').innerHTML = h;
+  const inM = clash.filter(c => c.date.startsWith(`${y}-${String(mo + 1).padStart(2, '0')}`));
+  $('#calL').innerHTML = inM.length ? '<b class="bad">⚠️ 这个月撞单：</b><br>' + inM.map(c => `${fmtD(parseD(c.date))} <b>${esc(c.cn)}</b>：${c.T.map(t => esc(trSum(t.S).nm) + (t.S.g.no ? '（' + esc(t.S.g.no) + '）' : '')).join(' / ')}`).join('<br>') : '这个月没有撞单。'; }
+function calOpen(d) { tripStore(false); calM = new Date((d || new Date()).getFullYear(), (d || new Date()).getMonth(), 1); calRender(); $('#calDlg').showModal(); }
+$('#calBtn').onclick = () => calOpen(parseD(S && S.g.start) || new Date());
+$('#calPrev').onclick = () => { calM = new Date(calM.getFullYear(), calM.getMonth() - 1, 1); calRender(); };
+$('#calNext').onclick = () => { calM = new Date(calM.getFullYear(), calM.getMonth() + 1, 1); calRender(); };
+$('#calToday').onclick = () => { const n = new Date(); calM = new Date(n.getFullYear(), n.getMonth(), 1); calRender(); };
+$('#calHist').onchange = calRender; $('#calX').onclick = () => $('#calDlg').close();
+$('#calB').addEventListener('click', e => { const c = e.target.closest('[data-calt]'); if (!c) return; const id = c.dataset.calt;
+  if (S && (S.id === id || id === '_cur')) { $('#calDlg').close(); return toast('就是正在改的这张单'); }
+  const r = trLoad().find(x => x.id === id); if (!r) return; tripStore(false); useTrip(JSON.parse(JSON.stringify(r.S))); $('#calDlg').close(); toast(`已打开「${trSum(r.S).nm}」`); });
+document.addEventListener('click', e => { if (e.target.closest('[data-calopen]')) calOpen(parseD(S && S.g.start)); const f = e.target.closest('[data-fs]'); if (f) setPg(f.dataset.fs); });
+function feeSegUpd() { document.querySelectorAll('[data-fs]').forEach(b => b.classList.toggle('on', b.dataset.fs === PG)); }
 async function tkView(id) { const t = await tkGet(id).catch(() => null); if (!t) return toast('这台设备上找不到这张票');
   const u = URL.createObjectURL(t.blob), w = window.open(u, '_blank'); if (!w) { const a_ = document.createElement('a'); a_.href = u; a_.target = '_blank'; a_.click(); } setTimeout(() => URL.revokeObjectURL(u), 120000); }
 const tkChanged = () => { save(); renderAll(); schedPreview(); tkRender(); };
