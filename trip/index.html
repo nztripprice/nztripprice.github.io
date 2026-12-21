@@ -811,6 +811,32 @@ dialog .exph{display:flex!important;align-items:center;gap:8px;min-height:34px;m
 #trips .tro{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:6px;flex:none}
 #trips .trt{font-size:11.5px;color:#94a3b8}
 #trips .trb{display:flex;gap:4px}#trips .trb .sm{height:28px;padding:0 10px;border-radius:7px}
+#trips .trSort{height:32px;min-height:0;padding:0 8px;font-size:13px!important;border-radius:8px;border:1px solid var(--line);margin-left:auto;flex:none;width:auto}
+#trips .trbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#trips .trTg{border:0;background:none;color:var(--b);font-size:12.5px;padding:0 4px;min-height:0;height:24px;cursor:pointer;white-space:nowrap}
+#trips .trr.tfold{cursor:pointer;padding-top:6px!important;padding-bottom:6px!important}
+#trips .trr.tfold .tr3,#trips .trr.tfold .tr2>span:not(.trst):not(.trno),#trips .trr.tfold .trb>:not(.pri),#trips .trr.tfold .trs{display:none!important}
+/* 收起时：第一排只放重要信息（名字 · 正在编辑 · 进度 · 订单号 · 时间），第二排左边「展开」、右边「打开」 */
+html body #trips .trr.tfold .trm{flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:4px 10px}
+html body #trips .trr.tfold .tr2{margin:0;gap:2px 10px}
+html body #trips .trr.tfold .trm{flex-wrap:nowrap!important;padding-right:78px!important}html body #trips .trr.tfold .tr1{flex:0 1 auto;min-width:0;max-width:55%}
+html body #trips .trr.tfold .tr2{flex:1 1 auto;min-width:0;flex-wrap:nowrap!important;overflow:hidden}html body #trips .trr.tfold .tr2>span{white-space:nowrap;flex:none}html body #trips .trr.tfold .tr2>.trst{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body #trips .trr.tfold .tr1 b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #trips .trr.tfold .tro{justify-content:space-between!important;border-top:1px dashed var(--line);padding-top:6px}
+html body #trips .trr.tfold .trTg{padding-left:0}
+#trips .trP{display:none}
+/* 手机：收起时只占一排「名字 · 正在编辑 · 1/6 · ▾ · 打开」（2026-12-22） */
+@media (max-width:700px){
+html body #trips .trr.tfold{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;padding:7px 8px!important}
+html body #trips .trr.tfold .trm{flex:1 1 auto!important;min-width:0;padding-right:0!important;flex-wrap:nowrap!important}
+html body #trips .trr.tfold .tr1{min-width:0;flex:1;max-width:none;gap:5px;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important}html body #trips .trr.tfold .tr1 b,html body #trips .trr.tfold .trnm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #trips .trr.tfold .tr2,html body #trips .trr.tfold .trt,html body #trips .trr.tfold .tgT{display:none!important}
+html body #trips .trr.tfold .trP{display:inline-block;flex:none;font-style:normal;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(245,158,11,.18);color:#b45309}
+html body #trips .trr.tfold .trP.ok{background:rgba(34,197,94,.16);color:#15803d}
+html body #trips .trr.tfold .trc{font-size:0!important;width:8px;height:8px;padding:0!important;border-radius:50%;background:var(--b)!important;border:0!important}
+html body #trips .trr.tfold .tro{flex:none!important;flex-direction:row!important;border:0!important;padding:0!important;gap:2px}
+html body #trips .trr.tfold .trTg{font-size:15px;padding:0 6px;height:30px}html body #trips .trr.tfold .trb .sm{height:30px}
+}
 #trips .trdel{color:#64748b}#trips .trdel:hover{color:#b91c1c;border-color:#fca5a5;background:#fef2f2}
 #trips .tre{padding:36px 0;text-align:center;color:#64748b;font-size:14px}#trips .tre small{display:block;margin-top:6px;color:#94a3b8;font-size:12.5px}
 #trips .trft{margin:10px 0 0;font-size:11.5px;color:#94a3b8;text-align:center}
@@ -1413,7 +1439,7 @@ html body .tot #clrAll:hover{background:#4a5b64!important;color:#fff!important}h
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="24b7b9e0cba1";window.__VERT__="12-22 01:35";</script></head><body>
+</script><script>window.__VER__="471c00c423a7";window.__VERT__="12-22 01:48";</script></head><body>
 <div class="wrap">
 <header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="gdLibBtn">🧑‍✈️ 司导库</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1><span class="h1T">私人定制行程报价</span><button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="calBtn" title="日历：所有行程、撞单、节假日" aria-label="日历">📅<span class="calT"> 日历</span></button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><button type="button" id="curOrd" class="curOrd" title="页面上正在编辑的这一单；点一下打开行程单列表，换别的单"></button><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>A</i>订单<span class="pgL">与类别</span></button><button data-p="10"><i>B</i>时间<span class="pgL">与车辆</span></button><button data-p="2"><i>C</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>D</i>每日<span class="pgL">安排</span><small id="pgN3"></small></button><button data-p="4"><i>E</i>费用<span class="pgL">与出票</span> <small id="tkNav"></small></button><button data-p="6"><i>F</i>报价<span class="pgL">单设置</span></button><button data-p="5"><i>G</i>预览<span class="pgL">设置</span></button></nav></header>
 <section class="card" id="ordsec" data-pg="1" aria-label="订单">
@@ -1622,7 +1648,7 @@ html body .tot #clrAll:hover{background:#4a5b64!important;color:#fff!important}h
 <p class="hint">撞单只按车型判断：同一车型在同一天出现在两张单里就提醒。点行程名字可以打开那张单。地区纪念日按每天所在地点的省份估算；中国假期为大致日期，以国务院每年公布为准。</p></dialog>
 <dialog id="trips"><div class="exph trh"><b>📁 行程单</b><span class="hint" id="trN"></span>
 <span class="tra"><button class="sm pri" id="trNew">＋ 新建</button><button class="sm" id="tImp">📋 粘贴文字</button><button class="sm" id="trBin">🗑 回收站</button><button class="sm" id="trIn" title="导入同事发来的订单文件（.json），或换电脑时导入备份">📥 导入</button><button class="sm" id="trAll" title="把这台设备上的全部订单导出成一个文件（备份、换电脑用）">⇩ 全部导出</button><input type="file" id="trFile" accept=".json,application/json" multiple hidden></span><button class="sm dX" id="trX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
-<div class="trbar"><label class="trq"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="trQ" placeholder="搜客人、订单号、公司、来源、介绍人、地点、日期…" aria-label="搜索"></label><span class="trf" id="trF" role="tablist"></span></div>
+<div class="trbar"><label class="trq"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="trQ" placeholder="搜客人、订单号、公司、来源、介绍人、地点、日期…" aria-label="搜索"></label><span class="trf" id="trF" role="tablist"></span><select id="trSort" class="trSort" aria-label="排序" title="排序"><option value="new">最近修改在前</option><option value="old">最早修改在前</option><option value="imp">最近导入在前</option></select></div>
 <div id="trL"></div><p class="hint trft">不限单数 · 正在做的那单会自动保存 · 本机版的正本是文件：私人定制行程/订单/（不限单数，打开时全部读回来） · 交给同事或换设备：点那单的「⇩ 导出」发文件，对方点「📥 导入」</p></dialog>
 <dialog id="bin"><div class="exph"><b>🗑 回收站</b><span class="hint" id="binN"></span><button class="sm dX" id="binX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
 <div id="binL"></div><div class="binb"><span class="hint">清空或删除的行程先放在这里，可以恢复到「行程单」。</span><button class="sm" id="binAll">一键清空回收站</button></div></dialog>
@@ -4496,7 +4522,7 @@ const newId = () => 't' + Date.now().toString(36) + Math.random().toString(36).s
 // force：手动点保存（没内容也存）；返回存了没有
 function tripStore(force) { if (!S || (!force && !hasContent(S))) return false; S.id = S.id || newId(); if (!S.g.no) S.g.no = nextNo();
   const L = trLoad(), i = L.findIndex(r => r.id === S.id), old = L[i] || {};
-  const r = { id: S.id, t: Date.now(), st: old.st || 'doing', S: JSON.parse(JSON.stringify(S)) };
+  const r = { id: S.id, t: Date.now(), st: old.st || 'doing', S: JSON.parse(JSON.stringify(S)) }; if (old.imp) r.imp = old.imp;
   if (i >= 0) L.splice(i, 1); L.unshift(r); const ok = trPut(L); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} return ok; }
 function trSum(o) { const g = o.g, a = parseD(g.start), e = parseD(g.end), n = o.days.length;
   const isle = ['北岛', '南北岛', '北南岛'].includes(g.isle) ? g.isle : '南岛', pp = num(g.adults) + num(g.children);
@@ -4505,6 +4531,8 @@ function trSum(o) { const g = o.g, a = parseD(g.start), e = parseD(g.end), n = o
     no: g.no || '', co: (g.co || '').trim(),
     rt: (o.route && o.route.n) || [...new Set(o.days.map(d => pname(d.to)).filter(Boolean))].slice(0, 6).join('、') }; }
 let trFilter = '', trShow = 150;
+// 行程单列表（2026-12-22）：2 单以上每单收起成一行，点一下展开；排序可选（修改时间新→旧 / 旧→新 / 导入时间）
+const TROPEN = new Set(); let trSort = (() => { try { return localStorage.getItem('nz-tr-sort') || 'new'; } catch (e) { return 'new'; } })();
 const TRCAT = [['doing', '正在做'], ['todo', '未完成'], ['done', '完成'], ['hist', '历史订单']];
 function trCat(r) { const st = r.st || 'todo'; if (st === 'hist') return 'hist';
   if (st === 'done') { const g = (r.S && r.S.g) || {}, e = parseD(g.end) || parseD(g.start); if (e) { const t = new Date(); t.setHours(0, 0, 0, 0); if (e < t) return 'hist'; } return 'done'; }
@@ -4515,14 +4543,17 @@ function trRender() { const q = ($('#trQ').value || '').trim().toLowerCase(), L 
   const rows = L.filter(r => !trFilter || trCat(r) === trFilter).filter(r => { if (!q) return true; const m = trSum(r.S);
     return [m.nm, (r.S.g.name || ''), m.no, m.co, m.d, m.info, m.rt, (r.S.g.trip || ''), (r.S.g.src || ''), (r.S.g.ref || ''), (r.S.g.guide || ''), ...(r.S.g.list || []).map(x => x.n || '')].join(' ').toLowerCase().includes(q); });
   $('#trN').textContent = L.length ? `共 ${L.length} 单` : '';
+  { const sl = $('#trSort'); if (sl) sl.value = trSort; }
+  rows.sort(trSort === 'old' ? (a, b) => a.t - b.t : trSort === 'imp' ? (a, b) => (b.imp || 0) - (a.imp || 0) || b.t - a.t : (a, b) => b.t - a.t);
+  const fold = rows.length >= 2;
   const ago = t => { const d = new Date(t), n = new Date(), hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     return d.toDateString() === n.toDateString() ? `今天 ${hm}` : d.toDateString() === new Date(n - 864e5).toDateString() ? `昨天 ${hm}` : `${d.getMonth() + 1}/${d.getDate()} ${hm}`; };
   $('#trL').innerHTML = rows.length ? rows.slice(0, trShow).map(r => { const m = trSum(r.S), cur = S && r.id === S.id, cat = trCat(r), ok = cat === 'done' || cat === 'hist';
-    return `<div class="trr${cur ? ' cur' : ''}${ok ? ' ok' : ''}" data-tr="${esc(r.id)}">
-      <div class="trm"><div class="tr1">${((r.S.g.onm || '').trim() || (r.S.g.name || '').trim()) ? `<b>${esc(m.nm)}</b>` : `<button class="trnm" data-tra="nm" title="点一下填名字">未命名 ✎</button>`}${cur ? '<i class="trc" title="页面上现在打开的就是这一单">正在编辑</i>' : ''}<select class="trs c-${cat}" data-trst title="改这单的分类" aria-label="分类">${TRCAT.map(([k, t]) => `<option value="${k}"${k === cat ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+    return `<div class="trr${cur ? ' cur' : ''}${ok ? ' ok' : ''}${fold && !TROPEN.has(r.id) ? ' tfold' : ''}" data-tr="${esc(r.id)}">
+      <div class="trm"><div class="tr1">${((r.S.g.onm || '').trim() || (r.S.g.name || '').trim()) ? `<b>${esc(m.nm)}</b>` : `<button class="trnm" data-tra="nm" title="点一下填名字">未命名 ✎</button>`}${cur ? '<i class="trc" title="页面上现在打开的就是这一单">正在编辑</i>' : ''}${(() => { const q = stepNext(r.S); return `<i class="trP${q.nx ? '' : ' ok'}">${q.nx ? q.done + '/' + STEPS.length : '✓'}</i>`; })()}<select class="trs c-${cat}" data-trst title="改这单的分类" aria-label="分类">${TRCAT.map(([k, t]) => `<option value="${k}"${k === cat ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
         <div class="tr2">${(() => { const q = stepNext(r.S); return `<span class="trst${q.nx ? '' : ' ok'}" title="${STEPS.map(([p, l, t]) => l + ' ' + t + '：' + STTX[q.st[p]]).join('\n')}">${q.nx ? `进度 ${q.done}/${STEPS.length} · 下一步 ${q.nx[1]} ${q.nx[2]}` : '✓ 全部完成'}</span>`; })()}${m.no ? `<span class="trno">${esc(m.no)}</span>` : ''}${m.co ? `<span>${esc(m.co)}</span>` : ''}${(r.S.g.guide || '').trim() ? `<span class="trgd" title="派的司导">🧑‍✈️ ${esc(r.S.g.guide.trim())}</span>` : ''}${(r.S.g.src || '').trim() ? `<span class="trsrc" title="客人来源">🔖 ${esc(srcTxt(r.S.g))}</span>` : ''}<span>📅 ${esc(m.d)}${m.y ? ' ' + m.y : ''}</span><span>${esc(m.info)}</span></div>
         ${m.rt ? `<div class="tr3" title="${esc(m.rt)}">${esc(m.rt)}</div>` : ''}</div>
-      <div class="tro"><span class="trt">${ago(r.t)}</span><div class="trb">${cur ? '<button class="sm pri" data-tra="edit">继续编辑</button>' : '<button class="sm pri" data-tra="open">打开</button>'}${r.S.g.ord && r.S.g.ord.n ? `<button class="sm trord" data-tra="ord" title="这单存好的正式报价">📄 行程订单 ${r.S.g.ord.n}</button>` : ''}<button class="sm" data-tra="dup">复制一份</button><button class="sm" data-tra="exp" title="导出这单成文件，发给同事或存档">⇩ 导出</button><button class="sm trdel" data-tra="del">删除</button></div></div></div>`; }).join('')
+      <div class="tro"><span class="trt">${trSort === 'imp' && r.imp ? '导入 ' + ago(r.imp) : ago(r.t)}</span>${fold ? `<button type="button" class="trTg" data-trtg aria-expanded="${TROPEN.has(r.id)}" title="${TROPEN.has(r.id) ? '收起' : '展开：更多信息和按钮'}"><span class="tgT">${TROPEN.has(r.id) ? '收起 ' : '展开 '}</span>${TROPEN.has(r.id) ? '▴' : '▾'}</button>` : ''}<div class="trb">${cur ? '<button class="sm pri" data-tra="edit">继续编辑</button>' : '<button class="sm pri" data-tra="open">打开</button>'}${r.S.g.ord && r.S.g.ord.n ? `<button class="sm trord" data-tra="ord" title="这单存好的正式报价">📄 行程订单 ${r.S.g.ord.n}</button>` : ''}<button class="sm" data-tra="dup">复制一份</button><button class="sm" data-tra="exp" title="导出这单成文件，发给同事或存档">⇩ 导出</button><button class="sm trdel" data-tra="del">删除</button></div></div></div>`; }).join('')
     + (rows.length > trShow ? `<button class="sm trmore" data-trmore>还有 ${rows.length - trShow} 单，再显示 200 单</button>` : '')
     : `<div class="tre">${L.length ? '没有符合的行程' : '还没有保存的行程<br><small>做好一单点「💾 保存」，或点上面「＋ 新建」「📋 粘贴文字」开始</small>'}</div>`; }
 function trOpen() { tripStore(false); trRender(); $('#trips').showModal(); }
@@ -4719,8 +4750,8 @@ $('#trFile').onchange = async e => { const fs = [...e.target.files]; e.target.va
     for (const r of rows) { if (!r || !r.S || !r.S.g || !Array.isArray(r.S.days)) { bad++; continue; }
       r.id = r.id || r.S.id || newId(); r.S.id = r.id; r.t = r.t || Date.now(); r.st = r.st || 'todo';
       const i = L.findIndex(x => x.id === r.id);
-      if (i < 0) { L.push(r); add++; }
-      else if (r.t > L[i].t) { toBin(L[i].S); L[i] = r; upd++; if (S && S.id === r.id) useTrip(JSON.parse(JSON.stringify(r.S))); }
+      if (i < 0) { r.imp = Date.now(); L.push(r); add++; }
+      else if (r.t > L[i].t) { toBin(L[i].S); r.imp = Date.now(); L[i] = r; upd++; if (S && S.id === r.id) useTrip(JSON.parse(JSON.stringify(r.S))); }
       else same++; } }
   L.sort((a, b) => b.t - a.t); trPut(L); trRender();
   toast([add && `新加 ${add} 单`, upd && `更新 ${upd} 单（旧的放进回收站）`, same && `${same} 单这里已是最新`, bad && `${bad} 个文件看不懂`].filter(Boolean).join('，') || '没有可导入的订单'); };
@@ -4728,6 +4759,8 @@ $('#trNew').onclick = () => { tripStore(false); useTrip(fresh()); $('#trips').cl
 $('#trips').addEventListener('change', e => { const sl = e.target.closest('[data-trst]'); if (!sl) return; const id = sl.closest('[data-tr]').dataset.tr, L = trLoad(), r = L.find(x => x.id === id); if (!r) return;
   r.st = sl.value; trPut(L); trRender(); const nm = (TRCAT.find(x => x[0] === sl.value) || [])[1];
   toast(sl.value === 'done' && trCat(r) === 'hist' ? '行程已经结束，放进「历史订单」' : `已放进「${nm}」`); });
+$('#trips').addEventListener('change', e => { if (e.target.id !== 'trSort') return; trSort = e.target.value; try { localStorage.setItem('nz-tr-sort', trSort); } catch (_) {} trRender(); });
+$('#trips').addEventListener('click', e => { const tg = e.target.closest('[data-trtg]') || (!e.target.closest('button,select,input,a') && e.target.closest('.trr.tfold')); if (tg) { const id = tg.closest('[data-tr]').dataset.tr; TROPEN.has(id) ? TROPEN.delete(id) : TROPEN.add(id); return trRender(); } });
 $('#trips').addEventListener('click', e => { if (e.target.closest('[data-trst]')) return; if (e.target.closest('[data-trmore]')) { trShow += 200; return trRender(); } const f = e.target.closest('[data-trf]'); if (f) { trFilter = f.dataset.trf; trShow = 150; return trRender(); }
   const b = e.target.closest('[data-tra]'); if (!b) return; const id = b.closest('[data-tr]').dataset.tr, L = trLoad(), i = L.findIndex(r => r.id === id); if (i < 0) return; const r = L[i];
   if (b.dataset.tra === 'nm') { $('#trips').close();
