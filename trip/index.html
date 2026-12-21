@@ -328,6 +328,9 @@ header.top h1{padding-right:190px}
 h2[data-no]::before,.secno::before{min-width:18px;height:18px;font-size:11px;background:var(--b);color:#fff;vertical-align:2px}
 .secno{display:inline-flex;align-items:center;font-style:normal}.secno::before{margin-right:0}
 .cats[data-no]::before,.tplbox[data-no]::before{align-self:center}
+/* 页面段落编号 1、2、3（2026-12-21，原来是 A–J） */
+[data-sn]::before{content:attr(data-sn);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:18px;height:18px;padding:0 3px;margin-right:4px;border-radius:999px;background:var(--b);color:#fff;font-size:11px;font-weight:700;line-height:1;vertical-align:2px;font-style:normal;flex:none;-webkit-text-stroke:0}
+.secno[data-sn]::before{margin-right:0}
 .tplbox[data-no]{display:inline-flex;align-items:center}
 .bar .tplbox{flex:0 1 auto;flex-wrap:nowrap}.bar #tpl{width:214px;max-width:214px;min-width:0}.bar{align-items:center}
 /* 第一行（南岛 / 套用路线 / 总天数）做成和下面一样的卡片，左右对齐 */
@@ -518,6 +521,9 @@ header.top .pgs button:hover{background:rgba(255,255,255,.28)}
 header.top .pgs button.on{background:#fff;color:var(--b)}header.top .pgs button small{color:rgba(255,255,255,.8)}header.top .pgs button.on small{color:var(--b);opacity:.75}
 @media (max-width:640px){header.top .pgs{margin-top:6px}header.top .pgs button{height:32px;font-size:11.5px;padding:0 8px 0 14px;margin-left:-6px}header.top .pgs button:first-child{padding-left:6px}header.top .pgs button{padding:0 4px 0 12px}header.top .pgs i{display:none}}
 header.top .pgs i{font-style:normal;margin-right:4px}
+/* 目录字母 A–F（2026-12-21）：小圆章 */
+header.top .pgs i{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;border-radius:999px;border:1.5px solid currentColor;font-size:10.5px;font-weight:800;line-height:1;box-sizing:border-box;flex:none}
+@media (max-width:640px){header.top .pgs i{display:none}}
 body[data-p="3"] #routeEd{top:var(--pgH,48px)!important}.dgrip{cursor:grab;touch-action:none;user-select:none;color:#9aa9ae;font-size:15px;line-height:1;padding:2px 3px;border-radius:5px}.dgrip:hover{background:#e6f0f2;color:var(--b)}#routeEd .rj,#dayNav [data-dj],#routeEd .rs .no{touch-action:none;user-select:none;-webkit-user-select:none}#routeEd .rs .no{cursor:grab}body.sorting,body.sorting *{cursor:grabbing!important;user-select:none!important}.dragging{opacity:.45}#days .day.dropB{box-shadow:0 -4px 0 0 var(--b)!important}#days .day.dropA{box-shadow:0 4px 0 0 var(--b)!important}#routeEd .rs.dropB{box-shadow:inset 0 3px 0 0 var(--b)}#routeEd .rs.dropA{box-shadow:inset 0 -3px 0 0 var(--b)}.rj.dropB,[data-dj].dropB{box-shadow:-3px 0 0 0 var(--b)}.rj.dropA,[data-dj].dropA{box-shadow:3px 0 0 0 var(--b)}#toast:has(#dragUndo){display:flex;align-items:center;gap:10px;white-space:nowrap;max-width:94vw}#toast #dragUndo{pointer-events:auto;background:#fff!important;color:#1d1d1f!important;border:0!important;font-weight:700;padding:4px 10px!important;border-radius:6px;flex:none}#routeEd .rj{display:inline-flex!important;flex-direction:column;align-items:center;vertical-align:top;line-height:1.2;margin:1px 0}#routeEd .rj .rdt{margin:1px 0 0!important;font-size:10.5px!important;white-space:nowrap;line-height:1.1}#hisU:disabled,#hisR:disabled,#dayNav .hisB:disabled{opacity:.45;cursor:default}#dayNav .dnb{flex-wrap:wrap;align-items:center}#dayNav .dnb{flex-basis:100%;justify-content:flex-start}#rjMenu{position:fixed;z-index:1200;width:220px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(15,23,42,.22);padding:6px}#rjMenu[hidden]{display:none}#rjMenu .rjmH{font-weight:700;font-size:13px;padding:4px 8px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}#rjMenu .rjmH small{display:block;font-weight:500;color:var(--mute);font-size:11px}#rjMenu button{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;color:#c0392b;font-size:13px;padding:7px 8px;border-radius:6px;cursor:pointer;text-align:left;min-height:0;height:auto}#rjMenu button:hover{background:#fdecec}.dh .dops{display:inline-flex;gap:4px;align-items:center}.dh .dops .sm{display:inline-flex;align-items:center;gap:3px}.dh .dops .ric{width:13px;height:13px}.dh .dops .dIc{padding:0 5px}.dh .dDel{display:inline-flex;align-items:center;gap:3px;color:#c0392b;border-color:#e5a3a3;background:#fff}.dh .dDel:hover{background:#c0392b;color:#fff;border-color:#c0392b}.dh .dDel .ric{width:13px;height:13px}#days .day.sheet .dh .dDone{order:0!important;margin-left:auto!important;margin-right:0!important}#days .day.sheet .dh .dDone~.dsum{margin-left:8px!important}#viaSug{position:fixed;z-index:1300;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(15,23,42,.2);padding:8px}#viaSug[hidden]{display:none}#viaSug .vsH{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}#viaSug .vsH span{font-weight:400;color:var(--mute);font-size:11px}#viaSug .vsL{display:flex;flex-wrap:wrap;gap:5px}#viaSug .vsL button{border:1px solid #cfe0e4;background:#f4f9fa;color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12.5px;cursor:pointer;min-height:0;height:auto;display:inline-flex;gap:4px;align-items:baseline}#viaSug .vsL button:hover{background:var(--b);color:#fff;border-color:var(--b)}#viaSug .vsL small{font-size:10.5px;color:#0e7490}#viaSug .vsL button:hover small{color:#e0f2f1}#routeEd .rj.rjv{font-weight:500!important;font-size:11.5px;color:var(--mute)!important;background:#eef4f6;border-radius:999px;padding:1px 8px;align-self:center;vertical-align:middle}#days .day .dh{gap:5px!important;align-items:center}#days .day .dh .sm{height:22px;min-height:0;padding:0 7px;font-size:11.5px;line-height:20px;border-radius:6px}#days .day .dh .dops{gap:3px}#days .day .dh .dops .dIc{padding:0 4px}#days .day .dh .ric{width:12px!important;height:12px!important}#days .day .dh .st{font-size:11px;padding:1px 6px;line-height:16px}#days .day .dh .dn{font-size:11.5px;padding:1px 6px}#days .day .dh .dd{font-size:12px}#days .day .dh .dgrip{font-size:13px;padding:1px 2px}#days .day .dh .dops>.okb{flex:none;margin-left:2px}#days .day .dh .pvb{padding:0 5px}#days .day .dh .dsum{margin-left:auto!important;font-size:13.5px}#days .day .dh .st.hw{background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5}#days .day.sheet .dh .dDone{height:26px;font-size:13px;padding:0 10px}#days .day.sheet .dh .dDone{margin-left:auto}#days .day.sheet .dh .dDone~.dsum{margin-left:8px!important}#days .day.sheet .dh .dDone~.dsum{margin-left:8px!important}#pv .dnote{margin:10px 2px 0;font-size:12px}#routeEd .rhd .rtHis{display:inline-flex;gap:6px;margin-left:10px;padding-left:10px;border-left:1px solid var(--line)}#routeEd .rhd .rtHis .rtSv{margin-left:0!important}#routeEd .rhd .rtSv:disabled{opacity:.4;cursor:default;background:#fff!important;color:var(--b)!important}body[data-p="3"] #days .day{scroll-margin-top:calc(var(--pgH,48px) + var(--rtH,0px) + var(--dnH,0px) + 10px)}body[data-p="3"] #dayNav{position:sticky;top:calc(var(--pgH,48px) + var(--rtH,0px));z-index:6;margin-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;border-top:1px solid var(--line)!important;box-shadow:0 8px 0 0 #e9eff1,0 12px 12px rgba(0,0,0,.08)}body[data-p="3"] #routeEd{margin-bottom:0!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}body[data-p="3"] #routeEd{box-shadow:0 -12px 0 0 #e9eff1,0 6px 0 0 #e9eff1!important}
 @media screen{#pv .psum{display:none!important}}
 
@@ -584,6 +590,14 @@ body[data-p="3"] #routeEd{top:var(--pgH,48px)!important}.dgrip{cursor:grab;touch
 #imp .w{color:#b45309;font-style:normal}#imp .irs{margin-top:8px;font-size:13px}#imp .ird{padding:4px 0 4px 8px;border-left:3px solid var(--soft);margin:3px 0}
 #imp .iw{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:6px 10px;margin-top:8px;font-size:13px;color:#9a3412}
 #imp .impq{margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}#imp .impq .hint{display:block;margin:3px 0 0}
+/* 第一步：订单卡片（2026-12-21） */
+#ordsec h2 .ordSub{font-size:12px;font-weight:500;color:var(--mut);margin-left:6px}
+#ordsec .ordG{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+#ordsec .ordNm{flex:1 1 320px;min-width:0}#ordsec .ordNm label .hint{font-weight:400;margin-left:4px}
+#ordsec #g_onm{width:100%;box-sizing:border-box;font-size:16px;font-weight:700;height:40px}
+#ordsec .onmSug{margin-top:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ordsec .ordf #g_no{font-size:16px;line-height:40px}
+@media (max-width:700px){#ordsec h2 .ordSub{display:block;margin:2px 0 0}#ordsec .ordG{gap:8px}#ordsec .ordf{flex-direction:row;align-items:center;gap:8px}#ordsec .ordf #g_no{line-height:28px}}
 .cof{max-width:240px}.ordf{flex:0 0 auto;display:flex;flex-direction:column}.ordf #g_no{font:600 14px/32px ui-monospace,Menlo,monospace;color:var(--b);white-space:nowrap}
 [data-no="1"]::before,[data-no="2"]::before,[data-no="3"]::before,[data-no="4"]::before,[data-no="5"]::before,[data-no="6"]::before,[data-no="7"]::before,[data-no="8"]::before,[data-no="9"]::before,[data-no="10"]::before,[data-no="11"]::before,[data-no="12"]::before,[data-no="13"]::before,[data-no="14"]::before,[data-no="15"]::before,[data-no="16"]::before,[data-no="17"]::before,[data-no="18"]::before,[data-no="19"]::before,[data-no="20"]::before{display:none}
 /* 顶部「更多」菜单 */
@@ -1159,7 +1173,7 @@ html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overf
 #cisec .ctk{margin-top:6px;font-size:12px}
 #cisec .ciSave button{padding:5px 14px;font-size:13px}
 
-/* 手机「③ 每天」：路线区和每天进度压缩屏幕占比（2026-12-21） */
+/* 手机「C 每天行程」：路线区和每天进度压缩屏幕占比（2026-12-21） */
 #dayNav .dnTg{display:none}#routeEd .rtSum,#routeEd .rtFT{display:none}#dayNav .dnP{display:contents}.calWarn .cwS{display:none}
 @media(max-width:700px){
 html body #routeEd{padding:6px 10px 6px!important}
@@ -1298,11 +1312,18 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="c6d9f8d9104f";window.__VERT__="12-21 19:44";</script></head><body>
+</script><script>window.__VER__="d6cf695f00a5";window.__VERT__="12-21 19:50";</script></head><body>
 <div class="wrap">
-<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1><span class="h1T">私人定制行程报价</span><button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="calBtn" title="日历：所有行程、撞单、节假日" aria-label="日历">📅<span class="calT"> 日历</span></button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><button type="button" id="curOrd" class="curOrd" title="页面上正在编辑的这一单；点一下打开行程单列表，换别的单"></button><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">与出票</span> <small id="tkNav"></small></button><button data-p="6"><i>⑤</i>报价<span class="pgL">单设置</span></button><button data-p="5"><i>⑥</i>预览<span class="pgL">设置</span></button></nav></header>
+<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1><span class="h1T">私人定制行程报价</span><button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="calBtn" title="日历：所有行程、撞单、节假日" aria-label="日历">📅<span class="calT"> 日历</span></button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><button type="button" id="curOrd" class="curOrd" title="页面上正在编辑的这一单；点一下打开行程单列表，换别的单"></button><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>A</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>B</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>C</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>D</i>费用<span class="pgL">与出票</span> <small id="tkNav"></small></button><button data-p="6"><i>E</i>报价<span class="pgL">单设置</span></button><button data-p="5"><i>F</i>预览<span class="pgL">设置</span></button></nav></header>
+<section class="card" id="ordsec" data-pg="1" aria-label="订单">
+  <h2 data-sn="1">订单 <small class="ordSub">先给这单起个名字，订单号自动生成</small></h2>
+  <div class="ordG">
+    <div class="ordNm"><label for="g_onm">订单名称 <small class="hint">只给公司看，客人版本不显示</small></label><input id="g_onm" data-g="onm" placeholder="例如 王先生 南岛 8 天" autocomplete="off"><button type="button" class="sm onmSug" id="onmSug" hidden></button></div>
+    <div class="ordf"><label>订单号</label><span id="g_no" title="自动生成，每单一个：DZ + 年月日 + 当天第几单"></span></div>
+  </div>
+</section>
 <div class="bar" data-pg="1">
-  <i class="secno" data-no="A"></i><b class="barT">路线和天数</b><div class="isle islW" id="isle" data-no="1"></div>
+  <i class="secno" data-sn="2"></i><b class="barT">路线和天数</b><div class="isle islW" id="isle" data-no="1"></div>
   <span class="tplbox tpW" id="tplBox" data-no="2"></span>
   <span class="tpW srW" id="srBox"><button id="selfRt" class="selfRt" aria-haspopup="true">✏️ 自选路线 ▾</button><div class="tpM" id="srM" hidden></div></span>
   <label class="totd" for="totDays" data-no="3">总天数<small>（D1 起算）</small><input id="totDays" type="number" min="1" max="60" inputmode="numeric" aria-label="总天数，D1 开始用车当天算第1天"><span id="totN">天</span></label>
@@ -1311,7 +1332,7 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
 
 <section class="card" id="routeEd" data-pg="1 3" aria-label="路线" hidden></section>
 <section class="card" id="csec" data-pg="1" aria-label="行程类别">
-  <div class="gsub" data-sub="o"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b data-no="B">行程类别</b><span class="gss" id="ss_o"></span><button class="gclr" data-clr="o">清除</button></div><div class="gsb">
+  <div class="gsub" data-sub="o"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b data-sn="3">行程类别</b><span class="gss" id="ss_o"></span><button class="gclr" data-clr="o">清除</button></div><div class="gsb">
   <div class="cat"><div class="catrow"><div><label data-no="1">行程类别</label><div class="cats" id="cats" role="radiogroup" aria-label="行程类别"></div></div>
     <div class="tripf"><label for="g_trip" data-no="2">出行类型</label><input id="g_trip" data-g="trip" list="tripTypes" placeholder="选或直接写，如 家庭出游"><datalist id="tripTypes"><option value="家庭出游"><option value="亲子游"><option value="朋友结伴"><option value="情侣 / 蜜月"><option value="长辈出游（慢节奏）"><option value="休闲度假"><option value="摄影 / 观星"><option value="户外 / 徒步"><option value="滑雪"><option value="美食酒庄"><option value="公司团建 / 奖励旅游"><option value="商务考察"><option value="其他"></datalist></div>
     <div class="tripf cof"><label for="g_co">客户名</label><input id="g_co" data-g="co" placeholder="没有就留空"></div>
@@ -1322,7 +1343,6 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
       <div><label for="g_manual">手动报价 合计 NZ$（可不填）</label><input id="g_manual" data-g="manual" type="number" min="0" inputmode="decimal" placeholder="不填 = 按下面自动算"></div>
     </div></div>
   <div class="grid g4 g3n">
-    <div class="ordf"><label>订单号</label><span id="g_no" title="自动生成，每单一个"></span></div>
     <div id="nameBox"><label for="g_name" data-no="3" id="nameLb">主要联系人</label><input id="g_name" data-g="name" placeholder="例如 王先生"><div id="pinC" hidden></div></div>
     <div><label for="g_ad" data-no="4">成人 <span class="pm" id="pmA"></span></label><input id="g_ad" data-g="adults" type="number" min="0" max="50" inputmode="numeric"></div>
     <div><label for="g_ch" data-no="5">儿童 <span class="pm" id="pmC"></span></label><input id="g_ch" data-g="children" type="number" min="0" max="50" inputmode="numeric"></div>
@@ -1331,7 +1351,7 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
   </div></div>
 </section>
 <section class="card" id="gsec" data-pg="1">
-  <h2 data-no="C" class="gh2"><button class="fold" id="gFold" aria-expanded="true" title="收起">▾</button>行程时间与车辆信息<button class="sm gAll" id="gAll" type="button">全部展开</button></h2>
+  <h2 data-sn="4" class="gh2"><button class="fold" id="gFold" aria-expanded="true" title="收起">▾</button>行程时间与车辆信息<button class="sm gAll" id="gAll" type="button">全部展开</button></h2>
   <div class="gfold" id="gFoldSum"></div>
   <div class="gsub" data-sub="d"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>日期</b><span class="gss" id="ss_d"></span><button class="gclr" data-clr="d">清除</button></div><div class="gsb">
   <div class="grid g4 dates g5">
@@ -1369,14 +1389,14 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
 
 
 <section class="card" id="rsec" data-pg="2" aria-label="客人名单">
-  <div class="gsub" data-sub="r"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b data-no="D">客人名单</b><span class="gss" id="ss_r"></span><button class="gclr" data-clr="r">清除</button></div><div class="gsb"><div class="roster" id="roster"></div></div></div>
+  <div class="gsub" data-sub="r"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b data-sn="1">客人名单</b><span class="gss" id="ss_r"></span><button class="gclr" data-clr="r">清除</button></div><div class="gsb"><div class="roster" id="roster"></div></div></div>
 </section>
 <div class="calWarn" id="calWarn" data-pg="1 3" hidden></div>
 <div id="dayNav" class="card" data-pg="3"></div>
 <div id="days" data-pg="3"></div>
 
 <div class="card feeSeg" data-pg="4 9"><div class="fTabs"><button data-fs="4"><b>💰 费用</b><small>加收费用 · 费用说明 · 价格汇总</small></button><button data-fs="9"><b>🎫 出票 <em id="tkNav2"></em></b><small>每个活动的票和出票状态</small></button></div></div>
-<section class="card" id="cosec" data-pg="4" aria-label="公司费用" hidden><h2 data-no="F">公司费用</h2><p class="hint">以后再用：这里会放公司内部的费用工具（成本、利润、给同事核算用），不会出现在客人版本里。</p></section>
+<section class="card" id="cosec" data-pg="4" aria-label="公司费用" hidden><h2 data-sn="1">公司费用</h2><p class="hint">以后再用：这里会放公司内部的费用工具（成本、利润、给同事核算用），不会出现在客人版本里。</p></section>
 <section class="card fz" id="osec" data-pg="4">
   <h2 class="fzh"><span class="fzi">➕</span>加收费用<small>会加进合计里</small></h2>
   <div class="grid">
@@ -1402,7 +1422,7 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
 
 
 <section class="card" id="vsec" data-pg="5" aria-label="预览设置">
-  <h2 data-no="I">预览设置</h2>
+  <h2 data-sn="1">预览设置</h2>
   <div class="give" style="margin-top:4px"><div class="vers vg"><span><b>客人版本</b><span class="hint">勾上的才会出现在「复制给客人」和「👀 行程预览」里</span><i class="sync ok">✓ 跟行程实时同步</i></span><button class="sm" id="outBtn">客人版本 ▸ 预览 / 导出</button></div>
     <div class="cats" id="give" role="group" aria-label="给客人看的价格"></div>
     <div class="vers"><span><b>公司版本</b><span class="hint">所有明细：成本、司导房、名单、护照</span><i class="sync ok">✓ 跟行程实时同步</i></span><button class="sm" id="verCo" data-ver="co">公司版本 ▸ 图片 / PDF</button></div>
@@ -1416,7 +1436,7 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
 <aside id="pvDock" aria-label="实时预览"><div class="pvDockH"><b>👀 实时预览</b><span class="hint">点哪里就去改哪里</span><span class="qseg"><button type="button" data-pdm="one">一页看全</button><button type="button" data-pdm="full">正常大小</button></span><span style="flex:1"></span><button class="sm" type="button" id="pvDockX" title="关掉分屏，回到居中">✕</button></div><div id="pvDockB"></div></aside>
 <dialog id="pvPop" class="pvPop" aria-label="行程预览"><div class="pvPopH"><b>👀 行程预览</b><span class="hint">点哪里就去改哪里</span><span class="qseg"><button type="button" data-pvm="one">一页看全</button><button type="button" data-pvm="full">正常大小</button></span><span style="flex:1"></span><button class="sm" type="button" id="pvPopX" aria-label="关闭">✕</button></div><div id="pvPopB"></div></dialog>
 <dialog id="qtDlg" class="qtd" aria-label="报价单预览"><div class="qth"><b id="qtDT">报价单预览</b><span class="qseg"><button type="button" data-qm="pg">按页（和 PDF 一样）</button><button type="button" data-qm="one">整张长图</button></span><span style="flex:1"></span><button class="sm qtOnly" type="button" data-ord>📁 存入行程订单</button><button class="sm pri qtOnly" type="button" data-ver="qt">导出图片 / PDF</button><button class="sm pri gOnly" type="button" data-pvexp>导出图片 / PDF</button><button class="sm" type="button" id="qtDX" aria-label="关闭">✕</button></div><div id="qtDB"></div></dialog>
-<section class="card" id="qsec" data-pg="6" aria-label="正式报价单"><div class="qhd"><h2 data-no="J">报价单设置</h2><button type="button" data-ctmk title="用公司信息里的合同模板，自动填上这单的客人和价格">📝 生成合同</button><button id="qtOrdB" type="button" data-ord title="确定的正式报价存进 📁 行程单 里这一单">📁 存入行程订单</button><button class="pri" id="qtPvB" type="button">👀 报价单预览</button></div>
+<section class="card" id="qsec" data-pg="6" aria-label="正式报价单"><div class="qhd"><h2 data-sn="1">报价单设置</h2><button type="button" data-ctmk title="用公司信息里的合同模板，自动填上这单的客人和价格">📝 生成合同</button><button id="qtOrdB" type="button" data-ord title="确定的正式报价存进 📁 行程单 里这一单">📁 存入行程订单</button><button class="pri" id="qtPvB" type="button">👀 报价单预览</button></div>
     <p class="hint">给客人的正式报价：行程 + 合计、约合人民币、人均、费用包含与不含、付款规则、公司收款信息、公司资质。填好下面的内容，点「👀 报价单预览」看和导出图片 / PDF；报价确定后点「📁 存入行程订单」，存进 📁 行程单 里这一单。</p>
     <div class="qtr"><label>汇率 1 NZD =<input id="q_rate" data-x="qRate" type="number" min="0" step="0.0001" inputmode="decimal"> 元</label><span class="hint">或</span><label>直接填人民币金额 ¥<input id="q_cny" data-x="qCny" type="number" min="0" inputmode="decimal" placeholder="不填按汇率算"></label><b class="qtv" id="qtV"></b></div>
     <div class="qpr"><b>报价有效期与付款规则</b>
@@ -1443,7 +1463,7 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
     <div class="cif ciTile"><label>PLS</label><div class="cqf" data-qf="pls"></div></div></div>
     <input type="file" id="ci_qf" accept="image/*,application/pdf" hidden></div></div>
   <div class="cib" data-cb="5"><div class="cih"><span class="cin">5</span><b>合同模板</b><span class="gss"></span><span class="cist"></span><button class="sf" type="button" aria-label="收起或展开">▾</button></div><div class="cibd">
-    <p class="hint">上传 Word 合同（.docx），合同里写【客人名单】【主要联系人】【合计纽币】这样的标记，生成时自动换成这单的内容。在「⑤ 报价单设置」点「生成合同」。</p>
+    <p class="hint">上传 Word 合同（.docx），合同里写【客人名单】【主要联系人】【合计纽币】这样的标记，生成时自动换成这单的内容。在「E 报价单设置」点「生成合同」。</p>
     <div class="cif ciTile"><label>Word 合同</label><div class="cqf" data-qf="ct"></div></div>
     <details class="ctk"><summary>可以用的标记（点开看，点一下复制）</summary><div id="ctKeys"></div></details>
     <input type="file" id="ci_ct" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></div></div>
@@ -1773,15 +1793,20 @@ const fresh = () => ({ g: { foldO: true, foldBr: true, cat: '全程定制', catx
   inc: '全程专车 + 中文司导\n行程所列住宿\n标「已含」的活动门票',
   exc: '国际 / 国内机票\n餐食（另有说明除外）\n标「可选」的活动\n个人消费、旅游保险' } });
 
-// 订单号：DZ年月日-流水号（本机按天递增，避开行程单里已用的号）
+// 订单号：DZ + 年月日(6位) + 当天第几单，例如 DZ261221-01（2026-12-21 起；以前的 DZ20261221-001 不变）
 function nextNo() { const d = isoD(new Date()).replace(/-/g, ''), K = 'nz-custom-trip-seq'; let c = {}; try { c = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
   let n = c.d === d ? +c.n || 0 : 0; let used = new Set(); try { used = new Set((JSON.parse(localStorage.getItem('nz-custom-trip-saved')) || []).map(r => r.S && r.S.g && r.S.g.no)); } catch (e) {}
-  let no; do { n++; no = `DZ${d}-${String(n).padStart(3, '0')}`; } while (used.has(no) || (S && S.g && S.g.no === no));
+  let no; do { n++; no = `DZ${d.slice(2)}-${String(n).padStart(2, '0')}`; } while (used.has(no) || (S && S.g && S.g.no === no));
   try { localStorage.setItem(K, JSON.stringify({ d, n })); } catch (e) {} return no; }
+// 订单名称建议：联系人/客户名 + 岛 + 天数（2026-12-21）
+function onmSugTxt() { const g = S.g, who = (g.name || '').trim() || (g.co || '').trim(); if (!who) return ''; const isle = ['北岛', '南北岛', '北南岛'].includes(g.isle) ? g.isle : '南岛'; return `${who} ${isle} ${S.days.length} 天`; }
+function renderOnmSug() { const b = $('#onmSug'); if (!b || !S) return; const t = onmSugTxt(), show = !!t && !(S.g.onm || '').trim(); b.hidden = !show; if (show) { b.textContent = `用这个名字：${t}`; b.dataset.v = t; } }
+document.addEventListener('click', e => { const b = e.target.closest('#onmSug'); if (!b) return; S.g.onm = b.dataset.v || ''; const el = $('#g_onm'); if (el) el.value = S.g.onm; save(); if (typeof render === 'function') render(); else { renderCur(); renderOnmSug(); } });
+document.addEventListener('input', e => { if (e.target.id === 'g_onm' || e.target.id === 'g_name' || e.target.id === 'g_co') setTimeout(() => { renderOnmSug(); renderCur(); }, 0); });
 function ensureNo(o) { o = o || S; if (o && o.g && !o.g.no && typeof hasContent === 'function' && hasContent(o)) { o.g.no = nextNo(); if (o === S) { const el = $('#g_no'); if (el) el.textContent = o.g.no; if (typeof renderCur === 'function') renderCur(); } } }
 // 客人和车辆里的四小块：各自收起展开，收起时显示一行摘要（状态存在这张单里 S.g.sub）
 function subF() { const f = S.g.sub = S.g.sub || {}; if (f.r == null) f.r = (S.g.list || []).some(x => (x.n || '').trim()); return f; }
-function renderCur() { const b = $('#curOrd'); if (!b || !S) return; const g = S.g, di = dateInfo(), nm = (g.name || '').trim() || (g.co || '').trim();
+function renderCur() { const b = $('#curOrd'); if (!b || !S) return; const g = S.g, di = dateInfo(), nm = (g.onm || '').trim() || (g.name || '').trim() || (g.co || '').trim();
   const pax = num(g.adults) + num(g.children), info = [catName(), di.arr ? `${fmtD(di.arr)} — ${fmtD(di.end)}` : '日期未填', `${S.days.length} 天`, pax ? `${pax} 人` : ''].filter(Boolean).join(' · ');
   b.innerHTML = `<span class="coL">✏️ 正在编辑</span>${g.no ? `<span class="coN">${esc(g.no)}</span>` : '<span class="coNew">新单 · 还没存</span>'}<span class="coC">${esc(nm || '未命名')}</span><span class="coI">${esc(info)}</span><span class="coGo">换一单 ▾</span>`;
   b.setAttribute('aria-label', `正在编辑：${g.no || '新单'} ${nm || '未命名'}`);
@@ -2199,7 +2224,8 @@ function renderG() { setTimeout(renderGFold);
   $('#otherBox').hidden = cur !== '其他';
   document.querySelectorAll('[data-g]').forEach(el => { if (document.activeElement !== el) el.value = S.g[el.dataset.g] ?? ''; });
   { const cb = $('#g_srcS'); if (cb) cb.checked = S.g.srcS !== 0; renderSrc(); oldSoon(); }
-  if ($('#g_no')) $('#g_no').textContent = S.g.no || '填了内容自动生成';
+  if ($('#g_no')) $('#g_no').textContent = S.g.no || '填了订单名称自动生成';
+  renderOnmSug();
   renderGsub();
   try { balWhen(); } catch (e) {}
   document.querySelectorAll('[data-x]').forEach(el => { if (document.activeElement !== el) el.value = S.x[el.dataset.x] ?? ''; });
@@ -3023,7 +3049,7 @@ function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; MAPT = 0; MAPS = 0; HD
     // 价格（按「给客人看的价格」勾选）
     if (mode === 'dr') { y += 4; const RR = S.g.drRos ? drRoster() : [];
       if (S.g.drRos) { y += 10; if (draw) BK.push(y - 4); if (draw) { x.fillStyle = B; x.fillRect(PAD, y, W - PAD * 2, 1); } y += 12; text(`👥 客人名单　${RR.length} 人`, 18, { c: B, w: 700 });
-        if (!RR.length) text('名单还没填（在「② 客人名单」里填）', 14, { c: MUT });
+        if (!RR.length) text('名单还没填（在「B 客人名单」里填）', 14, { c: MUT });
         RR.forEach((g_, k) => text(`${k + 1}.  ${g_.n}　${[g_.sx, g_.t].filter(Boolean).join(' · ')}${g_.tel ? '　☎ ' + g_.tel : ''}`, 15, { c: INK, indent: 12 })); } }
     else if (mode === 'co') { y += 14; if (draw) { x.fillStyle = '#334155'; x.fillRect(PAD, y, W - PAD * 2, 1); } y += 12;
       const FL = guestText(true).split('\n'), L2 = FL.slice(FL.indexOf('【费用】'));
@@ -3146,7 +3172,7 @@ document.addEventListener('click', e => { if (!matchMedia('(max-width:700px)').m
   setTimeout(() => { dnOpen = false; renderDayNav(); }); }, true);
 function renderDayNav() { const box = $('#dayNav'); if (!box) return; const n = S.days.length;
   const st = S.days.map((d, i) => ({ ok: !!d.ok, t: dayTodo(d, i) })), okN = st.filter(x => x.ok && !x.t.length).length, todoN = st.filter(x => x.t.length).length;
-  box.classList.toggle('dnFold', !dnOpen); box.innerHTML = `<div class="dnh"><b data-no="E">每天进度</b><span class="hint" title="已确定 ${okN} / ${n} 天${todoN ? '，待跟进 ' + todoN + ' 天' : ''}">✓ <b class="g">${okN}</b>/${n}${todoN ? ` · ⚠ <b class="a">${todoN}</b>` : ''}</span><button class="dnTg" data-dntg aria-expanded="${dnOpen}">${dnOpen ? '收起 ▴' : '展开 ▾'}</button></div>
+  box.classList.toggle('dnFold', !dnOpen); box.innerHTML = `<div class="dnh"><b data-sn="1">每天进度</b><span class="hint" title="已确定 ${okN} / ${n} 天${todoN ? '，待跟进 ' + todoN + ' 天' : ''}">✓ <b class="g">${okN}</b>/${n}${todoN ? ` · ⚠ <b class="a">${todoN}</b>` : ''}</span><button class="dnTg" data-dntg aria-expanded="${dnOpen}">${dnOpen ? '收起 ▴' : '展开 ▾'}</button></div>
     <div class="dnP"><span class="dnb"><button class="sm" data-dn="open" title="全部展开">全展开</button><button class="sm" data-dn="close" title="全部收起">全收起</button><button class="sm" data-dn="todo"${todoN ? '' : ' disabled'} title="只展开待跟进的天">只看待跟进</button>${popM() ? `<button class="sm" data-dpop="0" title="不用弹窗，每天直接在页面上展开编辑（只影响这台设备）">改成页面展开</button>` : `<button class="sm" data-dpop="1" title="每天只显示摘要，点一下弹出编辑（只影响这台设备）">改成弹窗编辑</button>`}</span>
     <div class="dnc">${st.map((x, i) => `<button class="dc ${x.t.length ? 'todo' : x.ok ? 'ok' : 'no'}" data-dj="${i}" title="${esc(x.t.length ? x.t.join('\n') : x.ok ? '已确定' : '还没确定')}">D${i + 1}${x.t.length ? ` <em>${x.t.length}</em>` : x.ok ? ' ✓' : ''}</button>`).join('')}</div></div>`; dnAlign(); }
 // 全展开那排按钮：另起一行，左边和 D1 对齐
@@ -4007,7 +4033,7 @@ function renderGive() { const g = $('#give'); if (!g) return; setTimeout(renderS
     QTF = true; const P = payRule(t); QTF = false; const qc = $('#qCalc'); if (qc) qc.textContent = P.dep ? `订金 ${money(P.dep)} · 尾款 ${money(P.bal)}（合计 − 订金${balWhen() ? "，" + balWhen() : ""}）· 有效期 ${P.valid}` : `还没填订金 · 有效期 ${P.valid}`;
     const u = document.querySelector('[data-x="qDepU"]'); if (u && document.activeElement !== u) u.value = S.x.qDepU || 'pct'; qtSched(); }
   g.innerHTML = GIVE.map(([k, n]) => `<button data-give="${k}" aria-pressed="${showOn(k)}">${showOn(k) ? '✓ ' : ''}${n}</button>`).join('')
-    + [['sInc', '费用包含', 'inc'], ['sExc', '费用不含', 'exc']].map(([k, n, f]) => { const on = S.x[k] !== 0; return `<button data-gx="${k}" aria-pressed="${on}" title="${S.x[f] ? '' : '还没填，在「④ 费用」里填'}">${on ? '✓ ' : ''}${n}${S.x[f] ? '' : '（未填）'}</button>`; }).join(''); }
+    + [['sInc', '费用包含', 'inc'], ['sExc', '费用不含', 'exc']].map(([k, n, f]) => { const on = S.x[k] !== 0; return `<button data-gx="${k}" aria-pressed="${on}" title="${S.x[f] ? '' : '还没填，在「D 费用与出票」里填'}">${on ? '✓ ' : ''}${n}${S.x[f] ? '' : '（未填）'}</button>`; }).join(''); }
 let brOpen = false;
 $('#give').addEventListener('click', e => { const x_ = e.target.closest('[data-gx]'); if (x_) { e.stopPropagation(); const k = x_.dataset.gx; S.x[k] = S.x[k] !== 0 ? 0 : 1;
     document.querySelectorAll('[data-xs="' + k + '"]').forEach(c => c.checked = S.x[k] !== 0); renderGive(); schedPreview(); return save(); }
@@ -4216,7 +4242,7 @@ async function trBoot() { if (!TRFS()) return; try { const x = await fetch('/api
     F.forEach(f => { if (!f || !f.id || !f.S || TRDEL.has(f.id)) return; const { cat, ...r } = f; TFS[r.id] = trSig(r); const l = M.get(r.id); if (!l || (r.t || 0) > (l.t || 0)) M.set(r.id, r); });
     TRC = [...M.values()].sort((a, b) => (b.t || 0) - (a.t || 0)); trLS(TRC); } catch (e) {}
   trBoot.done = true; trSync(); if ($('#trips') && $('#trips').open) trRender(); if (S) { renderSrc(); renderOld(); } }
-const hasContent = o => !!((o.g.name || '').trim() || (o.g.list || []).some(x => (x.n || '').trim()) || o.days.some(d => d.from || d.to || (d.text || '').trim()));
+const hasContent = o => !!((o.g.onm || '').trim() || (o.g.name || '').trim() || (o.g.list || []).some(x => (x.n || '').trim()) || o.days.some(d => d.from || d.to || (d.text || '').trim()));
 const newId = () => 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 // force：手动点保存（没内容也存）；返回存了没有
 function tripStore(force) { if (!S || (!force && !hasContent(S))) return false; S.id = S.id || newId(); if (!S.g.no) S.g.no = nextNo();
@@ -4225,7 +4251,7 @@ function tripStore(force) { if (!S || (!force && !hasContent(S))) return false; 
   if (i >= 0) L.splice(i, 1); L.unshift(r); const ok = trPut(L); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} return ok; }
 function trSum(o) { const g = o.g, a = parseD(g.start), e = parseD(g.end), n = o.days.length;
   const isle = ['北岛', '南北岛', '北南岛'].includes(g.isle) ? g.isle : '南岛', pp = num(g.adults) + num(g.children);
-  return { nm: (g.name || '').trim() || '未命名', d: a ? fmtD(a) + (e ? ' → ' + fmtD(e) : '') : '日期未填', y: a ? a.getFullYear() : '',
+  return { nm: (g.onm || '').trim() || (g.name || '').trim() || '未命名', d: a ? fmtD(a) + (e ? ' → ' + fmtD(e) : '') : '日期未填', y: a ? a.getFullYear() : '',
     info: [g.cat === '其他' ? (g.catx || '其他') : (g.cat || '全程定制'), isle, `${n} 天`, pp ? `${pp} 人` : ''].filter(Boolean).join(' · '),
     no: g.no || '', co: (g.co || '').trim(),
     rt: (o.route && o.route.n) || [...new Set(o.days.map(d => pname(d.to)).filter(Boolean))].slice(0, 6).join('、') }; }
@@ -4238,13 +4264,13 @@ function trRender() { const q = ($('#trQ').value || '').trim().toLowerCase(), L 
   const cnt = {}; L.forEach(r => { const c = trCat(r); cnt[c] = (cnt[c] || 0) + 1; });
   $('#trF').innerHTML = [['', '全部', L.length], ...TRCAT.map(([k, t]) => [k, t, cnt[k] || 0])].map(([k, t, n]) => `<button role="tab" aria-selected="${trFilter === k}" class="${trFilter === k ? 'on' : ''}" data-trf="${k}">${t}<i>${n}</i></button>`).join('');
   const rows = L.filter(r => !trFilter || trCat(r) === trFilter).filter(r => { if (!q) return true; const m = trSum(r.S);
-    return [m.nm, m.no, m.co, m.d, m.info, m.rt, (r.S.g.trip || ''), (r.S.g.src || ''), (r.S.g.ref || ''), ...(r.S.g.list || []).map(x => x.n || '')].join(' ').toLowerCase().includes(q); });
+    return [m.nm, (r.S.g.name || ''), m.no, m.co, m.d, m.info, m.rt, (r.S.g.trip || ''), (r.S.g.src || ''), (r.S.g.ref || ''), ...(r.S.g.list || []).map(x => x.n || '')].join(' ').toLowerCase().includes(q); });
   $('#trN').textContent = L.length ? `共 ${L.length} 单` : '';
   const ago = t => { const d = new Date(t), n = new Date(), hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     return d.toDateString() === n.toDateString() ? `今天 ${hm}` : d.toDateString() === new Date(n - 864e5).toDateString() ? `昨天 ${hm}` : `${d.getMonth() + 1}/${d.getDate()} ${hm}`; };
   $('#trL').innerHTML = rows.length ? rows.slice(0, trShow).map(r => { const m = trSum(r.S), cur = S && r.id === S.id, cat = trCat(r), ok = cat === 'done' || cat === 'hist';
     return `<div class="trr${cur ? ' cur' : ''}${ok ? ' ok' : ''}" data-tr="${esc(r.id)}">
-      <div class="trm"><div class="tr1">${(r.S.g.name || '').trim() ? `<b>${esc(m.nm)}</b>` : `<button class="trnm" data-tra="nm" title="点一下填名字">未命名 ✎</button>`}${cur ? '<i class="trc" title="页面上现在打开的就是这一单">正在编辑</i>' : ''}<select class="trs c-${cat}" data-trst title="改这单的分类" aria-label="分类">${TRCAT.map(([k, t]) => `<option value="${k}"${k === cat ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div class="trm"><div class="tr1">${((r.S.g.onm || '').trim() || (r.S.g.name || '').trim()) ? `<b>${esc(m.nm)}</b>` : `<button class="trnm" data-tra="nm" title="点一下填名字">未命名 ✎</button>`}${cur ? '<i class="trc" title="页面上现在打开的就是这一单">正在编辑</i>' : ''}<select class="trs c-${cat}" data-trst title="改这单的分类" aria-label="分类">${TRCAT.map(([k, t]) => `<option value="${k}"${k === cat ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
         <div class="tr2">${m.no ? `<span class="trno">${esc(m.no)}</span>` : ''}${m.co ? `<span>${esc(m.co)}</span>` : ''}${(r.S.g.src || '').trim() ? `<span class="trsrc" title="客人来源">🔖 ${esc(srcTxt(r.S.g))}</span>` : ''}<span>📅 ${esc(m.d)}${m.y ? ' ' + m.y : ''}</span><span>${esc(m.info)}</span></div>
         ${m.rt ? `<div class="tr3" title="${esc(m.rt)}">${esc(m.rt)}</div>` : ''}</div>
       <div class="tro"><span class="trt">${ago(r.t)}</span><div class="trb">${cur ? '<button class="sm pri" data-tra="edit">继续编辑</button>' : '<button class="sm pri" data-tra="open">打开</button>'}${r.S.g.ord && r.S.g.ord.n ? `<button class="sm trord" data-tra="ord" title="这单存好的正式报价">📄 行程订单 ${r.S.g.ord.n}</button>` : ''}<button class="sm" data-tra="dup">复制一份</button><button class="sm" data-tra="exp" title="导出这单成文件，发给同事或存档">⇩ 导出</button><button class="sm trdel" data-tra="del">删除</button></div></div></div>`; }).join('')
