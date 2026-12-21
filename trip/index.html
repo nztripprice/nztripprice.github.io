@@ -490,7 +490,7 @@ html.sheetOn #apkP,html.sheetOn #qeP,html.sheetOn #sugg,html.sheetOn .toast{z-in
 .pgs button small{font-weight:500;color:var(--mut);margin-left:3px;font-size:11.5px}
 .pgs button.on{background:var(--b);border-color:var(--b);color:#fff}.pgs button.on small{color:#e0f2f1}
 @media (max-width:640px){.pgs{gap:3px}.pgs button{font-size:12px;height:34px;padding:0 2px}.pgs button small{display:none}}
-body[data-p="1"] .wrap>[data-pg]:not([data-pg~="1"]),body[data-p="2"] .wrap>[data-pg]:not([data-pg~="2"]),body[data-p="3"] .wrap>[data-pg]:not([data-pg~="3"]),body[data-p="4"] .wrap>[data-pg]:not([data-pg~="4"]),body[data-p="5"] .wrap>[data-pg]:not([data-pg~="5"]),body[data-p="6"] .wrap>[data-pg]:not([data-pg~="6"]),body[data-p="7"] .wrap>[data-pg]:not([data-pg~="7"]),body[data-p="8"] .wrap>[data-pg]:not([data-pg~="8"]),body[data-p="9"] .wrap>[data-pg]:not([data-pg~="9"]),body[data-p="10"] .wrap>[data-pg]:not([data-pg~="10"]){display:none!important}
+body[data-p="1"] .wrap>[data-pg]:not([data-pg~="1"]),body[data-p="2"] .wrap>[data-pg]:not([data-pg~="2"]),body[data-p="3"] .wrap>[data-pg]:not([data-pg~="3"]),body[data-p="4"] .wrap>[data-pg]:not([data-pg~="4"]),body[data-p="5"] .wrap>[data-pg]:not([data-pg~="5"]),body[data-p="6"] .wrap>[data-pg]:not([data-pg~="6"]),body[data-p="7"] .wrap>[data-pg]:not([data-pg~="7"]),body[data-p="8"] .wrap>[data-pg]:not([data-pg~="8"]),body[data-p="9"] .wrap>[data-pg]:not([data-pg~="9"]),body[data-p="10"] .wrap>[data-pg]:not([data-pg~="10"]),body[data-p="11"] .wrap>[data-pg]:not([data-pg~="11"]){display:none!important}
 body[data-p="3"] #routeEd{position:sticky;top:48px;z-index:6;max-height:42vh;overflow:auto;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 
 /* 引导条：在标题下面，往下滚时标题收起、引导条留在最上面 */
@@ -602,10 +602,37 @@ body[data-p="3"] #routeEd{top:var(--pgH,48px)!important}.dgrip{cursor:grab;touch
 @media (max-width:700px){#ordsec h2 .ordSub{display:block;margin:2px 0 0}#ordsec .ordG{gap:8px}#ordsec .ordf{flex-direction:row;align-items:center;gap:8px}#ordsec .ordf #g_no{line-height:28px}}
 /* 司导（2026-12-21） */
 .gdRow{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.gdRow .gdN{flex:1 1 220px;min-width:0}.gdRow .gdT{flex:0 1 200px;min-width:0}
-.gdRow input{width:100%;box-sizing:border-box}#g_guide{font-weight:700}
+.gdRow input{width:100%;box-sizing:border-box}
+.gdNo{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;cursor:pointer;user-select:none}.gdNo input{width:16px;height:16px;margin:0}
+#g_guide:disabled{opacity:.5}
+/* 四个框标题旁的状态 */
+.bxSt{margin-left:8px;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap;background:rgba(245,158,11,.16);color:#b45309}.bxSt.ok{background:rgba(34,197,94,.14);color:#15803d}#g_guide{font-weight:700}
 .gdWarn{margin:8px 0 0;padding:7px 10px;border-radius:8px;border:1px solid #f59e0b;background:rgba(245,158,11,.12);font-size:13px;line-height:1.5}
 .gdLog{margin-top:4px;font-size:12px;color:var(--mut);line-height:1.6}.gdLog b{color:var(--ink);font-weight:600}
 .trgd{white-space:nowrap}
+/* 司导库（2026-12-21） */
+#gdsec .gdHd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#gdsec .gdHd h2{margin:0}#gdsec #gdQ{flex:1 1 200px;min-width:0;max-width:320px;margin-left:auto}
+.gdC{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:#fff}.gdC.bad{border-color:#f59e0b;box-shadow:inset 3px 0 0 #f59e0b}
+.gdC1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.gdC1>b{font-size:16px}
+.gdTag{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--b);white-space:nowrap}.gdTag.w{background:rgba(245,158,11,.16);color:#b45309}
+.gdAct{margin-left:auto;display:flex;gap:6px}.gdC2,.gdC3{margin-top:5px;font-size:13px;line-height:1.6}.gdC2 i{font-style:normal;color:var(--mute);margin:0 6px}.gdC3{color:var(--mute)}
+.gdLk{border:0!important;background:none!important;padding:0!important;color:var(--b)!important;text-decoration:underline;cursor:pointer;font:inherit;min-height:0!important;height:auto!important}
+.gdOk{margin-top:8px;font-size:13px;color:var(--ok)}#gdClashBox .gdWarn div{margin-top:2px}
+#gdLibGo{margin-top:6px}
+#gdDlg{width:min(640px,94vw)}.gdG{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}.gdG label{display:flex;flex-direction:column;font-size:12.5px;gap:3px}.gdG .w2{grid-column:1/-1}.gdG input:not([type=radio]),.gdG textarea{width:100%;box-sizing:border-box}
+.gdTy{display:flex;align-items:center;gap:14px;font-size:13px}.gdG .gdTy label{flex-direction:row;align-items:center;gap:4px}
+.gdF[data-typ="co"] .gfCo,.gdF[data-typ="ind"] .gfId{display:none}
+.gdBtns{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.gfSk{display:flex;flex-direction:column;gap:4px;font-size:12.5px;min-width:0}.skC{display:flex;flex-wrap:wrap;gap:4px}
+.skC button{min-height:0;height:24px;padding:0 9px;font-size:12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.skC button.on{background:var(--b);border-color:var(--b);color:#fff}.gfSk #gf_skx{height:28px;font-size:12.5px}
+.gdTag.sk{background:rgba(99,102,241,.12);color:#4f46e5}
+@media (min-width:601px){.gfSk{grid-row:span 3;align-self:start}}
+@media (max-width:600px){.gfSk{grid-column:1/-1}}
+#gdDlg{max-height:90vh;overflow:auto;box-sizing:border-box}.gdBtns{position:sticky;bottom:-1px;background:inherit;padding:8px 0 2px}.gdG .gdTy label{white-space:nowrap}html body #gf_note{height:64px!important;min-height:0!important}
+@media (max-width:600px){.gdG{grid-template-columns:1fr 1fr!important;gap:6px 8px}.gdG label{font-size:12px}}
+@media (max-width:600px){#gdsec #gdQ{max-width:none;order:9;flex-basis:100%}.gdAct{margin-left:0;width:100%}}
+.trst{white-space:nowrap;font-weight:600;color:#b45309;background:rgba(251,191,36,.16);border-radius:999px;padding:0 8px}.trst.ok{color:#15803d;background:rgba(34,197,94,.14)}
 .cof{max-width:240px}.ordf{flex:0 0 auto;display:flex;flex-direction:column}.ordf #g_no{font:600 14px/32px ui-monospace,Menlo,monospace;color:var(--b);white-space:nowrap}
 [data-no="1"]::before,[data-no="2"]::before,[data-no="3"]::before,[data-no="4"]::before,[data-no="5"]::before,[data-no="6"]::before,[data-no="7"]::before,[data-no="8"]::before,[data-no="9"]::before,[data-no="10"]::before,[data-no="11"]::before,[data-no="12"]::before,[data-no="13"]::before,[data-no="14"]::before,[data-no="15"]::before,[data-no="16"]::before,[data-no="17"]::before,[data-no="18"]::before,[data-no="19"]::before,[data-no="20"]::before{display:none}
 /* 顶部「更多」菜单 */
@@ -1254,6 +1281,44 @@ html body #routeEd.rtFold .rhd h2{cursor:pointer;margin-right:6px!important;flex
 html body #routeEd.rtFold .rtSum{display:block;order:1;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;cursor:pointer;opacity:.9}
 html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html body #routeEd.rtFold .rhd>.hint{display:none!important}
 }
+</style>
+<style>
+/* B 时间与车辆：日期、接送机、车辆、司导各成一个框（2026-12-21） */
+html body #gsec{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body #gsec>.gh2,html body #gsec>.gfold{display:none!important}
+html body #gsec>.gsub,html body #gsec>#xfer{background:#fff!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:10px 14px 10px!important;margin:10px 0 0!important;box-shadow:0 1px 3px rgba(16,34,43,.05)!important}
+html body #gsec>.gsub .gsh b,html body #gsec #xfer .xh2 h2{font-size:15px!important;font-weight:700}
+html body #gsec #xfer .xh2 h2 [data-sn]::before{margin-right:2px}
+html body #gsec.folded>.gfold{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px}
+@media (max-width:700px){html body #gsec>.gsub,html body #gsec>#xfer{padding:8px 10px!important;margin-top:8px!important;border-radius:10px!important}}
+</style>
+<style data-noth>
+/* 目录 A–G 新样式（2026-12-21）：圆角分段条 + 实心字母圆章；完成 ✓ 绿、做了一半 黄点、「下一步」黄框 */
+html body header.top .pgs{gap:3px!important;padding:3px!important;margin-top:10px!important;background:rgba(0,0,0,.2)!important;border-radius:12px!important}
+html body header.top .pgs button{clip-path:none!important;margin:0!important;border-radius:9px!important;height:36px!important;padding:0 6px!important;background:transparent!important;color:rgba(255,255,255,.9)!important;display:inline-flex!important;align-items:center;justify-content:center;gap:0;font-size:13.5px!important;font-weight:600!important;letter-spacing:.2px;position:relative;box-shadow:none;transition:background .15s,color .15s}
+html body header.top .pgs button:hover{background:rgba(255,255,255,.12)!important}
+html body header.top .pgs button.on{background:#ffffff!important;color:#0f6f7a!important;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+html body header.top .pgs button .pgL{margin:0}
+html body header.top .pgs i{position:relative;display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;min-width:0!important;border:0!important;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:11.5px!important;font-weight:800;line-height:1;margin:0 7px 0 0!important;flex:none}
+html body header.top .pgs button.on i{background:#127f8c;color:#fff}
+html body header.top .pgs button.st2 i{background:#22c55e;color:#fff}
+html body header.top .pgs button.st2 i{font-size:0!important}html body header.top .pgs button.st2 i::after{content:"✓";font-size:12px;font-weight:900;color:#fff;line-height:1}
+html body header.top .pgs button.st1 i::after{content:"";position:absolute;right:-2px;top:-2px;width:8px;height:8px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 1.5px #1d6f78}
+html body header.top .pgs button.nx{box-shadow:inset 0 0 0 1.5px #fbbf24}
+html body header.top .pgs button.nx.on{box-shadow:inset 0 0 0 2px #fbbf24,0 2px 8px rgba(0,0,0,.22)}
+html body header.top .pgs button small{display:none!important}
+@media (max-width:900px){html body header.top .pgs button{font-size:12.5px!important}html body header.top .pgs i{margin-right:5px!important}html body header.top .pgs i{width:19px;height:19px;font-size:10.5px!important}}
+@media (max-width:640px){html body header.top .pgs{margin-top:6px!important;padding:2px!important;gap:2px!important}html body header.top .pgs button{height:32px!important;font-size:12px!important;padding:0 2px!important;flex-direction:column;gap:1px}html body header.top .pgs i{display:inline-flex!important;width:15px;height:15px;font-size:9px!important;margin:0 0 1px!important}html body header.top .pgs button{height:38px!important}html body header.top .pgs button.st2 i::after{font-size:10px}}
+/* 「正在编辑」条里的「下一步」 */
+html body header.top .curOrd .coC{flex:none}html body header.top .curOrd .coI{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body header.top .curOrd .coNx{flex:none;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:#fbbf24;color:#3b2a00;cursor:pointer}
+html body header.top .curOrd .coNx.ok{background:#22c55e;color:#fff}
+@media (max-width:700px){html body header.top .curOrd .coNx{font-size:11px;padding:1px 7px}html body header.top .curOrd .coGo{font-size:0!important;padding:0 6px!important;border:0!important;margin-left:auto}html body header.top .curOrd .coGo::after{content:"▾";font-size:13px}html body header.top .curOrd .coC{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+/* 底栏「重填」（2026-12-21）：线条图标；电脑和「保存」同款按钮（灰色），手机只留图标 */
+html body .tot #clrAll .rfI{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(min-width:701px){html body .tot #clrAll{flex-direction:row!important;gap:6px!important;border:0!important;background:#3b4a52!important;color:#fff!important;border-radius:12px!important;height:40px!important;min-height:0!important;padding:0 18px!important;font-size:15px!important;font-weight:700!important;line-height:1!important;opacity:1!important;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}
+html body .tot #clrAll:hover{background:#4a5b64!important;color:#fff!important}html body .tot #clrAll .clrT{display:inline!important;font-size:15px!important;line-height:1!important}}
+@media(max-width:700px){html body .tot #clrAll .clrT{display:none!important}html body .tot #clrAll .rfI{width:24px;height:24px;stroke-width:2}html body .tot #clrAll{padding:6px 8px!important;opacity:.9}}
 </style><script>
 // 页面配色（只影响这台设备的屏幕显示；发给客人的图片、PDF、打印一律还是白底）
 // 做法：样式表里只写一套浅色，这里按「底色 / 文字 / 边线」分别换算成深色等配色，整段换掉，所以以后改样式不用写两遍。
@@ -1320,9 +1385,9 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="a184c3550d7c";window.__VERT__="12-21 19:59";</script></head><body>
+</script><script>window.__VER__="b4108783f102";window.__VERT__="12-21 20:30";</script></head><body>
 <div class="wrap">
-<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1><span class="h1T">私人定制行程报价</span><button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="calBtn" title="日历：所有行程、撞单、节假日" aria-label="日历">📅<span class="calT"> 日历</span></button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><button type="button" id="curOrd" class="curOrd" title="页面上正在编辑的这一单；点一下打开行程单列表，换别的单"></button><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>A</i>订单<span class="pgL">与类别</span></button><button data-p="10"><i>B</i>时间<span class="pgL">与车辆</span></button><button data-p="2"><i>C</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>D</i>每日<span class="pgL">安排</span><small id="pgN3"></small></button><button data-p="4"><i>E</i>费用<span class="pgL">与出票</span> <small id="tkNav"></small></button><button data-p="6"><i>F</i>报价<span class="pgL">单设置</span></button><button data-p="5"><i>G</i>预览<span class="pgL">设置</span></button></nav></header>
+<header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="gdLibBtn">🧑‍✈️ 司导库</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1><span class="h1T">私人定制行程报价</span><button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="calBtn" title="日历：所有行程、撞单、节假日" aria-label="日历">📅<span class="calT"> 日历</span></button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><button type="button" id="curOrd" class="curOrd" title="页面上正在编辑的这一单；点一下打开行程单列表，换别的单"></button><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>A</i>订单<span class="pgL">与类别</span></button><button data-p="10"><i>B</i>时间<span class="pgL">与车辆</span></button><button data-p="2"><i>C</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>D</i>每日<span class="pgL">安排</span><small id="pgN3"></small></button><button data-p="4"><i>E</i>费用<span class="pgL">与出票</span> <small id="tkNav"></small></button><button data-p="6"><i>F</i>报价<span class="pgL">单设置</span></button><button data-p="5"><i>G</i>预览<span class="pgL">设置</span></button></nav></header>
 <section class="card" id="ordsec" data-pg="1" aria-label="订单">
   <h2 data-sn="1">订单 <small class="ordSub">先给这单起个名字，订单号自动生成</small></h2>
   <div class="ordG">
@@ -1359,9 +1424,9 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
   </div></div>
 </section>
 <section class="card" id="gsec" data-pg="10">
-  <h2 data-sn="1" class="gh2"><button class="fold" id="gFold" aria-expanded="true" title="收起">▾</button>行程时间与车辆信息<button class="sm gAll" id="gAll" type="button">全部展开</button></h2>
+  <h2 class="gh2"><button class="fold" id="gFold" aria-expanded="true" title="收起">▾</button>行程时间与车辆信息<button class="sm gAll" id="gAll" type="button">全部展开</button></h2>
   <div class="gfold" id="gFoldSum"></div>
-  <div class="gsub" data-sub="d"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>日期</b><span class="gss" id="ss_d"></span><button class="gclr" data-clr="d">清除</button></div><div class="gsb">
+  <div class="gsub" data-sub="d"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b data-sn="1">日期</b><span class="gss" id="ss_d"></span><button class="gclr" data-clr="d">清除</button></div><div class="gsb">
   <div class="grid g4 dates g5">
     <div><label for="g_dep" data-no="7" title="离开出发地的日期">出发</label><input id="g_dep" data-g="depart" type="date"></div>
     <div><label for="g_land" data-no="8" title="不填 = 同 D1">落地新西兰 <small>不填=同D1</small></label><input id="g_land" data-g="land" type="date"></div>
@@ -1372,7 +1437,7 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
   <p class="hint" id="dateHint"></p><p class="hint dwarn" id="dayWarn" hidden></p>
   </div></div>
   <section id="xfer" class="gx" aria-label="接送机"></section>
-  <div class="gsub" data-sub="v"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>车辆</b><span class="gss" id="ss_v"></span><button class="gclr" data-clr="v">清除</button></div><div class="gsb">
+  <div class="gsub" data-sub="v"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b data-sn="3">车辆</b><span class="gss" id="ss_v"></span><button class="gclr" data-clr="v">清除</button></div><div class="gsb">
   <div class="vmode" id="vMode" hidden><label for="g_cmode">南北岛用车</label><select id="g_cmode" data-g="carMode"><option value="">两岛各用一台车（各自司机）</option><option value="ferry">同一台车坐渡轮过去</option></select></div>
   <div class="vrow" id="vrowS">
     <b class="visle" id="vIsS" hidden>南岛</b>
@@ -1392,14 +1457,16 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
   </div>
   <p class="hint" id="carHint"></p>
   </div></div>
-  <div class="gsub" data-sub="gd"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b>司导</b><span class="gss" id="ss_gd"></span></div><div class="gsb">
+  <div class="gsub" data-sub="gd"><div class="gsh"><button class="sf" aria-label="收起或展开">▾</button><b data-sn="4">司导</b><span class="gss" id="ss_gd"></span></div><div class="gsb">
   <div class="gdRow">
     <div class="gdN"><label for="g_guide">派哪位司导</label><input id="g_guide" list="guideL" placeholder="选以前派过的，或直接写名字" autocomplete="off"><datalist id="guideL"></datalist></div>
     <div class="gdT"><label for="g_guideTel">司导电话</label><input id="g_guideTel" data-g="guideTel" inputmode="tel" placeholder="可不填" autocomplete="off"></div>
   </div>
+  <label class="gdNo"><input type="checkbox" id="g_noGd"> 这单不派司导（只做订单）</label>
   <div class="gdWarn" id="gdWarn" hidden></div>
   <p class="hint" id="gdHint"></p>
   <div class="gdLog" id="gdLog" hidden></div>
+  <button type="button" class="sm" id="gdLibGo">🧑‍✈️ 打开司导库</button>
   </div></div>
 </section>
 
@@ -1465,6 +1532,12 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
       <label class="qw">其他付款说明（剩下怎么付、取消规则等，一行一条）<textarea data-x="qPayHow" rows="3" placeholder="例如 尾款可分两次：出发前 30 天付 50%，出发前 7 天付清&#10;确认后取消，订金不退"></textarea></label>
       <p class="qcalc" id="qCalc"></p></div>
 </section>
+<section class="card" id="gdsec" data-pg="11" aria-label="司导库">
+  <div class="gdHd"><h2>🧑‍✈️ 司导库</h2><span class="hint" id="gdCnt"></span><input id="gdQ" type="search" placeholder="搜名字、电话、驻地、公司…" autocomplete="off"><button type="button" class="pri" id="gdAdd">＋ 新建司导</button><button type="button" class="sm" id="gdBack">← 回到订单</button></div>
+  <div id="gdClashBox"></div>
+  <p class="hint">订单「B 时间与车辆 → 司导」里填了新名字，会自动加进来。资料只存在这台设备，只给公司自己看，不会出现在客人版。</p>
+  <div id="gdList"></div>
+</section>
 <section class="card" id="cisec" data-pg="7" aria-label="公司信息"><h2>🏢 公司信息</h2>
   <p class="hint ciHint">存在这台设备，所有订单共用。名称和 Logo 印在报价图片抬头，公司信息印在客人版最下面；付款信息要在「客人版本」里点「付款信息」才给客人看。</p>
   <div class="cib" data-cb="1"><div class="cih"><span class="cin">1</span><b>我司名称及信息</b><span class="gss"></span><span class="cist"></span><button class="sf" type="button" aria-label="收起或展开">▾</button></div><div class="cibd"><div class="ciw">
@@ -1492,7 +1565,7 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
   <div><span>合计</span> <b id="tTot">NZ$0</b></div>
   <div><span id="tCny"></span></div>
   <div><span>人均</span> <b id="tPer">—</b></div>
-  <button id="clrAll" class="clrAll" type="button" title="清空整张单，重新开始" aria-label="重新填写">🔄<span class="clrT"> 重新填写</span></button>
+  <button id="clrAll" class="clrAll" type="button" title="清空整张单，重新开始" aria-label="重新填写"><svg class="rfI" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5V9h-4.5"/></svg><span class="clrT">重填</span></button>
   <button id="tSave" class="clrAll" title="存进「行程单」">💾 保存</button>
 </div><div id="updBar" role="status" hidden><span id="updBarT">有新版本</span><button id="updGo" type="button">立即更新</button><button id="updX" type="button">稍后</button>
   
@@ -1528,6 +1601,25 @@ html body #routeEd.rtFold .rhd>.rtSv,html body #routeEd.rtFold .rhd>.rtHis,html 
 <textarea id="impTx" placeholder="例如：&#10;王先生 4大1小 2027年3月17日抵达奥克兰 NZ288 14:30落地&#10;D1 奥克兰-罗托鲁阿 途经霍比特村（中文团12:20） 住 Novotel Rotorua&#10;D2 ……&#10;ZHANG SAN 男 1983-06-15 护照E12345678"></textarea>
 <div class="impb"><button class="sm" id="impAi">复制给 Claude 的指令</button><span style="flex:1"></span><button class="sm pri" id="impGo">识别</button></div>
 <div id="impR"></div></dialog>
+<dialog id="gdDlg"><form class="gdF" data-typ="ind" onsubmit="return false"><b id="gdDT">新建司导</b>
+  <div class="gdG">
+    <label>姓名 *<input id="gf_nm" autocomplete="off"></label>
+    <div class="gfSk"><span>特殊技能 <small class="hint">可多选</small></span><div class="skC" id="gf_skC"></div><input id="gf_skx" placeholder="其他技能，用逗号分开" autocomplete="off"></div>
+    <label>联系电话<input id="gf_tel" inputmode="tel" autocomplete="off"></label>
+    <label>邮箱<input id="gf_em" type="email" autocomplete="off"></label>
+    <label>驻地（地区）<input id="gf_reg" list="gdRegL" placeholder="例如 皇后镇" autocomplete="off"></label>
+    <label class="w2">地址<input id="gf_addr" autocomplete="off"></label>
+    <label>微信<input id="gf_wx" autocomplete="off"></label>
+    <label>小红书<input id="gf_xhs" autocomplete="off"></label>
+    <label>抖音<input id="gf_dy" autocomplete="off"></label>
+    <div class="w2 gdTy"><span>类型</span><label><input type="radio" name="gf_typ" value="ind" checked> 独立司导</label><label><input type="radio" name="gf_typ" value="co"> 公司直属</label></div>
+    <label class="gfCo w2">公司名称（独立司导自己的公司）<input id="gf_co" autocomplete="off"></label>
+    <label class="gfId w2">ID 号（公司直属）<input id="gf_gid" autocomplete="off"></label>
+    <label class="w2">备注<textarea id="gf_note" rows="2" placeholder="例如 会讲粤语、擅长拍照、自带车型"></textarea></label>
+  </div>
+  <p class="hint">只存在这台设备，只给公司看。改名字不会改已经派出去的订单。</p>
+  <div class="gdBtns"><button type="button" class="sm" id="gdCancel">取消</button><button type="button" class="pri" id="gdSave">保存</button></div></form></dialog>
+<datalist id="gdRegL"><option value="奥克兰"><option value="罗托鲁瓦"><option value="陶波"><option value="汉密尔顿"><option value="惠灵顿"><option value="纳尔逊"><option value="基督城"><option value="蒂卡波"><option value="皇后镇"><option value="瓦纳卡"><option value="但尼丁"><option value="因弗卡吉尔"><option value="西海岸"></datalist>
 <dialog id="dlg"><b id="dlgT"></b><p class="hint" id="dlgH"></p><textarea id="dlgTx"></textarea>
 <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button id="dlgCancel">关闭</button><button id="dlgOk" class="pri">确定</button></div></dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -1823,26 +1915,108 @@ document.addEventListener('input', e => { if (e.target.id === 'g_onm' || e.targe
 // ===== 司导（2026-12-21）：派哪位司导；行程开始前随时改，开始后改派先确认；每次改派记下来；同一司导日期重叠就提醒 =====
 const gdKey = v => (v || '').trim().toLowerCase();
 function tripRange(o) { const g = o.g || {}, a = parseD(g.start); if (!a) return null; let e = parseD(g.end); if (!e) { e = new Date(a); e.setDate(e.getDate() + Math.max(0, (o.days || []).length - 1)); } return [a, e]; }
-function gdBook() { const m = new Map(); trLoad().forEach(r => { const g = r.S && r.S.g; if (!g || !(g.guide || '').trim()) return; const k = gdKey(g.guide); if (!m.has(k) || ((g.guideTel || '').trim() && !(m.get(k).tel || '').trim())) m.set(k, { nm: g.guide.trim(), tel: (g.guideTel || '').trim() }); }); return m; }
+// ===== 司导库（2026-12-21）：localStorage「nz-guide-lib」；订单里填的新司导自动加进来；删除只是藏起来（del=1），免得又被订单自动加回 =====
+const GDK = 'nz-guide-lib';
+const gdLib = () => { try { return JSON.parse(localStorage.getItem(GDK)) || []; } catch (e) { return []; } };
+const gdLibPut = L => { try { localStorage.setItem(GDK, JSON.stringify(L)); } catch (e) { toast('司导库存不下了'); } };
+const gdNewId = () => 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function gdLibEnsure(nm, tel) { nm = (nm || '').trim(); tel = (tel || '').trim(); if (!nm) return; const L = gdLib(), x = L.find(g => gdKey(g.nm) === gdKey(nm));
+  if (x) { if (!x.del && tel && !(x.tel || '').trim()) { x.tel = tel; gdLibPut(L); } return; } L.push({ id: gdNewId(), nm, tel, typ: 'ind', t: Date.now(), auto: 1 }); gdLibPut(L); }
+function gdLibSync() { const seen = new Set(); [S, ...trLoad().map(r => r.S)].forEach(o => { const g = o && o.g; if (g && (g.guide || '').trim() && !seen.has(gdKey(g.guide))) { seen.add(gdKey(g.guide)); gdLibEnsure(g.guide, g.guideTel); } }); }
+function today0() { const t = new Date(); t.setHours(0, 0, 0, 0); return t; }
+function gdJobs() { const M = new Map(); calTrips(true).forEach(t => { const k = gdKey(t.S.g.guide), r = tripRange(t.S); if (!k || !r) return; if (!M.has(k)) M.set(k, []); M.get(k).push({ t, r, hist: t.cat === 'hist' }); }); M.forEach(a => a.sort((x, y) => x.r[0] - y.r[0])); return M; }
+// Double booking：同一司导、两张（没进历史的）单日期重叠，而且还没结束
+function gdClashAll(M) { const out = [], t0 = today0(); M.forEach((a, k) => { const live = a.filter(x => !x.hist && x.r[1] >= t0); for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) { const A = live[i], B = live[j]; if (B.r[0] <= A.r[1] && B.r[1] >= A.r[0]) out.push({ k, A, B }); } }); return out; }
+const gdJobBtn = x => `<button type="button" class="gdLk" data-gdo="${esc(x.t.id)}" title="打开这一单">${fmtD(x.r[0])}—${fmtD(x.r[1])} ${esc(trSum(x.t.S).nm)}${x.t.S.g.no ? '（' + esc(x.t.S.g.no) + '）' : ''}</button>`;
+let gdFrom = '1';
+function gdRender() { if (!$('#gdList')) return; gdLibSync(); const L = gdLib().filter(g => !g.del), M = gdJobs(), C = gdClashAll(M), q = ($('#gdQ').value || '').trim().toLowerCase(), t0 = today0(), bad = new Set(C.map(c => c.k));
+  const nmOf = k => (L.find(g => gdKey(g.nm) === k) || {}).nm || k;
+  $('#gdCnt').textContent = L.length ? `共 ${L.length} 位` : '';
+  $('#gdClashBox').innerHTML = C.length ? `<div class="gdWarn"><b>⚠️ Double booking ${C.length} 处（同一司导日期重叠）：</b>` + C.map(c => `<div><b>${esc(nmOf(c.k))}</b>：${gdJobBtn(c.A)} 和 ${gdJobBtn(c.B)}</div>`).join('') + '</div>' : (L.length ? '<div class="gdOk">✓ 没有 Double booking</div>' : '');
+  const rows = L.filter(g => !q || [g.nm, g.tel, g.em, g.addr, g.reg, g.wx, g.xhs, g.dy, g.co, g.gid, g.note, ...(g.sk || [])].join(' ').toLowerCase().includes(q)).sort((a, b) => (bad.has(gdKey(b.nm)) - bad.has(gdKey(a.nm))) || a.nm.localeCompare(b.nm, 'zh'));
+  $('#gdList').innerHTML = rows.length ? rows.map(g => { const k = gdKey(g.nm), J = M.get(k) || [], up = J.filter(x => x.r[1] >= t0), nx = up[0];
+    const ty = g.typ === 'co' ? '公司直属' + ((g.gid || '').trim() ? ' · ID ' + esc(g.gid.trim()) : '') : '独立' + ((g.co || '').trim() ? ' · ' + esc(g.co.trim()) : '');
+    const ct = [g.tel && '📞 ' + esc(g.tel), g.em && '✉️ ' + esc(g.em), g.wx && '微信 ' + esc(g.wx), g.xhs && '小红书 ' + esc(g.xhs), g.dy && '抖音 ' + esc(g.dy), g.addr && '🏠 ' + esc(g.addr)].filter(Boolean).join('<i>·</i>');
+    return `<div class="gdC${bad.has(k) ? ' bad' : ''}"><div class="gdC1"><b>${esc(g.nm)}</b>${(g.reg || '').trim() ? `<span class="gdTag">📍 ${esc(g.reg.trim())}</span>` : ''}<span class="gdTag">${ty}</span>${(g.sk || []).map(x => `<span class="gdTag sk">${esc(x)}</span>`).join('')}${bad.has(k) ? '<span class="gdTag w">⚠️ Double booking</span>' : ''}<span class="gdAct"><button type="button" class="sm" data-gde="${esc(g.id)}">编辑</button><button type="button" class="sm" data-gdd="${esc(g.id)}">删除</button></span></div>
+      <div class="gdC2">${ct || '<span class="hint">联系方式还没填，点「编辑」补上</span>'}</div>
+      <div class="gdC3">${J.length ? `派过 ${J.length} 单` + (nx ? ` · ${nx.r[0] <= t0 ? '正在带' : '下一单'}：${gdJobBtn(nx)}` + (up.length > 1 ? ` · 之后还有 ${up.length - 1} 单` : '') : ' · 后面没有排单') : '还没派过单'}</div>${(g.note || '').trim() ? `<div class="gdC3">📝 ${esc(g.note.trim())}</div>` : ''}</div>`; }).join('')
+    : `<div class="tre">${L.length ? '没有符合的司导' : '还没有司导。点「＋ 新建司导」，或在订单「B 时间与车辆 → 司导」里填名字，会自动加进来。'}</div>`; }
+const GDSK = ['英语', '粤语', '摄影拍照', '航拍无人机', '徒步向导', '滑雪', '钓鱼', '高尔夫', '亲子', '照顾长者', '大车驾照', '商务考察'];
+const gdSkSplit = t => (t || '').split(/[,，、;；\s]+/).map(x => x.trim()).filter(Boolean);
+function gdSkPaint(on) { $('#gf_skC').innerHTML = GDSK.map(k => `<button type="button" data-sk="${esc(k)}" class="${on.includes(k) ? 'on' : ''}" aria-pressed="${on.includes(k)}">${esc(k)}</button>`).join(''); }
+document.addEventListener('click', e => { const b = e.target.closest('#gf_skC [data-sk]'); if (!b) return; b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); });
+const GF = ['nm', 'tel', 'em', 'reg', 'addr', 'wx', 'xhs', 'dy', 'co', 'gid', 'note'];
+let gdEdit = null;
+function gdOpenEdit(id) { const g = id ? gdLib().find(x => x.id === id) : null; gdEdit = g ? g.id : null; $('#gdDT').textContent = g ? '编辑司导' : '新建司导';
+  GF.forEach(f => { $('#gf_' + f).value = g ? g[f] || '' : ''; }); const sk = (g && g.sk) || []; gdSkPaint(sk); $('#gf_skx').value = sk.filter(x => !GDSK.includes(x)).join('、'); const ty = g && g.typ === 'co' ? 'co' : 'ind'; document.querySelectorAll('[name=gf_typ]').forEach(r => { r.checked = r.value === ty; }); $('#gdDlg .gdF').dataset.typ = ty; $('#gdDlg').showModal(); setTimeout(() => $('#gf_nm').focus(), 50); }
+function gdSaveEdit() { const v = {}; GF.forEach(f => { v[f] = ($('#gf_' + f).value || '').trim(); }); if (!v.nm) { toast('先填姓名'); return $('#gf_nm').focus(); }
+  v.typ = (document.querySelector('[name=gf_typ]:checked') || {}).value || 'ind';
+  v.sk = [...new Set([...[...document.querySelectorAll('#gf_skC [data-sk].on')].map(b => b.dataset.sk), ...gdSkSplit($('#gf_skx').value)])]; if (v.typ === 'co') v.co = ''; else v.gid = '';
+  const L = gdLib(), dup = L.find(x => gdKey(x.nm) === gdKey(v.nm) && x.id !== gdEdit);
+  if (dup && !dup.del) { toast(`司导库里已经有「${dup.nm}」`); return $('#gf_nm').focus(); } if (dup && dup.del) L.splice(L.indexOf(dup), 1);
+  const x = gdEdit && L.find(g => g.id === gdEdit); if (x) { Object.assign(x, v, { t: Date.now() }); delete x.auto; } else L.push(Object.assign({ id: gdNewId(), t: Date.now() }, v));
+  gdLibPut(L); $('#gdDlg').close(); gdRender(); renderGuide(); toast(`已保存司导「${v.nm}」`); }
+function gdOpenTrip(id) { if (!id || id === '_cur' || (S && id === S.id)) return setPg('10'); const r = trLoad().find(x => x.id === id); if (!r) return toast('找不到这一单'); tripStore(false); useTrip(JSON.parse(JSON.stringify(r.S))); setPg('10'); toast(`已打开「${trSum(r.S).nm}」`); }
+document.addEventListener('click', e => { const t = e.target;
+  if (t.closest('#gdLibBtn, #gdLibGo')) { if (PG !== '11') gdFrom = PG; setPg('11'); if (t.closest('#gdLibGo') && (S.g.guide || '').trim()) { const g = gdLib().find(x => !x.del && gdKey(x.nm) === gdKey(S.g.guide)); if (g) setTimeout(() => gdOpenEdit(g.id), 120); } return; }
+  if (t.closest('#gdBack')) return setPg(gdFrom && gdFrom !== '11' ? gdFrom : '1');
+  if (t.closest('#gdAdd')) return gdOpenEdit(null);
+  if (t.closest('#gdCancel')) return $('#gdDlg').close();
+  if (t.closest('#gdSave')) return gdSaveEdit();
+  const ed = t.closest('[data-gde]'); if (ed) return gdOpenEdit(ed.dataset.gde);
+  const dl = t.closest('[data-gdd]'); if (dl) { const L = gdLib(), g = L.find(x => x.id === dl.dataset.gdd); if (!g) return; return openDlg('从司导库删除？', `「${g.nm}」会从司导库里删掉，联系方式也一起删掉。已经派出去的订单不受影响。`, '', () => { const M = gdLib(), y = M.find(x => x.id === g.id); if (y) { GF.forEach(f => { if (f !== 'nm') delete y[f]; }); delete y.sk; y.del = 1; gdLibPut(M); } gdRender(); renderGuide(); toast(`已删除「${g.nm}」`); }, false); }
+  const op = t.closest('[data-gdo]'); if (op) return gdOpenTrip(op.dataset.gdo); });
+document.addEventListener('change', e => { if (e.target.name === 'gf_typ') $('#gdDlg .gdF').dataset.typ = e.target.value; if (e.target.id === 'g_guideTel' && S && (S.g.guide || '').trim()) gdLibEnsure(S.g.guide, e.target.value); });
+document.addEventListener('input', e => { if (e.target.id === 'gdQ') gdRender(); });
+addEventListener('load', () => setTimeout(() => { if (document.body.dataset.p === '11') gdRender(); }, 400));
+function gdBook() { const m = new Map(); gdLib().forEach(x => { if (!x.del) m.set(gdKey(x.nm), { nm: x.nm, tel: (x.tel || '').trim(), reg: (x.reg || '').trim() }); }); trLoad().forEach(r => { const g = r.S && r.S.g; if (!g || !(g.guide || '').trim()) return; const k = gdKey(g.guide); if (!m.has(k) || ((g.guideTel || '').trim() && !(m.get(k).tel || '').trim())) m.set(k, { nm: g.guide.trim(), tel: (g.guideTel || '').trim() }); }); return m; }
 function gdClash() { const me = gdKey(S.g.guide), R0 = tripRange(S); if (!me || !R0) return []; return calTrips(false).filter(t => !t.cur && t.id !== S.id && gdKey(t.S.g.guide) === me).filter(t => { const r = tripRange(t.S); return r && r[0] <= R0[1] && r[1] >= R0[0]; }); }
 function gdStarted() { const r = tripRange(S); if (!r) return 0; const t = new Date(); t.setHours(0, 0, 0, 0); return t > r[1] ? 2 : t >= r[0] ? 1 : 0; }
 function renderGuide() { const el = $('#g_guide'); if (!el || !S) return; const g = S.g; if (document.activeElement !== el) el.value = g.guide || '';
-  const bk = gdBook(); $('#guideL').innerHTML = [...bk.values()].map(x => `<option value="${esc(x.nm)}">${esc(x.tel)}</option>`).join('');
-  const r = tripRange(S), st = gdStarted(); $('#gdHint').textContent = !(g.guide || '').trim() ? '还没派司导。' + (r ? `行程 ${fmtD(r[0])} 开始，开始前随时可以改派。` : '') : st === 2 ? '行程已结束。' : st === 1 ? '行程已经开始，再改派会先问你确认。' : r ? `行程 ${fmtD(r[0])} 开始，开始前随时可以改派。` : '填了日期就能检查这位司导有没有撞单。';
+  const bk = gdBook(); $('#guideL').innerHTML = [...bk.values()].map(x => `<option value="${esc(x.nm)}">${esc([x.tel, x.reg].filter(Boolean).join(' · '))}</option>`).join('');
+  const nc = $('#g_noGd'); if (nc) nc.checked = !!g.noGd; el.disabled = !!g.noGd; el.placeholder = g.noGd ? '这单不派司导' : '选以前派过的，或直接写名字';
+  const r = tripRange(S), st = gdStarted(); $('#gdHint').textContent = g.noGd ? '这单不派司导（只做订单）。要派的话，先把上面的勾去掉。' : !(g.guide || '').trim() ? '还没派司导：派一位，或者勾「这单不派司导」。' + (r ? `行程 ${fmtD(r[0])} 开始前随时可以派或改派。` : '') : st === 2 ? '行程已结束。' : st === 1 ? '行程已经开始，再改派会先问你确认。' : r ? `行程 ${fmtD(r[0])} 开始，开始前随时可以改派。` : '填了日期就能检查这位司导有没有撞单。';
   const C = gdClash(), w = $('#gdWarn'); w.hidden = !C.length; if (C.length) w.innerHTML = `⚠️ <b>${esc(g.guide.trim())}</b> 这几天已经派给：` + C.map(t => { const q = tripRange(t.S); return `${esc(trSum(t.S).nm)}${t.S.g.no ? '（' + esc(t.S.g.no) + '）' : ''} ${fmtD(q[0])}—${fmtD(q[1])}`; }).join('；');
   const L = (g.guideLog || []).slice(-6).reverse(), lg = $('#gdLog'); lg.hidden = !L.length; if (L.length) lg.innerHTML = '改派记录：' + L.map(x => { const d = new Date(x.t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} ${esc(x.from || '未派')} → <b>${esc(x.to || '取消')}</b>`; }).join('；'); }
 function gdSet(nv) { const old = (S.g.guide || '').trim(); nv = (nv || '').trim(); if (nv === old) return renderGuide(); const go = () => { S.g.guide = nv; (S.g.guideLog = S.g.guideLog || []).push({ t: Date.now(), from: old, to: nv }); if (S.g.guideLog.length > 30) S.g.guideLog = S.g.guideLog.slice(-30);
     const bk = gdBook().get(gdKey(nv)); if (bk && bk.tel && (!(S.g.guideTel || '').trim() || old)) { S.g.guideTel = bk.tel; const t = $('#g_guideTel'); if (t) t.value = bk.tel; } else if (!nv || old) { S.g.guideTel = ''; const t = $('#g_guideTel'); if (t) t.value = ''; }
-    save(); renderGuide(); renderCur(); toast(nv ? `已派司导：${nv}` : '已取消派司导'); };
+    if (nv) gdLibEnsure(nv, S.g.guideTel); save(); renderGuide(); renderCur(); toast(nv ? `已派司导：${nv}` : '已取消派司导'); };
   $('#g_guide').value = old; if (gdStarted() && old) openDlg(gdStarted() === 2 ? '行程已经结束，确定改派？' : '行程已经开始，确定改派？', `现在是「${old}」，要改成「${nv || '不派'}」。改派会记在改派记录里。`, '', () => { $('#g_guide').value = nv; go(); }, false); else { $('#g_guide').value = nv; go(); } }
-document.addEventListener('change', e => { if (e.target.id === 'g_guide') gdSet(e.target.value); });
+document.addEventListener('change', e => { if (e.target.id === 'g_guide') gdSet(e.target.value);
+  if (e.target.id === 'g_noGd') { const on = e.target.checked; if (on && (S.g.guide || '').trim()) { const old = S.g.guide.trim(); S.g.guide = ''; S.g.guideTel = ''; const t = $('#g_guideTel'); if (t) t.value = ''; (S.g.guideLog = S.g.guideLog || []).push({ t: Date.now(), from: old, to: '' }); }
+    S.g.noGd = on ? 1 : 0; save(); renderGuide(); renderCur(); renderGsub(); toast(on ? '这单不派司导' : '可以派司导了'); } });
 document.addEventListener('keydown', e => { if (e.target.id === 'g_guide' && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
+// ===== 每一步的进度（2026-12-21）：0 还没开始 · 1 做了一半 · 2 完成；「下一步」= 第一个没完成的步骤 =====
+const STEPS = [['1', 'A', '订单与类别'], ['10', 'B', '时间与车辆'], ['2', 'C', '客人名单'], ['3', 'D', '每日安排'], ['4', 'E', '费用与出票'], ['6', 'F', '报价单']];
+function stepSt(o) { const g = o.g || {}, days = o.days || [], P = num(g.adults) + num(g.children), L = (g.list || []).filter(x => (x.n || '').trim());
+  const A = ((g.onm || '').trim() || (g.name || '').trim()) ? 2 : 0;
+  const bx = boxSt(o), bv = Object.values(bx).map(x => x[0]), B = bv.every(v => v === 2) ? 2 : bv.some(v => v > 0) ? 1 : 0;
+  const C = !L.length ? 0 : (L.length < P || L.some(x => !(x.dob && x.pp))) ? 1 : 2;
+  const fd = days.filter(d => d.to || (d.text || '').trim()).length, D = !fd ? 0 : fd < days.length ? 1 : 2;
+  const acts = days.flatMap(d => d.acts || []), need = acts.filter(a => !(a.nt && !(a.tk || []).length)).length, got = acts.filter(a => (a.tk || []).length).length;
+  const E = !acts.length ? (D === 2 ? 2 : 0) : got >= need ? 2 : got ? 1 : 0;
+  const F = g.ord && g.ord.at ? 2 : 0;
+  return { '1': A, '10': B, '2': C, '3': D, '4': E, '6': F }; }
+// B 时间与车辆的四个框：[状态, 还差什么]
+function xfDone(x) { x = x || {}; if (['self', 'app'].includes(x.how)) return 2; const a = !!(x.fl || '').trim(), b = !!(x.tm || '').trim(); return a && b ? 2 : a || b || (x.ap || '').trim() ? 1 : 0; }
+function boxSt(o) { const g = o.g || {}, t = o.t || {}, pk = xfDone(t.pk), dp = xfDone(t.dp), gd = (g.guide || '').trim() || g.noGd;
+  return { d: g.start ? [2] : [0, '待填 D1 开始用车'],
+    x: pk === 2 && dp === 2 ? [2] : [pk || dp ? 1 : 0, '待填 ' + [pk < 2 ? '接机' : '', dp < 2 ? '送机' : ''].filter(Boolean).join('、') + '航班和时间'],
+    v: g.vehicle && (g.vehicle !== 'vt' || (g.vname || '').trim()) ? [2] : [0, '待选车型'],
+    gd: gd ? [2] : [0, '派司导，或勾「不派」'] }; }
+function boxPaint() { if (!S || !$('#gsec')) return; const B = boxSt(S); const put = (host, k) => { if (!host) return; let c = host.querySelector(':scope > .bxSt'); if (!c) { c = document.createElement('span'); c.className = 'bxSt'; host.appendChild(c); } const [v, m] = B[k]; c.classList.toggle('ok', v === 2); c.textContent = v === 2 ? '✓ 已填好' : m; };
+  put($('#gsec .gsub[data-sub="d"] .gsh b'), 'd'); put($('#xfer .xh2 h2'), 'x'); put($('#gsec .gsub[data-sub="v"] .gsh b'), 'v'); put($('#gsec .gsub[data-sub="gd"] .gsh b'), 'gd'); }
+function stepNext(o) { const st = stepSt(o), x = STEPS.find(([p]) => st[p] < 2); return { st, nx: x || null, done: STEPS.filter(([p]) => st[p] === 2).length }; }
+const STTX = ['还没开始', '做了一半', '已完成'];
+function stepPaint() { if (!S) return; boxPaint(); const { st, nx } = stepNext(S); document.querySelectorAll('#pgs [data-p]').forEach(b => { const v = st[b.dataset.p]; b.classList.remove('st0', 'st1', 'st2', 'nx'); if (v != null) b.classList.add('st' + v); if (nx && b.dataset.p === nx[0]) b.classList.add('nx'); const nm = b.textContent.replace(/[0-9/天\s]+$/, ''); b.title = v != null ? `${STTX[v]}${nx && b.dataset.p === nx[0] ? ' · 下一步做这里' : ''}` : ''; }); }
+document.addEventListener('click', e => { const n = e.target.closest('#curOrd .coNx'); if (!n) return; e.stopPropagation(); if (n.dataset.p) setPg(n.dataset.p); }, true);
 function ensureNo(o) { o = o || S; if (o && o.g && !o.g.no && typeof hasContent === 'function' && hasContent(o)) { o.g.no = nextNo(); if (o === S) { const el = $('#g_no'); if (el) el.textContent = o.g.no; if (typeof renderCur === 'function') renderCur(); } } }
 // 客人和车辆里的四小块：各自收起展开，收起时显示一行摘要（状态存在这张单里 S.g.sub）
 function subF() { const f = S.g.sub = S.g.sub || {}; if (f.r == null) f.r = (S.g.list || []).some(x => (x.n || '').trim()); return f; }
 function renderCur() { const b = $('#curOrd'); if (!b || !S) return; const g = S.g, di = dateInfo(), nm = (g.onm || '').trim() || (g.name || '').trim() || (g.co || '').trim();
-  const pax = num(g.adults) + num(g.children), info = [catName(), di.arr ? `${fmtD(di.arr)} — ${fmtD(di.end)}` : '日期未填', `${S.days.length} 天`, pax ? `${pax} 人` : '', (g.guide || '').trim() ? '司导 ' + g.guide.trim() : '未派司导'].filter(Boolean).join(' · ');
-  b.innerHTML = `<span class="coL">✏️ 正在编辑</span>${g.no ? `<span class="coN">${esc(g.no)}</span>` : '<span class="coNew">新单 · 还没存</span>'}<span class="coC">${esc(nm || '未命名')}</span><span class="coI">${esc(info)}</span><span class="coGo">换一单 ▾</span>`;
+  const pax = num(g.adults) + num(g.children), info = [catName(), di.arr ? `${fmtD(di.arr)} — ${fmtD(di.end)}` : '日期未填', `${S.days.length} 天`, pax ? `${pax} 人` : '', (g.guide || '').trim() ? '司导 ' + g.guide.trim() : g.noGd ? '不派司导' : '未派司导'].filter(Boolean).join(' · ');
+  b.innerHTML = `<span class="coL">✏️ 正在编辑</span>${g.no ? `<span class="coN">${esc(g.no)}</span>` : '<span class="coNew">新单 · 还没存</span>'}<span class="coC">${esc(nm || '未命名')}</span><span class="coI">${esc(info)}</span>${(() => { const { nx } = stepNext(S); return nx ? `<span class="coNx" data-p="${nx[0]}" title="点一下直接去这一步">下一步 ${nx[1]} ${nx[2]}</span>` : '<span class="coNx ok">✓ 全部完成</span>'; })()}<span class="coGo">换一单 ▾</span>`;
+  stepPaint();
   b.setAttribute('aria-label', `正在编辑：${g.no || '新单'} ${nm || '未命名'}`);
   document.title = `${g.no ? g.no + ' ' : ''}${nm || '未命名'} · 私人定制行程报价`; }
 document.addEventListener('click', e => { if (e.target.closest('#curOrd')) trOpen(); });
@@ -1850,7 +2024,7 @@ function renderGsub() { setTimeout(gAllLbl); if (!S || !$('#ss_o')) return; rend
   const sum = { o: [catName(), (g.trip || '').trim(), (g.co || '').trim(), (g.src || '').trim() ? '来源 ' + srcTxt(g) : '', g.no, (g.name || '').trim() ? '联系人 ' + g.name.trim() : '联系人未填', `${num(g.adults)} 成人${num(g.children) ? ' ' + num(g.children) + ' 儿童' : ''}`].filter(Boolean).join(' · '),
     r: ri.n ? `${ri.n} 人（成人 ${ri.ad}${ri.ch ? '，儿童 ' + ri.ch : ''}）` + ((g.list || []).some(x => (x.n || '').trim() && !(x.dob && x.pp)) ? ' · 有人资料不全' : '') : '还没填名单',
     d: di.arr ? `${fmtD(di.arr)} → ${fmtD(di.end)} · ${S.days.length} 天${di.landSet ? ' · 提前落地 ' + fmtD(di.land) : ''}${di.lvSet && di.lv - di.end ? ' · 离境 ' + fmtD(di.lv) : ''}${di.bad.length ? ' · ⚠ ' + di.bad.join('、') : ''}` : '日期未填',
-    v: carTxt() + (num(g.carPrice) ? ` · NZ$${num(g.carPrice)}/天` : ''), gd: (g.guide || '').trim() ? '司导 ' + g.guide.trim() + ((g.guideTel || '').trim() ? ' · ' + g.guideTel.trim() : '') : '还没派司导' };
+    v: carTxt() + (num(g.carPrice) ? ` · NZ$${num(g.carPrice)}/天` : ''), gd: (g.guide || '').trim() ? '司导 ' + g.guide.trim() + ((g.guideTel || '').trim() ? ' · ' + g.guideTel.trim() : '') : g.noGd ? '不派司导' : '还没派司导' };
   document.querySelectorAll('#gsec .gsub, #rsec .gsub, #csec .gsub').forEach(el => { const k = el.dataset.sub; el.classList.toggle('sfd', !!f[k]); el.querySelector('.sf').textContent = f[k] ? '▸' : '▾';
     const ss = el.querySelector('.gss'); ss.textContent = f[k] ? sum[k] : ''; ss.classList.toggle('bad', k === 'd' && !!di.bad.length); }); }
 document.addEventListener('click', e => { const h = e.target.closest('#gsec .gsh, #rsec .gsh, #csec .gsh'); if (!h) return; e.stopPropagation(); const k = h.parentElement.dataset.sub, f = subF(); f[k] = !f[k]; renderGsub(); save(); });
@@ -2612,7 +2786,7 @@ document.addEventListener('click', e => { const ob = e.target.closest('#qtPvB');
   if (e.target.closest('#qtDlg [data-pvexp]')) { document.getElementById('qtDlg').close(); return $('#outBtn').click(); }
   const m = e.target.closest('#qtDlg [data-qm]'); if (m) { qtMode = m.dataset.qm; qtDraw(); return; }
   if (e.target.closest('#qtDX') || e.target.id === 'qtDlg') document.getElementById('qtDlg').close(); });
-function setPg(p, top = true) { const was = PG; PG = String(p); if (PG === '6') { qtMap = null; renderGive(); } if (PG === '9') setTimeout(tkRender);  localStorage.setItem('nzq-pg', PG); document.body.dataset.p = PG;
+function setPg(p, top = true) { const was = PG; PG = String(p); if (PG === '6') { qtMap = null; renderGive(); } if (PG === '9') setTimeout(tkRender); if (PG === '11') setTimeout(gdRender);  localStorage.setItem('nzq-pg', PG); document.body.dataset.p = PG;
   document.querySelectorAll('#pgs [data-p], #coBtn').forEach(b => b.classList.toggle('on', b.dataset.p === PG || (PG === '9' && b.dataset.p === '4'))); feeSegUpd(); if (top) window.scrollTo(0, 0); setTimeout(() => window.dispatchEvent(new Event('resize'))); }
 // ---- 左右滑动切换目录（2026-12-16）：手机手指左右划、电脑触控板两指左右划，切到上 / 下一个目录；在输入框、可横向滚动的表格、右边实时预览、弹窗里不触发 ----
 { const order = () => [...document.querySelectorAll('#pgs [data-p]')].map(b => b.dataset.p);
@@ -3243,7 +3417,7 @@ $('#days').addEventListener('click', e => { const c = e.target.closest('.day'); 
 function gAllOpen() { const f = subF(); return !S.g.foldB && !f.d && !f.v && !S.g.foldX; }
 function gAllLbl() { const b = document.getElementById('gAll'); if (b && S && S.g) b.textContent = gAllOpen() ? '全部收起' : '全部展开'; }
 function renderGFold() { setTimeout(gAllLbl); const sec = $('#gsec'); if (!sec) return; const f = !!S.g.foldB, g = S.g;
-  sec.classList.toggle('folded', f); $('#gFold').textContent = f ? '▸' : '▾'; $('#gFold').setAttribute('aria-expanded', !f); $('#gFold').title = f ? '展开' : '收起';
+  sec.classList.toggle('folded', false); $('#gFold').textContent = f ? '▸' : '▾'; $('#gFold').setAttribute('aria-expanded', !f); $('#gFold').title = f ? '展开' : '收起';
   if (!f) return; const di = dateInfo(), v = veh(), cars = carsN(), L = (g.list || []).filter(x => (x.n || '').trim());
   const who = isPin() ? grpList().map((G, k) => G.c ? `${k + 1}组 ${G.c}` : '').filter(Boolean).join('、') : g.name;
   const lack = L.filter(x => ['dob', 'pp', 'ppx', 'tel'].some(k => !String(x[k] || '').trim())).length;
@@ -4117,7 +4291,7 @@ function xfLine0(k, internal) { const x = xf(k);
 // 跨岛那天的航班（和每天卡片里的「跨岛交通」是同一份）
 function xCrossLines() { return xCrossDays().filter(([d]) => d.x && (d.x.no || d.x.t1)).map(([d, i]) => { const x = d.x || {}, fe = x.by === 'ferry';
   return `跨岛：D${i + 1} ${pname(d.from)} → ${pname(d.to)} · ${fe ? '渡轮' : '国内航班'}${x.no ? ' ' + x.no : ''}${x.t1 ? ' ' + x.t1 : ''}${x.t2 ? '–' + x.t2 : ''}${two() && !fe ? ' · 两岛司机机场交接' : ''}`; }); }
-function renderXfer() { setTimeout(gAllLbl); const box = $('#xfer'); if (!box) return; const di = dateInfo(), n = S.days.length;
+function renderXfer() { setTimeout(gAllLbl); setTimeout(() => typeof boxPaint === 'function' && boxPaint()); const box = $('#xfer'); if (!box) return; const di = dateInfo(), n = S.days.length;
   const free = D.airport && (isleOf(xfCity('pk')) === '北岛' ? D.airport.minDaysN : D.airport.minDays);
   // 紧凑版：每块三行 —— 标题+时间+谁安排 / 机场 航班 时间 费用 / 一行小字说明
   const blk = k => { const x = xf(k), pk = k === 'pk', city = pname(xfCity(k));
@@ -4149,7 +4323,7 @@ function renderXfer() { setTimeout(gAllLbl); const box = $('#xfer'); if (!box) r
         <input data-xx="t1" type="time" value="${esc(x.t1 || '')}" aria-label="出发时间" title="出发时间"><span class="hint">→</span><input data-xx="t2" type="time" value="${esc(x.t2 || '')}" aria-label="到达时间" title="到达时间"></div>
       <p class="note">${fe ? (two() ? '两岛各用一台车，渡轮两头司机交接' : '同一台车坐渡轮过去') : two() ? (isleOf(d.from) + '司机送到机场，' + isleOf(d.to) + '司机接机，都含在各自包车里') : '跨岛航班'}　票价在 D${i + 1} 卡片里填</p></div>`; }).join('');
   box.classList.toggle('folded', !!S.g.foldX);
-  box.innerHTML = `<div class="rhd xh2"><h2><button class="fold" id="xFold" aria-expanded="${!S.g.foldX}" title="${S.g.foldX ? '展开' : '收起'}">${S.g.foldX ? '▸' : '▾'}</button>接送机</h2><span class="hint">D1 当天接、最后一天当天送 = 包含；其他日子按车型收费</span><button class="gclr" data-clr="x">清除</button></div><div class="xfold">${xFoldHtml()}</div><div class="xf${mid ? ' xf3' : ''}">${blk('pk')}${mid}${blk('dp')}</div>`;
+  box.innerHTML = `<div class="rhd xh2"><h2><button class="fold" id="xFold" aria-expanded="${!S.g.foldX}" title="${S.g.foldX ? '展开' : '收起'}">${S.g.foldX ? '▸' : '▾'}</button><span data-sn="2"></span>接送机</h2><span class="hint">D1 当天接、最后一天当天送 = 包含；其他日子按车型收费</span><button class="gclr" data-clr="x">清除</button></div><div class="xfold">${xFoldHtml()}</div><div class="xf${mid ? ' xf3' : ''}">${blk('pk')}${mid}${blk('dp')}</div>`;
 }
 $('#xfer').addEventListener('change', e => { const c = e.target.closest('[data-xcn]'); if (!c) return; e.stopPropagation(); xf(c.closest('.xb').dataset.k).cn = c.checked; renderAll(); save(); }, true);
 $('#xfer').addEventListener('input', e => { const el = e.target; if (!el.dataset.xx) return; e.stopPropagation(); const d = S.days[+el.closest('[data-xd]').dataset.xd]; d.x = d.x || { by: 'fly' }; d.x[el.dataset.xx] = el.value; save(); clearTimeout(xxT); xxT = setTimeout(() => { if (!el.matches(':focus')) renderAll(); }, 0); }, true);
@@ -4308,7 +4482,7 @@ function trRender() { const q = ($('#trQ').value || '').trim().toLowerCase(), L 
   $('#trL').innerHTML = rows.length ? rows.slice(0, trShow).map(r => { const m = trSum(r.S), cur = S && r.id === S.id, cat = trCat(r), ok = cat === 'done' || cat === 'hist';
     return `<div class="trr${cur ? ' cur' : ''}${ok ? ' ok' : ''}" data-tr="${esc(r.id)}">
       <div class="trm"><div class="tr1">${((r.S.g.onm || '').trim() || (r.S.g.name || '').trim()) ? `<b>${esc(m.nm)}</b>` : `<button class="trnm" data-tra="nm" title="点一下填名字">未命名 ✎</button>`}${cur ? '<i class="trc" title="页面上现在打开的就是这一单">正在编辑</i>' : ''}<select class="trs c-${cat}" data-trst title="改这单的分类" aria-label="分类">${TRCAT.map(([k, t]) => `<option value="${k}"${k === cat ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
-        <div class="tr2">${m.no ? `<span class="trno">${esc(m.no)}</span>` : ''}${m.co ? `<span>${esc(m.co)}</span>` : ''}${(r.S.g.guide || '').trim() ? `<span class="trgd" title="派的司导">🧑‍✈️ ${esc(r.S.g.guide.trim())}</span>` : ''}${(r.S.g.src || '').trim() ? `<span class="trsrc" title="客人来源">🔖 ${esc(srcTxt(r.S.g))}</span>` : ''}<span>📅 ${esc(m.d)}${m.y ? ' ' + m.y : ''}</span><span>${esc(m.info)}</span></div>
+        <div class="tr2">${(() => { const q = stepNext(r.S); return `<span class="trst${q.nx ? '' : ' ok'}" title="${STEPS.map(([p, l, t]) => l + ' ' + t + '：' + STTX[q.st[p]]).join('\n')}">${q.nx ? `进度 ${q.done}/${STEPS.length} · 下一步 ${q.nx[1]} ${q.nx[2]}` : '✓ 全部完成'}</span>`; })()}${m.no ? `<span class="trno">${esc(m.no)}</span>` : ''}${m.co ? `<span>${esc(m.co)}</span>` : ''}${(r.S.g.guide || '').trim() ? `<span class="trgd" title="派的司导">🧑‍✈️ ${esc(r.S.g.guide.trim())}</span>` : ''}${(r.S.g.src || '').trim() ? `<span class="trsrc" title="客人来源">🔖 ${esc(srcTxt(r.S.g))}</span>` : ''}<span>📅 ${esc(m.d)}${m.y ? ' ' + m.y : ''}</span><span>${esc(m.info)}</span></div>
         ${m.rt ? `<div class="tr3" title="${esc(m.rt)}">${esc(m.rt)}</div>` : ''}</div>
       <div class="tro"><span class="trt">${ago(r.t)}</span><div class="trb">${cur ? '<button class="sm pri" data-tra="edit">继续编辑</button>' : '<button class="sm pri" data-tra="open">打开</button>'}${r.S.g.ord && r.S.g.ord.n ? `<button class="sm trord" data-tra="ord" title="这单存好的正式报价">📄 行程订单 ${r.S.g.ord.n}</button>` : ''}<button class="sm" data-tra="dup">复制一份</button><button class="sm" data-tra="exp" title="导出这单成文件，发给同事或存档">⇩ 导出</button><button class="sm trdel" data-tra="del">删除</button></div></div></div>`; }).join('')
     + (rows.length > trShow ? `<button class="sm trmore" data-trmore>还有 ${rows.length - trShow} 单，再显示 200 单</button>` : '')
@@ -4525,9 +4699,9 @@ $('#trips').addEventListener('click', e => { if (e.target.closest('[data-trst]')
   if (b.dataset.tra === 'ord') return ordOpen(r.id, trSum(r.S).nm);
   if (b.dataset.tra === 'st') { r.st = r.st === 'done' ? 'todo' : 'done'; trPut(L); return trRender(); }
   if (b.dataset.tra === 'edit') { $('#trips').close(); return toast('就是页面上这张单，直接改，会自动保存'); }
-  if (b.dataset.tra === 'open') { tripStore(false); useTrip(JSON.parse(JSON.stringify(r.S))); $('#trips').close(); return toast(`已打开「${trSum(r.S).nm}」`); }
+  if (b.dataset.tra === 'open') { tripStore(false); useTrip(JSON.parse(JSON.stringify(r.S))); $('#trips').close(); const q = stepNext(S); if (q.nx) setPg(q.nx[0]); return toast(q.nx ? `已打开「${trSum(r.S).nm}」，接着做：${q.nx[1]} ${q.nx[2]}` : `已打开「${trSum(r.S).nm}」，每一步都完成了`); }
   if (b.dataset.tra === 'exp') { if (S && r.id === S.id) tripStore(false); const x = trLoad().find(t => t.id === id) || r; return trExport([x], `${trFn(x.S)}.json`); }
-  if (b.dataset.tra === 'dup') { const c = JSON.parse(JSON.stringify(r.S)); c.id = newId(); c.g.name = (c.g.name || '未命名') + '（副本）'; c.g.guide = ''; c.g.guideTel = ''; c.g.guideLog = []; if ((c.g.onm || '').trim()) c.g.onm = c.g.onm.trim() + '（副本）'; c.g.no = nextNo();
+  if (b.dataset.tra === 'dup') { const c = JSON.parse(JSON.stringify(r.S)); c.id = newId(); c.g.name = (c.g.name || '未命名') + '（副本）'; c.g.guide = ''; c.g.guideTel = ''; c.g.guideLog = []; c.g.noGd = 0; if ((c.g.onm || '').trim()) c.g.onm = c.g.onm.trim() + '（副本）'; c.g.no = nextNo();
     L.unshift({ id: c.id, t: Date.now(), st: 'todo', S: c }); trPut(L); return trRender(); }
   if (b.dataset.tra === 'del') { const nm = trSum(r.S).nm; $('#trips').close();
     openDlg('删除这单行程？', `「${nm}」会放进「🗑 回收站」，需要时可以恢复。${S && S.id === id ? '这是正在做的那单，页面也会一起清空成空白单。' : ''}`, '', () => { clearTimeout(save.t); toBin(r.S);
@@ -4935,7 +5109,7 @@ const tkAll = () => { const R = []; S.days.forEach((d, i) => d.acts.forEach((a, 
 let tkFocus = null, tkPick = null;
 function tkSumTxt() { const R = tkAll(), n = R.filter(r => (r.a.tk || []).length).length, o = R.filter(r => r.a.nt && !(r.a.tk || []).length).length; return R.length ? `已出票 ${n} / ${R.length - o} 项${o ? '（另有 ' + o + ' 项不用票）' : ''}` : '还没有活动'; }
 function tkNavUpd() { const e2 = document.getElementById('tkNav2'); if (e2 && typeof S !== 'undefined' && S) { const R = tkAll(), n = R.filter(r => (r.a.tk || []).length).length; e2.textContent = R.length ? `${n}/${R.length}` : ''; } const e = document.getElementById('tkNav'); if (!e || typeof S === 'undefined' || !S) return; const R = tkAll(), n = R.filter(r => (r.a.tk || []).length).length, o = R.filter(r => r.a.nt && !(r.a.tk || []).length).length; e.textContent = R.length ? `${n}/${R.length - o}` : ''; }
-setInterval(tkNavUpd, 2000);
+setInterval(tkNavUpd, 2000); setInterval(() => { if (typeof S !== 'undefined' && S) { stepPaint(); const n = document.querySelector('#curOrd .coNx'), x = stepNext(S).nx; if (n && (n.dataset.p || '') !== (x ? x[0] : '')) renderCur(); } }, 2000);
 async function tkRender() { const box = $('#tkB'), only = $('#tkOnly').checked; $('#tkN').textContent = tkSumTxt(); tkNavUpd(); const sm = $('#tkSum'); if (sm) sm.textContent = tkSumTxt() + '，公司版、司导版 PDF 点活动就能看票';
   const meta = {}; await Promise.all(tkAll().flatMap(r => (r.a.tk || []).map(async id => { try { const t = await tkGet(id); meta[id] = t; } catch (e) {} })));
   let h = '', lastD = -1;
