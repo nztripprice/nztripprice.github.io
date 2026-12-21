@@ -574,6 +574,7 @@ body[data-p="3"] #routeEd{top:var(--pgH,48px)!important}.dgrip{cursor:grab;touch
 #pvd{width:min(760px,94vw);max-height:92vh;padding:0;border:0;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:none;flex-direction:column}
 #pvd[open]{display:flex}#pvd::backdrop{background:rgba(0,0,0,.55)}
 #pvd .pvdh{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+#pvd .pvdh .pvBg{margin-left:auto;margin-right:10px}#pvd .pvdb.big img{max-width:420px}#pvd .pvPg{max-width:420px;margin:0 auto 18px}#pvd .pvPgH{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:13px;color:var(--ink)}#pvd .pvPgH b{flex:1;text-align:left}#pvd .pvPgH button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:4px 12px;font-size:13px;min-height:0}
 #pvd .pvdb{overflow:auto;background:#e9eff1;padding:14px;flex:1;min-height:200px;text-align:center}#pvd .pvdb img{width:100%;max-width:700px;box-shadow:0 2px 10px rgba(0,0,0,.15);border-radius:6px}
 #verDlg{border:0;border-radius:14px;padding:14px 16px;width:min(760px,96vw);max-height:92vh;box-shadow:0 18px 48px rgba(0,0,0,.25)}#verDlg[open]{display:flex;flex-direction:column}#verDlg .verV{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:12px;background:#f4f7f8}#verDlg .verV canvas{display:block}@media(max-width:600px){#verDlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;padding:12px}}#verDlg::backdrop{background:rgba(15,23,42,.45)}
 #verDlg .exph{display:flex;align-items:center;justify-content:space-between;gap:8px}#verDlg .exph b{font-size:16px}#verDlg .hint{margin:6px 0 12px;font-size:12.5px}
@@ -1172,7 +1173,7 @@ html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overf
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="e87e8155c8be";window.__VERT__="12-20 00:14";</script></head><body>
+</script><script>window.__VER__="2aef6af68b37";window.__VERT__="12-21 15:03";</script></head><body>
 <div class="wrap">
 <header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1><span class="h1T">私人定制行程报价</span><button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>①</i>行程<span class="pgL">信息</span></button><button data-p="2"><i>②</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>③</i>每天<span class="pgL">行程</span><small id="pgN3"></small></button><button data-p="4"><i>④</i>费用<span class="pgL">设置</span></button><button data-p="9"><i>⑤</i>票夹 <small id="tkNav"></small></button><button data-p="6"><i>⑥</i>报价<span class="pgL">单设置</span></button><button data-p="5"><i>⑦</i>预览<span class="pgL">设置</span></button></nav></header>
 <div class="bar" data-pg="1">
@@ -1331,7 +1332,7 @@ html body header.top #sub{font-size:12px;margin:0 0 8px;white-space:nowrap;overf
   
 </div></div>
 
-<dialog id="pvd" aria-label="行程预览"><div class="pvdh"><b id="pvdT">给客人看的行程（含路线地图）</b><button class="sm dX" id="pvdX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+<dialog id="pvd" aria-label="行程预览"><div class="pvdh"><b id="pvdT">给客人看的行程（含路线地图）</b><span class="qseg pvBg"><button type="button" data-big="1" title="按手机宽度排版、字大，按天分成几张，每张顶上都有蓝色抬头">📱 手机多图</button><button type="button" data-big="0" title="原来的一张宽长图，适合电脑看、打印">🖥 电脑长图</button></span><button class="sm dX" id="pvdX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
 <div class="pvdb" id="pvdB"></div><p class="pvMn" id="pvMn"></p>
 <div class="pvdf"><button id="imgBtn" class="pri">下载图片</button><button id="pvdCopy">复制图片</button><button id="copyGuest">复制文字</button><button id="pdfBtn">下载 PDF</button><span class="sp"></span><button data-drv>📱 司导网页</button><button data-tko>🎫 票夹</button><button id="copyDr" data-ver="dr" title="住宿地址、活动和时间、司导房、接送机信息，不含价格">司导版本</button><button id="copyIn" data-ver="co" title="所有明细，含成本、司导房，只给自己人">公司版本</button></div></dialog>
 <dialog id="drvDlg" aria-label="司导网页"><div class="exph"><b>📱 司导网页</b><button class="sm dX" id="drvX" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div id="drvB"></div></dialog>
@@ -2787,27 +2788,39 @@ document.addEventListener('change', async e => { if (e.target.id !== 'ci_f') ret
     cv.getContext('2d').drawImage(bm, 0, 0, cv.width, cv.height); const c = coInfo(); c.logo = cv.toDataURL('image/png'); coSave(c); toast('Logo 已上传'); } catch (er) { toast('这张图片打不开，换一张试试'); } }, true);
 document.addEventListener('click', e => { if (e.target.id !== 'ci_x') return; e.stopPropagation(); const c = coInfo(); delete c.logo; coSave(c); }, true);
 setTimeout(coLoad);
-function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; MAPT = 0; MAPS = 0; if (mode === 'qt') { QTF = true; try { return pvImage(mapCv, 'g'); } finally { QTF = false; } } const W = 900, PAD = 36, R = 2, F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; MAPT = 0; MAPS = 0; HDRH = 0; PRY = 0; OVY = 0; if (mode === 'qt') { QTF = true; try { return pvImage(mapCv, 'g'); } finally { QTF = false; } } const W = BIGF ? 480 : 900, PAD = BIGF ? 20 : 36, R = BIGF ? 2.25 : 2, FS = BIGF ? 1.2 : 1, FD = BIGF ? 2 : 0, F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
   const B = '#127f8c', INK = '#10222b', MUT = '#5b6b73', SOFT = '#e7f4f5';
   const t = totals(), g = S.g, di = dateInfo(), n = S.days.length;
   const cv = document.createElement('canvas'), x = cv.getContext('2d'), LK = [], BK = [];
   const run = draw => { let y = 0; const font = (sz, w) => { x.font = `${w || 400} ${sz}px ${F}`; };
-    const wrap = (txt, maxW) => { const out = []; String(txt).split('\n').forEach(par => { let line = ''; for (const ch of par) { if (x.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; } out.push(line); }); return out; };
-    const text = (txt, sz, o = {}) => { font(sz, o.w); const L = wrap(txt, o.mw || (W - PAD * 2 - (o.indent || 0))), lh = Math.round(sz * 1.55);
+    const wrap = (txt, maxW) => { const out = []; String(txt).split('\n').forEach(par => { let line = ''; for (const ch of (BIGF ? par.match(/[A-Za-z0-9][\w.\-'’&/]*|[\s\S]/gu) || [] : par)) { if (BIGF && ch.length > 1 && x.measureText(ch).width > maxW) { for (const c of ch) { if (x.measureText(line + c).width > maxW && line) { out.push(line); line = c; } else line += c; } continue; } if (x.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; } out.push(line); }); return BIGF ? out.map(l => l.trimStart()) : out; };
+    const text = (txt, sz, o = {}) => { sz += FD; font(sz, o.w); const L = wrap(txt, o.mw || (W - PAD * 2 - (o.indent || 0))), lh = Math.round(sz * 1.55);
       L.forEach(l => { if (draw) { x.fillStyle = o.c || INK; x.fillText(l, PAD + (o.indent || 0), y + sz); } y += lh; }); };
-    const row = (l, r, sz, o = {}) => { font(sz, o.w); const rw = x.measureText(r).width, L = wrap(l, W - PAD * 2 - (o.indent || 0) - rw - 24), lh = Math.round(sz * 1.6);
+    const row = (l, r, sz, o = {}) => { if (BIGF && r) { font(sz + FD, o.w); if (x.measureText(r).width > (W - PAD * 2 - (o.indent || 0)) * 0.3) { text(l, sz, { w: o.w, c: o.c, indent: o.indent }); const s2 = sz + FD; font(s2, o.w); if (draw) { x.fillStyle = o.rc || o.c || INK; x.textAlign = 'right'; x.fillText(r, W - PAD - (o.ri || 0), y + s2); x.textAlign = 'left'; } y += Math.round(s2 * 1.6); return; } } sz += FD; font(sz, o.w); const rw = x.measureText(r).width, L = wrap(l, W - PAD * 2 - (o.indent || 0) - rw - 24), lh = Math.round(sz * 1.6);
       L.forEach((s_, j) => { if (draw) { x.fillStyle = o.c || INK; x.textAlign = 'left'; x.fillText(s_, PAD + (o.indent || 0), y + sz);
         if (!j) { x.fillStyle = o.rc || o.c || INK; x.textAlign = 'right'; x.fillText(r, W - PAD - (o.ri || 0), y + sz); x.textAlign = 'left'; } } y += lh; }); };
     // 活动一行：开始时间做成色块（司导版用橙色突出），公司版右边是详细价格、下面是产品代码和场次
     const coPrice = a => `${a.inc ? '已含' : '可选'} · ${isManual(a) && mtSet(a) ? '总价 NZ$' + num(a.t) : a.u ? '每单 NZ$' + num(a.a) : '成人 NZ$' + num(a.a) + (num(a.c) ? ' / 儿童 NZ$' + num(a.c) : '')}${a.inc ? ' = ' + money(actCost(a)) : ''}`;
     const actRow = (a, di_) => { const tm = stOf(a) || (mode === 'dr' ? '时间待定' : ''), y0 = y, nt = (a.tk || []).length; let ind = 12;
-      if (tm) { font(13, 700); const pw = x.measureText(tm).width + 14, hot = mode === 'dr';
-        if (draw) { x.fillStyle = hot ? (stOf(a) ? '#ea580c' : '#fde68a') : SOFT; x.beginPath(); x.roundRect(PAD + 12, y0 + 1, pw, 21, 6); x.fill(); x.fillStyle = hot ? (stOf(a) ? '#fff' : '#92400e') : B; x.fillText(tm, PAD + 19, y0 + 16); }
+      if (tm) { font(13 + FD, 700); const pw = x.measureText(tm).width + 14, hot = mode === 'dr';
+        if (draw) { x.fillStyle = hot ? (stOf(a) ? '#ea580c' : '#fde68a') : SOFT; x.beginPath(); x.roundRect(PAD + 12, y0 + 1, pw, 21 * FS, 6); x.fill(); x.fillStyle = hot ? (stOf(a) ? '#fff' : '#92400e') : B; x.fillText(tm, PAD + 19, y0 + 16 * FS); }
         ind += pw + 8; }
       row((nt && mode !== 'g' ? '🎫 ' : '🎟 ') + gN(a) + ckS(a), mode === 'dr' ? (a.inc ? '' : '可选 · ') + (nt ? `已出票 ${nt} 张 ▸` : a.nt ? ntL(a) : '未出票') : mode === 'co' ? coPrice(a) : actPrice(a), 14, { indent: ind, ri: 12, rc: mode === 'dr' ? (nt ? '#1f7a3a' : a.nt ? MUT : '#b45309') : a.inc ? '#1f7a3a' : MUT, w: mode === 'dr' ? 600 : 400 });
       if (mode === 'co' && (a.code || gN(a) !== a.n || a.sub)) text('〔' + [a.code, a.n].filter(Boolean).join(' ') + (a.sub ? ' — ' + a.sub.split(' · ')[0] : '') + '〕', 12, { c: MUT, indent: ind + 22 });
       if (mode === 'co') text(nt ? `🎫 已出票 ${nt} 张 ▸ 点这里看票` : a.nt ? ntL(a) : '未出票', 12, { c: nt ? '#1f7a3a' : a.nt ? MUT : '#b45309', indent: ind + 22 });
       if (draw && nt) LK.push({ a, di: di_, y0, y1: y }); };
+    // 抬头 · 手机大字版：logo 和公司名一行，标题、标签自动换行，抬头高度跟着内容走
+    if (BIGF) { const C = coInfo(), cn = (C.n || '').trim(), mw = W - PAD * 2, hdr = [];
+      font(24 + FD, 700); const tl = wrap(`${QTF ? '正式报价 · ' : ''}${g.name || '贵宾'} · ${titleOf()}`, mw);
+      font(14 + FD); const tg = wrap([g.no ? '订单号 ' + g.no : '', (g.co || '').trim(), catName(), (g.trip || '').trim(), carTxt(), di.arr ? `${fmtD(di.arr)} — ${fmtD(di.end)}` : '日期待定', `${n} 天 ${Math.max(n - 1, 0)} 晚`, `${num(g.adults)} 成人${num(g.children) ? ' + ' + num(g.children) + ' 儿童' : ''}`].filter(Boolean).join(' · '), mw).map(l => l.replace(/^[·\s]+/, ''));
+      const lh = Math.round(46 * FS), th = Math.round((24 + FD) * 1.3), gh = Math.round((14 + FD) * 1.55), hh = 20 + (CO_IMG || cn ? lh + 10 : 0) + tl.length * th + 6 + tg.length * gh + 16; HDRH = hh;
+      if (draw) { x.fillStyle = B; x.fillRect(0, 0, W, hh); let yy = 20, lx = PAD;
+        if (CO_IMG) { const h = lh - 8, w = Math.min(180, CO_IMG.width / CO_IMG.height * h); x.fillStyle = '#fff'; x.beginPath(); x.roundRect(PAD, yy, w + 12, h + 8, 8); x.fill(); x.drawImage(CO_IMG, PAD + 6, yy + 4, w, h); lx = PAD + w + 24; }
+        if (cn) { font(13 + FD, 600); x.fillStyle = 'rgba(255,255,255,.95)'; x.fillText(cn, lx, yy + lh / 2 + 6); }
+        yy += CO_IMG || cn ? lh + 10 : 0; font(24 + FD, 700); x.fillStyle = '#fff'; tl.forEach(l => { x.fillText(l, PAD, yy + 24 + FD); yy += th; });
+        yy += 6; font(14 + FD); x.fillStyle = 'rgba(255,255,255,.92)'; tg.forEach(l => { x.fillText(l, PAD, yy + 14 + FD); yy += gh; }); }
+      y = hh + 20; }
+    else {
     // 抬头
     if (draw) { x.fillStyle = mode === 'co' ? '#334155' : B; x.fillRect(0, 0, W, 118); }
     const C_ = coInfo(), hasCo = !!(CO_IMG || (C_.n || '').trim()), maxW = W - PAD * 2 - (hasCo ? 240 : 0);
@@ -2818,17 +2831,25 @@ function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; MAPT = 0; MAPS = 0; if
       if (cn) { font(13, 600); x.fillStyle = 'rgba(255,255,255,.95)'; x.textAlign = 'right'; x.fillText(cn, rx, CO_IMG ? 104 : 30); x.textAlign = 'left'; } } }
     y = 30; font(26, 700); if (draw) { x.fillStyle = '#fff'; x.fillText(fitW(`${QTF ? '正式报价 · ' : mode === 'co' ? '公司版 · ' : mode === 'dr' ? '司导版 · ' : ''}${g.name || '贵宾'} · ${titleOf()}`), PAD, y + 26); } y += 44;
     font(15); const tags = [g.no ? '订单号 ' + g.no : '', (g.co || '').trim(), catName(), (g.trip || '').trim(), carTxt(), di.arr ? `${fmtD(di.arr)} — ${fmtD(di.end)}` : '日期待定', `${n} 天 ${Math.max(n - 1, 0)} 晚`, `${num(g.adults)} 成人${num(g.children) ? ' + ' + num(g.children) + ' 儿童' : ''}`].filter(Boolean).join('  ·  ');
-    if (draw) { x.fillStyle = 'rgba(255,255,255,.92)'; x.fillText(fitW(tags.length > 70 ? tags.slice(0, 70) + '…' : tags), PAD, y + 15); } y = 140;
+    if (draw) { x.fillStyle = 'rgba(255,255,255,.92)'; x.fillText(fitW(tags.length > 70 ? tags.slice(0, 70) + '…' : tags), PAD, y + 15); } y = 140; }
     if (mode === 'co' && g.srcS !== 0 && (g.src || '').trim()) text('🔖 客人来源：' + srcTxt(g), 15, { c: '#334155', w: 600 });
     (mode === 'dr' ? [drFl('pk'), ...xCrossLines().map(l => '✈ ' + l.replace(/（收费[^）]*）/, '')), drFl('dp')].map(l => l.replace(/^✈ /, '')) : [xfLine('pk', mode === 'co'), ...xCrossLines(), xfLine('dp', mode === 'co')]).filter(Boolean).forEach(l => text('✈ ' + l, 15, { c: /⚠/.test(l) ? '#b45309' : B, w: 600 }));
     if (mapCv) { MAPS = y; y += 8; text('🗺 行程路线', 18, { c: B, w: 700 }); y += 2; const mw = W - PAD * 2, mh = mapCv.height / mapCv.width * mw;
       MAPT = y; if (draw) { x.save(); x.beginPath(); x.roundRect(PAD, y, mw, mh, 10); x.clip(); x.drawImage(mapCv, PAD, y, mw, mh); x.restore(); x.strokeStyle = '#d5e3e6'; x.lineWidth = 1; x.beginPath(); x.roundRect(PAD, y, mw, mh, 10); x.stroke(); }
       y += mh + 10; }
+    // 手机多图第 1 张：地图下面放「行程概览」，每天一行（日期、路线），下面一行小字列当天活动；第 2 张起才是每天的详细行程
+    if (BIGF) { y += 6; text('📋 行程概览', 18, { c: B, w: 700 }); y += 4;
+      S.days.forEach((d, i) => { const y0 = y, dt = fmtD(dayDate(i)) || '', ac = d.acts.filter(a => (a.n || '').trim()).map(a => gN(a));
+        if (draw) { x.fillStyle = i % 2 ? '#fff' : '#f3f8f9'; } const yb = y; font(15 + FD, 700); if (draw) { x.fillStyle = B; x.fillText('D' + (i + 1), PAD + 4, y0 + 15 + FD); }
+        text((dt ? dt + '  ' : '') + (routeOf(d) || ''), 15, { indent: 52, w: 600 });
+        if (ac.length) text(ac.join(' · '), 13, { indent: 52, c: MUT });
+        y += 4; if (draw && i < n - 1) { x.fillStyle = '#e2e8f0'; x.fillRect(PAD, y - 2, W - PAD * 2, 1); } y += 4; });
+      OVY = y; }
     MAPY = y; y += 6; const dl = dual(), seen = new Set(); let last = '';
     S.days.forEach((d, i) => { const is = dl ? (isleOf(d.to) || isleOf(d.from)) : '';
-      if (is && is !== last) { y += 8; text(seen.has(is) ? '回到' + is : is + '篇', 18, { c: B, w: 700 }); if (draw) { x.fillStyle = B; x.fillRect(PAD, y - 4, W - PAD * 2, 2); } y += 6; last = is; seen.add(is); }
-      y += 6; const top = y; if (draw) BK.push(y - 6); font(16, 700); const h0 = 34;
-      if (draw) { x.fillStyle = SOFT; x.fillRect(PAD, y, W - PAD * 2, h0); x.fillStyle = B; x.fillText(`D${i + 1}  ${fmtD(dayDate(i)) || ''}`, PAD + 12, y + 23); }
+      if (is && is !== last) { if (draw && BIGF) { BK.push(y); BK.isl = 1; } y += 8; text(seen.has(is) ? '回到' + is : is + '篇', 18, { c: B, w: 700 }); if (draw) { x.fillStyle = B; x.fillRect(PAD, y - 4, W - PAD * 2, 2); } y += 6; last = is; seen.add(is); }
+      y += 6; const top = y; if (draw) { if (BK.isl) BK.isl = 0; else BK.push(y - 6); } font(16 + FD, 700); const h0 = 34 * FS;
+      if (draw) { x.fillStyle = SOFT; x.fillRect(PAD, y, W - PAD * 2, h0); x.fillStyle = B; x.fillText(`D${i + 1}  ${fmtD(dayDate(i)) || ''}`, PAD + 12, y + 23 * FS); }
       y += h0 + 8;
       const dr = d.drive === '' ? dayMin(d) : num(d.drive);
       text((routeOf(d) || '') + (dr ? `   车程约 ${fmtRange(dr)}${kmTxt(d)}${flyNote(d)}` : ''), 16, { w: 600, indent: 12 });
@@ -2864,12 +2885,12 @@ function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; MAPT = 0; MAPS = 0; if
           if (draw) { x.fillStyle = '#e2e8f0'; x.fillRect(PAD + cw + 10, y0 + 2, 1, yE - y0 - 6); } y = yE; } return; }
         if (!l.trim() && skip.has(n + 1) && skip.has(n - 1)) return; feeLn(l); });
       function feeLn(l) { return !l.trim() ? (y += 6) : /^【/.test(l) ? text(l.replace(/[【】]/g, ''), 16, { w: 700 }) : /^合计/.test(l) ? text(l, 20, { w: 700, c: B }) : /^费用(包含|不含)/.test(l) ? text(l, 15, { w: 700 }) : text(l, 14, { c: /^\*/.test(l) ? MUT : INK }); } }
-    else { y += 14; const PR = priceRows();
+    else { PRY = y; y += 14; const PR = priceRows();
     if (draw) { x.fillStyle = B; x.fillRect(PAD, y, W - PAD * 2, 1); } y += 12;
     if (!PR.length) text('费用：另行报价', 15, { c: MUT });
     PR.forEach(([l, r, k]) => k === 'tot' ? row(l, r, 22, { w: 700, rc: B }) : k === 'pp' ? row(l, r, 16, { w: 600 }) : row(l, r, 14, { c: MUT }));
     const IE = [incOn() && ['费用包含', S.x.inc], excOn() && ['费用不含', S.x.exc]].filter(Boolean);
-    if (IE.length === 2) { y += 6; const y0 = y, cw = (W - PAD * 2 - 20) / 2; let yE = y0;
+    if (IE.length === 2 && !BIGF) { y += 6; const y0 = y, cw = (W - PAD * 2 - 20) / 2; let yE = y0;
       IE.forEach(([h, t], k) => { y = y0; const o = { indent: k ? cw + 20 : 0, mw: cw }; text(h, 15, { ...o, w: 700 }); t.split('\n').filter(Boolean).forEach(l => text('· ' + l, 14, { ...o, c: MUT })); yE = Math.max(yE, y); });
       if (draw) { x.fillStyle = '#e2e8f0'; x.fillRect(PAD + cw + 10, y0 + 2, 1, yE - y0 - 6); } y = yE; }
     else IE.forEach(([h, t]) => { y += 6; text(h, 15, { w: 700 }); t.split('\n').filter(Boolean).forEach(l => text('· ' + l, 14, { c: MUT })); });
@@ -2879,8 +2900,8 @@ function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; MAPT = 0; MAPS = 0; if
     const C = coInfo();
     if (showOn('pay') && (C.cn || C.nz || C.swift || QR_IMGS.length)) { y += 14; if (draw) { x.fillStyle = B; x.fillRect(PAD, y, W - PAD * 2, 1); } y += 12; text('付款信息', 16, { w: 700, c: B });
       const cols = [C.cn && ['国内账户', C.cn.split('\n').filter(Boolean)], (C.nz || C.swift) && ['NZ 账户', [...(C.nz || '').split('\n').filter(Boolean), ...(C.swift ? ['SWIFT CODE：' + C.swift] : [])]]].filter(Boolean);
-      if (cols.length) { const y0 = y + 4, cw = cols.length === 2 ? (W - PAD * 2 - 20) / 2 : W - PAD * 2; let yE = y0;
-        cols.forEach(([h, ls], k) => { y = y0; const o = { indent: k ? cw + 20 : 0, mw: cw }; text(h, 14, { ...o, w: 700 }); ls.forEach(l => text(l, 14, { ...o, c: INK })); yE = Math.max(yE, y); }); y = yE; }
+      if (cols.length) { const two = cols.length === 2 && !BIGF, y0 = y + 4, cw = two ? (W - PAD * 2 - 20) / 2 : W - PAD * 2; let yE = y0;
+        cols.forEach(([h, ls], k) => { if (two || !k) y = y0; else y += 8; const o = { indent: two && k ? cw + 20 : 0, mw: cw }; text(h, 14, { ...o, w: 700 }); ls.forEach(l => text(l, 14, { ...o, c: INK })); yE = Math.max(yE, y); }); y = Math.max(yE, y); }
       if (QR_IMGS.length) { y += 8; const q = 150; let qx = PAD; (C.qr || []).forEach((it, k) => { const im = QR_IMGS[k]; if (!im) return;
           if (draw && im.complete) { x.drawImage(im, qx, y, q, q * im.height / im.width > q ? q : q * im.height / im.width); font(13, 600); x.fillStyle = INK; x.textAlign = 'center'; x.fillText(it.t || '扫码付款', qx + q / 2, y + q + 18); x.textAlign = 'left'; }
           qx += q + 24; }); y += q + 26; } }
@@ -2894,10 +2915,15 @@ function pvImage(mapCv, mode = 'g') { PAYY = 0; MAPY = 0; MAPT = 0; MAPS = 0; if
     return y + PAD; };
   cv.width = W * R; cv.height = 10; x.scale(R, R); const H = run(false);
   cv.width = W * R; cv.height = Math.ceil(H * R); x.setTransform(R, 0, 0, R, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); run(true);
-  cv._lk = LK; cv._bk = BK; cv._W = W; cv._pay = PAYY; cv._map = MAPY; cv._mapT = MAPT; cv._mapS = MAPS; return cv; }
-$('#imgBtn').onclick = () => { const nm = tripFn('客人版', '.png');
-  (pvCv ? Promise.resolve(pvCv) : pvFull()).then(cv => cv.toBlob(b => b ? expSave(b, nm) : toast('图片生成失败'), 'image/png')); };
-$('#pdfBtn').onclick = () => { toast('正在生成 PDF（画路线地图）…'); (pvCv ? Promise.resolve(pvCv) : pvFull()).then(cv => cvPdf(cv, 'g', tripFn('客人版', '.pdf'))).catch(e => toast('PDF 生成失败：' + e.message)); };
+  cv._lk = LK; cv._bk = BK; cv._W = W; cv._hh = HDRH; cv._pr = PRY; cv._ov = OVY; cv._pay = PAYY; cv._map = MAPY; cv._mapT = MAPT; cv._mapS = MAPS; return cv; }
+$('#imgBtn').onclick = async () => { if (pvCv && pvCv._pages) { const P = pvCv._pages, bl = await Promise.all(P.map(pgBlob)), fs = bl.map((b, i) => new File([b], pgName(i, P.length), { type: 'image/png' }));
+    // 手机上用系统分享（可以存到相册或直接发微信）；电脑上一张张下载
+    if (navigator.canShare && matchMedia('(pointer:coarse)').matches && navigator.canShare({ files: fs })) { try { await navigator.share({ files: fs }); return; } catch (er) { if (er && er.name === 'AbortError') return; } }
+    for (let i = 0; i < fs.length; i++) { expSave(fs[i], fs[i].name); await new Promise(r => setTimeout(r, 400)); } return; }
+  if (pvBig) return toast('图片还在生成，请稍等');
+  const nm = tripFn('客人版', '.png');
+  (pvCv ? Promise.resolve(pvCv) : pvFull(false)).then(cv => cv.toBlob(b => b ? expSave(b, nm) : toast('图片生成失败'), 'image/png')); };
+$('#pdfBtn').onclick = () => { toast('正在生成 PDF（画路线地图）…'); (pvCv && !pvCv._big ? Promise.resolve(pvCv) : pvFull(false)).then(cv => cvPdf(cv, 'g', tripFn('客人版', '.pdf'))).catch(e => toast('PDF 生成失败：' + e.message)); };
 const pdfPrintOld = () => { const t0 = document.title, d = dateInfo().arr;
   document.title = tripFn('客人版');
   const back = () => { document.title = t0; window.removeEventListener('afterprint', back); };
@@ -3799,6 +3825,7 @@ $('#roster').addEventListener('click', e => { const b = e.target.closest('[data-
 // ---- 给客人看哪些价格（S.x.show）：默认只给合计，其余由订单员勾选 ----
 const GIVE = [['tot', '合计'], ['cny', '约合人民币'], ['pp', '人均'], ['br', '费用分项（包车 / 住宿 / 活动 / 其他）'], ['opt', '可选活动单价'], ['pay', '付款信息']];
 const shows = () => (S.x.show = S.x.show || { tot: 1 });
+let BIGF = false, HDRH = 0, PRY = 0, OVY = 0;  // 正在画「手机多图版」客人图片（2026-12-21）；HDRH 抬头高度、PRY 价格区开始，切页用
 let QTF = false, PAYY = 0, MAPY = 0, MAPT = 0, MAPS = 0;   // 正在出「正式报价单」
 const showOn = k => QTF ? ['tot', 'cny', 'pp', 'pay'].includes(k) : !!shows()[k];
 // 人民币：正式报价可以手填汇率（S.x.qRate）或直接填人民币金额（S.x.qCny）
@@ -4106,7 +4133,8 @@ async function mapCanvas(Wl, Hl) { const { out, miss } = mapStops(); if (!out.le
   const R = 2, Wd = Wl * R, T = 256, F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
   const prj = ([la, ln], Z) => { const n = T * 2 ** Z, sn = Math.sin(la * Math.PI / 180); return [(ln + 180) / 360 * n, (0.5 - Math.log((1 + sn) / (1 - sn)) / (4 * Math.PI)) * n]; };
   const allG = [...out.map(p => p.g), ...segs.flatMap(g => g.line || [])];
-  const padL = 70 * R, padR = 210 * R, padV = 70 * R, HMAX = Hl ? Math.round(Hl * R) : 760 * R; let Z = 13, xs, ys;
+  const mk = Math.min(1, Wl / 828), padL = 70 * R * mk, padR = 210 * R * mk, padV = 70 * R,  // 手机大字版地图窄，左右留白按比例缩（电脑版 828 宽不变）
+  HMAX = Hl ? Math.round(Hl * R) : 760 * R; let Z = 13, xs, ys;
   const span = z => { const P = allG.map(g => prj(g, z)); xs = P.map(q => q[0]); ys = P.map(q => q[1]); };
   for (; Z > 5; Z--) { span(Z); if (Math.max(...xs) - Math.min(...xs) <= Wd - padL - padR && Math.max(...ys) - Math.min(...ys) <= HMAX - padV * 2) break; }
   Z = Math.min(Z, 11); span(Z);
@@ -4195,11 +4223,34 @@ async function mapCanvas(Wl, Hl) { const { out, miss } = mapStops(); if (!out.le
       if (y2.measureText(t).width > max) { while (t.length > 1 && y2.measureText(t + '…').width > max) t = t.slice(0, -1); t += '…'; } y2.fillText(t, x0, cy); }); }
   mapCache = { sig, cv: fin }; return { cv: fin, miss }; }
 // 长图：行程图片里在航班下面插入路线地图
-async function pvFull() { let m = { cv: null, miss: [] }; try { m = await mapCanvas(900 - 72); } catch (e) {}
+let pvBig = localStorage.getItem('nzq-big') !== '0';  // 客人图片默认「手机多图」
+// 手机多图（2026-12-21）：把手机版长图按天切成几张，每张都重复顶上的蓝色抬头，底下写「1 / 3」；一天不拆开，价格区整块放最后一张
+function pvPages(cv) { const R = cv.width / cv._W, W = cv._W, H = cv.height / R, hh = cv._hh, top = hh + 14, foot = 40, maxC = Math.max(520, Math.round(W * 812 / 375) - top - foot);  // 每张尽量一屏（手机 375×812 的比例）
+  const pts = [...new Set([cv._mapS, cv._map, ...(cv._bk || []), cv._pr, H].filter(v => v > top && v <= H))].sort((a, b) => a - b), cuts = []; let s0 = top;
+  if (cv._ov > top) { cuts.push([top, cv._ov]); s0 = cv._ov; }  // 第 1 张固定是：接送机 + 地图 + 行程概览
+  while (s0 < H - 1) { let e = null; for (const p of pts) if (p > s0 && p - s0 <= maxC) e = p; if (e == null) e = pts.find(p => p > s0) || H; cuts.push([s0, e]); s0 = e; }
+  if (cuts.length > 1 && cuts[cuts.length - 1][1] - cuts[cuts.length - 1][0] < 180) { const l = cuts.pop(); cuts[cuts.length - 1][1] = l[1]; }
+  return cuts.map(([a, b], i) => { const ph = top + (b - a) + foot, c = document.createElement('canvas'); c.width = cv.width; c.height = Math.round(ph * R); const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(cv, 0, 0, cv.width, Math.round(hh * R), 0, 0, cv.width, Math.round(hh * R));
+    g.drawImage(cv, 0, Math.round(a * R), cv.width, Math.round((b - a) * R), 0, Math.round(top * R), cv.width, Math.round((b - a) * R));
+    if (cuts.length > 1) { g.scale(R, R); g.font = '500 15px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif'; g.fillStyle = '#8a9aa1'; g.textAlign = 'center'; g.fillText(`${i + 1} / ${cuts.length}`, W / 2, ph - 15); }
+    return c; }); }
+async function pvFull(big = false) { let m = { cv: null, miss: [] }; try { m = await mapCanvas(big ? 480 - 40 : 900 - 72); } catch (e) {}
   const n = $('#pvMn'); if (n) n.textContent = m.off ? '地图要联网才能画进图片，这次先不带地图' : m.miss && m.miss.length ? `地图上没画：${m.miss.join('、')}（地图里没有这个地点）` : '';
-  return pvImage(m.cv); }
-$('#outBtn').onclick = () => { const b = $('#pvdB'); b.innerHTML = '<p class="hint">生成中…（正在画路线地图）</p>'; pvCv = null; $('#pvd').showModal();
-  pvFull().then(cv => { try { pvCv = cv; const im = new Image(); im.src = pvCv.toDataURL('image/png'); im.alt = '行程图片预览'; b.innerHTML = ''; b.appendChild(im); } catch (e) { b.innerHTML = '<p class="hint">图片生成失败</p>'; } }); };
+  BIGF = big; try { const cv = pvImage(m.cv); cv._big = big; if (big) cv._pages = pvPages(cv); return cv; } finally { BIGF = false; } }
+const pvdDraw = () => { const b = $('#pvdB'); b.innerHTML = '<p class="hint">生成中…（正在画路线地图）</p>'; pvCv = null; b.classList.toggle('big', pvBig);
+  document.querySelectorAll('#pvd [data-big]').forEach(x => x.classList.toggle('on', (x.dataset.big === '1') === pvBig));
+  $('#imgBtn').textContent = '下载图片'; $('#pvdCopy').hidden = pvBig;
+  pvFull(pvBig).then(cv => { if (cv._pages) { pvCv = cv; b.innerHTML = ''; const N = cv._pages.length; $('#imgBtn').textContent = N > 1 ? `下载全部（${N} 张）` : '下载图片';
+      cv._pages.forEach((c, i) => { const w = document.createElement('div'); w.className = 'pvPg'; w.innerHTML = `<div class="pvPgH"><b>第 ${i + 1} / ${N} 张</b><button type="button" data-pgc="${i}">复制</button><button type="button" data-pgd="${i}">下载</button></div>`;
+        const im = new Image(); im.src = c.toDataURL('image/png'); im.alt = `行程图片第 ${i + 1} 张`; w.appendChild(im); b.appendChild(w); }); return; }
+    try { pvCv = cv; const im = new Image(); im.src = pvCv.toDataURL('image/png'); im.alt = '行程图片预览'; b.innerHTML = ''; b.appendChild(im); } catch (e) { b.innerHTML = '<p class="hint">图片生成失败</p>'; } }); };
+$('#outBtn').onclick = () => { $('#pvd').showModal(); pvdDraw(); };
+const pgBlob = c => new Promise(r => c.toBlob(r, 'image/png')), pgName = (i, n) => tripFn(n > 1 ? `客人版-${i + 1}of${n}` : '客人版-手机', '.png');
+document.addEventListener('click', async e => { const t = e.target.closest('#pvd [data-pgc], #pvd [data-pgd]'); if (!t || !pvCv || !pvCv._pages) return; const P = pvCv._pages;
+  if (t.dataset.pgd != null) { const i = +t.dataset.pgd; return expSave(await pgBlob(P[i]), pgName(i, P.length)); }
+  const bl = await pgBlob(P[+t.dataset.pgc]); (navigator.clipboard && window.ClipboardItem ? navigator.clipboard.write([new ClipboardItem({ 'image/png': bl })]) : Promise.reject()).then(() => toast(`第 ${+t.dataset.pgc + 1} 张已复制，可以直接粘贴到微信`), () => toast('这个浏览器不能复制图片，请点「下载」')); });
+document.addEventListener('click', e => { const t = e.target.closest('#pvd [data-big]'); if (!t) return; pvBig = t.dataset.big === '1'; localStorage.setItem('nzq-big', pvBig ? '1' : '0'); pvdDraw(); });
 $('#pvdX').onclick = () => $('#pvd').close();
 $('#pvd').addEventListener('click', e => { if (e.target === $('#pvd')) $('#pvd').close(); if (e.target.closest('#pdfBtn')) $('#pvd').close(); }, true);
 $('#pvdCopy').onclick = () => !pvCv ? toast('图片还在生成，请稍等') : pvCv.toBlob(b => { (navigator.clipboard && window.ClipboardItem ? navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]) : Promise.reject()).then(() => toast('图片已复制，可以直接粘贴到微信'), () => toast('这个浏览器不能复制图片，请用「下载图片」')); }, 'image/png');
