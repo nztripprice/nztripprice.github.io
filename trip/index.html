@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-thd="dark"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>私人定制行程报价</title>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="定制行程">
 <meta name="claude:search" content="新西兰小团私人定制的行程和报价模版：按天填写日期、路线、车程、住宿、活动，自动算包车、住宿、活动费用和人均价，一键复制成发给客人的文字。像一张可以填写的行程报价单，红色抬头，白底表格式卡片。">
@@ -912,6 +912,15 @@ header.top h1 .h1L:hover{background:rgba(255,255,255,.28)}header.top h1 #coBtn{m
 #days .day .aline:not(.ac){background:#fbfdfe;border:1px solid #e6eef0;border-radius:8px;padding:4px 6px;margin:3px 0}
 #days .day .aline .aord{display:inline-flex;gap:1px;margin-left:2px}#days .day .aline .aord button{width:18px;height:20px;min-height:0;padding:0;border:1px solid var(--line);background:#fff;border-radius:4px;font-size:11px;cursor:pointer;color:var(--b)}
 #days .day .aline .aord button:disabled{opacity:.3;cursor:default}
+/* 收起的活动：一行「几点 · 活动名」（2026-12-22） */
+#days .day .aline .acl{display:none}
+#days .day .aline.ac .acl{display:flex;align-items:center;gap:8px;flex:1;min-width:0;border:0;background:none;padding:2px 0;min-height:0;height:auto;text-align:left;cursor:pointer;color:var(--ink);font-size:14px}
+#days .day .aline.ac .acl .acT{flex:none;font-variant-numeric:tabular-nums;color:var(--b);font-weight:700;font-size:14px}
+#days .day .aline.ac .acl .acN{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#days .day .aline.ac .acl i{font-style:normal;flex:none;font-size:11.5px;padding:0 6px;border-radius:999px}.acl .acW{background:rgba(245,158,11,.16);color:#b45309}.acl .acO{background:rgba(148,163,184,.2);color:var(--mute)}
+#days .day .aline.ac .anm>:not(.atg):not(.ano):not(.acl){display:none!important}
+#days .day .aline.ac>:not(.anm){display:none!important}
+#days .day .sec .aline.ac{display:flex!important;align-items:center}#days .day .aline.ac>.anm{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
 @media(max-width:600px){#days .day .sec .aline.ac{grid-template-columns:minmax(0,1fr) auto 28px}#days .day .aline.ac>.anm{grid-column:1/3}#days .day .aline.ac>.asum{grid-column:1/2;justify-content:flex-start;order:3}#days .day .sec .aline.ac>.incw{grid-column:2/4;order:4;justify-content:flex-end}#days .day .aline.ac .incw .chip{height:22px;min-height:0;padding:0 8px;width:auto;flex:none}}
 #days .day .asec>b{display:flex;align-items:center;width:100%}#days .day .asec .incw{gap:3px;flex-wrap:nowrap}#days .day .asec>b .acnt{font-weight:400;font-size:11.5px;color:var(--mute);margin-left:8px}
 #days .day .asec .aall{display:inline-flex;gap:4px;margin-left:auto}#days .day .asec .aall button{height:20px;min-height:0;padding:0 6px;font-size:11px}
@@ -1295,6 +1304,22 @@ html body #gsec #xfer .xh2 h2 [data-sn]::before{margin-right:2px}
 html body #gsec.folded>.gfold{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px}
 @media (max-width:700px){html body #gsec>.gsub,html body #gsec>#xfer{padding:8px 10px!important;margin-top:8px!important;border-radius:10px!important}}
 </style>
+<style>
+/* 手机和 iPad 字号主次（2026-12-22）：卡片标题 18 > 小框标题 16 > 填的内容 15 > 栏位名 13（加粗、深色）> 说明 12 */
+@media (max-width:1024px){
+html body .wrap .card h2,html body .wrap .card .fzh,html body .wrap .card .fzh h2,html body .wrap .card .rhd h2{font-size:18px!important}
+html body .wrap .gsh b,html body .wrap .card h3,html body #xfer .xh2 h2,html body #days .day .sec>b{font-size:16px!important}
+html body .wrap input:not([type=checkbox]):not([type=radio]),html body .wrap select,html body .wrap textarea,html body .wrap #days .day input:not([type=checkbox]):not([type=radio]),html body .wrap #days .day select,html body .wrap #days .day textarea{font-size:15px!important}
+html body .wrap label,html body .wrap #days .day label,html body .wrap .grid.dates label,html body .wrap #csec .gsub label,html body .wrap #cisec .cif label{font-size:13px!important;font-weight:600;color:var(--ink)}
+html body .wrap label small,html body .wrap label .hint{font-weight:400;color:var(--mute);font-size:11.5px!important}
+html body .wrap .hint{font-size:12px}
+html body #ordsec #g_onm{font-size:16px!important}
+html body .wrap #gsec .gsh b,html body .wrap #gsec .gsub .gsh b,html body .wrap #xfer .xh2 h2,html body .wrap #csec .gsh b{font-size:16px!important}
+html body .wrap #routeEd h2,html body .wrap #routeEd .rhd h2{font-size:17px!important}
+html body .wrap #gsec>#xfer{padding:8px 10px!important}html body .wrap #cisec .cih b{font-size:16px!important}
+html body .wrap #days .day .dst .st{flex-shrink:0}html body .wrap #days .day .dst .bt4{display:none}html body .wrap #gsec>#xfer.folded .xfold{padding-left:28px}
+}
+</style>
 <style data-noth>
 /* 目录 A–G 新样式（2026-12-21）：圆角分段条 + 实心字母圆章；完成 ✓ 绿、做了一半 黄点、「下一步」黄框 */
 html body header.top .pgs{gap:3px!important;padding:3px!important;margin-top:10px!important;background:rgba(0,0,0,.2)!important;border-radius:12px!important}
@@ -1388,7 +1413,7 @@ html body .tot #clrAll:hover{background:#4a5b64!important;color:#fff!important}h
   addEventListener('storage', paint);
   addEventListener('beforeprint', () => { print = true; paint(); }); addEventListener('afterprint', () => { print = false; paint(); });
 })();
-</script><script>window.__VER__="e84e676bf64f";window.__VERT__="12-22 01:07";</script></head><body>
+</script><script>window.__VER__="24b7b9e0cba1";window.__VERT__="12-22 01:35";</script></head><body>
 <div class="wrap">
 <header class="top"><div class="mini"><select id="thS" data-thsel title="页面配色：只影响这台设备的屏幕，发给客人的图片和 PDF 一律白底" aria-label="页面配色"></select><select id="layS" title="屏幕布局：分屏 = 左边编辑、右边实时看整张行程预览" aria-label="屏幕布局"><option value="c">居中</option><option value="s4">分屏 · 预览 40%</option><option value="w">铺满</option></select><button id="pvBtn" type="button" title="弹出看整张行程预览，点哪里改哪里"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="clrT">行程预览</span></button><button id="updBtn" type="button" title="检查有没有新版本；有新版本会自动提醒" aria-label="版本更新"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span class="clrT">版本更新</span></button><span class="moreW"><button id="moreBtn" aria-haspopup="true">更多<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><span class="moreM" id="moreM" hidden><button id="newTrip">＋ 新建空白</button><button id="saveOut">复制存档（发给同事）</button><button id="loadIn">粘贴存档</button><button id="gdLibBtn">🧑‍✈️ 司导库</button><button id="binBtn" class="binLast">🗑 回收站</button></span></span></div><h1><span class="h1T">私人定制行程报价</span><button id="tList" class="h1L"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>行程单</button><button class="h1L" id="calBtn" title="日历：所有行程、撞单、节假日" aria-label="日历">📅<span class="calT"> 日历</span></button><button class="h1L" id="coBtn" data-p="7" title="我司名称、Logo、付款信息、公司资质"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M10.5 21v-4h3v4"/></svg>公司信息</button></h1><p id="sub">正在载入预设数据…</p><button type="button" id="curOrd" class="curOrd" title="页面上正在编辑的这一单；点一下打开行程单列表，换别的单"></button><nav class="pgs" id="pgs" aria-label="分页"><button data-p="1"><i>A</i>订单<span class="pgL">与类别</span></button><button data-p="10"><i>B</i>时间<span class="pgL">与车辆</span></button><button data-p="2"><i>C</i><span class="pgL">客人</span>名单<small id="pgN2"></small></button><button data-p="3"><i>D</i>每日<span class="pgL">安排</span><small id="pgN3"></small></button><button data-p="4"><i>E</i>费用<span class="pgL">与出票</span> <small id="tkNav"></small></button><button data-p="6"><i>F</i>报价<span class="pgL">单设置</span></button><button data-p="5"><i>G</i>预览<span class="pgL">设置</span></button></nav></header>
 <section class="card" id="ordsec" data-pg="1" aria-label="订单">
@@ -2509,7 +2534,7 @@ function dayHint(d) {
 }
 // 活动收起 / 展开：默认收起成一行；新加的、还没填人数的自动展开；点过的记住（只在这次打开页面时）
 const AOPEN = new WeakSet(), ACLOSE = new WeakSet();
-const aOpen = a => AOPEN.has(a) || (!ACLOSE.has(a) && (aNeed(a) || (isManual(a) && !(a.n || a.g || '').trim())));
+const aOpen = a => AOPEN.has(a) || (!ACLOSE.has(a) && isManual(a) && !(a.n || a.g || '').trim()); // 有内容就收起（2026-12-22），点开才编辑
 const aSet = (a, on) => { if (on) { AOPEN.add(a); ACLOSE.delete(a); } else { AOPEN.delete(a); ACLOSE.add(a); } };
 function aSum(a) { if (a.u) return `每单 <b>${money(num(a.a))}</b>`;
   if (isManual(a) && mtSet(a)) return `总价 <b>${money(num(a.t))}</b>`;
@@ -2552,7 +2577,7 @@ ${(d.sch || []).length ? `<div class="sec"><b>时间安排</b>
 </div>` : ''}
 <div class="sec asec"><b>活动${d.acts.length ? `<span class="acnt">${d.acts.length} 项 · 已含 ${money(d.acts.filter(a => a.inc).reduce((s, a) => s + actCost(a), 0))}</span>` : ''}${d.acts.length > 1 ? `<span class="aall"><button type="button" class="sm" data-a2="open">全部展开</button><button type="button" class="sm" data-a2="close">全部收起</button></span>` : ''}</b>
  ${d.acts.some(aOpen) ? `<div class="ahead"><span>签到 · 开始时间 · <span class="pgL">客人看到的</span>名称<span class="pgL"> · ↑↓ 或 ⠿ 拖动排序</span></span><span>成人 NZ$</span><span>儿童 NZ$</span><span class="ahI">已含/可选 · ☆常用</span><span></span></div>` : ''}
- ${d.acts.map((a, j) => `<div class="line aline${aOpen(a) ? '' : ' ac'}${a.inc ? '' : ' aopt'}" data-j="${j}"><div class="anm"><button type="button" class="atg" data-a="tg" aria-expanded="${aOpen(a)}" title="${aOpen(a) ? '收起' : '展开：人数、价格对比、详情'}">${aOpen(a) ? '▾' : '▸'}</button><span class="ano">${j + 1}</span><span class="drg" draggable="true" title="按住拖动排序" aria-label="拖动排序">⠿</span><input data-a="ck" type="time" class="ast ack" value="${esc(ckOf(a))}" title="签到时间，可手动改；清空就不标签到" aria-label="签到时间"><input data-a="st" type="time" class="ast" value="${esc(stOf(a))}" title="活动时间（开始 / 出发 / 发船），可手动改" aria-label="活动时间">${isManual(a) ? `<input data-a="g" class="gname" value="${esc(a.g ?? '')}" placeholder="${esc((a.n || '').trim() ? gN({ ...a, g: '' }) : '客人看到的名称')}" aria-label="客人看到的活动名称" title="客人看到的名称"${a.nSync || !(a.n || '').trim() ? ' list="mlist"' : ''}>` : `<textarea data-a="g" class="gname gwrap" rows="1" placeholder="客人看到的名称" aria-label="客人看到的活动名称" title="客人看到的名称（可改）">${esc(a.g ?? a.n)}</textarea>`}</div>
+ ${d.acts.map((a, j) => `<div class="line aline${aOpen(a) ? '' : ' ac'}${a.inc ? '' : ' aopt'}" data-j="${j}"><div class="anm"><button type="button" class="atg" data-a="tg" aria-expanded="${aOpen(a)}" title="${aOpen(a) ? '收起' : '展开：人数、价格对比、详情'}">${aOpen(a) ? '▾' : '▸'}</button><span class="ano">${j + 1}</span>${aOpen(a) ? '' : `<button type="button" class="acl" data-a="tg" title="点一下展开编辑"><b class="acT">${esc(stOf(a) || '时间待定')}</b><span class="acN">${esc(gN(a) || '（未命名活动）')}</span>${aNeed(a) ? '<i class="acW">⚠ 人数</i>' : ''}${a.inc ? '' : '<i class="acO">可选</i>'}${(a.tk || []).length ? '<i class="acK">🎫</i>' : ''}</button>`}<span class="drg" draggable="true" title="按住拖动排序" aria-label="拖动排序">⠿</span><input data-a="ck" type="time" class="ast ack" value="${esc(ckOf(a))}" title="签到时间，可手动改；清空就不标签到" aria-label="签到时间"><input data-a="st" type="time" class="ast" value="${esc(stOf(a))}" title="活动时间（开始 / 出发 / 发船），可手动改" aria-label="活动时间">${isManual(a) ? `<input data-a="g" class="gname" value="${esc(a.g ?? '')}" placeholder="${esc((a.n || '').trim() ? gN({ ...a, g: '' }) : '客人看到的名称')}" aria-label="客人看到的活动名称" title="客人看到的名称"${a.nSync || !(a.n || '').trim() ? ' list="mlist"' : ''}>` : `<textarea data-a="g" class="gname gwrap" rows="1" placeholder="客人看到的名称" aria-label="客人看到的活动名称" title="客人看到的名称（可改）">${esc(a.g ?? a.n)}</textarea>`}</div>
   <input data-a="a" type="number" min="0" inputmode="decimal" value="${esc(a.a)}" placeholder="${a.u ? '每单' : isManual(a) ? '单价' : '成人'}" aria-label="成人价">
   <input data-a="c" type="number" min="0" inputmode="decimal" value="${esc(a.c)}" placeholder="儿童" aria-label="儿童价"${a.u ? ' disabled' : ''}>
   <span class="asum" title="点一下展开">${aSum(a)}</span>
